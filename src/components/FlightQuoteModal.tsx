@@ -194,8 +194,8 @@ export const FlightQuoteModal: React.FC<FlightQuoteModalProps> = ({
         {/* Header Header */}
         <div className="relative px-6 py-5 bg-gradient-to-r from-sky-900/80 via-slate-900 to-sky-950/90 border-b border-sky-500/20 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-xl shadow-inner">
-              ✈️
+            <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-[#17BEBB]">
+              <span className="material-symbols-outlined text-xl">flight</span>
             </div>
             <div>
               <h2 className="text-xl font-serif-display font-bold text-white tracking-tight">
@@ -522,7 +522,7 @@ export const FlightQuoteModal: React.FC<FlightQuoteModalProps> = ({
             <form onSubmit={handleSubmit} className="space-y-4 animate-fade-in">
               <div className="p-3 bg-sky-950/40 border border-sky-400/20 rounded-2xl text-xs text-sky-200">
                 <span className="font-semibold text-white">Summary: </span>
-                {tripType} ({from} ✈️ {to}), {departureDate}{returnDate ? ` to ${returnDate}` : ''} • {adults} Adult(s) ({cabinClass})
+                {tripType} ({from} → {to}), {departureDate}{returnDate ? ` to ${returnDate}` : ''} · {adults} Adult(s) ({cabinClass})
               </div>
 
               <div>
@@ -632,18 +632,18 @@ export const FlightQuoteModal: React.FC<FlightQuoteModalProps> = ({
 
               {/* Requirements Summary */}
               <div className="p-4 bg-slate-800/40 rounded-2xl border border-white/5 text-xs text-left max-w-md mx-auto space-y-1.5 text-slate-300">
-                <div><strong className="text-slate-100">Route:</strong> {submittedQuote.from} ✈️ {submittedQuote.to} ({submittedQuote.tripType})</div>
+                <div><strong className="text-slate-100">Route:</strong> {submittedQuote.from} → {submittedQuote.to} ({submittedQuote.tripType})</div>
                 <div><strong className="text-slate-100">Departure:</strong> {submittedQuote.departureDate}{submittedQuote.returnDate ? ` | Return: ${submittedQuote.returnDate}` : ''}</div>
-                <div><strong className="text-slate-100">Passengers & Class:</strong> {submittedQuote.adults} Adult(s) • {submittedQuote.cabinClass}</div>
+                <div><strong className="text-slate-100">Passengers &amp; Class:</strong> {submittedQuote.adults} Adult(s) · {submittedQuote.cabinClass}</div>
                 <div><strong className="text-slate-100">Contact:</strong> {submittedQuote.email} ({submittedQuote.phone})</div>
               </div>
 
               {/* Post-Quote Prompt: Want to track this quote? Create an account */}
               {!user && (
-                <div className="p-4 bg-gradient-to-r from-sky-500/15 via-slate-800/80 to-blue-500/15 border border-sky-400/40 rounded-2xl max-w-md mx-auto text-left flex flex-col gap-3 shadow-lg">
+                <div className="p-4 bg-[#071A33] border border-[#17BEBB]/30 rounded-2xl max-w-md mx-auto text-left flex flex-col gap-3">
                   <div className="flex items-start gap-2.5">
-                    <div className="w-8 h-8 rounded-xl bg-sky-400/20 border border-sky-400/40 flex items-center justify-center text-sky-300 shrink-0 text-base">
-                      🔔
+                    <div className="w-8 h-8 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-[#17BEBB] shrink-0">
+                      <span className="material-symbols-outlined text-base">notifications</span>
                     </div>
                     <div>
                       <h4 className="text-xs font-bold text-sky-300">Want to track this quote?</h4>

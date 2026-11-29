@@ -58,6 +58,7 @@ const ItineraryDetailView = lazy(() => import('./components/ItineraryDetailView'
 const VisaSeoDetailView = lazy(() => import('./components/VisaSeoDetailView').then((m) => ({ default: m.VisaSeoDetailView })));
 const AiPlannerLandingView = lazy(() => import('./components/AiPlannerLandingView').then((m) => ({ default: m.AiPlannerLandingView })));
 const NotFoundView = lazy(() => import('./components/NotFoundView').then((m) => ({ default: m.NotFoundView })));
+const StudentVisaHub = lazy(() => import('./components/student-visa/StudentVisaHub').then((m) => ({ default: m.StudentVisaHub })));
 
 const RouteLoadingFallback = () => (
   <div className="w-full min-h-[60vh] flex flex-col items-center justify-center space-y-4 py-16 px-4 animate-pulse">
@@ -141,6 +142,51 @@ function parseUrlToRoute(): RouteState {
   if (pathname.startsWith('/itinerary/')) {
     const slug = pathname.replace('/itinerary/', '');
     return { view: 'itinerary-detail', slug };
+  }
+  if (pathname === '/visa/student' || pathname === '/student-visa') {
+    return { view: 'student-visa' };
+  }
+  if (pathname === '/visa/student/destinations' || pathname === '/student-visa/destinations') {
+    return { view: 'student-visa-destinations' };
+  }
+  if (pathname.startsWith('/visa/student/destinations/')) {
+    return { view: 'student-visa-country', slug: pathname.replace('/visa/student/destinations/', '') };
+  }
+  if (pathname.startsWith('/student-visa/destinations/')) {
+    return { view: 'student-visa-country', slug: pathname.replace('/student-visa/destinations/', '') };
+  }
+  if (pathname === '/visa/student/institutions' || pathname === '/student-visa/institutions') {
+    return { view: 'student-visa-institutions' };
+  }
+  if (pathname.startsWith('/visa/student/institutions/')) {
+    return { view: 'student-visa-institution', slug: pathname.replace('/visa/student/institutions/', '') };
+  }
+  if (pathname.startsWith('/student-visa/institutions/')) {
+    return { view: 'student-visa-institution', slug: pathname.replace('/student-visa/institutions/', '') };
+  }
+  if (
+    pathname === '/visa/student/programs' ||
+    pathname === '/visa/student/courses' ||
+    pathname === '/student-visa/programs' ||
+    pathname === '/student-visa/courses'
+  ) {
+    return { view: 'student-visa-programs' };
+  }
+  if (
+    pathname === '/visa/student/checklists' ||
+    pathname === '/visa/student/documents' ||
+    pathname === '/student-visa/checklists' ||
+    pathname === '/student-visa/documents'
+  ) {
+    return { view: 'student-visa-checklists' };
+  }
+  if (
+    pathname === '/visa/student/assessment' ||
+    pathname === '/visa/student/apply' ||
+    pathname === '/student-visa/assessment' ||
+    pathname === '/student-visa/apply'
+  ) {
+    return { view: 'student-visa-assessment' };
   }
   if (pathname === '/visa' || pathname === '/visa-requirements' || pathname === '/visas') {
     return { view: 'visa' };
@@ -252,6 +298,22 @@ function getViewUrl(view: NavView, slug?: string): string {
       return '/visa';
     case 'visa-detail':
       return slug ? `/visa/${slug}` : '/visa';
+    case 'student-visa':
+      return '/visa/student';
+    case 'student-visa-destinations':
+      return '/visa/student/destinations';
+    case 'student-visa-country':
+      return slug ? `/visa/student/destinations/${slug}` : '/visa/student/destinations';
+    case 'student-visa-institutions':
+      return '/visa/student/institutions';
+    case 'student-visa-institution':
+      return slug ? `/visa/student/institutions/${slug}` : '/visa/student/institutions';
+    case 'student-visa-programs':
+      return '/visa/student/programs';
+    case 'student-visa-checklists':
+      return '/visa/student/checklists';
+    case 'student-visa-assessment':
+      return '/visa/student/assessment';
     case 'ai-planner':
       return '/ai-travel-planner';
     case 'flights':
@@ -389,6 +451,9 @@ function AppContent() {
     } else if (view.startsWith('destination-')) {
       targetView = 'destination-detail';
       targetSlug = view.replace('destination-', '');
+    } else if (view.startsWith('student-visa')) {
+      targetView = view as NavView;
+      targetSlug = extra?.slug;
     } else if (view.startsWith('visa-')) {
       targetView = 'visa-detail';
       targetSlug = view.replace('visa-', '');
@@ -640,7 +705,7 @@ function AppContent() {
         initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.2, ease: 'easeOut' }}
-        className="flex-1 w-full"
+        className="flex-1 w-full relative z-10"
       >
         <Suspense fallback={<RouteLoadingFallback />}>
           {/* Main Views */}
@@ -728,7 +793,15 @@ function AppContent() {
         )}
 
         {currentView === 'visa' && (
-          <VisaView onOpenVisaQuote={handleOpenVisaQuote} />
+          <VisaView onOpenVisaQuote={handleOpenVisaQuote} onNavigateToView={handleNavigate} />
+        )}
+
+        {currentView.startsWith('student-visa') && (
+          <StudentVisaHub
+            currentView={currentView}
+            slug={currentSlug}
+            onNavigate={handleNavigate}
+          />
         )}
 
         {currentView === 'visa-detail' && activeVisa && (

@@ -11,6 +11,14 @@ export type NavView =
   | 'activities'
   | 'visa'
   | 'visa-detail'
+  | 'student-visa'
+  | 'student-visa-destinations'
+  | 'student-visa-country'
+  | 'student-visa-institutions'
+  | 'student-visa-institution'
+  | 'student-visa-programs'
+  | 'student-visa-checklists'
+  | 'student-visa-assessment'
   | 'ai-planner'
   | 'flights'
   | 'feed'
@@ -221,6 +229,7 @@ export interface VisaQuoteRequest {
   assignedStaffId?: string;
   isArchived?: boolean;
   acknowledgmentSent?: boolean;
+  studentAssessment?: Record<string, any>;
 }
 
 export type QuoteRequest = FlightQuoteRequest | VisaQuoteRequest | PackageQuoteRequest;
@@ -228,6 +237,7 @@ export type QuoteRequest = FlightQuoteRequest | VisaQuoteRequest | PackageQuoteR
 export type UnifiedRequestType =
   | 'flight'
   | 'visa'
+  | 'student_visa'
   | 'package'
   | 'hotel'
   | 'ai_planner'

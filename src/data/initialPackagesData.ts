@@ -97,7 +97,7 @@ export const INITIAL_DESTINATIONS: DestinationRecord[] = [
     name: "Sri Lanka",
     country: "Srilanka",
     description: "Colombo Lotus Tower, Galle Face Green, Gangaramaya Temple, and shopping precincts.",
-    image: "https://images.unsplash.com/photo-1588258524675-c61919a008c2?auto=format&fit=crop&w=800&q=75",
+    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=75",
     active: true,
     packageCount: 2
   },
@@ -115,7 +115,7 @@ export const INITIAL_DESTINATIONS: DestinationRecord[] = [
     name: "China",
     country: "China",
     description: "Shanghai Bund waterfront, Guangzhou Sanyuanli wholesale, Xi'an Terracotta Warriors, Zhangjiajie Tianmen Mountain.",
-    image: "https://images.unsplash.com/photo-1548013146-72479768bbaa?auto=format&fit=crop&w=800&q=75",
+    image: "/images/student-visa/dest-china.jpg",
     active: true,
     packageCount: 4
   },

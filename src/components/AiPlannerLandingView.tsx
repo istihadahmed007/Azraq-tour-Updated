@@ -122,37 +122,37 @@ export const AiPlannerLandingView: React.FC<AiPlannerLandingViewProps> = ({
           </p>
 
           {/* Interactive AI Prompt Box */}
-          <div className="mt-8 bg-white/85 backdrop-blur-2xl rounded-2xl p-3 sm:p-4 shadow-[0_16px_48px_rgba(0,43,102,0.18)] max-w-2xl mx-auto text-left border border-white/60">
+          <div className="mt-8 bg-white rounded-2xl p-3 sm:p-4 shadow-[0_12px_36px_rgba(7,26,51,0.16)] max-w-2xl mx-auto text-left border border-[#071A33]/12">
             <div className="relative">
               <textarea
                 value={customPrompt}
                 onChange={(e) => setCustomPrompt(e.target.value)}
-                placeholder="Where do you want to go? E.g., 5-day holiday in Bali for a couple under ৳90,000 with private pool villa..."
-                className="w-full p-3.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0D6EFD] resize-none h-24 border border-slate-200"
+                placeholder="Where do you want to go? E.g., 5-day holiday in Bali for a couple under ৳90,000..."
+                className="w-full p-3.5 text-xs sm:text-sm text-[#071A33] placeholder-slate-400 rounded-xl bg-[#FAF8F5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#086788] resize-none h-24 border border-[#071A33]/12"
               />
             </div>
 
             <div className="mt-3 flex flex-col sm:flex-row items-center justify-between gap-3">
-              <span className="text-[11px] text-slate-500 font-medium hidden sm:inline">
-                ✨ Powered by AzraqTrips AI Travel Intelligence
+              <span className="text-xs text-slate-600 font-medium hidden sm:inline">
+                AzraqTrips Itinerary Planner
               </span>
               <div className="flex items-center gap-2 w-full sm:w-auto">
                 {onOpenVoiceModal && (
                   <button
                     type="button"
                     onClick={() => onOpenVoiceModal()}
-                    className="p-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer"
+                    className="min-h-[44px] min-w-[44px] p-3 rounded-xl bg-[#FAF8F5] hover:bg-slate-100 border border-[#071A33]/12 text-[#086788] transition-colors cursor-pointer flex items-center justify-center"
                     title="Speak your travel idea"
                   >
-                    <Mic className="w-4 h-4 text-[#0759B8]" />
+                    <Mic className="w-4 h-4" />
                   </button>
                 )}
                 <button
                   type="button"
                   onClick={() => handleStart()}
-                  className="flex-1 sm:flex-none px-6 py-3 rounded-xl bg-gradient-to-r from-[#1389E8] to-[#0759B8] hover:from-[#0E7FE3] hover:to-[#064B9C] text-white font-bold text-xs sm:text-sm transition-all shadow-md cursor-pointer flex items-center justify-center gap-2"
+                  className="flex-1 sm:flex-none min-h-[44px] px-6 py-3 rounded-xl bg-[#071A33] hover:bg-[#086788] text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer flex items-center justify-center gap-2"
                 >
-                  <Sparkles className="w-4 h-4 text-amber-300" />
+                  <Sparkles className="w-4 h-4 text-[#17BEBB]" />
                   <span>Generate AI Itinerary</span>
                 </button>
               </div>
@@ -161,13 +161,13 @@ export const AiPlannerLandingView: React.FC<AiPlannerLandingViewProps> = ({
 
           {/* Quick Clickable Suggestions */}
           <div className="mt-6 flex flex-wrap justify-center gap-2 max-w-3xl mx-auto">
-            <span className="text-xs text-blue-200 py-1 font-semibold">Try searching:</span>
+            <span className="text-xs text-slate-300 py-1 font-medium">Examples:</span>
             {samplePrompts.slice(0, 3).map((prompt, idx) => (
               <button
                 key={idx}
                 type="button"
                 onClick={() => handleStart(prompt)}
-                className="text-xs bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded-lg backdrop-blur-xs transition-colors text-left truncate max-w-[280px] sm:max-w-none cursor-pointer"
+                className="text-xs bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded-lg border border-white/15 transition-colors text-left truncate max-w-[280px] sm:max-w-none cursor-pointer"
               >
                 "{prompt.slice(0, 45)}..."
               </button>
@@ -179,41 +179,41 @@ export const AiPlannerLandingView: React.FC<AiPlannerLandingViewProps> = ({
       {/* Feature Value Props */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 space-y-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white/75 backdrop-blur-xl rounded-2xl p-6 shadow-[0_8px_32px_rgba(7,26,51,0.05)] border border-white/60">
-            <div className="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center text-[#0D6EFD] mb-4">
-              <DollarSign className="w-6 h-6" />
+          <div className="bg-white rounded-2xl p-6 shadow-xs border border-[#071A33]/10">
+            <div className="w-11 h-11 rounded-xl bg-[#FAF8F5] border border-[#071A33]/10 flex items-center justify-center text-[#086788] mb-4">
+              <DollarSign className="w-5 h-5" strokeWidth={1.5} />
             </div>
-            <h3 className="font-bold text-slate-900 text-base">BDT Budget Optimization</h3>
+            <h3 className="font-semibold text-[#071A33] text-base">BDT Budget Estimates</h3>
             <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-              Every spot, hotel, meal, and flight includes transparent cost estimates converted into Bangladeshi Taka (BDT).
+              Day-by-day activities, transport, stays, and meals outlined in Bangladeshi Taka (BDT).
             </p>
           </div>
 
-          <div className="bg-white/75 backdrop-blur-xl rounded-2xl p-6 shadow-[0_8px_32px_rgba(7,26,51,0.05)] border border-white/60">
-            <div className="w-12 h-12 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600 mb-4">
-              <Zap className="w-6 h-6" />
+          <div className="bg-white rounded-2xl p-6 shadow-xs border border-[#071A33]/10">
+            <div className="w-11 h-11 rounded-xl bg-[#FAF8F5] border border-[#071A33]/10 flex items-center justify-center text-[#086788] mb-4">
+              <Zap className="w-5 h-5" strokeWidth={1.5} />
             </div>
-            <h3 className="font-bold text-slate-900 text-base">Halal Dining & Prayer Friendly</h3>
+            <h3 className="font-semibold text-[#071A33] text-base">Halal Dining &amp; Transit Tips</h3>
             <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-              Automatic recommendations for JAKIM / MUIS certified restaurants, local mosques, and prayer facilities.
+              Includes local transit directions, area food options, and mosque access notes where relevant.
             </p>
           </div>
 
-          <div className="bg-white/75 backdrop-blur-xl rounded-2xl p-6 shadow-[0_8px_32px_rgba(7,26,51,0.05)] border border-white/60">
-            <div className="w-12 h-12 rounded-xl bg-purple-50 flex items-center justify-center text-purple-600 mb-4">
-              <ShieldCheck className="w-6 h-6" />
+          <div className="bg-white rounded-2xl p-6 shadow-xs border border-[#071A33]/10">
+            <div className="w-11 h-11 rounded-xl bg-[#FAF8F5] border border-[#071A33]/10 flex items-center justify-center text-[#086788] mb-4">
+              <ShieldCheck className="w-5 h-5" strokeWidth={1.5} />
             </div>
-            <h3 className="font-bold text-slate-900 text-base">Dhaka Visa & Flight Integration</h3>
+            <h3 className="font-semibold text-[#071A33] text-base">Dhaka Visa &amp; Flight Alignment</h3>
             <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-              Connect your itinerary directly with direct flights from Dhaka (DAC) and official embassy visa checklists.
+              Connect itineraries directly to flights from Dhaka (DAC) and embassy visa checklists.
             </p>
           </div>
         </div>
 
         {/* FAQs */}
-        <section className="bg-white/75 backdrop-blur-xl rounded-2xl p-6 sm:p-8 shadow-[0_8px_32px_rgba(7,26,51,0.05)] border border-white/60 max-w-4xl mx-auto">
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-6 flex items-center gap-2">
-            <HelpCircle className="w-6 h-6 text-amber-500" />
+        <section className="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-[#071A33]/10 max-w-4xl mx-auto">
+          <h2 className="text-xl sm:text-2xl font-semibold text-[#071A33] mb-6 flex items-center gap-2">
+            <HelpCircle className="w-5 h-5 text-[#086788]" />
             <span>Frequently Asked Questions</span>
           </h2>
           <div className="space-y-4">

@@ -523,29 +523,31 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
     <div className="w-full max-w-7xl mx-auto px-4 md:px-8 pt-4 pb-24 space-y-8 animate-fade-in text-slate-100">
       <SEOHead title="Admin Dashboard" noindex={true} />
       {/* Top Banner & Role Switcher */}
-      <div className="p-6 md:p-8 rounded-3xl bg-gradient-to-r from-slate-950 via-slate-900 to-[#0a192f] border border-amber-400/30 shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden">
-        <div className="flex items-center gap-4 z-10">
-          <div className="w-14 h-14 rounded-full overflow-hidden bg-white shadow-xl flex items-center justify-center p-1 border-2 border-amber-400/40 shrink-0">
-            <AzraqLogo size={50} className="w-full h-full" />
-          </div>
+      <div className="p-6 md:p-8 rounded-3xl bg-[#071A33]/92 backdrop-blur-xl border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_20px_48px_rgba(7,26,51,0.28)] flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-4 z-10">
+          <AzraqLogo
+            size={40}
+            surface="pill"
+            className="px-3.5 py-2 rounded-2xl shadow-lg self-start sm:self-auto"
+          />
 
-          <div className="space-y-1">
-            <div className="flex items-center gap-3">
-              <span className="px-3 py-1 rounded-full text-xs font-black bg-gradient-to-r from-amber-400 to-amber-300 text-slate-950 flex items-center gap-1.5 shadow-md">
-                <Shield className="w-3.5 h-3.5 fill-slate-950" />
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#17BEBB]/20 text-[#17BEBB] border border-[#17BEBB]/35 flex items-center gap-1.5">
+                <Shield className="w-3.5 h-3.5" />
                 <span>Azraq Management Suite</span>
               </span>
 
               {/* Active Staff & Role Indicator */}
-              <div className="flex items-center gap-2 bg-slate-800/80 px-3 py-1 rounded-full border border-white/10 text-xs">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <div className="flex items-center gap-2 bg-white/8 px-3 py-1 rounded-full border border-white/12 text-xs">
+                <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
                 <span className="text-slate-300">Staff: <strong className="text-white">{currentStaff.name}</strong></span>
-                <span className="text-amber-300 font-bold">({currentRole === 'super_admin' ? 'Super Admin' : 'Support Agent'})</span>
+                <span className="text-[#17BEBB] font-semibold">({currentRole === 'super_admin' ? 'Super Admin' : 'Support Agent'})</span>
               </div>
             </div>
 
-            <h1 className="text-2xl md:text-3xl font-serif-display font-extrabold text-white tracking-tight">
-              Azraq Tours &amp; Travels — Admin Operations
+            <h1 className="text-2xl md:text-3xl font-semibold text-white tracking-tight">
+              Azraq Trips — Admin Operations
             </h1>
             <p className="text-xs md:text-sm text-slate-300">
               Real-time quote management, staff ticket assignments, PDF package pipeline, user audits &amp; security.
@@ -1368,7 +1370,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                 <div className="flex items-center gap-2">
                   <a
                     href={`https://wa.me/${selectedQuote.phone.replace(/[^0-9+]/g, '')}?text=${encodeURIComponent(
-                      `Hello ${selectedQuote.customerName}! This is ${currentStaff.name} from Azraq Tours & Travels regarding your quotation request ${selectedQuote.id}.`
+                      `Hello ${selectedQuote.customerName}! This is ${currentStaff.name} from Azraq Trips regarding your quotation request ${selectedQuote.id}.`
                     )}`}
                     target="_blank"
                     rel="noreferrer"
@@ -1380,7 +1382,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
 
                   <a
                     href={`mailto:${selectedQuote.email}?subject=${encodeURIComponent(
-                      `Azraq Tours & Travels — Quotation Update for ${selectedQuote.id}`
+                      `Azraq Trips — Quotation Update for ${selectedQuote.id}`
                     )}`}
                     className="px-4 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500 text-sky-300 hover:text-slate-950 font-bold transition-all flex items-center gap-1.5"
                   >
@@ -1399,6 +1401,37 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                     <div><span className="text-slate-400">Dates:</span> <strong className="text-white">{(selectedQuote as any).departureDate} to {(selectedQuote as any).returnDate || 'One-Way'}</strong></div>
                     <div><span className="text-slate-400">Pax:</span> <strong className="text-white">{(selectedQuote as any).adults} Adults, {(selectedQuote as any).cabinClass}</strong></div>
                     <div><span className="text-slate-400">Special Notes:</span> <strong className="text-amber-300">{(selectedQuote as any).additionalRequirements || 'None'}</strong></div>
+                  </>
+                ) : (selectedQuote as any).studentAssessment ? (
+                  <>
+                    <div><span className="text-slate-400">Study Country:</span> <strong className="text-white">{(selectedQuote as any).studentAssessment.preferredCountry}</strong></div>
+                    <div><span className="text-slate-400">Preferred Program:</span> <strong className="text-teal-300">{(selectedQuote as any).studentAssessment.desiredCourse}</strong></div>
+                    <div><span className="text-slate-400">Qualification:</span> <strong className="text-white">{(selectedQuote as any).studentAssessment.academicBackground || (selectedQuote as any).studentAssessment.academicResults || '—'}</strong></div>
+                    <div><span className="text-slate-400">Institution Pref:</span> <strong className="text-white">{(selectedQuote as any).studentAssessment.preferredInstitution}</strong></div>
+                    <div><span className="text-slate-400">Service Charge:</span> <strong className="text-amber-300">৳50,000</strong></div>
+                    {((selectedQuote as any).studentAssessment.additionalNotes || (selectedQuote as any).studentAssessment.studyGapExplanation || (selectedQuote as any).additionalNotes) && (
+                      <div className="sm:col-span-2"><span className="text-slate-400">Message / Notes:</span> <span className="text-slate-200">{(selectedQuote as any).studentAssessment.additionalNotes || (selectedQuote as any).studentAssessment.studyGapExplanation || (selectedQuote as any).additionalNotes}</span></div>
+                    )}
+                    {Array.isArray((selectedQuote as any).studentAssessment.uploadedDocuments) && (selectedQuote as any).studentAssessment.uploadedDocuments.length > 0 && (
+                      <div className="sm:col-span-2 pt-2 border-t border-white/10 space-y-1.5">
+                        <span className="text-slate-400 block">Uploaded Student Documents:</span>
+                        <div className="flex flex-wrap gap-2">
+                          {(selectedQuote as any).studentAssessment.uploadedDocuments.map((doc: any) => (
+                            <a
+                              key={doc.id}
+                              href={`/api/student-visa/documents/${encodeURIComponent(doc.id)}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#086788]/40 hover:bg-[#086788]/60 border border-[#17BEBB]/40 text-teal-200 font-semibold transition-colors"
+                            >
+                              <FileText className="w-3.5 h-3.5" />
+                              <span>{doc.fileName}</span>
+                              {doc.category && <span className="text-[10px] text-slate-300">({doc.category})</span>}
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </>
                 ) : (
                   <>

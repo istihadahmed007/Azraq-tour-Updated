@@ -77,21 +77,21 @@ export const DestinationsView: React.FC<DestinationsViewProps> = ({
       />
 
       {/* Header */}
-      <div className="max-w-3xl space-y-3">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-[#0D6EFD] text-xs font-bold uppercase tracking-wider">
+      <div className="max-w-3xl space-y-2.5">
+        <div className="inline-flex items-center gap-2 text-xs font-medium text-[#086788]">
           <MapPin className="w-3.5 h-3.5" />
           <span>Destination Catalog</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#071A33] tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-semibold text-[#071A33] tracking-[-0.02em]">
           Explore Asian Destinations
         </h1>
         <p className="text-slate-600 text-base leading-relaxed">
-          Handcrafted escapes with verified visa guidelines, seasonal weather forecasts, and direct flights from Dhaka.
+          Handcrafted escapes with visa guidelines, seasonal weather forecasts, and direct flights from Dhaka.
         </p>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between bg-white/70 backdrop-blur-xl p-4 rounded-2xl border border-white/60 shadow-[0_8px_32px_rgba(7,26,51,0.05)]">
+      <div className="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between liquid-glass p-4 rounded-2xl">
         <div className="relative flex-1">
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
           <input
@@ -99,7 +99,7 @@ export const DestinationsView: React.FC<DestinationsViewProps> = ({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by city or country (e.g. Bali, Bangkok, Dubai)..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/60 border border-white/80 text-sm text-[#071A33] placeholder:text-slate-400 focus:bg-white/90 focus:outline-none focus:border-[#0D6EFD]"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#071A33]/12 text-sm text-[#071A33] placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#086788]"
           />
         </div>
 
@@ -109,10 +109,10 @@ export const DestinationsView: React.FC<DestinationsViewProps> = ({
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                 selectedCategory === cat
-                  ? 'bg-[#0D6EFD] text-white font-bold shadow-xs'
-                  : 'bg-white/60 backdrop-blur-md text-slate-700 hover:bg-white/90 hover:text-slate-900 border border-white/70'
+                  ? 'bg-[#071A33] text-white font-semibold'
+                  : 'bg-[#FAF8F5] text-slate-700 hover:bg-slate-100 hover:text-[#071A33] border border-[#071A33]/10'
               }`}
             >
               {cat}
@@ -123,9 +123,9 @@ export const DestinationsView: React.FC<DestinationsViewProps> = ({
 
       {/* Grid of Clean Destination Cards */}
       {filteredDestinations.length === 0 ? (
-        <div className="text-center py-16 bg-white/70 backdrop-blur-xl rounded-2xl border border-white/60 p-8 space-y-3 shadow-[0_8px_32px_rgba(7,26,51,0.05)]">
-          <p className="text-base font-bold text-slate-700">No destinations found</p>
-          <p className="text-xs text-slate-500">
+        <div className="text-center py-16 bg-white rounded-2xl border border-[#071A33]/10 p-8 space-y-3 shadow-xs">
+          <p className="text-base font-semibold text-[#071A33]">No destinations found</p>
+          <p className="text-xs text-slate-600">
             Try adjusting your search criteria or category filter.
           </p>
           <button
@@ -133,7 +133,7 @@ export const DestinationsView: React.FC<DestinationsViewProps> = ({
               setSearchQuery('');
               setSelectedCategory('All');
             }}
-            className="px-4 py-2 rounded-lg bg-blue-50 text-[#0D6EFD] font-bold text-xs hover:bg-blue-100 cursor-pointer"
+            className="px-4 py-2 rounded-lg bg-[#FAF8F5] border border-[#071A33]/12 text-[#086788] font-semibold text-xs hover:bg-slate-100 cursor-pointer"
           >
             Clear Filters
           </button>
@@ -143,11 +143,11 @@ export const DestinationsView: React.FC<DestinationsViewProps> = ({
           {filteredDestinations.map((dest) => (
             <div
               key={dest.id}
-              className="group bg-white/70 backdrop-blur-xl rounded-2xl border border-white/60 overflow-hidden shadow-[0_8px_32px_rgba(7,26,51,0.05)] hover:shadow-[0_12px_40px_rgba(13,110,253,0.12)] hover:border-[#0D6EFD]/60 hover:bg-white/80 transition-all duration-300 flex flex-col justify-between"
+              className="group ocean-card rounded-2xl overflow-hidden flex flex-col justify-between"
             >
               {/* Image Container */}
               <div
-                className="relative h-48 sm:h-52 overflow-hidden bg-slate-100 cursor-pointer"
+                className="relative h-48 sm:h-52 overflow-hidden bg-slate-900 cursor-pointer"
                 onClick={() => onSelectDestination(dest)}
               >
                 <img
@@ -156,14 +156,14 @@ export const DestinationsView: React.FC<DestinationsViewProps> = ({
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
                   alt={dest.name}
                   loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover"
                 />
-                <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-900/80 backdrop-blur-sm text-white text-xs font-semibold flex items-center gap-1">
-                  <MapPin className="w-3 h-3 text-sky-300" />
+                <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#071A33]/90 text-white text-xs font-semibold flex items-center gap-1">
+                  <MapPin className="w-3 h-3 text-[#17BEBB]" />
                   <span>{dest.country}</span>
                 </div>
-                <div className="absolute top-3 right-3 px-2 py-1 rounded-full bg-white/90 backdrop-blur-sm text-amber-600 text-xs font-bold flex items-center gap-1 shadow-sm">
-                  <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+                <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white text-[#071A33] text-xs font-semibold flex items-center gap-1 border border-[#071A33]/10 tabular-nums">
+                  <Star className="w-3 h-3 fill-[#086788] text-[#086788]" />
                   <span>{dest.rating}</span>
                 </div>
               </div>
@@ -173,7 +173,7 @@ export const DestinationsView: React.FC<DestinationsViewProps> = ({
                 <div className="space-y-1.5">
                   <h3
                     onClick={() => onSelectDestination(dest)}
-                    className="text-lg font-bold text-[#071A33] group-hover:text-[#0D6EFD] transition-colors cursor-pointer"
+                    className="text-lg font-semibold text-[#071A33] group-hover:text-[#086788] transition-colors cursor-pointer"
                   >
                     {dest.name}
                   </h3>
@@ -182,13 +182,13 @@ export const DestinationsView: React.FC<DestinationsViewProps> = ({
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-white/60 flex items-center justify-between">
-                  <span className="text-xs text-slate-500">
-                    Visa: <strong className="text-slate-800 font-mono">{dest.visaFee || 'Available'}</strong>
+                <div className="pt-3 border-t border-[#071A33]/8 flex items-center justify-between">
+                  <span className="text-xs text-slate-600">
+                    Visa: <strong className="text-[#071A33] font-mono">{dest.visaFee || 'Available'}</strong>
                   </span>
                   <button
                     onClick={() => onSelectDestination(dest)}
-                    className="inline-flex items-center gap-1 text-xs font-bold text-[#0D6EFD] hover:text-blue-700 cursor-pointer"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#086788] hover:text-[#071A33] cursor-pointer"
                   >
                     <span>Explore</span>
                     <ArrowRight className="w-3.5 h-3.5" />

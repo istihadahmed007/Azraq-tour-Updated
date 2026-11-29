@@ -1,7 +1,12 @@
-const CACHE_NAME = 'azraq-pwa-cache-v1';
+const CACHE_NAME = 'azraq-pwa-cache-v2';
 const PRECACHE_ASSETS = [
   '/',
+  '/index.html',
   '/manifest.json',
+  '/favicon.png',
+  '/apple-touch-icon.png',
+  '/images/brand/azraq-trips-logo.webp',
+  '/images/brand/azraq-trips-logo.png',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   '/icons/icon-maskable-192.png',

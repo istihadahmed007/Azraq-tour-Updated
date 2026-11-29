@@ -37,8 +37,8 @@ export const PackageComparisonModal: React.FC<PackageComparisonModalProps> = ({
         {/* Header */}
         <div className="px-6 py-5 bg-gradient-to-r from-sky-950 via-slate-900 to-slate-900 border-b border-sky-500/20 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-xl shadow-inner">
-              ⚖️
+            <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-[#17BEBB]">
+              <span className="material-symbols-outlined text-xl">balance</span>
             </div>
             <div>
               <h2 className="text-xl font-serif-display font-extrabold text-white tracking-tight flex items-center gap-2">

@@ -288,25 +288,25 @@ export const AirportAutocompleteField: React.FC<AirportAutocompleteFieldProps> =
         aria-controls={listboxId}
         className={`w-full ${
           variant === 'hero'
-            ? 'h-[76px] min-h-[76px] p-3 sm:px-3.5 sm:py-2.5 bg-white/80 hover:bg-white/95 focus-within:bg-white backdrop-blur-md rounded-2xl border border-white/60 hover:border-white shadow-sm focus:ring-2 focus:ring-[#071A33] focus:outline-none'
-            : 'h-[52px] px-3 py-2 bg-white rounded-lg border border-slate-300 hover:border-[#071A33] focus:ring-2 focus:ring-[#071A33] focus:outline-none shadow-xs'
-        } flex items-center justify-between cursor-pointer transition-all text-left group`}
+            ? 'h-[76px] min-h-[76px] p-3 sm:px-3.5 sm:py-2.5 bg-[#FAF8F5] hover:bg-white focus-within:bg-white rounded-2xl border border-[#071A33]/12 hover:border-[#086788]/50 focus:ring-2 focus:ring-[#086788] focus:outline-none'
+            : 'h-[52px] px-3 py-2 bg-white rounded-lg border border-slate-300 hover:border-[#071A33] focus:ring-2 focus:ring-[#086788] focus:outline-none shadow-xs'
+        } flex items-center justify-between cursor-pointer transition-colors text-left group`}
       >
         <div className="flex items-center gap-2.5 min-w-0 pr-1 flex-1">
           <div
             className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 ${
               variant === 'hero'
-                ? 'bg-[#071A33]/10 text-[#17BEBB] backdrop-blur-xs'
-                : 'bg-slate-100 text-slate-500'
+                ? 'bg-[#086788]/10 text-[#086788]'
+                : 'bg-slate-100 text-slate-600'
             }`}
           >
             {icon ? icon : <Plane className="w-4 h-4" />}
           </div>
           <div className="min-w-0 flex-1">
-            <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 font-mono whitespace-nowrap">
+            <div className="text-[11px] font-medium text-slate-500 whitespace-nowrap">
               {label}
             </div>
-            <div className="text-base sm:text-lg font-bold text-[#071A33] truncate leading-tight mt-0.5 whitespace-nowrap">
+            <div className="text-base sm:text-lg font-semibold text-[#071A33] truncate leading-tight mt-0.5 whitespace-nowrap">
               {selectedAirport.city}
               {variant !== 'hero' && (
                 <span className="font-mono text-xs sm:text-sm font-semibold text-slate-600 ml-1">
@@ -323,7 +323,7 @@ export const AirportAutocompleteField: React.FC<AirportAutocompleteFieldProps> =
         </div>
 
         <div className="flex items-center gap-1 shrink-0 ml-1">
-          <span className="font-mono text-xs font-bold px-2 py-1 bg-[#071A33]/10 text-[#071A33] rounded-lg border border-[#071A33]/15 backdrop-blur-xs">
+          <span className="font-mono text-xs font-semibold px-2 py-1 bg-white text-[#071A33] rounded-lg border border-[#071A33]/12">
             {selectedAirport.code}
           </span>
         </div>
@@ -339,7 +339,7 @@ export const AirportAutocompleteField: React.FC<AirportAutocompleteFieldProps> =
             label.toLowerCase().includes('arrival') || label.toLowerCase().includes('going')
               ? 'left-0 sm:left-auto sm:right-0'
               : 'left-0'
-          } mt-2 w-80 sm:w-96 max-w-[calc(100vw-2rem)] bg-white/95 backdrop-blur-2xl rounded-2xl shadow-[0_16px_40px_rgba(7,26,51,0.15)] border border-white/70 z-50 p-2 text-slate-900 animate-fadeIn`}
+          } mt-2 w-80 sm:w-96 max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-[0_16px_40px_rgba(7,26,51,0.14)] border border-[#071A33]/12 z-50 p-2 text-slate-900`}
         >
           {/* Search Input Bar */}
           <div className="p-2 border-b border-slate-100">
@@ -382,7 +382,7 @@ export const AirportAutocompleteField: React.FC<AirportAutocompleteFieldProps> =
           {/* Status & Error notice */}
           {isLoading && (
             <div className="p-4 text-center text-xs text-slate-500 flex items-center justify-center gap-2">
-              <Loader2 className="w-4 h-4 animate-spin text-[#1389E8]" />
+              <Loader2 className="w-4 h-4 animate-spin text-[#086788]" />
               <span>Searching global airports...</span>
             </div>
           )}
@@ -396,23 +396,23 @@ export const AirportAutocompleteField: React.FC<AirportAutocompleteFieldProps> =
 
           {/* Region Tabs when not typing search term */}
           {!isSearching && (
-            <div className="p-2 border-b border-slate-100 bg-slate-50/80 backdrop-blur-md">
-              <div className="flex items-center justify-between text-[11px] font-bold text-slate-500 mb-1.5 px-0.5">
-                <span className="flex items-center gap-1 text-slate-700">
-                  <Globe className="w-3 h-3 text-[#1389E8]" /> Quick Select Destination
+            <div className="p-2 border-b border-slate-100 bg-[#FAF8F5]">
+              <div className="flex items-center justify-between text-[11px] font-semibold text-slate-600 mb-1.5 px-0.5">
+                <span className="flex items-center gap-1 text-[#071A33]">
+                  <Globe className="w-3 h-3 text-[#086788]" /> Quick Select Destination
                 </span>
-                <span className="text-[10px] text-slate-400 font-normal">
-                  Or type above to search 10,000+ airports
+                <span className="text-[11px] text-slate-500 font-normal">
+                  Type to search all airports
                 </span>
               </div>
               <div className="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5">
                 {[
                   { id: 'ALL', label: 'All Popular' },
-                  { id: 'BD', label: 'Bangladesh 🇧🇩' },
-                  { id: 'ME', label: 'Middle East 🕌' },
-                  { id: 'SEA', label: 'Southeast Asia 🏖️' },
-                  { id: 'EU', label: 'Europe & UK 🇬🇧' },
-                  { id: 'NA', label: 'Americas 🇺🇸' },
+                  { id: 'BD', label: 'Bangladesh' },
+                  { id: 'ME', label: 'Middle East' },
+                  { id: 'SEA', label: 'Southeast Asia' },
+                  { id: 'EU', label: 'Europe & UK' },
+                  { id: 'NA', label: 'Americas' },
                 ].map((tab) => (
                   <button
                     key={tab.id}
@@ -421,10 +421,10 @@ export const AirportAutocompleteField: React.FC<AirportAutocompleteFieldProps> =
                       e.stopPropagation();
                       setActiveCategory(tab.id as any);
                     }}
-                    className={`text-[10px] font-bold px-2 py-1 rounded-md transition-all whitespace-nowrap cursor-pointer ${
+                    className={`text-[11px] font-medium px-2.5 py-1 rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                       activeCategory === tab.id
-                        ? 'bg-[#071A33] text-white shadow-xs'
-                        : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
+                        ? 'bg-[#071A33] text-white'
+                        : 'bg-white text-slate-600 border border-[#071A33]/12 hover:bg-slate-50'
                     }`}
                   >
                     {tab.label}

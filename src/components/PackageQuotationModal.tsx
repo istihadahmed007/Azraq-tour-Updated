@@ -116,7 +116,7 @@ export const PackageQuotationModal: React.FC<PackageQuotationModalProps> = ({ pk
               Starting from {pkg.currency === 'BDT' ? '৳' : pkg.currency} {pkg.price.toLocaleString()} / pax
             </span>
             <span className="flex items-center gap-1 bg-teal-950/80 text-teal-300 font-bold px-2.5 py-1 rounded-lg border border-teal-500/30">
-              <span>🛂 Visa Fee:</span>
+              <span>Visa Fee:</span>
               <span className="text-white font-extrabold">{pkg.visa_fee || getVisaFeeForDestination(pkg.country || pkg.destination_name)}</span>
             </span>
           </div>

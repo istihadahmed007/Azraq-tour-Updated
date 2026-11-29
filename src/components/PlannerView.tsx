@@ -262,17 +262,17 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
       <section className="w-full md:w-5/12 lg:w-4/12 flex flex-col gap-6">
         {/* Title */}
         <div>
-          <h2 className="font-serif-display text-2xl md:text-3xl text-[#071A33] font-bold flex items-center gap-2.5">
+          <h2 className="text-2xl md:text-3xl text-[#071A33] font-semibold tracking-[-0.02em] flex items-center gap-2.5">
             <span>Where to next?</span>
-            <Sparkles className="w-5 h-5 text-[#0759B8]" />
+            <Sparkles className="w-5 h-5 text-[#086788]" />
           </h2>
           <p className="text-xs md:text-sm text-slate-600 mt-1 font-normal">
-            Your personalized AI travel planner with interactive Asia maps & quotes.
+            Build a custom day-by-day BDT itinerary with interactive Asia maps &amp; route quotes.
           </p>
         </div>
 
         {/* AI Chat Box */}
-        <div className="bg-slate-900/90 rounded-2xl p-4 flex flex-col gap-3 shadow-xl border border-slate-700/80 backdrop-blur-md">
+        <div className="bg-[#071A33] rounded-2xl p-4 flex flex-col gap-3 border border-[#071A33]/15">
           <div className="max-h-52 overflow-y-auto hide-scrollbar flex flex-col gap-3 pr-1">
             {chatMessages.map((msg) => (
               <div
@@ -295,8 +295,8 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
                   }`}
                 >
                   {msg.isMapsGrounded && (
-                    <div className="flex items-center gap-1 text-[10px] font-bold text-emerald-400 mb-1.5 uppercase tracking-wider">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#17BEBB] mb-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#17BEBB]" />
                       <span>Google Maps Grounded</span>
                     </div>
                   )}
@@ -489,12 +489,12 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
                         : 'bg-slate-900/80 border-slate-700/80 hover:border-slate-600'
                     }`}
                   >
-                    <div className="flex items-center justify-between text-xs font-bold text-white min-w-0 w-full">
+                    <div className="flex items-center justify-between text-xs font-semibold text-white min-w-0 w-full">
                       <span className="flex items-center gap-1.5 min-w-0 overflow-hidden">
-                        <span className="shrink-0 text-sm">{tier.icon}</span>
-                        <span className="truncate text-xs font-bold">{shortTitle}</span>
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#17BEBB] shrink-0"></span>
+                        <span className="truncate text-xs font-semibold">{shortTitle}</span>
                       </span>
-                      {active && <span className="w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0 ml-1"></span>}
+                      {active && <span className="w-1.5 h-1.5 rounded-full bg-white shrink-0 ml-1"></span>}
                     </div>
                     <div className="min-w-0">
                       <div className="text-[11px] font-bold text-amber-300 truncate">{tier.priceRangeBDT}</div>
@@ -509,7 +509,7 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
           <button
             onClick={() => handleGenerateItinerary()}
             disabled={isGenerating}
-            className="w-full bg-[#0D6EFD] hover:bg-blue-600 text-white py-3 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 mt-2 shadow-lg shadow-blue-500/25 active:scale-95 disabled:opacity-50 cursor-pointer"
+            className="w-full min-h-[44px] bg-[#086788] hover:bg-[#09789E] text-white py-3 rounded-xl font-semibold text-sm transition-colors flex items-center justify-center gap-2 mt-2 disabled:opacity-50 cursor-pointer"
           >
             {isGenerating ? (
               <>
@@ -518,7 +518,7 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
               </>
             ) : (
               <>
-                <Sparkles className="w-4 h-4 text-sky-200" />
+                <Sparkles className="w-4 h-4 text-[#17BEBB]" />
                 <span>Generate AI Itinerary</span>
               </>
             )}
@@ -528,42 +528,42 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
         {/* Quick Map Tab Switcher Teaser in Left Panel */}
         <div
           onClick={() => setActiveTab('map')}
-          className={`rounded-2xl p-4 flex items-center justify-between shadow-xl border transition-all group cursor-pointer ${
+          className={`rounded-2xl p-4 flex items-center justify-between border transition-colors group cursor-pointer ${
             activeTab === 'map'
-              ? 'bg-blue-900/40 border-sky-400 ring-1 ring-sky-400'
-              : 'bg-slate-900/90 border-slate-700/80 hover:border-sky-400/50'
+              ? 'bg-[#086788] border-[#17BEBB] text-white'
+              : 'bg-[#071A33] border-[#071A33]/15 hover:border-[#086788]'
           }`}
         >
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-sky-400 group-hover:scale-110 transition-transform">
+            <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-[#17BEBB]">
               <Compass className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-xs font-bold text-white group-hover:text-sky-300 transition-colors flex items-center gap-1.5">
+              <h4 className="text-xs font-semibold text-white flex items-center gap-1.5">
                 <span>Interactive Asia Map</span>
-                <span className="px-1.5 py-0.5 rounded text-[10px] bg-sky-500/20 text-sky-300 font-semibold">
+                <span className="px-1.5 py-0.5 rounded text-[10px] bg-white/10 text-[#17BEBB] font-medium">
                   Live Map
                 </span>
               </h4>
               <p className="text-[11px] text-slate-300">
-                Dhaka flight corridors, visas & pins
+                Dhaka flight corridors, visas &amp; pins
               </p>
             </div>
           </div>
-          <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-sky-300 group-hover:translate-x-0.5 transition-all" />
+          <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-white transition-colors" />
         </div>
 
         {/* Quick Budget & Expenses Navigation Teaser */}
         <div
           onClick={() => setActiveTab('budget')}
-          className={`rounded-2xl p-4 flex items-center justify-between shadow-xl border transition-all group cursor-pointer ${
+          className={`rounded-2xl p-4 flex items-center justify-between border transition-colors group cursor-pointer ${
             activeTab === 'budget'
-              ? 'bg-emerald-950/40 border-emerald-400 ring-1 ring-emerald-400'
-              : 'bg-slate-900/90 border-slate-700/80 hover:border-emerald-400/50'
+              ? 'bg-[#086788] border-[#17BEBB] text-white'
+              : 'bg-[#071A33] border-[#071A33]/15 hover:border-[#086788]'
           }`}
         >
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform">
+            <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-[#17BEBB]">
               <DollarSign className="w-5 h-5" />
             </div>
             <div>
@@ -640,15 +640,15 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
 
       {/* Right Panel: Immersive Itinerary, Interactive Map, & Budget Views */}
       <section className="w-full md:w-7/12 lg:w-8/12 flex flex-col gap-6 relative">
-        <div className="bg-slate-900/90 rounded-2xl p-6 md:p-8 min-h-full border border-slate-700/80 shadow-2xl relative flex flex-col">
+        <div className="bg-[#071A33] rounded-2xl p-6 md:p-8 min-h-full border border-[#071A33]/15 relative flex flex-col">
           {/* Header */}
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 border-b border-slate-800 pb-6">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 border-b border-white/10 pb-6">
             <div>
-              <span className="text-xs text-sky-400 font-bold uppercase tracking-widest flex items-center gap-1.5">
+              <span className="text-xs text-[#17BEBB] font-medium flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5" />
                 <span>{currentItinerary.destination}</span>
               </span>
-              <h2 className="text-2xl md:text-3xl text-white font-extrabold mt-1 tracking-tight font-sans">
+              <h2 className="text-2xl md:text-3xl text-white font-semibold mt-1 tracking-tight font-sans">
                 {currentItinerary.title}
               </h2>
               <p className="text-xs md:text-sm text-slate-300 flex items-center gap-3 mt-2">
@@ -682,9 +682,9 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
 
               <button
                 onClick={() => onSaveItinerary(currentItinerary)}
-                className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all border cursor-pointer ${
+                className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors border cursor-pointer ${
                   isSaved
-                    ? 'bg-[#0D6EFD] text-white border-blue-500 shadow-lg'
+                    ? 'bg-[#086788] text-white border-[#17BEBB]'
                     : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700 hover:text-white'
                 }`}
                 title={isSaved ? 'Saved to Profile' : 'Save Itinerary'}
@@ -703,13 +703,13 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
             {/* Tab 1: Itinerary Timeline */}
             <button
               onClick={() => setActiveTab('itinerary')}
-              className={`flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+              className={`flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer ${
                 activeTab === 'itinerary'
-                  ? 'bg-[#0D6EFD] text-white shadow-md'
+                  ? 'bg-[#086788] text-white'
                   : 'text-slate-300 hover:text-white hover:bg-slate-800'
               }`}
             >
-              <Calendar className="w-4 h-4" />
+              <Calendar className="w-4 h-4 text-[#17BEBB]" />
               <span>Itinerary Timeline</span>
               <span
                 className={`px-1.5 py-0.5 rounded-full text-[10px] ${
@@ -725,19 +725,19 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
             {/* Tab 2: Interactive Asia & Route Map */}
             <button
               onClick={() => setActiveTab('map')}
-              className={`flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+              className={`flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer ${
                 activeTab === 'map'
-                  ? 'bg-[#0D6EFD] text-white shadow-md'
+                  ? 'bg-[#086788] text-white'
                   : 'text-slate-300 hover:text-white hover:bg-slate-800'
               }`}
             >
-              <Compass className="w-4 h-4 text-sky-300" />
+              <Compass className="w-4 h-4 text-[#17BEBB]" />
               <span>Interactive Map</span>
               <span
-                className={`px-1.5 py-0.5 rounded-full text-[10px] font-semibold ${
+                className={`px-1.5 py-0.5 rounded-full text-[10px] font-medium ${
                   activeTab === 'map'
                     ? 'bg-black/20 text-white'
-                    : 'bg-sky-500/20 text-sky-300'
+                    : 'bg-white/10 text-[#17BEBB]'
                 }`}
               >
                 Live Map
@@ -747,19 +747,19 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
             {/* Tab 3: Budget & Expenses */}
             <button
               onClick={() => setActiveTab('budget')}
-              className={`flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+              className={`flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer ${
                 activeTab === 'budget'
-                  ? 'bg-[#0D6EFD] text-white shadow-md'
+                  ? 'bg-[#086788] text-white'
                   : 'text-slate-300 hover:text-white hover:bg-slate-800'
               }`}
             >
-              <DollarSign className="w-4 h-4 text-emerald-300" />
-              <span>Budget & Expenses</span>
+              <DollarSign className="w-4 h-4 text-[#17BEBB]" />
+              <span>Budget &amp; Expenses</span>
               <span
                 className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono ${
                   activeTab === 'budget'
                     ? 'bg-black/20 text-white'
-                    : 'bg-emerald-500/20 text-emerald-300'
+                    : 'bg-white/10 text-[#17BEBB]'
                 }`}
               >
                 Tracker
@@ -1054,9 +1054,9 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
               {/* Floating Map Button to switch to Map tab */}
               <button
                 onClick={() => setActiveTab('map')}
-                className="fixed md:absolute bottom-6 right-6 md:bottom-8 md:right-8 bg-[#0D6EFD] text-white hover:bg-blue-600 font-bold text-xs md:text-sm px-5 py-3 rounded-full flex items-center gap-2 shadow-2xl border border-white/20 hover:scale-105 active:scale-95 z-30 cursor-pointer transition-all"
+                className="fixed md:absolute bottom-6 right-6 md:bottom-8 md:right-8 bg-[#086788] text-white hover:bg-[#09789E] font-semibold text-xs md:text-sm px-5 py-3 rounded-full flex items-center gap-2 shadow-lg border border-white/20 z-30 cursor-pointer transition-colors"
               >
-                <Compass className="w-4 h-4 text-sky-200" />
+                <Compass className="w-4 h-4 text-[#17BEBB]" />
                 <span>View on Map</span>
               </button>
             </>

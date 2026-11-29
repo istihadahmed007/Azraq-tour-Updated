@@ -212,8 +212,8 @@ export const ItineraryDetailView: React.FC<ItineraryDetailViewProps> = ({
                     </div>
                     <p className="text-xs text-slate-600 mt-1 leading-relaxed">{spot.description}</p>
                     {spot.aiTip && (
-                      <p className="text-[11px] text-amber-700 bg-amber-50/80 px-2.5 py-1 rounded-md mt-1.5 border border-amber-100 font-medium">
-                        💡 <strong>Azraq Pro-Tip:</strong> {spot.aiTip}
+                      <p className="text-[11px] text-[#086788] bg-[#FAF8F5] px-2.5 py-1 rounded-md mt-1.5 border border-[#071A33]/10 font-medium">
+                        <strong>Desk Note:</strong> {spot.aiTip}
                       </p>
                     )}
                   </div>

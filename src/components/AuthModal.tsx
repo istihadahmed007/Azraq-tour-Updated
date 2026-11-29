@@ -467,16 +467,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
           {/* Top: Brand Header */}
           <div className="relative z-10 space-y-3">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl overflow-hidden bg-white shadow-md flex items-center justify-center p-0.5 border border-white/20">
-                <AzraqLogo size={36} className="w-full h-full" />
-              </div>
-              <div>
-                <span className="font-bold text-base tracking-wider text-white font-serif-display block">
-                  {brandTitle}
-                </span>
-                <span className="text-[10px] text-slate-300 font-medium">Tours & Travels • Dhaka</span>
-              </div>
+            <div className="flex flex-col items-start gap-2">
+              <AzraqLogo size={38} surface="pill" priority className="px-3.5 py-2 rounded-xl shadow-md" />
+              <span className="text-[11px] text-slate-300 font-medium tracking-wide">
+                Bangladesh Travel &amp; Visa Desk • Dhaka
+              </span>
             </div>
           </div>
 
@@ -524,11 +519,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           {/* Header Bar */}
           <div className="flex items-center justify-between pb-4 border-b border-slate-100">
             {/* Mobile Brand indicator */}
-            <div className="md:hidden flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg overflow-hidden bg-white shadow-xs flex items-center justify-center p-0.5 border border-slate-200">
-                <AzraqLogo size={28} className="w-full h-full" />
-              </div>
-              <span className="font-bold text-sm text-[#071A33] font-serif-display">{brandTitle}</span>
+            <div className="md:hidden flex items-center">
+              <AzraqLogo size={30} surface="transparent" priority />
             </div>
 
             <div className="hidden md:block">

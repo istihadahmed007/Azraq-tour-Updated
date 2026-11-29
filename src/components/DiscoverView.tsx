@@ -105,17 +105,17 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
         />
       </div>
 
-      <div className="mx-auto w-full max-w-7xl px-4 pb-6 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl px-4 pt-2 pb-6 sm:px-6 lg:px-8">
         <PartnerQuickLinks placement="home_top" title="Travel essentials, one click away" />
       </div>
 
-      {/* Trust Strip - Glassy Floating Bar */}
-      <div className="w-full py-3.5 border-y border-white/40 bg-white/25 backdrop-blur-md">
+      {/* Trust Strip */}
+      <div className="w-full py-5 glass-section">
         <TrustStrip />
       </div>
 
-      {/* 03: Featured Destinations (Asymmetric Glassy Editorial Layout) */}
-      <div className="w-full py-14 sm:py-20 border-b border-white/40 bg-white/30 backdrop-blur-xl">
+      {/* 03: Featured Destinations */}
+      <div className="w-full py-12 sm:py-16 glass-section-subtle">
         <DestinationSection
           destinations={destinations}
           onSelectDestination={onSelectDestination}
@@ -125,8 +125,8 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
         />
       </div>
 
-      {/* 04: Travel Services (5 Core Pillars - Frosted Translucent) */}
-      <div className="w-full py-14 sm:py-20 bg-white/20 backdrop-blur-md">
+      {/* 04: Travel Services */}
+      <div className="w-full py-12 sm:py-16 glass-section">
         <ServiceGrid
           onNavigateToView={onNavigateToView}
           onOpenLocationFinder={onOpenLocationFinder}
@@ -142,7 +142,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
 
       {/* 05: Signature Holiday Packages */}
       {packages && packages.length > 0 && (
-        <div className="w-full py-14 sm:py-20 border-y border-white/40 bg-white/30 backdrop-blur-xl">
+        <div className="w-full py-12 sm:py-16 glass-section-subtle">
           <FeaturedPackagesSection
             packages={packages}
             onViewDetails={(pkg) => setActivePackageModal(pkg)}
@@ -156,7 +156,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
       )}
 
       {/* 06: AI Trip Planner Banner */}
-      <div className="w-full py-12 sm:py-16">
+      <div className="w-full py-10 sm:py-14 bg-transparent">
         <VoicePlannerBanner
           onOpenVoiceModal={handleOpenVoicePlanner}
           onNavigateToPlanner={() => onNavigateToView && onNavigateToView('planner')}
@@ -164,15 +164,16 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
       </div>
 
       {/* 07: Visa Assistance Desk */}
-      <div className="w-full py-14 sm:py-20 border-y border-white/40 bg-white/25 backdrop-blur-md">
+      <div className="w-full py-12 sm:py-16 glass-section-subtle">
         <VisaAssistanceSection
           onOpenVisaModal={onOpenVisaModal}
           onNavigateToVisa={() => onNavigateToView && onNavigateToView('visa')}
+          onNavigateToStudentVisa={() => onNavigateToView && onNavigateToView('student-visa')}
         />
       </div>
 
       {/* 08: Flight Discovery Workflow */}
-      <div className="w-full py-14 sm:py-20 bg-white/30 backdrop-blur-xl">
+      <div className="w-full py-12 sm:py-16 glass-section">
         <FlightWorkflowSection
           onNavigateToFlights={() => {
             window.location.replace('https://flights.azraqtrips.com/?marker=765415&trs=565363&currency=bdt');
@@ -181,17 +182,17 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
       </div>
 
       {/* 09: Travel Essentials (Tours, eSIM, Transfers) */}
-      <div className="w-full py-14 sm:py-20 border-b border-white/40 bg-white/20 backdrop-blur-md">
+      <div className="w-full py-12 sm:py-16 glass-section-subtle">
         <TravelEssentialsSection />
       </div>
 
-      {/* 09: Why Azraq (Authentic Trust & Local Dhaka Office) */}
-      <div className="w-full">
+      {/* 09: Why Azraq */}
+      <div className="w-full bg-transparent">
         <WhyAzraqSection />
       </div>
 
       {/* 10: Travel Stories & Editorial Content */}
-      <div className="w-full py-14 sm:py-20 bg-white/25 backdrop-blur-md">
+      <div className="w-full py-12 sm:py-16 glass-section-subtle">
         <EditorialStoriesSection
           onSelectGuide={(slug) => {
             if (onNavigateToView) onNavigateToView('guide-detail', { slug });
@@ -203,14 +204,14 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
       </div>
 
       {/* 11: Concierge & Travel Buddies Support */}
-      <div className="w-full py-14 sm:py-20 bg-white/30 backdrop-blur-xl border-y border-white/40">
+      <div className="w-full py-12 sm:py-16 glass-section">
         <TravelBuddiesPreview
           onNavigateToBuddies={() => onNavigateToView && onNavigateToView('buddies')}
         />
       </div>
 
-      {/* 12: Final High-Impact Luxury Travel CTA */}
-      <div className="w-full py-14 sm:py-20">
+      {/* 12: Final Travel CTA */}
+      <div className="w-full py-12 sm:py-16 bg-transparent">
         <FinalTravelCta
           onPlanTrip={() => {
             if (onNavigateToView) onNavigateToView('planner');

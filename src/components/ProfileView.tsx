@@ -24,6 +24,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { SEOHead } from './SEOHead';
+import { AzraqLogo } from './AzraqLogo';
 import { ProfilePictureModal } from './ProfilePictureModal';
 import { UserAvatar } from './UserAvatar';
 import { PersonalizedOverview } from './dashboard/PersonalizedOverview';
@@ -256,8 +257,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           <div className="space-y-6 animate-fade-in">
             {/* Welcome Card */}
             <div className="rounded-2xl p-6 sm:p-10 border border-white/15 bg-[#0F2339]/95 shadow-xl text-center space-y-5 max-w-2xl mx-auto">
-              <div className="w-14 h-14 rounded-2xl bg-[#2563EB]/20 border border-[#2563EB]/40 text-[#2DD4BF] flex items-center justify-center mx-auto shadow-md">
-                <UserIcon className="w-7 h-7" />
+              <div className="flex justify-center">
+                <AzraqLogo size={42} surface="pill" className="px-4 py-2 rounded-2xl shadow-md" />
               </div>
 
               <div className="space-y-2">
@@ -365,8 +366,9 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   </button>
                 </div>
 
-                <div className="space-y-1.5">
-                  <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+                    <AzraqLogo size={26} surface="pill" className="px-2.5 py-1 rounded-lg" />
                     <span className="px-3 py-0.5 rounded-full text-xs font-bold bg-[#2563EB]/20 text-sky-200 border border-[#2563EB]/40">
                       Traveler Account
                     </span>

@@ -3,7 +3,7 @@ import { ALL_DESTINATIONS } from "./destinationsData";
 
 export const BRAND_LOGOS = {
   globetrotter: "https://lh3.googleusercontent.com/aida-public/AB6AXuDueO4XryGUl6a6WmWX0EvWIDKx_Zu5FHQ49JBhgL8k9NZOkMjJu3Xr9z0w7qgLX7p7ctXVHms1BPNX9LQbELXZWUjouvvWHc2aLlYloz94DqzNNnDH6Gmu1q-OwC_kMG5BS0sDUQnKohe-rq44IcpooNz4LDQtko6F0gporrLADTlW8mFgb9X8JOqQyZMw7whC2ykcHxoWLBM93q2IYw0yAWLt-VE9q3__DYK4hKxFuZnds12hDZCBeqCZg4vwi--DdQ",
-  azraq: "/azraq-logo.svg",
+  azraq: "/images/brand/azraq-trips-logo.png",
   userAvatar: "https://lh3.googleusercontent.com/aida-public/AB6AXuBT0Jpi4jcWzVICFjXaWc6S9_wz003aLtkBBHPk9HJSstTEBXkgpEklox53ddv26NHXkWFbdvFH0N6Hthfr0G1pYJYOCx8t3FBRFr4uxZ9jCMRajpdD530QlmBVs9WRU5J1RAqGpycee1OLBVnMnJUthyC5b9A0eOYh_TRPiN4knTC6SuM3nevoRTFEWaOIx1MHb5zPOPW602asXmNimVWCEXYqxxUZFzE3xyoA9A-JiA93cAPU_GeW"
 };
 

@@ -5,6 +5,7 @@ import { emailService, EmailNotificationPayload } from './emailService';
 export type UnifiedRequestType =
   | 'flight'
   | 'visa'
+  | 'student_visa'
   | 'package'
   | 'hotel'
   | 'ai_planner'

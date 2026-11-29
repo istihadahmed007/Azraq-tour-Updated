@@ -34,14 +34,14 @@ const AVATAR_SEEDS = [
 ];
 
 const TRAVEL_STYLES = [
-  { id: 'solo', label: 'Solo Explorer', icon: '🎒' },
-  { id: 'couple', label: 'Couple & Romantic', icon: '💖' },
-  { id: 'family', label: 'Family Vacation', icon: '👨‍👩‍👧‍👦' },
-  { id: 'luxury', label: 'Luxury Escapes', icon: '✨' },
-  { id: 'adventure', label: 'Adventure & Trekking', icon: '🏔️' },
-  { id: 'cultural', label: 'Halal & Heritage', icon: '🕌' },
-  { id: 'beach', label: 'Beach & Island Relaxation', icon: '🏖️' },
-  { id: 'budget', label: 'Budget Backpacker', icon: '✈️' },
+  { id: 'solo', label: 'Solo Explorer', icon: 'backpack' },
+  { id: 'couple', label: 'Couple & Romantic', icon: 'favorite' },
+  { id: 'family', label: 'Family Vacation', icon: 'family_restroom' },
+  { id: 'luxury', label: 'Luxury Escapes', icon: 'auto_awesome' },
+  { id: 'adventure', label: 'Adventure & Trekking', icon: 'hiking' },
+  { id: 'cultural', label: 'Halal & Heritage', icon: 'account_balance' },
+  { id: 'beach', label: 'Beach & Island Relaxation', icon: 'beach_access' },
+  { id: 'budget', label: 'Budget Backpacker', icon: 'flight_takeoff' },
 ];
 
 const POPULAR_DESTINATIONS = [
@@ -175,7 +175,7 @@ export const ProfileSetupWizard: React.FC<ProfileSetupWizardProps> = ({ onFinish
       });
 
       if (nextStep === 'finish') {
-        showToast('Profile setup completed! Welcome aboard. ✈️', 'success');
+        showToast('Profile setup completed! Welcome aboard.', 'success');
         onFinished();
       } else if (nextStep) {
         setStep(nextStep);
@@ -411,7 +411,7 @@ export const ProfileSetupWizard: React.FC<ProfileSetupWizardProps> = ({ onFinish
                             : 'border-slate-200 bg-slate-50/50 hover:bg-slate-100 text-slate-700'
                         }`}
                       >
-                        <span className="text-base">{style.icon}</span>
+                        <span className="material-symbols-outlined text-base text-[#086788] shrink-0">{style.icon}</span>
                         <span className="flex-1 truncate">{style.label}</span>
                         {isSelected && <Check className="w-3.5 h-3.5 text-[#086788] shrink-0" />}
                       </button>

@@ -29,10 +29,10 @@ export const PopularBDDestinationsSection: React.FC<PopularBDDestinationsSection
 
   const filterCategories = [
     { id: 'All', label: 'All Popular' },
-    { id: 'Beach', label: '🏖️ Beach & Islands' },
-    { id: 'Family', label: '👨‍👩‍👧‍👦 Family Escapes' },
-    { id: 'City', label: '🏙️ City & Shopping' },
-    { id: 'Visa-friendly', label: '⚡ Visa-Friendly' },
+    { id: 'Beach', label: 'Beach & Islands' },
+    { id: 'Family', label: 'Family Escapes' },
+    { id: 'City', label: 'City & Shopping' },
+    { id: 'Visa-friendly', label: 'Visa-Friendly' },
   ];
 
   // Specific rationale and pricing metadata for Bangladeshi travelers

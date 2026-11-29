@@ -51,7 +51,7 @@ function checkAuthRateLimit(identifier: string, cooldownMs: number = 60000): { a
   return { allowed: true, remainingSec: 0 };
 }
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 
 // Ensure public/uploads and public/uploads/posts directories exist for permanent media storage
 const uploadsDir = path.join(process.cwd(), "public", "uploads");
@@ -4365,7 +4365,7 @@ app.post("/api/requests/create", async (req, res) => {
     // Sync to legacy quotesStore for backward compatibility
     const legacyQuote: QuoteRecord = {
       id: unifiedReq.request_id,
-      type: unifiedReq.request_type === "flight" ? "flight" : unifiedReq.request_type === "visa" ? "visa" : "package" as any,
+      type: unifiedReq.request_type === "flight" ? "flight" : (unifiedReq.request_type === "visa" || unifiedReq.request_type === "student_visa") ? "visa" : "package" as any,
       customerName: unifiedReq.customer_name,
       email: unifiedReq.customer_email,
       phone: unifiedReq.customer_phone,
@@ -4375,7 +4375,7 @@ app.post("/api/requests/create", async (req, res) => {
       departureDate: unifiedReq.travel_date || "",
       returnDate: unifiedReq.return_date,
       destinationCountry: unifiedReq.destination || "",
-      visaType: unifiedReq.metadata?.visaType || "Tourist",
+      visaType: unifiedReq.request_type === "student_visa" ? "Student" : (unifiedReq.metadata?.visaType || "Tourist"),
       status: "New",
       createdAt: unifiedReq.created_at,
       internalNotes: [],
@@ -4973,6 +4973,388 @@ app.post("/api/quotes/visa", async (req, res) => {
   } catch (err: any) {
     console.error("Visa Quote Error:", err);
     res.status(500).json({ error: "Failed to process visa quotation request." });
+  }
+});
+
+// 6b. Secure Student Visa Document Upload & Student Assessment Endpoints
+const STUDENT_DOCS_DIR = path.join(DATA_DIR, "student_uploads");
+const STUDENT_DOCS_DB_FILE = path.join(DATA_DIR, ".student_docs_db.json");
+
+interface StudentUploadedDocRecord {
+  id: string;
+  storedFileName: string;
+  originalFileName: string;
+  category: string;
+  mimeType: string;
+  sizeBytes: number;
+  uploadedAt: string;
+  accessSecret: string;
+  uploaderUserId?: string;
+  uploaderEmail?: string;
+  linkedRequestId?: string;
+}
+
+function loadStudentDocsIndex(): Map<string, StudentUploadedDocRecord> {
+  const map = new Map<string, StudentUploadedDocRecord>();
+  try {
+    if (fs.existsSync(STUDENT_DOCS_DB_FILE)) {
+      const parsed = JSON.parse(fs.readFileSync(STUDENT_DOCS_DB_FILE, "utf-8"));
+      if (Array.isArray(parsed)) {
+        parsed.forEach((docRec) => {
+          if (docRec?.id) map.set(docRec.id, docRec);
+        });
+      }
+    }
+  } catch (err) {
+    console.warn("[StudentDocs] Could not load index:", err);
+  }
+  return map;
+}
+
+const studentDocsStore = loadStudentDocsIndex();
+
+function saveStudentDocsIndex() {
+  try {
+    atomicWriteJsonSync(STUDENT_DOCS_DB_FILE, Array.from(studentDocsStore.values()));
+  } catch (err) {
+    console.warn("[StudentDocs] Failed to persist index:", err);
+  }
+}
+
+function detectStudentDocMagicMime(buf: Buffer): { mime: string; ext: string } | null {
+  if (buf.length < 12) return null;
+  // PDF: %PDF-
+  if (buf[0] === 0x25 && buf[1] === 0x50 && buf[2] === 0x44 && buf[3] === 0x46 && buf[4] === 0x2d) {
+    return { mime: "application/pdf", ext: "pdf" };
+  }
+  // JPEG: FF D8 FF
+  if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) {
+    return { mime: "image/jpeg", ext: "jpg" };
+  }
+  // PNG: 89 50 4E 47 0D 0A 1A 0A
+  if (buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) {
+    return { mime: "image/png", ext: "png" };
+  }
+  // WEBP: RIFF....WEBP
+  if (
+    buf.subarray(0, 4).toString("ascii") === "RIFF" &&
+    buf.subarray(8, 12).toString("ascii") === "WEBP"
+  ) {
+    return { mime: "image/webp", ext: "webp" };
+  }
+  return null;
+}
+
+app.post("/api/student-visa/upload-document", (req, res) => {
+  try {
+    const { fileName, category = "general", dataUrl, file } = req.body || {};
+    const payload = typeof dataUrl === "string" ? dataUrl : typeof file === "string" ? file : "";
+
+    if (!payload) {
+      return res.status(400).json({ success: false, error: "Missing document file payload." });
+    }
+    if (payload.length > 8 * 1024 * 1024) {
+      return res.status(400).json({ success: false, error: "Document exceeds maximum size of 5 MB." });
+    }
+
+    let rawBase64 = payload;
+    const match = payload.match(/^data:([A-Za-z0-9.+/-]+);base64,(.+)$/);
+    if (match && match.length === 3) {
+      rawBase64 = match[2];
+    }
+
+    const fileBuffer = Buffer.from(rawBase64, "base64");
+    const MAX_DOC_BYTES = 5 * 1024 * 1024;
+    if (fileBuffer.length === 0 || fileBuffer.length > MAX_DOC_BYTES) {
+      return res.status(400).json({ success: false, error: "File must be non-empty and under 5 MB." });
+    }
+
+    const detected = detectStudentDocMagicMime(fileBuffer);
+    if (!detected) {
+      return res.status(400).json({
+        success: false,
+        error: "Unsupported file format. Only PDF, JPG, PNG, and WebP documents are accepted.",
+      });
+    }
+
+    if (!fs.existsSync(STUDENT_DOCS_DIR)) {
+      fs.mkdirSync(STUDENT_DOCS_DIR, { recursive: true });
+    }
+
+    const docId = `sdoc_${crypto.randomBytes(8).toString("hex")}`;
+    const accessSecret = crypto.randomBytes(24).toString("hex");
+    const storedFileName = `${docId}.${detected.ext}`;
+    const safeOriginalName = String(fileName || `document.${detected.ext}`)
+      .replace(/[^a-zA-Z0-9._ -]/g, "_")
+      .slice(0, 120);
+
+    fs.writeFileSync(path.join(STUDENT_DOCS_DIR, storedFileName), fileBuffer);
+
+    const authUser = getAuthenticatedUser(req);
+    const record: StudentUploadedDocRecord = {
+      id: docId,
+      storedFileName,
+      originalFileName: safeOriginalName,
+      category: String(category || "general").slice(0, 60),
+      mimeType: detected.mime,
+      sizeBytes: fileBuffer.length,
+      uploadedAt: new Date().toISOString(),
+      accessSecret,
+      uploaderUserId: authUser?.uid,
+      uploaderEmail: authUser?.email?.toLowerCase(),
+    };
+
+    studentDocsStore.set(docId, record);
+    saveStudentDocsIndex();
+
+    return res.status(201).json({
+      success: true,
+      document: {
+        id: record.id,
+        fileName: record.originalFileName,
+        category: record.category,
+        mimeType: record.mimeType,
+        sizeBytes: record.sizeBytes,
+        uploadedAt: record.uploadedAt,
+      },
+      accessToken: accessSecret,
+    });
+  } catch (err: any) {
+    console.error("[StudentDocs] Upload error:", err);
+    return res.status(500).json({ success: false, error: "Failed to store document safely." });
+  }
+});
+
+app.get("/api/student-visa/documents/:docId", (req, res) => {
+  try {
+    const docId = String(req.params.docId || "").trim();
+    const record = studentDocsStore.get(docId);
+    if (!record) {
+      return res.status(404).json({ success: false, error: "Document not found." });
+    }
+
+    const authUser = getAuthenticatedUser(req);
+    const isAdmin = !!(authUser && (authUser.isAdmin || authUser.role === "admin" || authUser.role === "owner"));
+    const providedSecret = String(req.headers["x-upload-token"] || req.query.token || "").trim();
+    const isSecretMatch = providedSecret.length > 0 && providedSecret === record.accessSecret;
+    const isUploaderOwner = !!(
+      authUser &&
+      ((record.uploaderEmail && authUser.email.toLowerCase() === record.uploaderEmail.toLowerCase()) ||
+        (record.uploaderUserId && authUser.uid === record.uploaderUserId))
+    );
+
+    if (!isAdmin && !isSecretMatch && !isUploaderOwner) {
+      return res.status(403).json({
+        success: false,
+        error: "Forbidden: You are not authorized to access this student document.",
+      });
+    }
+
+    const diskPath = path.join(STUDENT_DOCS_DIR, record.storedFileName);
+    if (!fs.existsSync(diskPath)) {
+      return res.status(404).json({ success: false, error: "Document file missing from storage." });
+    }
+
+    res.setHeader("Content-Type", record.mimeType);
+    res.setHeader("Content-Security-Policy", "default-src 'none'");
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("Content-Disposition", `attachment; filename="${record.originalFileName}"`);
+    return res.sendFile(diskPath);
+  } catch (err: any) {
+    console.error("[StudentDocs] Fetch error:", err);
+    return res.status(500).json({ success: false, error: "Failed to retrieve document." });
+  }
+});
+
+app.post("/api/student-visa/assessment", async (req, res) => {
+  try {
+    const {
+      preferredCountry,
+      studyLevel,
+      desiredCourse,
+      academicBackground,
+      academicResults,
+      graduationYear,
+      preferredInstitution,
+      preferredIntake,
+      englishProficiency,
+      educationBudget,
+      financialSponsor,
+      studyGapExplanation,
+      additionalNotes,
+      customerName,
+      email,
+      phone,
+      preferredContactMethod = "WhatsApp",
+      uploadedDocuments = [],
+      userId,
+    } = req.body || {};
+
+    if (!customerName || !email || !phone || !preferredCountry || !desiredCourse) {
+      return res.status(400).json({
+        success: false,
+        error: "Please provide Full Name, WhatsApp Number, Email Address, Preferred Country, and Preferred Study Program.",
+      });
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(String(email).trim())) {
+      return res.status(400).json({ success: false, error: "Please enter a valid email address." });
+    }
+
+    const authUser = getAuthenticatedUser(req);
+    const resolvedUserId = authUser?.uid || userId;
+    const cleanEmail = String(email).trim().toLowerCase();
+
+    const safeDocs = Array.isArray(uploadedDocuments)
+      ? uploadedDocuments
+          .filter((d: any) => {
+            if (!d || typeof d.id !== "string") return false;
+            const rec = studentDocsStore.get(d.id);
+            if (!rec || rec.linkedRequestId) return false;
+            if (rec.uploaderUserId && rec.uploaderUserId !== resolvedUserId) return false;
+            if (!rec.uploaderUserId && typeof d.accessToken === "string" && d.accessToken !== rec.accessSecret) return false;
+            if (!rec.uploaderUserId && !d.accessToken) return false;
+            return true;
+          })
+          .map((d: any) => {
+            const rec = studentDocsStore.get(d.id)!;
+            return {
+              id: rec.id,
+              fileName: rec.originalFileName,
+              category: rec.category,
+              mimeType: rec.mimeType,
+              sizeBytes: rec.sizeBytes,
+              uploadedAt: rec.uploadedAt,
+            };
+          })
+      : [];
+
+    const clientIp = (req.headers["x-forwarded-for"] as string)?.split(",")[0]?.trim() || req.socket.remoteAddress;
+    const userAgent = req.headers["user-agent"];
+
+    const resolvedStudyLevel = String(studyLevel || "Student Visa Enquiry").trim();
+    const studentAssessmentMeta = {
+      preferredCountry: String(preferredCountry).trim(),
+      studyLevel: resolvedStudyLevel,
+      desiredCourse: String(desiredCourse).trim(),
+      academicBackground: String(academicBackground || "").trim(),
+      academicResults: String(academicResults || "").trim(),
+      graduationYear: String(graduationYear || "").trim(),
+      preferredInstitution: String(preferredInstitution || "Open to recommendation").trim(),
+      preferredIntake: String(preferredIntake || "Next available").trim(),
+      englishProficiency: String(englishProficiency || "To be confirmed").trim(),
+      educationBudget: String(educationBudget || "").trim(),
+      financialSponsor: String(financialSponsor || "").trim(),
+      studyGapExplanation: String(studyGapExplanation || "").trim(),
+      additionalNotes: String(additionalNotes || "").trim(),
+      uploadedDocuments: safeDocs,
+      preferredContactMethod,
+      visaType: "Student",
+    };
+
+    const unifiedReq = await requestsStore.createRequest(
+      {
+        userId: resolvedUserId,
+        requestType: "student_visa",
+        customerName: String(customerName).trim(),
+        customerEmail: cleanEmail,
+        customerPhone: String(phone).trim(),
+        subject: `Student Enquiry: ${preferredCountry} — ${desiredCourse}`,
+        destination: String(preferredCountry).trim(),
+        travelDate: String(preferredIntake || "").trim(),
+        passengers: 1,
+        message: String(additionalNotes || studyGapExplanation || "").trim(),
+        metadata: studentAssessmentMeta,
+        priority: "HIGH",
+        assignedTo: "Tania Sultana (Visa & Education Advisor)",
+      },
+      { ip: clientIp, userAgent }
+    );
+
+    const id = unifiedReq.request_id;
+
+    // Link uploaded docs with this request and owner email
+    let docsUpdated = false;
+    safeDocs.forEach((docMeta) => {
+      const rec = studentDocsStore.get(docMeta.id);
+      if (rec) {
+        rec.linkedRequestId = id;
+        if (!rec.uploaderEmail) rec.uploaderEmail = cleanEmail;
+        if (!rec.uploaderUserId && resolvedUserId) rec.uploaderUserId = resolvedUserId;
+        studentDocsStore.set(rec.id, rec);
+        docsUpdated = true;
+      }
+    });
+    if (docsUpdated) saveStudentDocsIndex();
+
+    const newQuote: QuoteRecord = {
+      id,
+      type: "visa",
+      destinationCountry: String(preferredCountry).trim(),
+      visaType: "Student",
+      intendedTravelDate: String(preferredIntake || "Next Intake").trim(),
+      applicantsCount: 1,
+      applicantNationality: "Bangladeshi",
+      passportValidity: "Student Enquiry",
+      previousVisa: "No",
+      previousRefusal: "No",
+      currentResidence: "Bangladesh",
+      requiredService: "Student Visa & Admission Guidance",
+      additionalInfo: `Program: ${studentAssessmentMeta.desiredCourse} | Qualification: ${studentAssessmentMeta.academicBackground || "N/A"} | Notes: ${studentAssessmentMeta.additionalNotes || "None"}`,
+      customerName: String(customerName).trim(),
+      email: cleanEmail,
+      phone: String(phone).trim(),
+      preferredContactMethod,
+      status: "New",
+      createdAt: unifiedReq.created_at,
+      internalNotes: [],
+      acknowledgmentSent: true,
+      assignedStaff: "Tania Sultana (Visa & Education Advisor)",
+      assignedStaffId: "staff_3",
+      studentAssessment: studentAssessmentMeta,
+    };
+
+    quotesStore.unshift(newQuote);
+    saveQuotesToDisk();
+
+    logActivity(
+      id,
+      "New Student Visa Assessment Submitted",
+      `${customerName} (Student Applicant)`,
+      `Destination: ${preferredCountry} | Level: ${studyLevel} | Institution: ${studentAssessmentMeta.preferredInstitution} | Course: ${desiredCourse}`
+    );
+    createNotification(
+      "Student Visa Assessment",
+      `${customerName} submitted a ${studyLevel} student assessment for ${preferredCountry} (${id}).`,
+      id,
+      "quote_new"
+    );
+    addUserActivity({
+      userEmail: cleanEmail,
+      quoteId: id,
+      quoteType: "visa",
+      routeOrDestination: `${preferredCountry} — ${studyLevel} (${desiredCourse})`,
+      status: "New",
+      title: `Student Visa Assessment Received (${id})`,
+      message: `Your study assessment for ${preferredCountry} (${studentAssessmentMeta.preferredInstitution}) has been logged with ${safeDocs.length} attached document(s).`,
+      dotColor: "blue",
+      iconType: "mail",
+    });
+
+    return res.status(201).json({
+      success: true,
+      message: "Student assessment submitted successfully. Our Dhaka education and visa team will review your eligibility.",
+      requestId: id,
+      quote: newQuote,
+      request: unifiedReq,
+    });
+  } catch (err: any) {
+    console.error("[StudentAssessment] Error:", err);
+    return res.status(500).json({
+      success: false,
+      error: "Failed to submit student assessment. Please try again or reach us on WhatsApp +880 1851-172032.",
+    });
   }
 });
 
@@ -9007,6 +9389,13 @@ app.get("/sitemap.xml", (req, res) => {
   } else {
     res.status(404).send("Not found");
   }
+});
+
+// Serve brand assets with cross-origin headers so flights.azraqtrips.com can embed them cleanly
+app.use("/images/brand", (_req, res, next) => {
+  res.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  next();
 });
 
 // Serve static files from public directory

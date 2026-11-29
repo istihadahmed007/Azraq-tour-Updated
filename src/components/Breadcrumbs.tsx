@@ -11,9 +11,16 @@ export interface BreadcrumbItem {
 interface BreadcrumbsProps {
   items: BreadcrumbItem[];
   className?: string;
+  tone?: 'light' | 'dark';
 }
 
-export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, className = '' }) => {
+export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, className = '', tone }) => {
+  const isDark =
+    tone === 'dark' ||
+    className.includes('text-white') ||
+    className.includes('text-slate-200') ||
+    className.includes('text-slate-300');
+
   const schemaData = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -28,7 +35,9 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, className = '' 
   return (
     <nav
       aria-label="Breadcrumb"
-      className={`flex items-center text-xs sm:text-sm text-slate-500 font-medium py-2.5 overflow-x-auto no-scrollbar ${className}`}
+      className={`flex items-center text-xs sm:text-sm font-medium py-2.5 overflow-x-auto no-scrollbar ${
+        isDark ? 'text-slate-300' : 'text-slate-500'
+      } ${className}`}
     >
       <script
         type="application/ld+json"
@@ -42,11 +51,16 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, className = '' 
           return (
             <li key={index} className="flex items-center">
               {index > 0 && (
-                <ChevronRight className="w-3.5 h-3.5 mx-1 sm:mx-1.5 text-slate-400 shrink-0" aria-hidden="true" />
+                <ChevronRight
+                  className={`w-3.5 h-3.5 mx-1 sm:mx-1.5 shrink-0 ${isDark ? 'text-slate-400' : 'text-slate-400'}`}
+                  aria-hidden="true"
+                />
               )}
               {isLast ? (
                 <span
-                  className="font-semibold text-slate-900 truncate max-w-[220px] sm:max-w-none"
+                  className={`font-semibold truncate max-w-[220px] sm:max-w-none ${
+                    isDark ? 'text-white' : 'text-[#071A33]'
+                  }`}
                   aria-current="page"
                 >
                   {item.name}
@@ -55,22 +69,26 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, className = '' 
                 <button
                   type="button"
                   onClick={item.onClick}
-                  className="flex items-center gap-1 text-slate-600 hover:text-[#0D6EFD] transition-colors cursor-pointer"
+                  className={`flex items-center gap-1 transition-colors cursor-pointer ${
+                    isDark ? 'text-slate-300 hover:text-[#17BEBB]' : 'text-slate-600 hover:text-[#086788]'
+                  }`}
                 >
-                  {isFirst && <Home className="w-3.5 h-3.5 text-slate-500" />}
+                  {isFirst && <Home className={`w-3.5 h-3.5 ${isDark ? 'text-slate-300' : 'text-slate-500'}`} />}
                   <span>{item.name}</span>
                 </button>
               ) : item.url ? (
                 <a
                   href={item.url}
-                  className="flex items-center gap-1 text-slate-600 hover:text-[#0D6EFD] transition-colors"
+                  className={`flex items-center gap-1 transition-colors ${
+                    isDark ? 'text-slate-300 hover:text-[#17BEBB]' : 'text-slate-600 hover:text-[#086788]'
+                  }`}
                 >
-                  {isFirst && <Home className="w-3.5 h-3.5 text-slate-500" />}
+                  {isFirst && <Home className={`w-3.5 h-3.5 ${isDark ? 'text-slate-300' : 'text-slate-500'}`} />}
                   <span>{item.name}</span>
                 </a>
               ) : (
-                <span className="flex items-center gap-1 text-slate-600">
-                  {isFirst && <Home className="w-3.5 h-3.5 text-slate-500" />}
+                <span className={`flex items-center gap-1 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+                  {isFirst && <Home className={`w-3.5 h-3.5 ${isDark ? 'text-slate-300' : 'text-slate-500'}`} />}
                   <span>{item.name}</span>
                 </span>
               )}

@@ -68,15 +68,15 @@ export const TravelGuidesView: React.FC<TravelGuidesViewProps> = ({
           />
 
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-sky-200 text-xs font-semibold uppercase tracking-wider mb-4 border border-white/10">
+            <div className="inline-flex items-center gap-2 text-[#17BEBB] text-xs font-medium mb-3">
               <BookOpen className="w-3.5 h-3.5" />
               <span>AzraqTrips Editorial Hub</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.02em] text-white">
               Travel Guides for Bangladeshi Travelers
             </h1>
-            <p className="mt-3 text-sm sm:text-base text-blue-100 leading-relaxed max-w-2xl">
-              Authentic destination guides written specifically for travelers departing from Dhaka. Includes official embassy visa rules, flight schedules, BDT budget guidelines, and halal food spots.
+            <p className="mt-3 text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
+              Destination guides written for trips originating in Dhaka with embassy visa criteria, flight connections, BDT budgets, and local food tips.
             </p>
           </div>
 
@@ -89,7 +89,7 @@ export const TravelGuidesView: React.FC<TravelGuidesViewProps> = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search country, city, or topic..."
-                className="w-full pl-10 pr-4 py-3 rounded-xl bg-white text-slate-900 placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#38BDF8] shadow-md"
+                className="w-full pl-10 pr-4 py-3 rounded-xl bg-white text-slate-900 placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#17BEBB]"
               />
             </div>
 
@@ -99,9 +99,9 @@ export const TravelGuidesView: React.FC<TravelGuidesViewProps> = ({
                   key={c}
                   type="button"
                   onClick={() => setSelectedCountry(c)}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
+                  className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                     selectedCountry === c
-                      ? 'bg-white text-[#002B66] shadow-sm'
+                      ? 'bg-white text-[#071A33]'
                       : 'bg-white/10 text-white hover:bg-white/20'
                   }`}
                 >
@@ -119,30 +119,30 @@ export const TravelGuidesView: React.FC<TravelGuidesViewProps> = ({
           {filteredGuides.map((guide) => (
             <article
               key={guide.slug}
-              className="bg-white/75 backdrop-blur-xl rounded-2xl overflow-hidden shadow-[0_8px_32px_rgba(7,26,51,0.05)] hover:shadow-[0_12px_40px_rgba(13,110,253,0.14)] border border-white/60 hover:border-[#0D6EFD]/50 hover:bg-white/85 transition-all flex flex-col group cursor-pointer"
+              className="bg-white rounded-2xl overflow-hidden shadow-xs hover:shadow-[0_10px_28px_rgba(7,26,51,0.08)] border border-[#071A33]/10 hover:border-[#086788]/40 transition-all duration-200 flex flex-col group cursor-pointer"
               onClick={() => onSelectGuide(guide.slug)}
             >
-              <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-slate-100">
+              <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-slate-900">
                 <img
                   src={guide.featuredImage}
                   alt={guide.imageAlt}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover"
                   loading="lazy"
                   decoding="async"
                 />
-                <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-900/80 backdrop-blur-md text-white text-[11px] font-bold flex items-center gap-1.5">
-                  <MapPin className="w-3 h-3 text-[#38BDF8]" />
+                <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#071A33]/90 text-white text-xs font-semibold flex items-center gap-1.5">
+                  <MapPin className="w-3 h-3 text-[#17BEBB]" />
                   <span>{guide.country}</span>
                 </div>
-                <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-white/90 backdrop-blur-md text-slate-800 text-[11px] font-bold flex items-center gap-1">
-                  <Clock className="w-3 h-3 text-slate-500" />
+                <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-white text-[#071A33] text-xs font-semibold flex items-center gap-1 border border-[#071A33]/10 tabular-nums">
+                  <Clock className="w-3 h-3 text-[#086788]" />
                   <span>{guide.readingTimeMinutes} min read</span>
                 </div>
               </div>
 
               <div className="p-5 flex-1 flex flex-col justify-between">
                 <div>
-                  <h2 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#0D6EFD] transition-colors leading-snug line-clamp-2">
+                  <h2 className="text-base sm:text-lg font-semibold text-[#071A33] group-hover:text-[#086788] transition-colors leading-snug line-clamp-2">
                     {guide.title}
                   </h2>
                   <p className="mt-2 text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed">
@@ -150,12 +150,12 @@ export const TravelGuidesView: React.FC<TravelGuidesViewProps> = ({
                   </p>
                 </div>
 
-                <div className="mt-4 pt-4 border-t border-white/60 flex items-center justify-between text-xs font-semibold text-[#0D6EFD]">
+                <div className="mt-4 pt-4 border-t border-[#071A33]/8 flex items-center justify-between text-xs font-semibold text-[#086788]">
                   <span className="flex items-center gap-1.5 text-slate-600">
                     <Calendar className="w-3.5 h-3.5" />
                     <span>Updated {guide.modifiedDate}</span>
                   </span>
-                  <span className="inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                  <span className="inline-flex items-center gap-1">
                     <span>Read Guide</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
@@ -166,10 +166,10 @@ export const TravelGuidesView: React.FC<TravelGuidesViewProps> = ({
         </div>
 
         {filteredGuides.length === 0 && (
-          <div className="bg-white/75 backdrop-blur-xl rounded-2xl p-12 text-center border border-white/60 shadow-[0_8px_32px_rgba(7,26,51,0.05)] mt-6">
-            <BookOpen className="w-10 h-10 text-slate-400 mx-auto mb-3" />
-            <h3 className="font-bold text-slate-800 text-base">No guides found for "{searchQuery}"</h3>
-            <p className="text-xs sm:text-sm text-slate-500 mt-1">Try clearing your search query or selecting another country.</p>
+          <div className="bg-white rounded-2xl p-12 text-center border border-[#071A33]/10 shadow-xs mt-6">
+            <BookOpen className="w-10 h-10 text-[#086788] mx-auto mb-3" />
+            <h3 className="font-semibold text-[#071A33] text-base">No guides found for "{searchQuery}"</h3>
+            <p className="text-xs sm:text-sm text-slate-600 mt-1">Try clearing your search query or selecting another country.</p>
           </div>
         )}
       </main>

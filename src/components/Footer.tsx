@@ -36,24 +36,21 @@ export const Footer: React.FC<FooterProps> = ({
 
   return (
     <>
-      <footer className="w-full bg-[#071A33]/90 backdrop-blur-2xl border-t border-white/10 text-slate-300 pt-16 pb-28 md:pb-16 px-4 sm:px-6 lg:px-8 font-inter">
+      <footer className="relative z-10 w-full bg-[#071A33]/92 backdrop-blur-xl border-t border-white/18 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] text-slate-300 pt-16 pb-28 md:pb-16 px-4 sm:px-6 lg:px-8 font-inter">
         <div className="max-w-7xl mx-auto space-y-12">
           {/* Top Section: Brand + 4 Clean Columns */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-white/10">
             {/* Brand and Direct Desk Info (Span 4) */}
             <div className="lg:col-span-4 space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-2xl overflow-hidden bg-white shadow-sm flex items-center justify-center p-1 border border-white/20 shrink-0">
-                  <AzraqLogo size={36} className="w-full h-full" />
-                </div>
-                <div>
-                  <h3 className="text-xl font-normal text-white tracking-tight font-serif-display">
-                    Azraq Trips
-                  </h3>
-                  <p className="text-xs text-[#17BEBB] font-medium">
-                    {AZRAQ_AGENCY_CONFIG.tagline}
-                  </p>
-                </div>
+              <div className="space-y-2.5">
+                <AzraqLogo
+                  size={40}
+                  surface="pill"
+                  className="px-3.5 py-2 rounded-2xl shadow-[0_6px_20px_rgba(0,0,0,0.22)]"
+                />
+                <p className="text-xs text-[#17BEBB] font-medium">
+                  {AZRAQ_AGENCY_CONFIG.tagline}
+                </p>
               </div>
 
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-sm">
@@ -90,7 +87,7 @@ export const Footer: React.FC<FooterProps> = ({
 
             {/* Column 1: Explore */}
             <div className="lg:col-span-2 space-y-3">
-              <h4 className="text-xs font-bold text-white uppercase tracking-wider font-mono">
+              <h4 className="text-xs font-semibold text-white/90">
                 Explore
               </h4>
               <ul className="space-y-2 text-xs">
@@ -131,7 +128,7 @@ export const Footer: React.FC<FooterProps> = ({
 
             {/* Column 2: Services */}
             <div className="lg:col-span-2 space-y-3">
-              <h4 className="text-xs font-bold text-white uppercase tracking-wider font-mono">
+              <h4 className="text-xs font-semibold text-white/90">
                 Services
               </h4>
               <ul className="space-y-2 text-xs">
@@ -163,6 +160,14 @@ export const Footer: React.FC<FooterProps> = ({
                 </li>
                 <li>
                   <button
+                    onClick={() => handleNav('student-visa')}
+                    className="hover:text-[#17BEBB] transition-colors cursor-pointer"
+                  >
+                    Student Visa Center
+                  </button>
+                </li>
+                <li>
+                  <button
                     onClick={() => handleNavToSection('discover', 'travel-essentials')}
                     className="hover:text-[#17BEBB] transition-colors cursor-pointer text-left"
                   >
@@ -182,7 +187,7 @@ export const Footer: React.FC<FooterProps> = ({
 
             {/* Column 3: Support */}
             <div className="lg:col-span-2 space-y-3">
-              <h4 className="text-xs font-bold text-white uppercase tracking-wider font-mono">
+              <h4 className="text-xs font-semibold text-white/90">
                 Support
               </h4>
               <ul className="space-y-2 text-xs">
@@ -218,7 +223,7 @@ export const Footer: React.FC<FooterProps> = ({
 
             {/* Column 4: Company & Legal */}
             <div className="lg:col-span-2 space-y-3">
-              <h4 className="text-xs font-bold text-white uppercase tracking-wider font-mono">
+              <h4 className="text-xs font-semibold text-white/90">
                 Company
               </h4>
               <ul className="space-y-2 text-xs">
@@ -291,7 +296,7 @@ export const Footer: React.FC<FooterProps> = ({
 
       {/* Legal & Compliance Modals */}
       {activeLegalModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#071A33]/70 flex items-center justify-center p-4">
           <div className="bg-white text-slate-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-4 shadow-2xl relative border border-slate-200">
             <button
               onClick={() => setActiveLegalModal(null)}

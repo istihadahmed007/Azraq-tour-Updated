@@ -478,44 +478,44 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView }) => {
       />
 
       {/* Hero Search Section */}
-      <section className="bg-gradient-to-r from-[#002f6c] via-[#0759B8] to-[#003B80] text-white pt-8 pb-14 px-4 sm:px-6 lg:px-8 border-b border-white/10 shadow-lg">
+      <section className="bg-[#071A33] text-white pt-8 pb-12 px-4 sm:px-6 lg:px-8 border-b border-white/10">
         <div className="max-w-7xl mx-auto space-y-6">
           <Breadcrumbs
             items={[
               { name: 'Home', onClick: () => onNavigateToView && onNavigateToView('discover') },
               { name: 'Hotels & Resorts' },
             ]}
-            className="text-white/80"
+            className="text-slate-300"
           />
 
           <div className="max-w-3xl space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-white border border-white/20 text-xs font-bold uppercase tracking-wider">
-              <Building2 className="w-3.5 h-3.5 text-[#5BC7F4]" />
-              <span>Verified Hotel Booking & Offline Hold</span>
+            <div className="inline-flex items-center gap-2 text-xs font-medium text-[#17BEBB]">
+              <Building2 className="w-3.5 h-3.5 text-[#17BEBB]" />
+              <span>Hotel Directory &amp; Offline Desk Hold</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white font-poppins">
-              Hotels & Resorts <span className="text-[#5BC7F4]">Curated for You</span>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.02em] text-white font-manrope">
+              Hotels &amp; Resorts Curated for You
             </h1>
 
-            <p className="text-sm sm:text-base text-sky-100 max-w-2xl leading-relaxed">
-              Compare 4★ & 5★ properties with guaranteed Halal dining, prime central locations, and seamless offline room reservations via our Dhaka Concierge Desk.
+            <p className="text-sm sm:text-base text-slate-200 max-w-2xl leading-relaxed">
+              Compare centrally located properties across Asian hubs with halal dining filters, breakfast options, and room hold quotes in BDT.
             </p>
           </div>
 
           {/* Unified Hotel Search Bar */}
-          <div className="bg-white/85 backdrop-blur-2xl rounded-3xl p-4 sm:p-6 shadow-[0_16px_50px_rgba(0,47,108,0.15)] border border-white/60 text-slate-900 space-y-4">
+          <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-[0_12px_32px_rgba(7,26,51,0.16)] border border-[#071A33]/12 text-slate-900 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {/* Destination Selector */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#0759B8]" />
+                <label className="text-xs font-semibold text-[#071A33] flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-[#086788]" />
                   <span>Destination / City</span>
                 </label>
                 <select
                   value={searchDestination}
                   onChange={(e) => setSearchDestination(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:border-[#0759B8]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#071A33]/12 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:border-[#086788]"
                 >
                   {destinationsList.map((d) => (
                     <option key={d} value={d}>
@@ -527,37 +527,37 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView }) => {
 
               {/* Check-In / Check-Out */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5 text-[#0759B8]" />
-                  <span>Check-In & Check-Out</span>
+                <label className="text-xs font-semibold text-[#071A33] flex items-center gap-1.5">
+                  <Calendar className="w-3.5 h-3.5 text-[#086788]" />
+                  <span>Check-In &amp; Check-Out</span>
                 </label>
                 <div className="grid grid-cols-2 gap-2">
                   <input
                     type="date"
                     value={checkInDate}
                     onChange={(e) => setCheckInDate(e.target.value)}
-                    className="w-full px-2.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-900 focus:bg-white focus:outline-none"
+                    className="w-full px-2.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#071A33]/12 text-xs font-semibold text-slate-900 focus:bg-white focus:outline-none focus:border-[#086788]"
                   />
                   <input
                     type="date"
                     value={checkOutDate}
                     onChange={(e) => setCheckOutDate(e.target.value)}
-                    className="w-full px-2.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-900 focus:bg-white focus:outline-none"
+                    className="w-full px-2.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#071A33]/12 text-xs font-semibold text-slate-900 focus:bg-white focus:outline-none focus:border-[#086788]"
                   />
                 </div>
               </div>
 
               {/* Guests & Rooms */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                  <Users className="w-3.5 h-3.5 text-[#0759B8]" />
-                  <span>Guests & Rooms</span>
+                <label className="text-xs font-semibold text-[#071A33] flex items-center gap-1.5">
+                  <Users className="w-3.5 h-3.5 text-[#086788]" />
+                  <span>Guests &amp; Rooms</span>
                 </label>
                 <div className="grid grid-cols-2 gap-2">
                   <select
                     value={guestCount}
                     onChange={(e) => setGuestCount(Number(e.target.value))}
-                    className="w-full px-2.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-900"
+                    className="w-full px-2.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#071A33]/12 text-xs font-semibold text-slate-900 focus:bg-white focus:outline-none"
                   >
                     {[1, 2, 3, 4, 5, 6].map((num) => (
                       <option key={num} value={num}>
@@ -568,7 +568,7 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView }) => {
                   <select
                     value={roomCount}
                     onChange={(e) => setRoomCount(Number(e.target.value))}
-                    className="w-full px-2.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-900"
+                    className="w-full px-2.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#071A33]/12 text-xs font-semibold text-slate-900 focus:bg-white focus:outline-none"
                   >
                     {[1, 2, 3, 4].map((num) => (
                       <option key={num} value={num}>
@@ -581,8 +581,8 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView }) => {
 
               {/* Keyword Search */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                  <Search className="w-3.5 h-3.5 text-[#0759B8]" />
+                <label className="text-xs font-semibold text-[#071A33] flex items-center gap-1.5">
+                  <Search className="w-3.5 h-3.5 text-[#086788]" />
                   <span>Hotel Name / Amenity</span>
                 </label>
                 <div className="relative">
@@ -591,7 +591,7 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView }) => {
                     value={searchKeyword}
                     onChange={(e) => setSearchKeyword(e.target.value)}
                     placeholder="e.g. Sukhumvit, Pool..."
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#071A33]/12 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:border-[#086788]"
                   />
                   {searchKeyword && (
                     <button
@@ -607,17 +607,17 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView }) => {
             </div>
 
             {/* Quick Filter Chips */}
-            <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div className="pt-2 border-t border-[#071A33]/8 flex flex-wrap items-center justify-between gap-3 text-xs">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-bold text-slate-600 uppercase tracking-wider text-[11px]">Quick Filters:</span>
+                <span className="font-semibold text-slate-600">Quick Filters:</span>
 
                 <button
                   type="button"
                   onClick={() => setHalalOnly(!halalOnly)}
-                  className={`px-3 py-1.5 rounded-full font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-full font-semibold transition-colors flex items-center gap-1.5 cursor-pointer ${
                     halalOnly
-                      ? 'bg-emerald-600 text-white shadow-xs'
-                      : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                      ? 'bg-[#086788] text-white'
+                      : 'bg-[#FAF8F5] hover:bg-slate-100 text-[#071A33] border border-[#071A33]/12'
                   }`}
                 >
                   <Utensils className="w-3 h-3" />
@@ -627,10 +627,10 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView }) => {
                 <button
                   type="button"
                   onClick={() => setBreakfastOnly(!breakfastOnly)}
-                  className={`px-3 py-1.5 rounded-full font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-full font-semibold transition-colors flex items-center gap-1.5 cursor-pointer ${
                     breakfastOnly
-                      ? 'bg-[#0759B8] text-white shadow-xs'
-                      : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                      ? 'bg-[#086788] text-white'
+                      : 'bg-[#FAF8F5] hover:bg-slate-100 text-[#071A33] border border-[#071A33]/12'
                   }`}
                 >
                   <Coffee className="w-3 h-3" />
@@ -643,10 +643,10 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView }) => {
                       key={star}
                       type="button"
                       onClick={() => setSelectedStar(selectedStar === star ? 'All' : star)}
-                      className={`px-2.5 py-1.5 rounded-full font-bold transition-all flex items-center gap-1 cursor-pointer ${
+                      className={`px-2.5 py-1.5 rounded-full font-semibold transition-colors flex items-center gap-1 cursor-pointer ${
                         selectedStar === star
-                          ? 'bg-amber-400 text-slate-950 shadow-xs'
-                          : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                          ? 'bg-[#071A33] text-white'
+                          : 'bg-[#FAF8F5] hover:bg-slate-100 text-[#071A33] border border-[#071A33]/12'
                       }`}
                     >
                       <span>{star}</span>
@@ -657,8 +657,8 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView }) => {
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="text-slate-500 font-semibold">
-                  Showing <strong className="text-slate-900">{filteredHotels.length}</strong> verified properties
+                <span className="text-slate-600 font-medium tabular-nums">
+                  Showing <strong className="text-[#071A33]">{filteredHotels.length}</strong> properties
                 </span>
               </div>
             </div>
@@ -668,19 +668,14 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView }) => {
 
       {/* Main Content & Listings */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-6">
-        {/* Travelpayouts / Klook Activities Showcase Widget with isolated ErrorBoundary */}
-        <ErrorBoundary fallback={<KlookWidgetFallbackCard />}>
-          <KlookActivitiesWidget />
-        </ErrorBoundary>
-
         {/* Controls Bar: Sort and View Mode */}
-        <div className="bg-white/70 backdrop-blur-xl p-4 rounded-2xl border border-white/60 shadow-[0_8px_32px_rgba(7,26,51,0.05)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="bg-white p-4 rounded-2xl border border-[#071A33]/10 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">Sort by:</span>
+            <span className="text-xs font-semibold text-slate-600">Sort by:</span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="px-3 py-1.5 rounded-xl bg-white/60 border border-white/70 text-xs font-bold text-slate-800 focus:outline-none focus:bg-white/90"
+              className="px-3 py-1.5 rounded-xl bg-[#FAF8F5] border border-[#071A33]/12 text-xs font-semibold text-[#071A33] focus:outline-none focus:bg-white"
             >
               <option value="recommended">Recommended by Azraq</option>
               <option value="priceAsc">Price: Low to High (৳)</option>
@@ -690,14 +685,14 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView }) => {
           </div>
 
           <div className="flex items-center gap-2 self-end sm:self-auto">
-            <span className="text-xs font-semibold text-slate-500 mr-1">View:</span>
+            <span className="text-xs font-medium text-slate-500 mr-1">View:</span>
             <button
               type="button"
               onClick={() => setViewMode('grid')}
-              className={`p-2 rounded-xl border transition-all cursor-pointer ${
+              className={`p-2 min-h-[38px] min-w-[38px] flex items-center justify-center rounded-xl border transition-colors cursor-pointer ${
                 viewMode === 'grid'
-                  ? 'bg-[#0759B8] text-white border-[#0759B8]'
-                  : 'bg-white/60 text-slate-600 border-white/70 hover:bg-white/90'
+                  ? 'bg-[#071A33] text-white border-[#071A33]'
+                  : 'bg-[#FAF8F5] text-slate-600 border-[#071A33]/12 hover:bg-slate-100'
               }`}
               title="Grid View"
             >
@@ -706,10 +701,10 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView }) => {
             <button
               type="button"
               onClick={() => setViewMode('list')}
-              className={`p-2 rounded-xl border transition-all cursor-pointer ${
+              className={`p-2 min-h-[38px] min-w-[38px] flex items-center justify-center rounded-xl border transition-colors cursor-pointer ${
                 viewMode === 'list'
-                  ? 'bg-[#0759B8] text-white border-[#0759B8]'
-                  : 'bg-white/60 text-slate-600 border-white/70 hover:bg-white/90'
+                  ? 'bg-[#071A33] text-white border-[#071A33]'
+                  : 'bg-[#FAF8F5] text-slate-600 border-[#071A33]/12 hover:bg-slate-100'
               }`}
               title="List View"
             >
@@ -720,13 +715,13 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView }) => {
 
         {/* Empty State */}
         {filteredHotels.length === 0 ? (
-          <div className="bg-white/75 backdrop-blur-xl rounded-3xl p-12 text-center border border-white/60 shadow-[0_8px_32px_rgba(7,26,51,0.05)] max-w-xl mx-auto space-y-4">
-            <div className="w-16 h-16 rounded-3xl bg-blue-50 text-[#0759B8] flex items-center justify-center mx-auto border border-blue-100 shadow-inner">
-              <Building2 className="w-8 h-8" />
+          <div className="bg-white rounded-2xl p-12 text-center border border-[#071A33]/10 shadow-xs max-w-xl mx-auto space-y-4">
+            <div className="w-14 h-14 rounded-2xl bg-[#FAF8F5] text-[#086788] flex items-center justify-center mx-auto border border-[#071A33]/10">
+              <Building2 className="w-7 h-7" strokeWidth={1.5} />
             </div>
-            <h3 className="text-lg font-bold text-slate-900 font-poppins">No hotels match your filters</h3>
+            <h3 className="text-lg font-semibold text-[#071A33]">No hotels match your filters</h3>
             <p className="text-xs text-slate-600 max-w-md mx-auto">
-              Try adjusting your destination, budget slider, or clearing the star rating filter to see more options.
+              Try adjusting your destination, budget filter, or clearing the star rating filter to see more options.
             </p>
             <button
               type="button"
@@ -739,7 +734,7 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView }) => {
                 setBreakfastOnly(false);
                 setMaxPrice(75000);
               }}
-              className="px-6 py-2.5 rounded-xl bg-[#0759B8] text-white text-xs font-bold hover:bg-blue-700 transition-colors cursor-pointer shadow-md"
+              className="min-h-[44px] px-6 py-2.5 rounded-xl bg-[#071A33] text-white text-xs font-semibold hover:bg-[#086788] transition-colors cursor-pointer"
             >
               Reset Filters
             </button>
@@ -756,43 +751,43 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView }) => {
             {filteredHotels.map((hotel) => (
               <div
                 key={hotel.id}
-                className={`bg-white/75 backdrop-blur-xl rounded-3xl border border-white/60 shadow-[0_8px_32px_rgba(7,26,51,0.05)] hover:shadow-[0_12px_40px_rgba(7,89,184,0.14)] hover:border-[#0759B8]/40 hover:bg-white/85 transition-all duration-300 overflow-hidden flex flex-col justify-between group ${
+                className={`bg-white rounded-2xl border border-[#071A33]/10 hover:border-[#086788]/40 shadow-xs hover:shadow-[0_10px_28px_rgba(7,26,51,0.08)] transition-all duration-200 overflow-hidden flex flex-col justify-between group ${
                   viewMode === 'list' ? 'md:flex-row' : ''
                 }`}
               >
                 {/* Image Section */}
                 <div
-                  className={`relative overflow-hidden bg-slate-950 ${
+                  className={`relative overflow-hidden bg-slate-900 ${
                     viewMode === 'list' ? 'md:w-80 h-56 md:h-auto shrink-0' : 'h-52 w-full'
                   }`}
                 >
                   <img
                     src={hotel.imageUrl}
                     alt={hotel.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover"
                     referrerPolicy="no-referrer"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#071A33]/80 via-transparent to-transparent" />
 
                   {/* Destination Badge */}
-                  <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-extrabold bg-slate-950/80 backdrop-blur-md text-sky-200 border border-white/20">
+                  <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-[#071A33]/90 text-white border border-white/15">
                     {hotel.city}, {hotel.country}
                   </span>
 
                   {/* Featured Tag */}
                   {hotel.featuredTag && (
-                    <span className="absolute top-3 right-3 px-3 py-1 rounded-full text-[10px] font-black bg-amber-400 text-slate-950 shadow-md">
+                    <span className="absolute top-3 right-3 px-3 py-1 rounded-full text-[11px] font-semibold bg-white text-[#071A33] border border-[#071A33]/12">
                       {hotel.featuredTag}
                     </span>
                   )}
 
                   {/* Rating Overlay */}
                   <div className="absolute bottom-3 left-3 flex items-center gap-1.5 text-white">
-                    <span className="px-2 py-0.5 rounded-lg bg-[#0759B8] text-white text-xs font-black">
+                    <span className="px-2 py-0.5 rounded-lg bg-[#086788] text-white text-xs font-semibold tabular-nums">
                       {hotel.ratingScore}
                     </span>
-                    <span className="text-xs font-bold text-sky-100">{hotel.reviewLabel}</span>
-                    <span className="text-[10px] text-slate-300">({hotel.reviewCount} reviews)</span>
+                    <span className="text-xs font-medium text-white">{hotel.reviewLabel}</span>
+                    <span className="text-[11px] text-slate-200 tabular-nums">({hotel.reviewCount})</span>
                   </div>
                 </div>
 
@@ -823,23 +818,23 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView }) => {
                     <p className="text-xs text-slate-600 font-medium">{hotel.roomType}</p>
 
                     {/* Amenities Badges */}
-                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      <div className="flex flex-wrap gap-1.5 pt-1">
                       {hotel.halalCertified && (
-                        <span className="px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
+                        <span className="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#FAF8F5] text-[#086788] border border-[#071A33]/10 flex items-center gap-1">
                           <Utensils className="w-3 h-3" />
                           <span>Halal Certified</span>
                         </span>
                       )}
                       {hotel.breakfastIncluded && (
-                        <span className="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-blue-50 text-[#0759B8] border border-blue-200 flex items-center gap-1">
-                          <Coffee className="w-3 h-3" />
-                          <span>Free Breakfast</span>
+                        <span className="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#FAF8F5] text-[#071A33] border border-[#071A33]/10 flex items-center gap-1">
+                          <Coffee className="w-3 h-3 text-[#086788]" />
+                          <span>Breakfast Included</span>
                         </span>
                       )}
                       {hotel.amenities.slice(0, 2).map((amenity, idx) => (
                         <span
                           key={idx}
-                          className="px-2 py-0.5 rounded-lg text-[10px] font-medium bg-slate-100 text-slate-700"
+                          className="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#FAF8F5] text-slate-700"
                         >
                           {amenity}
                         </span>
@@ -848,15 +843,15 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView }) => {
                   </div>
 
                   {/* Price & Action Area */}
-                  <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="pt-3 border-t border-[#071A33]/8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                       <div className="flex items-baseline gap-1.5">
-                        <span className="text-lg sm:text-xl font-black text-[#0759B8] font-poppins">
+                        <span className="text-lg sm:text-xl font-semibold text-[#071A33] font-manrope tabular-nums">
                           ৳{hotel.pricePerNightBDT.toLocaleString()}
                         </span>
                         <span className="text-[11px] text-slate-500 font-medium">/ night</span>
                       </div>
-                      <span className="text-[10px] text-slate-400 block line-through">
+                      <span className="text-[11px] text-slate-400 block line-through tabular-nums">
                         ৳{hotel.originalPriceBDT.toLocaleString()}
                       </span>
                     </div>
@@ -865,9 +860,9 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView }) => {
                       <button
                         type="button"
                         onClick={() => handleOpenHotelQuote(hotel)}
-                        className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-300 hover:brightness-105 text-slate-950 font-extrabold text-xs shadow-xs transition-all flex items-center gap-1.5 cursor-pointer"
+                        className="min-h-[44px] px-4 py-2 rounded-xl bg-[#071A33] hover:bg-[#086788] text-white font-semibold text-xs transition-colors flex items-center gap-1.5 cursor-pointer"
                       >
-                        <Building2 className="w-3.5 h-3.5" />
+                        <Building2 className="w-3.5 h-3.5 text-[#17BEBB]" />
                         <span>Request Quote</span>
                       </button>
 
@@ -875,7 +870,7 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView }) => {
                         href={hotelService.buildHotelPartnerUrl(hotel.name, checkInDate, checkOutDate)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
+                        className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 rounded-xl bg-[#FAF8F5] hover:bg-slate-100 border border-[#071A33]/12 text-[#071A33] transition-colors"
                         title="View on Booking Partner"
                       >
                         <ExternalLink className="w-4 h-4" />
@@ -887,12 +882,19 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView }) => {
             ))}
           </div>
         )}
+
+        {/* Day Tours & Activities Partner Showcase (Placed after curated stays for faster hotel discovery) */}
+        <div className="pt-4">
+          <ErrorBoundary fallback={<KlookWidgetFallbackCard />}>
+            <KlookActivitiesWidget />
+          </ErrorBoundary>
+        </div>
       </div>
 
       {/* Hotel Quote Modal */}
       {activeHotelQuote && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs animate-fadeIn">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5 relative">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#071A33]/70">
+          <div className="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-xl border border-[#071A33]/12 space-y-5 relative">
             <button
               type="button"
               onClick={() => setActiveHotelQuote(null)}

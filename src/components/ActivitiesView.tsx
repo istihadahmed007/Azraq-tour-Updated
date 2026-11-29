@@ -252,33 +252,33 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
       />
 
       {/* Header Section */}
-      <section className="bg-gradient-to-r from-[#002f6c] via-[#0759B8] to-[#003B80] text-white pt-8 pb-14 px-4 sm:px-6 lg:px-8 border-b border-white/10 shadow-lg">
+      <section className="bg-[#071A33] text-white pt-8 pb-12 px-4 sm:px-6 lg:px-8 border-b border-white/10">
         <div className="max-w-7xl mx-auto space-y-6">
           <Breadcrumbs
             items={[
               { name: 'Home', onClick: () => onNavigateToView && onNavigateToView('discover') },
               { name: 'Activities & Day Tours' },
             ]}
-            className="text-white/80"
+            className="text-slate-300"
           />
 
           <div className="max-w-3xl space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-white border border-white/20 text-xs font-bold uppercase tracking-wider">
-              <Ticket className="w-3.5 h-3.5 text-[#5BC7F4]" />
-              <span>Instant QR Passes & Guided Day Tours</span>
+            <div className="inline-flex items-center gap-2 text-xs font-medium text-[#17BEBB]">
+              <Ticket className="w-3.5 h-3.5 text-[#17BEBB]" />
+              <span>Day Tours &amp; Attraction Passes</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white font-poppins">
-              Top Activities & <span className="text-[#5BC7F4]">Theme Park Passes</span>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.02em] text-white font-manrope">
+              Top Activities &amp; Theme Park Passes
             </h1>
 
-            <p className="text-sm sm:text-base text-sky-100 max-w-2xl leading-relaxed">
-              Skip the long ticket queues. Secure verified instant entry vouchers, island speedboats, and curated adventure tours at the best exchange rates in BDT.
+            <p className="text-sm sm:text-base text-slate-200 max-w-2xl leading-relaxed">
+              Browse attraction passes, island boat tours, and guided city experiences via Klook with indicative BDT references.
             </p>
           </div>
 
           {/* Search & Country Filter */}
-          <div className="bg-white/85 backdrop-blur-2xl rounded-3xl p-4 sm:p-6 shadow-[0_16px_50px_rgba(0,47,108,0.15)] border border-white/60 text-slate-900 space-y-4">
+          <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-[0_12px_32px_rgba(7,26,51,0.16)] border border-[#071A33]/12 text-slate-900 space-y-4">
             <div className="flex flex-col sm:flex-row gap-3">
               <div className="relative flex-1">
                 <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -287,7 +287,7 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search activities (e.g. Phi Phi, Gardens by the Bay, Burj Khalifa)..."
-                  className="w-full pl-10 pr-4 py-3 rounded-2xl bg-white/60 border border-white/80 text-xs sm:text-sm font-medium text-slate-900 focus:bg-white/95 focus:outline-none focus:border-[#0759B8]"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#071A33]/12 text-xs sm:text-sm font-medium text-slate-900 focus:bg-white focus:outline-none focus:border-[#086788]"
                 />
               </div>
 
@@ -298,10 +298,10 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
                     key={c}
                     type="button"
                     onClick={() => setSelectedCountry(c)}
-                    className={`px-3.5 py-2.5 rounded-xl font-bold text-xs whitespace-nowrap transition-all cursor-pointer ${
+                    className={`px-3.5 py-2.5 rounded-xl font-semibold text-xs whitespace-nowrap transition-colors cursor-pointer ${
                       selectedCountry === c
-                        ? 'bg-[#0759B8] text-white shadow-xs'
-                        : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                        ? 'bg-[#071A33] text-white'
+                        : 'bg-[#FAF8F5] hover:bg-slate-100 text-[#071A33] border border-[#071A33]/10'
                     }`}
                   >
                     {c}
@@ -311,8 +311,8 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
             </div>
 
             {/* Category Filter Pills */}
-            <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mr-1">
+            <div className="pt-2 border-t border-[#071A33]/8 flex flex-wrap items-center gap-2">
+              <span className="text-xs font-semibold text-slate-600 mr-1">
                 Categories:
               </span>
               {categories.map((cat) => (
@@ -320,10 +320,10 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
                   key={cat}
                   type="button"
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                     selectedCategory === cat
-                      ? 'bg-amber-400 text-slate-950 font-bold shadow-xs'
-                      : 'bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200/80'
+                      ? 'bg-[#086788] text-white font-semibold'
+                      : 'bg-[#FAF8F5] hover:bg-slate-100 text-slate-700 border border-[#071A33]/10'
                   }`}
                 >
                   {cat}
@@ -337,13 +337,13 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
       {/* Main Activity Cards Grid */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-6">
         <div className="flex items-center justify-between">
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 font-poppins flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-amber-500" />
+          <h2 className="text-xl sm:text-2xl font-semibold text-[#071A33] font-manrope flex items-center gap-2">
+            <Sparkles className="w-5 h-5 text-[#086788]" />
             <span>Available Experiences ({filteredActivities.length})</span>
           </h2>
 
-          <span className="text-xs text-slate-500 font-medium">
-            All prices in Bangladeshi Taka (BDT ৳)
+          <span className="text-xs text-slate-600 font-medium">
+            Indicative prices in Bangladeshi Taka (BDT ৳)
           </span>
         </div>
 
@@ -351,32 +351,32 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
           {filteredActivities.map((act) => (
             <div
               key={act.id}
-              className="bg-white/75 backdrop-blur-xl rounded-3xl border border-white/60 shadow-[0_8px_32px_rgba(7,26,51,0.05)] hover:shadow-[0_12px_40px_rgba(7,89,184,0.14)] hover:border-[#0759B8]/40 hover:bg-white/85 transition-all duration-300 overflow-hidden flex flex-col justify-between group"
+              className="bg-white rounded-2xl border border-[#071A33]/10 shadow-xs hover:shadow-[0_10px_28px_rgba(7,26,51,0.08)] hover:border-[#086788]/40 transition-all duration-200 overflow-hidden flex flex-col justify-between group"
             >
               <div>
                 {/* Image & Tags */}
-                <div className="relative h-52 w-full overflow-hidden bg-slate-950">
+                <div className="relative h-52 w-full overflow-hidden bg-slate-900">
                   <img
                     src={act.image}
                     alt={act.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover"
                     referrerPolicy="no-referrer"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#071A33]/80 via-transparent to-transparent" />
 
-                  <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-extrabold bg-slate-950/80 backdrop-blur-md text-sky-200 border border-white/20">
+                  <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-[#071A33]/90 text-white border border-white/15">
                     {act.city}, {act.country}
                   </span>
 
-                  <span className="absolute top-3 right-3 px-3 py-1 rounded-full text-[10px] font-black bg-amber-400 text-slate-950 shadow-md">
+                  <span className="absolute top-3 right-3 px-3 py-1 rounded-full text-[11px] font-semibold bg-white text-[#071A33] border border-[#071A33]/10">
                     {act.tag}
                   </span>
 
                   <div className="absolute bottom-3 left-3 flex items-center gap-1.5 text-white">
-                    <span className="px-2 py-0.5 rounded-lg bg-[#0759B8] text-white text-xs font-black">
+                    <span className="px-2 py-0.5 rounded-lg bg-[#086788] text-white text-xs font-semibold tabular-nums">
                       ★ {act.rating}
                     </span>
-                    <span className="text-[11px] text-slate-300 font-medium">
+                    <span className="text-xs text-slate-200 font-medium tabular-nums">
                       ({act.reviewsCount} reviews)
                     </span>
                   </div>
@@ -384,14 +384,14 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
 
                 {/* Content */}
                 <div className="p-5 space-y-3">
-                  <div className="flex items-center gap-2 text-[11px] text-slate-500 font-semibold">
-                    <Clock className="w-3.5 h-3.5 text-[#0759B8]" />
+                  <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
+                    <Clock className="w-3.5 h-3.5 text-[#086788]" />
                     <span>{act.duration}</span>
-                    <span>•</span>
-                    <span className="text-[#0759B8] font-bold">{act.category}</span>
+                    <span>·</span>
+                    <span className="text-[#086788] font-semibold">{act.category}</span>
                   </div>
 
-                  <h3 className="text-base font-bold text-slate-900 font-poppins group-hover:text-[#0759B8] transition-colors line-clamp-2 leading-snug">
+                  <h3 className="text-base font-semibold text-[#071A33] font-manrope group-hover:text-[#086788] transition-colors line-clamp-2 leading-snug">
                     {act.title}
                   </h3>
 
@@ -399,7 +399,7 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
                   <ul className="space-y-1.5 pt-1">
                     {act.highlights.slice(0, 3).map((h, i) => (
                       <li key={i} className="text-xs text-slate-600 flex items-start gap-1.5">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#086788] shrink-0 mt-0.5" />
                         <span className="line-clamp-1">{h}</span>
                       </li>
                     ))}
@@ -408,16 +408,16 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
               </div>
 
               {/* Price & Booking Footer */}
-              <div className="p-5 pt-3 border-t border-white/60 flex items-center justify-between bg-white/40">
+              <div className="p-5 pt-3 border-t border-[#071A33]/8 flex items-center justify-between bg-[#FAF8F5]">
                 <div>
                   <div className="flex items-baseline gap-1">
-                    <span className="text-[11px] text-slate-500 font-medium">Indicative from</span>
-                    <span className="text-lg font-black text-[#0759B8] font-poppins">
+                    <span className="text-xs text-slate-500 font-medium">From</span>
+                    <span className="text-lg font-semibold text-[#071A33] font-manrope tabular-nums">
                       ৳{act.priceBDT.toLocaleString()}
                     </span>
                   </div>
-                  <span className="text-[10px] text-slate-500 block">
-                    Check live pricing & terms on Klook
+                  <span className="text-[11px] text-slate-500 block">
+                    Live availability on Klook
                   </span>
                 </div>
 
@@ -427,7 +427,7 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
                     target="_blank"
                     rel="sponsored noopener noreferrer"
                     onClick={() => trackAffiliateClick('klook', 'activities_catalog_klook')}
-                    className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer"
+                    className="min-h-[44px] px-4 py-2 rounded-xl bg-[#071A33] hover:bg-[#086788] text-white text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
                   >
                     <span>Explore on Klook</span>
                     <ExternalLink className="w-3.5 h-3.5" />

@@ -66,40 +66,40 @@ export const ContactView: React.FC = () => {
       />
 
       {/* Header */}
-      <section aria-labelledby="contact-heading" className="max-w-3xl space-y-3">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-[#0D6EFD] text-xs font-bold uppercase tracking-wider">
+      <section aria-labelledby="contact-heading" className="max-w-3xl space-y-2.5">
+        <div className="inline-flex items-center gap-2 text-xs font-medium text-[#086788]">
           <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Get in Touch</span>
         </div>
-        <h1 id="contact-heading" className="text-3xl sm:text-4xl font-extrabold text-[#071A33] tracking-tight">
+        <h1 id="contact-heading" className="text-3xl sm:text-4xl font-semibold text-[#071A33] tracking-[-0.02em]">
           Contact Azraq
         </h1>
         <p className="text-slate-600 text-base leading-relaxed">
-          Have a question about a package, visa requirements, or customized itinerary? Reach out to our Dhaka travel desk.
+          Have a question about a package, tourist or student visa requirements, or a custom itinerary? Reach out to our Dhaka travel desk.
         </p>
       </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Form Container */}
-        <section aria-labelledby="inquiry-form-heading" className="lg:col-span-7 bg-white/75 backdrop-blur-xl rounded-2xl border border-white/60 p-6 sm:p-8 shadow-[0_8px_32px_rgba(7,26,51,0.05)]">
+        <section aria-labelledby="inquiry-form-heading" className="lg:col-span-7 liquid-glass rounded-2xl p-6 sm:p-8">
           <h2 id="inquiry-form-heading" className="sr-only">Send an Inquiry</h2>
           {submitted ? (
             <div className="py-10 text-center space-y-5">
-              <div className="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto shadow-inner" aria-hidden="true">
+              <div className="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto" aria-hidden="true">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
               <div className="space-y-1">
-                <h2 className="text-2xl font-bold text-[#071A33]">Inquiry Submitted!</h2>
+                <h2 className="text-2xl font-semibold text-[#071A33]">Inquiry Submitted</h2>
                 <p className="text-sm text-slate-600 max-w-md mx-auto">
-                  Thank you for contacting us, <span className="font-semibold text-slate-900">{name}</span>. A dedicated travel specialist from Azraq will respond to your request via Phone/WhatsApp within 2 hours.
+                  Thank you for contacting us, <span className="font-semibold text-slate-900">{name}</span>. A travel specialist from Azraq will respond via Phone or WhatsApp.
                 </p>
               </div>
 
               {submittedRequestId && (
-                <div className="inline-block bg-blue-50/80 border border-blue-200/80 rounded-xl px-5 py-3 text-left">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#0D6EFD]">Reference Tracking ID</p>
-                  <p className="text-lg font-mono font-bold text-[#071A33] mt-0.5">{submittedRequestId}</p>
-                  <p className="text-xs text-slate-500 mt-1">Please quote this ID when contacting support or checking status.</p>
+                <div className="inline-block bg-[#FAF8F5] border border-[#071A33]/12 rounded-xl px-5 py-3 text-left">
+                  <p className="text-xs font-medium text-[#086788]">Reference Tracking ID</p>
+                  <p className="text-lg font-mono font-semibold text-[#071A33] mt-0.5">{submittedRequestId}</p>
+                  <p className="text-xs text-slate-500 mt-1">Quote this ID when contacting support or checking status.</p>
                 </div>
               )}
 
@@ -111,7 +111,7 @@ export const ContactView: React.FC = () => {
                     setMessage('');
                     setSubmittedRequestId(null);
                   }}
-                  className="px-6 py-2.5 rounded-xl bg-[#0D6EFD] text-white font-bold text-sm hover:bg-blue-700 transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[#0D6EFD] focus-visible:outline-none"
+                  className="min-h-[44px] px-6 py-2.5 rounded-xl bg-[#071A33] text-white font-semibold text-sm hover:bg-[#086788] transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[#086788] focus-visible:outline-none"
                 >
                   Send Another Inquiry
                 </button>
@@ -121,7 +121,7 @@ export const ContactView: React.FC = () => {
             <form onSubmit={handleSubmit} className="space-y-4" aria-label="Customer Travel Inquiry Form">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label htmlFor="contact-full-name" className="text-xs font-bold text-slate-700">
+                  <label htmlFor="contact-full-name" className="text-xs font-semibold text-[#071A33]">
                     Full Name <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -131,14 +131,14 @@ export const ContactView: React.FC = () => {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Istihad Ahmed"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white/80 backdrop-blur-sm border border-slate-200/80 text-sm text-[#071A33] focus:outline-none focus:border-[#0D6EFD] focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#071A33]/12 text-sm text-[#071A33] focus:bg-white focus:outline-none focus:border-[#086788] focus-visible:ring-2 focus-visible:ring-[#086788]"
                     required
                     aria-required="true"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="contact-phone" className="text-xs font-bold text-slate-700">
+                  <label htmlFor="contact-phone" className="text-xs font-semibold text-[#071A33]">
                     Phone / WhatsApp <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -148,7 +148,7 @@ export const ContactView: React.FC = () => {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+880 18XX-XXXXXX"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white/80 backdrop-blur-sm border border-slate-200/80 text-sm text-[#071A33] focus:outline-none focus:border-[#0D6EFD] focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#071A33]/12 text-sm text-[#071A33] focus:bg-white focus:outline-none focus:border-[#086788] focus-visible:ring-2 focus-visible:ring-[#086788]"
                     required
                     aria-required="true"
                   />
@@ -157,7 +157,7 @@ export const ContactView: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label htmlFor="contact-email" className="text-xs font-bold text-slate-700">
+                  <label htmlFor="contact-email" className="text-xs font-semibold text-[#071A33]">
                     Email Address (Optional)
                   </label>
                   <input
@@ -167,12 +167,12 @@ export const ContactView: React.FC = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@example.com"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white/80 backdrop-blur-sm border border-slate-200/80 text-sm text-[#071A33] focus:outline-none focus:border-[#0D6EFD] focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#071A33]/12 text-sm text-[#071A33] focus:bg-white focus:outline-none focus:border-[#086788] focus-visible:ring-2 focus-visible:ring-[#086788]"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="contact-service-category" className="text-xs font-bold text-slate-700">
+                  <label htmlFor="contact-service-category" className="text-xs font-semibold text-[#071A33]">
                     Service Category
                   </label>
                   <select
@@ -180,7 +180,7 @@ export const ContactView: React.FC = () => {
                     name="category"
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white/80 backdrop-blur-sm border border-slate-200/80 text-sm text-[#071A33] focus:outline-none focus:border-[#0D6EFD] focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#071A33]/12 text-sm text-[#071A33] focus:bg-white focus:outline-none focus:border-[#086788] focus-visible:ring-2 focus-visible:ring-[#086788]"
                   >
                     <option value="Tour Package Inquiry">Tour Package Inquiry</option>
                     <option value="Visa Assistance">Visa Assistance</option>
@@ -191,7 +191,7 @@ export const ContactView: React.FC = () => {
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="contact-message" className="text-xs font-bold text-slate-700">
+                <label htmlFor="contact-message" className="text-xs font-semibold text-[#071A33]">
                   Your Message / Requirements <span className="text-rose-500">*</span>
                 </label>
                 <textarea
@@ -201,7 +201,7 @@ export const ContactView: React.FC = () => {
                   onChange={(e) => setMessage(e.target.value)}
                   rows={4}
                   placeholder="Tell us your intended destination, travel dates, and any specific preferences..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/80 backdrop-blur-sm border border-slate-200/80 text-sm text-[#071A33] focus:outline-none focus:border-[#0D6EFD] focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#071A33]/12 text-sm text-[#071A33] focus:bg-white focus:outline-none focus:border-[#086788] focus-visible:ring-2 focus-visible:ring-[#086788]"
                   required
                   aria-required="true"
                 />
@@ -210,9 +210,9 @@ export const ContactView: React.FC = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3 px-4 rounded-xl bg-[#0D6EFD] hover:bg-blue-700 text-white font-bold text-sm shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#0D6EFD] focus-visible:outline-none"
+                className="w-full min-h-[48px] py-3 px-4 rounded-xl bg-[#071A33] hover:bg-[#086788] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#086788] focus-visible:outline-none"
               >
-                <Send className="w-4 h-4" aria-hidden="true" />
+                <Send className="w-4 h-4 text-[#17BEBB]" aria-hidden="true" />
                 <span>{isSubmitting ? 'Sending...' : 'Send Inquiry'}</span>
               </button>
             </form>
@@ -221,28 +221,28 @@ export const ContactView: React.FC = () => {
 
         {/* Right Information Cards */}
         <section aria-labelledby="direct-contact-heading" className="lg:col-span-5 space-y-6">
-          <div className="bg-white/75 backdrop-blur-xl rounded-2xl border border-white/60 p-6 shadow-[0_8px_32px_rgba(7,26,51,0.04)] space-y-4">
-            <h2 id="direct-contact-heading" className="text-base font-bold text-[#071A33]">
+          <div className="bg-white rounded-2xl border border-[#071A33]/10 p-6 shadow-xs space-y-4">
+            <h2 id="direct-contact-heading" className="text-base font-semibold text-[#071A33]">
               Direct Contact Information
             </h2>
             <address className="not-italic space-y-3.5 text-sm">
               <div className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-[#0D6EFD] shrink-0 mt-1" aria-hidden="true" />
+                <MapPin className="w-4 h-4 text-[#086788] shrink-0 mt-1" aria-hidden="true" />
                 <div>
-                  <p className="font-semibold text-slate-900">Head Office</p>
+                  <p className="font-semibold text-[#071A33]">Head Office</p>
                   <p className="text-slate-600 text-xs mt-0.5">Dhaka, Bangladesh</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <Phone className="w-4 h-4 text-[#0D6EFD] shrink-0 mt-1" aria-hidden="true" />
+                <Phone className="w-4 h-4 text-[#086788] shrink-0 mt-1" aria-hidden="true" />
                 <div>
-                  <p className="font-semibold text-slate-900">WhatsApp & Phone Support</p>
+                  <p className="font-semibold text-[#071A33]">WhatsApp &amp; Phone Support</p>
                   <a
                     href="https://wa.me/8801851172032"
                     target="_blank"
                     rel="noreferrer"
-                    className="text-xs text-[#0D6EFD] font-mono hover:underline block mt-0.5 focus-visible:ring-2 focus-visible:ring-[#0D6EFD] focus-visible:outline-none rounded"
+                    className="text-xs text-[#086788] font-mono hover:underline block mt-0.5 focus-visible:ring-2 focus-visible:ring-[#086788] focus-visible:outline-none rounded"
                     aria-label="Chat on WhatsApp with Azraq Trips at +880 1851-172032"
                   >
                     +880 1851-172032
@@ -251,12 +251,12 @@ export const ContactView: React.FC = () => {
               </div>
 
               <div className="flex items-start gap-3">
-                <Mail className="w-4 h-4 text-[#0D6EFD] shrink-0 mt-1" aria-hidden="true" />
+                <Mail className="w-4 h-4 text-[#086788] shrink-0 mt-1" aria-hidden="true" />
                 <div>
-                  <p className="font-semibold text-slate-900">Email Inquiries</p>
+                  <p className="font-semibold text-[#071A33]">Email Inquiries</p>
                   <a
                     href="mailto:info@azraqtrips.com"
-                    className="text-xs text-[#0D6EFD] font-mono hover:underline block mt-0.5 focus-visible:ring-2 focus-visible:ring-[#0D6EFD] focus-visible:outline-none rounded"
+                    className="text-xs text-[#086788] font-mono hover:underline block mt-0.5 focus-visible:ring-2 focus-visible:ring-[#086788] focus-visible:outline-none rounded"
                     aria-label="Email Azraq Trips at info@azraqtrips.com"
                   >
                     info@azraqtrips.com
@@ -265,26 +265,26 @@ export const ContactView: React.FC = () => {
               </div>
 
               <div className="flex items-start gap-3">
-                <Clock className="w-4 h-4 text-[#0D6EFD] shrink-0 mt-1" aria-hidden="true" />
+                <Clock className="w-4 h-4 text-[#086788] shrink-0 mt-1" aria-hidden="true" />
                 <div>
-                  <p className="font-semibold text-slate-900">Working Hours</p>
+                  <p className="font-semibold text-[#071A33]">Working Hours</p>
                   <p className="text-slate-600 text-xs mt-0.5">Sat – Thu: 10:00 AM – 8:00 PM (BST)</p>
-                  <p className="text-slate-500 text-[11px]">Emergency hotline open 24/7</p>
+                  <p className="text-slate-500 text-[11px]">Emergency desk hours listed directly on WhatsApp</p>
                 </div>
               </div>
             </address>
           </div>
 
-          <div className="p-6 rounded-2xl bg-emerald-50/80 backdrop-blur-xl border border-emerald-200/80 shadow-[0_8px_32px_rgba(7,26,51,0.04)] space-y-3">
-            <h3 className="text-sm font-bold text-emerald-900">Instant WhatsApp Chat</h3>
-            <p className="text-xs text-emerald-800 leading-relaxed">
-              Prefer chatting directly on WhatsApp for immediate package details and visa requirements?
+          <div className="p-6 rounded-2xl bg-[#071A33] border border-[#071A33]/15 text-white space-y-3">
+            <h3 className="text-sm font-semibold text-white">Direct WhatsApp Desk</h3>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              Prefer chatting on WhatsApp for package quotes, tourist visa documents, or student admission queries?
             </p>
             <a
               href="https://wa.me/8801851172032?text=Hello%20Azraq!%20I%20have%20an%20inquiry."
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none"
+              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl bg-[#086788] hover:bg-[#09789E] text-white text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-[#17BEBB] focus-visible:outline-none"
               aria-label="Open WhatsApp conversation with Azraq Trips team"
             >
               <span>Chat on WhatsApp</span>

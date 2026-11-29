@@ -20,34 +20,28 @@ export const ServiceGrid: React.FC<ServiceGridProps> = ({ onNavigateToView, onOp
   const services = [
     {
       id: 'flights',
-      icon: <Plane className="w-6 h-6 text-[#086788]" />,
+      icon: <Plane className="w-5 h-5 text-[#086788]" strokeWidth={1.5} />,
       title: 'Flight Comparison & Ticketing',
-      desc: 'Real-time airfares from Dhaka to Thailand, Malaysia, Singapore, UAE, Maldives, and beyond.',
+      desc: 'Partner airfares from Dhaka to Thailand, Malaysia, Singapore, UAE, Maldives, and beyond.',
       cta: 'Search Flights',
-      bg: 'bg-[#EAF7F8]',
-      border: 'hover:border-[#17BEBB]',
       action: () => {
         window.location.replace('https://flights.azraqtrips.com/?marker=765415&trs=565363&currency=bdt');
       },
     },
     {
       id: 'packages',
-      icon: <Package className="w-6 h-6 text-[#073B4C]" />,
+      icon: <Package className="w-5 h-5 text-[#086788]" strokeWidth={1.5} />,
       title: 'Curated Holiday Packages',
-      desc: 'All-inclusive itineraries with 4-star & 5-star hotels, private airport transfers, and excursions.',
+      desc: 'Multi-day itineraries with hotel options, transfers, and day-by-day BDT pricing.',
       cta: 'Explore Packages',
-      bg: 'bg-[#EAF7F8]',
-      border: 'hover:border-[#17BEBB]',
       action: () => onNavigateToView && onNavigateToView('packages'),
     },
     {
       id: 'location',
-      icon: <MapPin className="w-6 h-6 text-[#FF6B5A]" />,
-      title: 'Travel AI Location Scout',
-      desc: 'Find exact coordinates, photo vantage points, entrance gates, transit directions, and halal food worldwide.',
-      cta: 'Scout Exact GPS',
-      bg: 'bg-[#FFEAE8]',
-      border: 'hover:border-[#FF6B5A]',
+      icon: <MapPin className="w-5 h-5 text-[#086788]" strokeWidth={1.5} />,
+      title: 'Destination & Map Scout',
+      desc: 'Locate landmarks, neighborhood transit cues, and halal food districts before departure.',
+      cta: 'Explore Map',
       action: () => {
         if (onOpenLocationFinder) onOpenLocationFinder();
         else if (onNavigateToView) onNavigateToView('map');
@@ -55,52 +49,42 @@ export const ServiceGrid: React.FC<ServiceGridProps> = ({ onNavigateToView, onOp
     },
     {
       id: 'visa',
-      icon: <FileCheck2 className="w-6 h-6 text-[#086788]" />,
-      title: 'Visa Documentation Desk',
-      desc: 'Step-by-step document checklists, embassy appointment support, and eVisa processing guidance.',
+      icon: <FileCheck2 className="w-5 h-5 text-[#086788]" strokeWidth={1.5} />,
+      title: 'Tourist & Student Visas',
+      desc: 'Embassy document checklists, NOC guides, eVisa preparation, and student admission desk.',
       cta: 'Check Visa Rules',
-      bg: 'bg-[#EAF7F8]',
-      border: 'hover:border-[#17BEBB]',
       action: () => onNavigateToView && onNavigateToView('visa'),
     },
     {
       id: 'planner',
-      icon: <Sparkles className="w-6 h-6 text-[#17BEBB]" />,
+      icon: <Sparkles className="w-5 h-5 text-[#086788]" strokeWidth={1.5} />,
       title: 'AI Itinerary & Voice Planner',
-      desc: 'Custom day-by-day travel plans customized to your budget, halal dietary needs, and vacation vibe.',
+      desc: 'Custom day-by-day travel outlines tailored to your budget in BDT and travel preferences.',
       cta: 'Plan with AI',
-      bg: 'bg-[#EAF7F8]',
-      border: 'hover:border-[#17BEBB]',
       action: () => onNavigateToView && onNavigateToView('planner'),
     },
     {
       id: 'things-to-do-shortcut',
-      icon: <Ticket className="w-6 h-6 text-amber-600" />,
+      icon: <Ticket className="w-5 h-5 text-[#086788]" strokeWidth={1.5} />,
       title: 'Things to Do & Day Tours',
-      desc: 'Browse Klook-verified attraction tickets, island tours, and theme park passes — prices shown in BDT.',
+      desc: 'Browse attraction tickets, island trips, and theme park passes via Klook.',
       cta: 'Explore Activities',
-      bg: 'bg-amber-50',
-      border: 'hover:border-amber-400',
       action: () => scrollTo('things-to-do'),
     },
     {
       id: 'travel-esim-shortcut',
-      icon: <Smartphone className="w-6 h-6 text-sky-600" />,
-      title: 'Travel eSIM & Global Data',
-      desc: 'Instant digital SIM cards from Airalo & Yesim — stay connected in 200+ countries without swapping your SIM.',
+      icon: <Smartphone className="w-5 h-5 text-[#086788]" strokeWidth={1.5} />,
+      title: 'Travel eSIM & Data Plans',
+      desc: 'Digital mobile data plans from Airalo and Yesim across international destinations.',
       cta: 'Compare eSIMs',
-      bg: 'bg-sky-50',
-      border: 'hover:border-sky-400',
       action: () => scrollTo('travel-esim'),
     },
     {
       id: 'airport-transfers-shortcut',
-      icon: <Car className="w-6 h-6 text-blue-600" />,
+      icon: <Car className="w-5 h-5 text-[#086788]" strokeWidth={1.5} />,
       title: 'Airport & Private Transfers',
-      desc: 'Pre-book fixed-fare airport pickups (Kiwitaxi) or compare private driver bids (GetTransfer) worldwide.',
+      desc: 'Pre-book fixed-fare airport pickups with Kiwitaxi or compare transfers with GetTransfer.',
       cta: 'Book Transfer',
-      bg: 'bg-blue-50',
-      border: 'hover:border-blue-400',
       action: () => scrollTo('airport-transfers'),
     },
   ];
@@ -108,36 +92,36 @@ export const ServiceGrid: React.FC<ServiceGridProps> = ({ onNavigateToView, onOp
   return (
     <section className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 space-y-6">
       <div className="space-y-1">
-        <span className="text-xs font-bold uppercase tracking-wider text-[#086788] font-mono">
-          Comprehensive Services
+        <span className="text-xs font-medium text-[#086788]">
+          Travel Desk Services
         </span>
-        <h2 className="text-2xl sm:text-3xl font-bold text-[#073B4C] tracking-[-0.025em]">
-          Everything You Need for a Seamless Journey
+        <h2 className="text-2xl sm:text-3xl font-semibold text-[#071A33] tracking-[-0.02em]">
+          Services built around departure from Dhaka
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {services.map((srv) => (
           <div
             key={srv.id}
             onClick={srv.action}
-            className={`p-5 rounded-2xl bg-white/60 hover:bg-white/85 backdrop-blur-xl border border-white/65 shadow-[0_4px_20px_rgba(7,26,51,0.04)] hover:shadow-xl transition-all duration-300 flex flex-col justify-between cursor-pointer group ${srv.border}`}
+            className="p-5 rounded-2xl ocean-card transition-all duration-200 flex flex-col justify-between cursor-pointer group"
           >
             <div className="space-y-3">
-              <div className={`w-11 h-11 rounded-xl ${srv.bg} flex items-center justify-center`}>
+              <div className="w-10 h-10 rounded-xl bg-white/90 border border-white shadow-xs flex items-center justify-center">
                 {srv.icon}
               </div>
               <div className="space-y-1.5">
-                <h3 className="text-sm font-bold text-[#073B4C] group-hover:text-[#086788] transition-colors font-inter line-clamp-2">
+                <h3 className="text-sm font-semibold text-[#071A33] group-hover:text-[#086788] transition-colors font-inter line-clamp-2">
                   {srv.title}
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed line-clamp-3 font-inter">{srv.desc}</p>
               </div>
             </div>
 
-            <div className="pt-3 mt-3 border-t border-white/50 flex items-center justify-between text-xs font-bold text-[#086788] group-hover:text-[#073B4C]">
+            <div className="pt-3 mt-3 border-t border-[#071A33]/8 flex items-center justify-between text-xs font-semibold text-[#086788] group-hover:text-[#071A33]">
               <span>{srv.cta}</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#17BEBB] group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-3.5 h-3.5 text-[#086788]" />
             </div>
           </div>
         ))}

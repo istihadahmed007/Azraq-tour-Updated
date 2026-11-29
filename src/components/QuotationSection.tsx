@@ -106,8 +106,8 @@ export const QuotationSection: React.FC<QuotationSectionProps> = ({
             </div>
 
             <div className="space-y-4 relative z-10">
-              <div className="w-14 h-14 rounded-2xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-3xl shadow-inner group-hover:scale-110 transition-transform">
-                ✈️
+              <div className="w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-[#17BEBB]">
+                <span className="material-symbols-outlined text-2xl">flight</span>
               </div>
 
               <div>
@@ -164,8 +164,8 @@ export const QuotationSection: React.FC<QuotationSectionProps> = ({
             </div>
 
             <div className="space-y-4 relative z-10">
-              <div className="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-3xl shadow-inner group-hover:scale-110 transition-transform">
-                🛂
+              <div className="w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-[#17BEBB]">
+                <span className="material-symbols-outlined text-2xl">verified_user</span>
               </div>
 
               <div>

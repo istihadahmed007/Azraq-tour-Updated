@@ -55,12 +55,11 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
 
             {/* Category & Badge */}
             <div className="absolute top-4 left-4 flex items-center gap-2">
-              <span className="bg-sky-500/80 backdrop-blur-md text-white font-bold text-xs px-3 py-1 rounded-full shadow-md border border-white/20 flex items-center gap-1">
-                <span>{destination.flag || '📍'}</span>
+              <span className="bg-[#071A33]/90 text-white font-semibold text-xs px-3 py-1 rounded-full border border-white/15 flex items-center gap-1">
                 <span>{destination.category}</span>
               </span>
               {destination.badge && (
-                <span className="bg-amber-500/80 backdrop-blur-md text-slate-950 font-bold text-xs px-3 py-1 rounded-full shadow-md">
+                <span className="bg-white text-[#071A33] font-semibold text-xs px-3 py-1 rounded-full">
                   {destination.badge}
                 </span>
               )}
@@ -69,9 +68,9 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
             {/* Hero Title & Location */}
             <div className="absolute bottom-4 left-6 right-6 flex flex-col md:flex-row md:items-end justify-between gap-2">
               <div>
-                <div className="flex items-center gap-2 text-sky-300 text-xs font-semibold uppercase tracking-wider">
-                  <span>{destination.flag} {destination.country}</span>
-                  <span>•</span>
+                <div className="flex items-center gap-2 text-[#17BEBB] text-xs font-medium">
+                  <span>{destination.country}</span>
+                  <span>·</span>
                   <span>{destination.cityRegion}</span>
                 </div>
                 <h2 className="font-serif-display text-3xl md:text-4xl font-bold text-white drop-shadow-md mt-0.5">
@@ -204,7 +203,7 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
                   <div className="flex flex-wrap gap-2">
                     {foods.map((food, idx) => (
                       <span key={idx} className="text-xs bg-emerald-500/10 text-emerald-300 border border-emerald-400/20 px-3 py-1.5 rounded-xl font-medium">
-                        🍲 {food}
+                        {food}
                       </span>
                     ))}
                   </div>
@@ -215,13 +214,13 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
               {tips.length > 0 && (
                 <div className="space-y-3">
                   <h4 className="text-sm font-semibold text-white flex items-center gap-2">
-                    <span className="material-symbols-outlined text-purple-400 text-base">lightbulb</span>
+                    <span className="material-symbols-outlined text-[#17BEBB] text-base">lightbulb</span>
                     Travel Tips
                   </h4>
                   <ul className="space-y-2">
                     {tips.map((tip, idx) => (
-                      <li key={idx} className="text-xs text-slate-300 bg-purple-500/10 p-2.5 rounded-xl border border-purple-400/20">
-                        💡 {tip}
+                      <li key={idx} className="text-xs text-slate-300 bg-white/5 p-2.5 rounded-xl border border-white/10">
+                        {tip}
                       </li>
                     ))}
                   </ul>

@@ -201,8 +201,8 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
         {/* Fixed Header */}
         <div className="shrink-0 relative px-5 sm:px-6 py-4 bg-gradient-to-r from-teal-950/90 via-slate-900 to-sky-950/90 border-b border-teal-500/20 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-teal-500/20 border border-teal-400/30 flex items-center justify-center text-xl shadow-inner shrink-0">
-              🛂
+            <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-[#17BEBB] shrink-0">
+              <span className="material-symbols-outlined text-xl">verified_user</span>
             </div>
             <div>
               <h2 className="text-lg sm:text-xl font-serif-display font-bold text-white tracking-tight">
@@ -281,9 +281,9 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowAllPricesTable(true)}
-                    className="text-[11px] text-amber-300 hover:text-amber-200 bg-amber-500/10 hover:bg-amber-500/20 px-2.5 py-1 rounded-full border border-amber-500/30 font-bold flex items-center gap-1 transition-all cursor-pointer"
+                    className="text-xs text-[#17BEBB] hover:text-white bg-white/10 hover:bg-white/15 px-3 py-1 rounded-full border border-white/15 font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
-                    <span>💵</span>
+                    <span className="material-symbols-outlined text-sm">payments</span>
                     <span>View All Visa Prices Directory</span>
                   </button>
                 </div>
@@ -298,27 +298,27 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
                     className="w-full px-4 py-2.5 rounded-2xl bg-slate-800/80 border border-teal-300/20 text-white text-sm focus:outline-none focus:border-teal-400 cursor-pointer"
                   >
                     <option value="">Select Popular Country or Option...</option>
-                    <option value="China">🇨🇳 China Single Entry (Regular) — ৳10,000</option>
-                    <option value="China (Express)">🇨🇳 China Single Entry (Express 10–12 Days) — ৳10,500</option>
-                    <option value="China (Urgent)">🇨🇳 China Single Entry (Urgent 7 Days) — ৳11,500</option>
-                    <option value="China (6M Double Entry)">🇨🇳 China 6 Months Double Entry — ৳12,000</option>
-                    <option value="China (1Y Multiple Entry)">🇨🇳 China 1 Year Multiple Entry — ৳16,000</option>
-                    <option value="China (2Y Multiple Entry)">🇨🇳 China 2 Years Multiple Entry — ৳17,500</option>
-                    <option value="India">🇮🇳 India (IVAC Medical/Tourist) — ৳1,500</option>
-                    <option value="Indonesia">🇮🇩 Indonesia (E-Visa / Sticker) — ৳14,000</option>
-                    <option value="Malaysia">🇲🇾 Malaysia Single Entry — ৳5,000</option>
-                    <option value="Malaysia (Multiple Entry)">🇲🇾 Malaysia Multiple Entry — ৳5,500</option>
-                    <option value="Singapore">🇸🇬 Singapore (E-Visa) — ৳6,500</option>
-                    <option value="Sri Lanka">🇱🇰 Sri Lanka (ETA) — ৳4,000</option>
-                    <option value="Thailand">🇹🇭 Thailand (E-Visa/Sticker) — ৳6,250</option>
-                    <option value="Additional Visa Option">✨ Additional Visa Option — ৳19,000 (Non-Refundable)</option>
-                    <option value="United Arab Emirates (Dubai)">🇦🇪 Dubai / UAE (30-Day E-Visa) — ৳11,500</option>
-                    <option value="Vietnam">🇻🇳 Vietnam (E-Visa) — ৳5,500</option>
-                    <option value="Japan">🇯🇵 Japan (Sticker Visa) — ৳4,500</option>
-                    <option value="Maldives">🇲🇻 Maldives (Visa on Arrival — Free)</option>
-                    <option value="Nepal">🇳🇵 Nepal (Visa on Arrival — Free)</option>
-                    <option value="Saudi Arabia">🇸🇦 Saudi Arabia (Umrah / Tourist)</option>
-                    <option value="Turkey">🇹🇷 Turkey (E-Visa / Sticker)</option>
+                    <option value="China">China Single Entry (Regular) — ৳10,000</option>
+                    <option value="China (Express)">China Single Entry (Express 10–12 Days) — ৳10,500</option>
+                    <option value="China (Urgent)">China Single Entry (Urgent 7 Days) — ৳11,500</option>
+                    <option value="China (6M Double Entry)">China 6 Months Double Entry — ৳12,000</option>
+                    <option value="China (1Y Multiple Entry)">China 1 Year Multiple Entry — ৳16,000</option>
+                    <option value="China (2Y Multiple Entry)">China 2 Years Multiple Entry — ৳17,500</option>
+                    <option value="India">India (IVAC Medical/Tourist) — ৳1,500</option>
+                    <option value="Indonesia">Indonesia (E-Visa / Sticker) — ৳14,000</option>
+                    <option value="Malaysia">Malaysia Single Entry — ৳5,000</option>
+                    <option value="Malaysia (Multiple Entry)">Malaysia Multiple Entry — ৳5,500</option>
+                    <option value="Singapore">Singapore (E-Visa) — ৳6,500</option>
+                    <option value="Sri Lanka">Sri Lanka (ETA) — ৳4,000</option>
+                    <option value="Thailand">Thailand (E-Visa/Sticker) — ৳6,250</option>
+                    <option value="Additional Visa Option">Additional Visa Option — ৳19,000 (Non-Refundable)</option>
+                    <option value="United Arab Emirates (Dubai)">Dubai / UAE (30-Day E-Visa) — ৳11,500</option>
+                    <option value="Vietnam">Vietnam (E-Visa) — ৳5,500</option>
+                    <option value="Japan">Japan (Sticker Visa) — ৳4,500</option>
+                    <option value="Maldives">Maldives (Visa on Arrival — Free)</option>
+                    <option value="Nepal">Nepal (Visa on Arrival — Free)</option>
+                    <option value="Saudi Arabia">Saudi Arabia (Umrah / Tourist)</option>
+                    <option value="Turkey">Turkey (E-Visa / Sticker)</option>
                   </select>
 
                   <input
@@ -337,17 +337,17 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
                 {/* Quick Country Selector Chips */}
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {[
-                    { label: '🇨🇳 China', val: 'China' },
-                    { label: '🇮🇳 India', val: 'India' },
-                    { label: '🇮🇩 Indonesia', val: 'Indonesia' },
-                    { label: '🇲🇾 Malaysia', val: 'Malaysia' },
-                    { label: '🇸🇬 Singapore', val: 'Singapore' },
-                    { label: '🇱🇰 Sri Lanka', val: 'Sri Lanka' },
-                    { label: '🇹🇭 Thailand', val: 'Thailand' },
-                    { label: '✨ Additional (৳19k)', val: 'Additional Visa Option' },
-                    { label: '🇦🇪 Dubai', val: 'United Arab Emirates (Dubai)' },
-                    { label: '🇻🇳 Vietnam', val: 'Vietnam' },
-                    { label: '🇯🇵 Japan', val: 'Japan' },
+                    { label: 'China', val: 'China' },
+                    { label: 'India', val: 'India' },
+                    { label: 'Indonesia', val: 'Indonesia' },
+                    { label: 'Malaysia', val: 'Malaysia' },
+                    { label: 'Singapore', val: 'Singapore' },
+                    { label: 'Sri Lanka', val: 'Sri Lanka' },
+                    { label: 'Thailand', val: 'Thailand' },
+                    { label: 'Additional (৳19k)', val: 'Additional Visa Option' },
+                    { label: 'Dubai', val: 'United Arab Emirates (Dubai)' },
+                    { label: 'Vietnam', val: 'Vietnam' },
+                    { label: 'Japan', val: 'Japan' },
                   ].map((c) => (
                     <button
                       key={c.val}
@@ -356,9 +356,9 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
                         setDestinationCountry(c.val);
                         setErrorMessage('');
                       }}
-                      className={`px-3 py-1 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                      className={`px-3 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                         destinationCountry.toLowerCase().includes(c.val.toLowerCase()) || c.val.toLowerCase().includes(destinationCountry.toLowerCase()) && destinationCountry.length > 2
-                          ? 'bg-teal-400 text-slate-950 font-bold shadow-md'
+                          ? 'bg-[#17BEBB] text-[#071A33] font-semibold'
                           : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-white border border-white/10'
                       }`}
                     >
@@ -370,19 +370,19 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
 
               {/* Official Visa Requirement Card Preview */}
               {activeVisaReq && (
-                <div className="p-4 rounded-2xl bg-gradient-to-br from-teal-950/60 via-slate-900 to-slate-950 border border-teal-400/30 shadow-xl space-y-3 animate-fade-in">
-                  <div className="flex items-center justify-between border-b border-teal-500/20 pb-2.5">
-                    <div className="flex items-center gap-2">
-                      <span className="text-lg">📋</span>
+                <div className="p-4 rounded-2xl bg-[#071A33] border border-teal-400/30 space-y-3">
+                  <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
+                    <div className="flex items-center gap-2.5">
+                      <span className="material-symbols-outlined text-lg text-[#17BEBB]">assignment</span>
                       <div>
-                        <h4 className="text-sm font-serif-display font-bold text-white flex items-center gap-1.5">
+                        <h4 className="text-sm font-semibold text-white flex items-center gap-1.5">
                           <span>{activeVisaReq.country}</span>
-                          <span className="text-xs px-2 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-400/30">
+                          <span className="text-xs px-2 py-0.5 rounded-full bg-teal-500/20 text-[#17BEBB] border border-teal-400/30">
                             {activeVisaReq.entryType}
                           </span>
                         </h4>
-                        <div className="text-[11px] text-teal-200/80">
-                          Official Embassy Visa Checklist & Solvency Rules
+                        <div className="text-[11px] text-slate-300">
+                          Official Embassy Visa Checklist &amp; Solvency Rules
                         </div>
                       </div>
                     </div>
@@ -396,13 +396,13 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
 
                   {/* Visa Fee & Price Breakdown Box */}
                   {(activeVisaReq.embassyFeeBDT || activeVisaReq.totalEstimatedBDT) && (
-                    <div className="p-3 rounded-xl bg-slate-950/80 border border-teal-500/30 space-y-1.5">
-                      <div className="flex items-center justify-between text-xs font-bold text-teal-300">
-                        <span className="flex items-center gap-1">
-                          <span>🏷️</span>
+                    <div className="p-3 rounded-xl bg-slate-950/60 border border-white/10 space-y-1.5">
+                      <div className="flex items-center justify-between text-xs font-semibold text-[#17BEBB]">
+                        <span className="flex items-center gap-1.5">
+                          <span className="material-symbols-outlined text-sm">payments</span>
                           <span>Estimated Visa Pricing Breakdown</span>
                         </span>
-                        <span className="text-emerald-400 text-sm font-extrabold">{activeVisaReq.totalEstimatedBDT}</span>
+                        <span className="text-emerald-300 text-sm font-semibold tabular-nums">{activeVisaReq.totalEstimatedBDT}</span>
                       </div>
                       <div className="grid grid-cols-3 gap-2 text-[11px] pt-1 border-t border-white/10">
                         <div>
@@ -939,8 +939,8 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
               {!user && (
                 <div className="p-4 bg-gradient-to-r from-teal-500/15 via-slate-800/80 to-emerald-500/15 border border-teal-400/40 rounded-2xl max-w-md mx-auto text-left flex flex-col gap-3 shadow-lg">
                   <div className="flex items-start gap-2.5">
-                    <div className="w-8 h-8 rounded-xl bg-teal-400/20 border border-teal-400/40 flex items-center justify-center text-teal-300 shrink-0 text-base">
-                      🔔
+                    <div className="w-8 h-8 rounded-xl bg-teal-400/20 border border-teal-400/40 flex items-center justify-center text-[#17BEBB] shrink-0">
+                      <span className="material-symbols-outlined text-base">notifications</span>
                     </div>
                     <div>
                       <h4 className="text-xs font-bold text-teal-300">Want to track this visa quote?</h4>
@@ -984,8 +984,8 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
             {/* Header */}
             <div className="p-5 bg-gradient-to-r from-teal-950 via-slate-900 to-sky-950 border-b border-teal-500/30 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-teal-500/20 border border-teal-400/30 flex items-center justify-center text-xl">
-                  💵
+                <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-[#17BEBB]">
+                  <span className="material-symbols-outlined text-xl">payments</span>
                 </div>
                 <div>
                   <h3 className="text-lg font-serif-display font-bold text-white flex items-center gap-2">

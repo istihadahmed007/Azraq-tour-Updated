@@ -3,6 +3,13 @@ import { TRAVEL_GUIDES } from '../data/travelGuidesData';
 import { CURATED_ITINERARIES } from '../data/itinerariesData';
 import { OFFICIAL_VISA_REQUIREMENTS } from '../data/visaRequirementsData';
 import {
+  AZRAQ_STUDENT_SERVICE_CHARGE_LABEL,
+  STUDENT_COUNTRIES,
+  STUDENT_INSTITUTIONS,
+  getStudentCountryBySlug,
+  getStudentInstitutionBySlug,
+} from '../data/student-visa';
+import {
   SITE_URL,
   SITE_NAME,
   DEFAULT_OG_IMAGE,
@@ -656,6 +663,202 @@ export function renderSeoPage(pathname: string, htmlTemplate: string): SeoRender
     };
   }
 
+  // 9b. Dedicated Student Visa Center Routes (must execute before generic /visa/:country)
+  if (
+    cleanPath === '/visa/student' ||
+    cleanPath === '/student-visa' ||
+    cleanPath.startsWith('/visa/student/') ||
+    cleanPath.startsWith('/student-visa/')
+  ) {
+    const subPath = cleanPath
+      .replace(/^\/visa\/student\/?/, '')
+      .replace(/^\/student-visa\/?/, '');
+
+    if (!subPath) {
+      const title = 'Student Visa Assistance for Bangladeshi Students | Azraq Trips';
+      const description =
+        `Start your study abroad journey with Azraq Trips. Explore universities and programs in Malaysia, China, and Türkiye, review admission & document checklists, and apply (${AZRAQ_STUDENT_SERVICE_CHARGE_LABEL}).`;
+      const canonical = `${SITE_URL}/visa/student`;
+      const schemas = [
+        getBreadcrumbSchema([
+          { name: 'Home', url: '/' },
+          { name: 'Visa Center', url: '/visa' },
+          { name: 'Student Visa Center', url: '/visa/student' },
+        ]),
+      ];
+      const countryLinksHtml = STUDENT_COUNTRIES.map(
+        (c) => `
+          <article class="p-5 rounded-2xl bg-slate-800 border border-slate-700">
+            <h2 class="text-xl font-bold text-white"><a href="/visa/student/destinations/${escapeHtml(c.slug)}" class="hover:text-teal-300">Study in ${escapeHtml(c.name)}</a></h2>
+            <p class="text-slate-300 text-sm mt-2">${escapeHtml(c.overview)}</p>
+          </article>
+        `
+      ).join('');
+      const bodySnippet = `
+        <main class="min-h-screen bg-slate-900 text-white p-6 md:p-12 max-w-5xl mx-auto">
+          <h1 class="text-3xl sm:text-4xl font-bold text-white mb-4">Start Your Study Abroad Journey with Azraq Trips</h1>
+          <p class="text-slate-200 text-base mb-4">${escapeHtml(description)}</p>
+          <p class="text-teal-300 font-semibold mb-8">${escapeHtml(AZRAQ_STUDENT_SERVICE_CHARGE_LABEL)}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">${countryLinksHtml}</div>
+        </main>
+      `;
+      return {
+        statusCode: 200,
+        html: injectSeo(htmlTemplate, {
+          title,
+          description,
+          canonical,
+          ogImage: `${SITE_URL}/images/student-visa/hero-campus.jpg`,
+          ogType: 'website',
+          schemas,
+          bodySnippet,
+        }),
+      };
+    }
+
+    if (subPath === 'destinations') {
+      const title = 'Study Destinations for Bangladeshi Students | Azraq Trips';
+      const description =
+        `Explore study destinations including Malaysia, China, and Türkiye with university selection, admission guidance, and document support (${AZRAQ_STUDENT_SERVICE_CHARGE_LABEL}).`;
+      const canonical = `${SITE_URL}/visa/student/destinations`;
+      return {
+        statusCode: 200,
+        html: injectSeo(htmlTemplate, {
+          title,
+          description,
+          canonical,
+          ogImage: `${SITE_URL}/images/student-visa/hero-campus.jpg`,
+          ogType: 'website',
+          schemas: [
+            getBreadcrumbSchema([
+              { name: 'Home', url: '/' },
+              { name: 'Student Visa Center', url: '/visa/student' },
+              { name: 'Study Destinations', url: '/visa/student/destinations' },
+            ]),
+          ],
+          bodySnippet: `<main class="p-8 max-w-5xl mx-auto text-white"><h1>Study Destinations</h1><p>${escapeHtml(description)}</p></main>`,
+        }),
+      };
+    }
+
+    if (subPath.startsWith('destinations/')) {
+      const slug = subPath.replace(/^destinations\//, '').toLowerCase();
+      const country = getStudentCountryBySlug(slug);
+      if (!country) {
+        return render404Page(cleanPath, htmlTemplate);
+      }
+      const title = `Study in ${country.name} from Bangladesh — Universities & Student Visa | Azraq Trips`;
+      const description = country.overview.slice(0, 160);
+      const canonical = `${SITE_URL}/visa/student/destinations/${country.slug}`;
+      return {
+        statusCode: 200,
+        html: injectSeo(htmlTemplate, {
+          title,
+          description,
+          canonical,
+          ogImage: `${SITE_URL}${country.heroImage}`,
+          ogType: 'website',
+          schemas: [
+            getBreadcrumbSchema([
+              { name: 'Home', url: '/' },
+              { name: 'Student Visa Center', url: '/visa/student' },
+              { name: `Study in ${country.name}`, url: `/visa/student/destinations/${country.slug}` },
+            ]),
+          ],
+          bodySnippet: `<main class="p-8 max-w-5xl mx-auto text-white"><h1>Study in ${escapeHtml(country.name)}</h1><p>${escapeHtml(country.overview)}</p></main>`,
+        }),
+      };
+    }
+
+    if (subPath === 'institutions') {
+      const title = 'Universities & Programs (Malaysia, China, Türkiye) | Azraq Trips';
+      const description = `Browse ${STUDENT_INSTITUTIONS.length} documented institutions across Malaysia, China, and Türkiye with guided admission and student visa support.`;
+      const canonical = `${SITE_URL}/visa/student/institutions`;
+      return {
+        statusCode: 200,
+        html: injectSeo(htmlTemplate, {
+          title,
+          description,
+          canonical,
+          ogImage: `${SITE_URL}/images/student-visa/hero-campus.jpg`,
+          ogType: 'website',
+          schemas: [
+            getBreadcrumbSchema([
+              { name: 'Home', url: '/' },
+              { name: 'Student Visa Center', url: '/visa/student' },
+              { name: 'Universities & Programs', url: '/visa/student/institutions' },
+            ]),
+          ],
+          bodySnippet: `<main class="p-8 max-w-5xl mx-auto text-white"><h1>Universities &amp; Programs</h1><p>${escapeHtml(description)}</p></main>`,
+        }),
+      };
+    }
+
+    if (subPath.startsWith('institutions/')) {
+      const slug = subPath.replace(/^institutions\//, '').toLowerCase();
+      const inst = getStudentInstitutionBySlug(slug);
+      if (!inst) {
+        return render404Page(cleanPath, htmlTemplate);
+      }
+      const country = getStudentCountryBySlug(inst.countrySlug);
+      const instSummary = `${inst.name} in ${inst.location}. ${inst.shortSummary}`;
+      const title = `${inst.name} (${inst.countryName}) — Programs & Admission Requirements | Azraq Trips`;
+      const description = instSummary.slice(0, 160);
+      const canonical = `${SITE_URL}/visa/student/institutions/${inst.slug}`;
+      return {
+        statusCode: 200,
+        html: injectSeo(htmlTemplate, {
+          title,
+          description,
+          canonical,
+          ogImage: country ? `${SITE_URL}${country.heroImage}` : `${SITE_URL}/images/student-visa/hero-campus.jpg`,
+          ogType: 'website',
+          schemas: [
+            getBreadcrumbSchema([
+              { name: 'Home', url: '/' },
+              { name: 'Student Visa Center', url: '/visa/student' },
+              { name: inst.name, url: `/visa/student/institutions/${inst.slug}` },
+            ]),
+          ],
+          bodySnippet: `<main class="p-8 max-w-5xl mx-auto text-white"><h1>${escapeHtml(inst.name)}</h1><p>${escapeHtml(instSummary)}</p></main>`,
+        }),
+      };
+    }
+
+    if (
+      subPath === 'programs' ||
+      subPath === 'courses' ||
+      subPath === 'checklists' ||
+      subPath === 'documents' ||
+      subPath === 'assessment' ||
+      subPath === 'apply'
+    ) {
+      const title = 'Student Visa Guidance, Requirements & Apply Now | Azraq Trips';
+      const description =
+        `Review admission requirements, document checklists, and apply with Azraq Trips (${AZRAQ_STUDENT_SERVICE_CHARGE_LABEL}).`;
+      const canonical = `${SITE_URL}/visa/student`;
+      return {
+        statusCode: 200,
+        html: injectSeo(htmlTemplate, {
+          title,
+          description,
+          canonical,
+          ogImage: `${SITE_URL}/images/student-visa/hero-campus.jpg`,
+          ogType: 'website',
+          schemas: [
+            getBreadcrumbSchema([
+              { name: 'Home', url: '/' },
+              { name: 'Student Visa Center', url: '/visa/student' },
+            ]),
+          ],
+          bodySnippet: `<main class="p-8 max-w-5xl mx-auto text-white"><h1>Start Your Study Abroad Journey with Azraq Trips</h1><p>${escapeHtml(description)}</p></main>`,
+        }),
+      };
+    }
+
+    return render404Page(cleanPath, htmlTemplate);
+  }
+
   // 10. Visa Detail Page (/visa/:country)
   if (cleanPath.startsWith('/visa/')) {
     const countryParam = cleanPath.replace('/visa/', '').toLowerCase();
@@ -957,6 +1160,38 @@ export function renderSeoPage(pathname: string, htmlTemplate: string): SeoRender
           <main class="min-h-screen bg-slate-900 text-white p-6 md:p-12 max-w-6xl mx-auto">
             <h1 class="text-3xl sm:text-5xl font-black text-white mb-4">Tours & Activities</h1>
             <p class="text-slate-200 text-lg leading-relaxed mb-6">${escapeHtml(description)}</p>
+          </main>
+        `,
+      }),
+    };
+  }
+
+  // 18. Trip Planner Workspace Page
+  if (cleanPath === '/planner' || cleanPath === '/trip-planner') {
+    const title = 'Interactive Trip Planner & Asia Map – AzraqTrips';
+    const description =
+      'Plan international trips from Dhaka with custom day-by-day itineraries, BDT cost tracking, visa classifications, and route maps.';
+    const canonical = `${SITE_URL}/planner`;
+
+    return {
+      statusCode: 200,
+      html: injectSeo(htmlTemplate, {
+        title,
+        description,
+        canonical,
+        ogImage: DEFAULT_OG_IMAGE,
+        ogType: 'website',
+        schemas: [
+          getOrganizationSchema(),
+          getBreadcrumbSchema([
+            { name: 'Home', url: '/' },
+            { name: 'Trip Planner', url: '/planner' },
+          ]),
+        ],
+        bodySnippet: `
+          <main class="min-h-screen bg-[#FAF8F5] text-[#071A33] p-6 md:p-12 max-w-6xl mx-auto">
+            <h1 class="text-3xl sm:text-5xl font-semibold text-[#071A33] mb-4">Interactive Trip Planner</h1>
+            <p class="text-slate-600 text-lg leading-relaxed mb-6">${escapeHtml(description)}</p>
           </main>
         `,
       }),

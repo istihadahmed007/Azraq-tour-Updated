@@ -1,9 +1,10 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { MapPin, Star, Plane, ChevronRight } from 'lucide-react';
+import { MapPin, Plane, ChevronRight } from 'lucide-react';
 import { Destination } from '../../types';
 import { POPULAR_AIRPORTS, BANGLADESH_AIRPORTS } from '../../data/flightsData';
 import { FlightSearchParams } from '../AzraqTripFinder';
+import { RouteLineMotif } from '../shared/RouteLineMotif';
 
 interface DestinationSectionProps {
   destinations: Destination[];
@@ -103,17 +104,17 @@ export const DestinationSection: React.FC<DestinationSectionProps> = ({
 
   return (
     <section id="popular-destinations" className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/50 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#071A33]/10 pb-5">
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#17BEBB]">
+          <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#086788]">
             <MapPin className="w-3.5 h-3.5" />
             <span>Curated Asian Routes</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-[#071A33] tracking-[-0.025em]">
+          <h2 className="text-3xl sm:text-4xl font-semibold text-[#071A33] tracking-[-0.02em]">
             Featured Destinations
           </h2>
           <p className="text-sm text-slate-600 font-sans">
-            Handpicked escapes with direct flights from Dhaka, seamless visas, and verified stays.
+            Popular destinations served from Dhaka with flight connections, visa guides, and holiday packages.
           </p>
         </div>
 
@@ -121,50 +122,52 @@ export const DestinationSection: React.FC<DestinationSectionProps> = ({
           <button
             onClick={onNavigateToDestinations}
             type="button"
-            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#071A33] hover:text-[#17BEBB] transition-colors cursor-pointer self-start sm:self-auto min-h-[44px] px-4 py-2 rounded-xl bg-white/40 hover:bg-white/70 backdrop-blur-md border border-white/50"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#071A33] hover:bg-[#071A33] hover:text-white transition-colors cursor-pointer self-start sm:self-auto min-h-[44px] px-4 py-2 rounded-xl bg-white/75 backdrop-blur-md border border-white/90 shadow-xs group"
           >
             <span>View All Destinations</span>
-            <ChevronRight className="w-4 h-4 text-[#17BEBB]" />
+            <ChevronRight className="w-4 h-4 text-[#086788] group-hover:text-[#17BEBB]" />
           </button>
         )}
       </div>
 
       {/* Asymmetric Editorial Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Large Featured Story Destination (Span 7) */}
+        {/* Large Featured Destination Lead (Span 7) */}
         <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, ease: 'easeOut' }}
-          className="lg:col-span-7 group relative rounded-3xl overflow-hidden min-h-[420px] sm:min-h-[500px] flex flex-col justify-end p-6 sm:p-10 cursor-pointer shadow-lg border border-white/60 backdrop-blur-md"
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-7 group relative rounded-2xl sm:rounded-3xl overflow-hidden min-h-[400px] sm:min-h-[480px] flex flex-col justify-end p-6 sm:p-10 cursor-pointer border border-white/40 shadow-[0_14px_34px_rgba(7,26,51,0.12)] bg-[#071A33]"
           onClick={() => handleCardClick(featuredDest.name)}
         >
           <img
             src={featuredDest.imageUrl}
             alt={featuredDest.name}
             loading="lazy"
-            className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+            className="absolute inset-0 w-full h-full object-cover"
           />
-          {/* Subtle dark gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#071A33]/90 via-[#071A33]/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#071A33]/92 via-[#071A33]/40 to-transparent" />
 
           {/* Content Overlay */}
           <div className="relative z-10 space-y-3.5 text-white">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-semibold text-white border border-white/20">
-                Featured Story
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="px-3 py-1 rounded-full bg-[#071A33]/80 text-xs font-medium text-white border border-white/20">
+                Featured Route
               </span>
-              <span className="px-3 py-1 rounded-full bg-[#17BEBB]/90 text-xs font-bold text-[#071A33]">
-                {featuredDest.routeTag}
-              </span>
+              <RouteLineMotif
+                origin="DAC"
+                destination={featuredDest.code}
+                label={featuredDest.routeTag}
+                tone="dark"
+              />
             </div>
 
             <div>
-              <h3 className="text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-white">
+              <h3 className="text-3xl sm:text-4xl font-semibold tracking-[-0.02em] text-white">
                 {featuredDest.name}, {featuredDest.country}
               </h3>
-              <p className="text-sm text-slate-200/90 font-light mt-1 max-w-md">
-                Bustling night markets, tranquil floating temples, world-class shopping, and fast-track Thai visa processing.
+              <p className="text-sm text-slate-200 mt-1.5 max-w-md leading-relaxed">
+                Night markets, riverfront temples, shopping districts, and Thailand sticker or eVisa preparation.
               </p>
             </div>
 
@@ -175,9 +178,9 @@ export const DestinationSection: React.FC<DestinationSectionProps> = ({
                   e.stopPropagation();
                   handleFlightClick(featuredDest.code);
                 }}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-[#071A33] hover:bg-[#FAF8F5] text-xs font-semibold shadow-sm transition-all min-h-[44px]"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-[#071A33] hover:bg-[#FAF8F5] text-xs font-semibold transition-colors min-h-[44px] cursor-pointer"
               >
-                <Plane className="w-3.5 h-3.5 text-[#17BEBB]" />
+                <Plane className="w-3.5 h-3.5 text-[#086788]" />
                 <span>Search Flights from DAC</span>
               </button>
 
@@ -187,9 +190,9 @@ export const DestinationSection: React.FC<DestinationSectionProps> = ({
                   e.stopPropagation();
                   handleCardClick(featuredDest.name);
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold backdrop-blur-md border border-white/20 transition-all min-h-[44px]"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#071A33]/75 hover:bg-[#071A33] text-white text-xs font-semibold border border-white/25 transition-colors min-h-[44px] cursor-pointer"
               >
-                <span>Explore Itinerary</span>
+                <span>Explore Guide</span>
                 <ChevronRight className="w-3.5 h-3.5 text-[#17BEBB]" />
               </button>
             </div>
@@ -201,34 +204,36 @@ export const DestinationSection: React.FC<DestinationSectionProps> = ({
           {supportingDests.map((dest, idx) => (
             <motion.div
               key={dest.id}
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
                 duration: 0.3,
-                delay: shouldReduceMotion ? 0 : (idx + 1) * 0.08,
-                ease: 'easeOut',
+                delay: shouldReduceMotion ? 0 : (idx + 1) * 0.06,
+                ease: [0.22, 1, 0.36, 1],
               }}
-              whileHover={shouldReduceMotion ? undefined : { y: -2 }}
               onClick={() => handleCardClick(dest.name)}
-              className="group relative rounded-2xl overflow-hidden min-h-[160px] sm:min-h-[150px] lg:min-h-[155px] flex items-end p-5 cursor-pointer shadow-md hover:shadow-xl border border-white/60 backdrop-blur-md transition-all"
+              className="group relative rounded-2xl overflow-hidden min-h-[155px] flex items-end p-5 cursor-pointer border border-[#071A33]/12 bg-[#071A33] transition-colors"
             >
               <img
                 src={dest.imageUrl}
                 alt={dest.name}
                 loading="lazy"
-                className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                className="absolute inset-0 w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#071A33]/90 via-[#071A33]/35 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#071A33]/92 via-[#071A33]/40 to-transparent" />
 
-              <div className="relative z-10 w-full flex items-center justify-between gap-3 text-white">
-                <div>
-                  <span className="text-[11px] font-mono text-[#17BEBB] font-semibold block">
-                    {dest.routeTag}
-                  </span>
-                  <h4 className="text-xl font-bold tracking-tight text-white group-hover:text-teal-200 transition-colors">
+              <div className="relative z-10 w-full flex items-end justify-between gap-3 text-white">
+                <div className="space-y-1">
+                  <RouteLineMotif
+                    origin="DAC"
+                    destination={dest.code}
+                    label={dest.routeTag}
+                    tone="dark"
+                  />
+                  <h4 className="text-xl font-semibold tracking-tight text-white">
                     {dest.name}, {dest.country}
                   </h4>
-                  <p className="text-xs text-slate-300 font-light mt-0.5">
+                  <p className="text-xs text-slate-200">
                     Visa: {dest.visaType}
                   </p>
                 </div>
@@ -239,8 +244,9 @@ export const DestinationSection: React.FC<DestinationSectionProps> = ({
                     e.stopPropagation();
                     handleFlightClick(dest.code);
                   }}
-                  className="w-10 h-10 rounded-full bg-white/15 backdrop-blur-md text-white flex items-center justify-center group-hover:bg-[#17BEBB] group-hover:text-[#071A33] transition-colors shrink-0 shadow-sm"
-                  title="Search Flights"
+                  className="w-11 h-11 rounded-full bg-white text-[#071A33] hover:bg-[#17BEBB] flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+                  title={`Search flights to ${dest.name}`}
+                  aria-label={`Search flights from Dhaka to ${dest.name}`}
                 >
                   <Plane className="w-4 h-4" />
                 </button>

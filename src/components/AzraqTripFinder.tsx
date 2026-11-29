@@ -281,96 +281,94 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
 
   return (
     <div className={`w-full max-w-full ${className}`}>
-      {/* 1. Mode Category Tabs (Refined Segmented Control) */}
-      <div className="flex items-center gap-1 sm:gap-2 pb-3 overflow-x-auto no-scrollbar">
-        <div className="inline-flex p-1.5 rounded-2xl bg-black/40 backdrop-blur-md border border-white/15">
+      {/* 1. Mode Category Tabs */}
+      <div className="flex items-center gap-1 sm:gap-2 pb-3">
+        <div className="flex flex-wrap sm:inline-flex p-1.5 rounded-2xl liquid-glass-dark gap-1">
           <button
             type="button"
             onClick={() => setActiveTab('flights')}
-            className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
+            className={`flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
               activeTab === 'flights'
                 ? 'bg-white text-[#071A33] shadow-xs'
-                : 'text-white/80 hover:text-white hover:bg-white/10'
+                : 'text-white/85 hover:text-white hover:bg-white/10'
             }`}
           >
-            <Plane className={`w-4 h-4 ${activeTab === 'flights' ? 'text-[#17BEBB]' : 'text-white/70'}`} />
+            <Plane className={`w-4 h-4 ${activeTab === 'flights' ? 'text-[#086788]' : 'text-white/75'}`} />
             <span>Flights</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('packages')}
-            className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
+            className={`flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
               activeTab === 'packages'
                 ? 'bg-white text-[#071A33] shadow-xs'
-                : 'text-white/80 hover:text-white hover:bg-white/10'
+                : 'text-white/85 hover:text-white hover:bg-white/10'
             }`}
           >
-            <Package className={`w-4 h-4 ${activeTab === 'packages' ? 'text-[#17BEBB]' : 'text-white/70'}`} />
+            <Package className={`w-4 h-4 ${activeTab === 'packages' ? 'text-[#086788]' : 'text-white/75'}`} />
             <span>Holiday Packages</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('visa')}
-            className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
+            className={`flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
               activeTab === 'visa'
                 ? 'bg-white text-[#071A33] shadow-xs'
-                : 'text-white/80 hover:text-white hover:bg-white/10'
+                : 'text-white/85 hover:text-white hover:bg-white/10'
             }`}
           >
-            <FileCheck2 className={`w-4 h-4 ${activeTab === 'visa' ? 'text-[#17BEBB]' : 'text-white/70'}`} />
+            <FileCheck2 className={`w-4 h-4 ${activeTab === 'visa' ? 'text-[#086788]' : 'text-white/75'}`} />
             <span>Visa Assistance</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('planner')}
-            className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
+            className={`flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
               activeTab === 'planner'
                 ? 'bg-white text-[#071A33] shadow-xs'
-                : 'text-white/80 hover:text-white hover:bg-white/10'
+                : 'text-white/85 hover:text-white hover:bg-white/10'
             }`}
           >
-            <Sparkles className={`w-4 h-4 ${activeTab === 'planner' ? 'text-amber-500' : 'text-white/70'}`} />
+            <Sparkles className={`w-4 h-4 ${activeTab === 'planner' ? 'text-[#086788]' : 'text-white/75'}`} />
             <span>AI Trip Planner</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('hotels')}
-            className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
+            className={`flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
               activeTab === 'hotels'
                 ? 'bg-white text-[#071A33] shadow-xs'
-                : 'text-white/80 hover:text-white hover:bg-white/10'
+                : 'text-white/85 hover:text-white hover:bg-white/10'
             }`}
           >
-            <Building2 className={`w-4 h-4 ${activeTab === 'hotels' ? 'text-[#17BEBB]' : 'text-white/70'}`} />
+            <Building2 className={`w-4 h-4 ${activeTab === 'hotels' ? 'text-[#086788]' : 'text-white/75'}`} />
             <span>Hotels</span>
           </button>
         </div>
       </div>
 
-      {/* 2. Main Search Container: Premium Glassmorphic Floating Panel */}
-      <div className="w-full bg-white/30 hover:bg-white/35 backdrop-blur-2xl rounded-3xl p-3.5 sm:p-5 lg:p-6 shadow-[0_20px_50px_rgba(7,26,51,0.28)] border border-white/45 text-slate-900 ring-1 ring-white/30 relative z-20 transition-all">
-        {/* Luminous top specular refraction highlight */}
-        <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/80 to-transparent pointer-events-none rounded-t-3xl" />
+      {/* 2. Main Search Container */}
+      <div className="w-full liquid-glass rounded-2xl sm:rounded-3xl p-4 sm:p-5 lg:p-6 text-[#071A33] relative z-20">
 
         {/* ================= MODE 1: FLIGHTS ================= */}
         {activeTab === 'flights' && (
           <form onSubmit={handleFlightSubmit} className="space-y-4 relative z-10">
-            {/* Top Secondary Controls Row (Segmented Pills & Popovers) */}
-            <div className="flex flex-wrap items-center justify-between gap-2.5 pb-2.5 border-b border-white/25">
+            {/* Top Secondary Controls Row */}
+            <div className="flex flex-wrap items-center justify-between gap-2.5 pb-2.5 border-b border-[#071A33]/8">
               <div className="flex flex-wrap items-center gap-2">
                 {/* Trip Type Segmented Control */}
-                <div className="inline-flex p-1 rounded-xl bg-white/35 backdrop-blur-md border border-white/35 text-xs font-semibold shadow-xs">
+                <div className="inline-flex p-1 rounded-xl bg-white/65 border border-white/85 text-xs font-medium shadow-xs">
                   <button
                     type="button"
                     onClick={() => setTripType('round')}
-                    className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
                       tripType === 'round'
-                        ? 'bg-white text-[#071A33] shadow-sm font-bold'
-                        : 'text-[#071A33]/80 hover:text-[#071A33] hover:bg-white/20'
+                        ? 'bg-[#071A33] text-white font-semibold'
+                        : 'text-slate-600 hover:text-[#071A33] hover:bg-white/70'
                     }`}
                   >
                     Round-trip
@@ -378,10 +376,10 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                   <button
                     type="button"
                     onClick={() => setTripType('oneway')}
-                    className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
                       tripType === 'oneway'
-                        ? 'bg-white text-[#071A33] shadow-sm font-bold'
-                        : 'text-[#071A33]/80 hover:text-[#071A33] hover:bg-white/20'
+                        ? 'bg-[#071A33] text-white font-semibold'
+                        : 'text-slate-600 hover:text-[#071A33] hover:bg-white/70'
                     }`}
                   >
                     One-way
@@ -389,10 +387,10 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                   <button
                     type="button"
                     onClick={() => setTripType('multi')}
-                    className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
                       tripType === 'multi'
-                        ? 'bg-white text-[#071A33] shadow-sm font-bold'
-                        : 'text-[#071A33]/80 hover:text-[#071A33] hover:bg-white/20'
+                        ? 'bg-[#071A33] text-white font-semibold'
+                        : 'text-slate-600 hover:text-[#071A33] hover:bg-white/70'
                     }`}
                   >
                     Multi-city
@@ -404,13 +402,13 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                   <button
                     type="button"
                     onClick={() => setOpenCabinMenu(!openCabinMenu)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/45 hover:bg-white/60 backdrop-blur-md border border-white/45 text-xs font-bold text-[#071A33] shadow-xs transition-colors cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF8F5] hover:bg-slate-100 border border-[#071A33]/12 text-xs font-semibold text-[#071A33] transition-colors cursor-pointer"
                   >
                     <span>{cabinClass}</span>
-                    <ChevronDown className="w-3.5 h-3.5 text-[#071A33]/70" />
+                    <ChevronDown className="w-3.5 h-3.5 text-slate-500" />
                   </button>
                   {openCabinMenu && (
-                    <div className="absolute top-full left-0 mt-1.5 w-44 bg-white/95 backdrop-blur-xl rounded-xl shadow-xl border border-white/60 z-50 p-1 text-slate-800 space-y-0.5 animate-fadeIn">
+                    <div className="absolute top-full left-0 mt-1.5 w-44 bg-white rounded-xl shadow-lg border border-[#071A33]/12 z-50 p-1 text-slate-800 space-y-0.5">
                       {(['Economy', 'Premium Economy', 'Business', 'First'] as const).map((cls) => (
                         <button
                           key={cls}
@@ -419,8 +417,8 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                             setCabinClass(cls);
                             setOpenCabinMenu(false);
                           }}
-                          className={`w-full text-left px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer flex items-center justify-between ${
-                            cabinClass === cls ? 'bg-[#071A33] text-white' : 'hover:bg-slate-100 text-slate-700'
+                          className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer flex items-center justify-between ${
+                            cabinClass === cls ? 'bg-[#071A33] text-white font-semibold' : 'hover:bg-[#FAF8F5] text-slate-700'
                           }`}
                         >
                           <span>{cls}</span>
@@ -436,24 +434,24 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                   <button
                     type="button"
                     onClick={() => setOpenTravelersMenu(!openTravelersMenu)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/45 hover:bg-white/60 backdrop-blur-md border border-white/45 text-xs font-bold text-[#071A33] shadow-xs transition-colors cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF8F5] hover:bg-slate-100 border border-[#071A33]/12 text-xs font-semibold text-[#071A33] transition-colors cursor-pointer"
                   >
-                    <Users className="w-3.5 h-3.5 text-[#071A33]" />
+                    <Users className="w-3.5 h-3.5 text-[#086788]" />
                     <span>
                       {adults} {adults === 1 ? 'Adult' : 'Adults'}
                       {children > 0 ? `, ${children} Child` : ''}
                       {infants > 0 ? `, ${infants} Infant` : ''}
                     </span>
-                    <ChevronDown className="w-3.5 h-3.5 text-[#071A33]/70" />
+                    <ChevronDown className="w-3.5 h-3.5 text-slate-500" />
                   </button>
 
                   {openTravelersMenu && (
-                    <div className="absolute top-full left-0 mt-1.5 w-68 bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/60 z-50 p-4 text-slate-900 space-y-3.5 animate-fadeIn">
+                    <div className="absolute top-full left-0 mt-1.5 w-68 bg-white rounded-2xl shadow-xl border border-[#071A33]/12 z-50 p-4 text-slate-900 space-y-3.5">
                       <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                        <span className="text-xs font-bold uppercase tracking-wider text-slate-500 font-mono">
+                        <span className="text-xs font-semibold text-slate-600">
                           Travelers
                         </span>
-                        <span className="text-xs font-bold text-[#071A33]">
+                        <span className="text-xs font-semibold text-[#071A33] tabular-nums">
                           {adults + children + infants} Total
                         </span>
                       </div>
@@ -555,16 +553,16 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                   <button
                     type="button"
                     onClick={() => setOpenCurrencyMenu(!openCurrencyMenu)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/45 hover:bg-white/60 backdrop-blur-md border border-white/45 text-xs font-bold text-[#071A33] shadow-xs transition-colors cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF8F5] hover:bg-slate-100 border border-[#071A33]/12 text-xs font-semibold text-[#071A33] transition-colors cursor-pointer"
                   >
-                    <span className="font-mono text-[#071A33] font-bold">
+                    <span className="font-mono text-[#086788] font-semibold">
                       {currency === 'BDT' ? '৳' : currency === 'USD' ? '$' : '€'}
                     </span>
                     <span>{currency}</span>
-                    <ChevronDown className="w-3.5 h-3.5 text-[#071A33]/70" />
+                    <ChevronDown className="w-3.5 h-3.5 text-slate-500" />
                   </button>
                   {openCurrencyMenu && (
-                    <div className="absolute top-full left-0 mt-1.5 w-32 bg-white/95 backdrop-blur-xl rounded-xl shadow-xl border border-white/60 z-50 p-1 text-slate-800 space-y-0.5 animate-fadeIn">
+                    <div className="absolute top-full left-0 mt-1.5 w-32 bg-white rounded-xl shadow-lg border border-[#071A33]/12 z-50 p-1 text-slate-800 space-y-0.5">
                       {[
                         { code: 'BDT', symbol: '৳' },
                         { code: 'USD', symbol: '$' },
@@ -577,8 +575,8 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                             setCurrency(c.code);
                             setOpenCurrencyMenu(false);
                           }}
-                          className={`w-full text-left px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer flex items-center justify-between ${
-                            currency === c.code ? 'bg-[#071A33] text-white' : 'hover:bg-slate-100 text-slate-700'
+                          className={`w-full text-left px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer flex items-center justify-between ${
+                            currency === c.code ? 'bg-[#071A33] text-white font-semibold' : 'hover:bg-[#FAF8F5] text-slate-700'
                           }`}
                         >
                           <span>
@@ -593,12 +591,12 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
               </div>
 
               {/* Direct Flights Only Toggle */}
-              <label className="inline-flex items-center gap-2 text-xs font-bold text-[#071A33] hover:text-black cursor-pointer select-none">
+              <label className="inline-flex items-center gap-2 text-xs font-medium text-[#071A33] hover:text-black cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={directOnly}
                   onChange={(e) => setDirectOnly(e.target.checked)}
-                  className="w-4 h-4 rounded text-[#071A33] border-white/60 focus:ring-[#071A33] cursor-pointer"
+                  className="w-4 h-4 rounded text-[#086788] border-[#071A33]/25 focus:ring-[#086788] cursor-pointer"
                 />
                 <span>Direct flights only</span>
               </label>
@@ -617,20 +615,20 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                     otherAirportCode={destination.code}
                     placeholder="Where from? (DAC, LHR...)"
                     variant="hero"
-                    icon={<Plane className="w-4 h-4 -rotate-45 text-[#17BEBB]" />}
+                    icon={<Plane className="w-4 h-4 -rotate-45 text-[#086788]" />}
                   />
                 </div>
 
-                {/* Desktop Center Swap Button (Dedicated Column - Zero Overlap!) */}
+                {/* Desktop Center Swap Button */}
                 <div className="hidden sm:flex items-center justify-center shrink-0">
                   <button
                     type="button"
                     onClick={handleSwapAirports}
                     aria-label="Swap departure and arrival airports"
-                    className="w-8 h-8 rounded-full bg-white/90 hover:bg-white backdrop-blur-lg border border-white/80 shadow-xs hover:shadow-md text-[#071A33] hover:text-[#17BEBB] hover:scale-105 active:scale-95 transition-all flex items-center justify-center cursor-pointer group"
+                    className="w-8 h-8 rounded-full bg-[#FAF8F5] hover:bg-[#086788]/10 border border-[#071A33]/12 text-[#071A33] hover:text-[#086788] transition-colors flex items-center justify-center cursor-pointer"
                     title="Swap origin and destination"
                   >
-                    <ArrowRightLeft className="w-3.5 h-3.5 transition-transform duration-300 group-hover:rotate-180" />
+                    <ArrowRightLeft className="w-3.5 h-3.5" />
                   </button>
                 </div>
 
@@ -640,9 +638,9 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                     type="button"
                     onClick={handleSwapAirports}
                     aria-label="Swap departure and arrival airports"
-                    className="px-3 py-1 rounded-full bg-white/90 hover:bg-white backdrop-blur-lg border border-white/80 shadow-xs text-xs font-bold text-[#071A33] flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
+                    className="px-3 py-1 rounded-full bg-[#FAF8F5] hover:bg-slate-100 border border-[#071A33]/12 text-xs font-medium text-[#071A33] flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
-                    <ArrowRightLeft className="w-3.5 h-3.5 text-[#17BEBB]" />
+                    <ArrowRightLeft className="w-3.5 h-3.5 text-[#086788]" />
                     <span>Swap cities</span>
                   </button>
                 </div>
@@ -656,32 +654,32 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                     otherAirportCode={origin.code}
                     placeholder="Where to? (BKK, DXB...)"
                     variant="hero"
-                    icon={<Plane className="w-4 h-4 rotate-45 text-[#17BEBB]" />}
+                    icon={<Plane className="w-4 h-4 rotate-45 text-[#086788]" />}
                   />
                 </div>
               </div>
 
-              {/* Departure & Return Dates Container (Paired Block with Anchored Calendar Popover) */}
+              {/* Departure & Return Dates Container */}
               <div className="md:col-span-2 lg:col-span-1 relative grid grid-cols-1 sm:grid-cols-2 gap-2 h-full">
                 {/* Departure Date Card */}
                 <div className="min-w-0">
                   <div
                     onClick={() => setOpenDatePicker('departure')}
-                    className={`w-full h-[76px] min-h-[76px] p-3 sm:px-3.5 sm:py-2.5 bg-white/80 hover:bg-white/95 backdrop-blur-md rounded-2xl border ${
+                    className={`w-full h-[76px] min-h-[76px] p-3 sm:px-3.5 sm:py-2.5 bg-[#FAF8F5] hover:bg-white rounded-2xl border ${
                       openDatePicker === 'departure'
-                        ? 'border-[#071A33] ring-2 ring-[#071A33] bg-white'
-                        : 'border-white/60 hover:border-white shadow-sm'
-                    } flex items-center justify-between cursor-pointer transition-all relative group select-none`}
+                        ? 'border-[#086788] ring-2 ring-[#086788]/20 bg-white'
+                        : 'border-[#071A33]/12 hover:border-[#086788]/50'
+                    } flex items-center justify-between cursor-pointer transition-colors relative group select-none`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0 pr-1 flex-1">
-                      <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#071A33]/10 text-[#17BEBB] flex items-center justify-center shrink-0 backdrop-blur-xs group-hover:scale-105 transition-transform">
+                      <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#086788]/10 text-[#086788] flex items-center justify-center shrink-0">
                         <Calendar className="w-4 h-4" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block font-mono whitespace-nowrap">
+                        <span className="text-[11px] font-medium text-slate-500 block whitespace-nowrap">
                           Departure
                         </span>
-                        <span className="text-base sm:text-lg font-bold text-[#071A33] block leading-tight mt-0.5 whitespace-nowrap">
+                        <span className="text-sm sm:text-base font-semibold text-[#071A33] block leading-tight mt-0.5 whitespace-nowrap tabular-nums">
                           {formatFlightDate(departureDate)}
                         </span>
                         <span className="text-xs text-slate-600 block mt-0.5 whitespace-nowrap truncate">
@@ -705,29 +703,29 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                       }
                       setOpenDatePicker('return');
                     }}
-                    className={`w-full h-[76px] min-h-[76px] p-3 sm:px-3.5 sm:py-2.5 rounded-2xl border shadow-sm flex items-center justify-between cursor-pointer transition-all relative group select-none ${
+                    className={`w-full h-[76px] min-h-[76px] p-3 sm:px-3.5 sm:py-2.5 rounded-2xl border flex items-center justify-between cursor-pointer transition-colors relative group select-none ${
                       openDatePicker === 'return'
-                        ? 'border-[#071A33] ring-2 ring-[#071A33] bg-white'
+                        ? 'border-[#086788] ring-2 ring-[#086788]/20 bg-white'
                         : tripType === 'oneway'
-                        ? 'bg-white/45 hover:bg-white/60 border-dashed border-2 border-white/70 text-slate-600 backdrop-blur-md'
-                        : 'bg-white/80 hover:bg-white/95 backdrop-blur-md border border-white/60 hover:border-white'
+                        ? 'bg-[#FAF8F5]/70 hover:bg-white border-dashed border-[#071A33]/25 text-slate-600'
+                        : 'bg-[#FAF8F5] hover:bg-white border-[#071A33]/12 hover:border-[#086788]/50'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0 pr-1 flex-1">
                       <div
-                        className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105 ${
+                        className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 ${
                           tripType === 'oneway'
-                            ? 'bg-white/50 text-slate-500'
-                            : 'bg-[#071A33]/10 text-[#17BEBB] backdrop-blur-xs'
+                            ? 'bg-slate-200/70 text-slate-500'
+                            : 'bg-[#086788]/10 text-[#086788]'
                         }`}
                       >
                         <Calendar className="w-4 h-4" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block font-mono whitespace-nowrap">
+                        <span className="text-[11px] font-medium text-slate-500 block whitespace-nowrap">
                           Return
                         </span>
-                        <span className="text-base sm:text-lg font-bold text-[#071A33] block leading-tight mt-0.5 whitespace-nowrap">
+                        <span className="text-sm sm:text-base font-semibold text-[#071A33] block leading-tight mt-0.5 whitespace-nowrap tabular-nums">
                           {tripType === 'oneway' ? 'Add return' : formatFlightDate(returnDate)}
                         </span>
                         <span className="text-xs text-slate-600 block mt-0.5 whitespace-nowrap truncate">
@@ -742,7 +740,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                   </div>
                 </div>
 
-                {/* Interactive Glassmorphic Calendar Popover - Anchored to Dates block */}
+                {/* Interactive Calendar Popover */}
                 <FlightDatepickerModal
                   isOpen={openDatePicker !== null}
                   onClose={() => setOpenDatePicker(null)}
@@ -762,7 +760,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="flex-1 h-[76px] min-h-[76px] px-5 sm:px-6 rounded-2xl bg-[#071A33]/90 hover:bg-[#071A33] backdrop-blur-md border border-white/25 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-xl hover:shadow-2xl transition-all flex items-center justify-center gap-2 cursor-pointer group disabled:opacity-75"
+                  className="flex-1 h-[56px] sm:h-[76px] min-h-[56px] px-5 sm:px-6 rounded-2xl bg-[#071A33] hover:bg-[#086788] text-white font-semibold text-sm sm:text-base transition-colors flex items-center justify-center gap-2 cursor-pointer group disabled:opacity-75"
                 >
                   {isSubmitting ? (
                     <>
@@ -772,7 +770,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                   ) : (
                     <>
                       <span className="whitespace-nowrap">Search Flights</span>
-                      <ArrowRight className="w-5 h-5 text-[#17BEBB] transition-transform duration-200 group-hover:translate-x-1 shrink-0" />
+                      <ArrowRight className="w-5 h-5 text-[#17BEBB] shrink-0" />
                     </>
                   )}
                 </button>
@@ -780,10 +778,11 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                   <button
                     type="button"
                     onClick={() => onOpenVoiceModal()}
-                    className="w-[76px] h-[76px] rounded-2xl bg-white/80 hover:bg-white/95 backdrop-blur-md border border-white/60 text-[#071A33] shadow-sm transition-colors flex items-center justify-center cursor-pointer shrink-0 group"
+                    className="w-[56px] sm:w-[76px] h-[56px] sm:h-[76px] rounded-2xl bg-[#FAF8F5] hover:bg-slate-100 border border-[#071A33]/12 text-[#071A33] transition-colors flex items-center justify-center cursor-pointer shrink-0"
                     title="Voice Flight Search"
+                    aria-label="Voice Flight Search"
                   >
-                    <Mic className="w-5 h-5 text-[#17BEBB] group-hover:scale-110 transition-transform" />
+                    <Mic className="w-5 h-5 text-[#086788]" />
                   </button>
                 )}
               </div>
@@ -791,16 +790,16 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
 
             {/* Validation Error Message */}
             {validationError && (
-              <div className="p-3 rounded-2xl bg-rose-50/90 backdrop-blur-md border border-rose-200 text-rose-700 text-xs font-medium flex items-center gap-2 shadow-xs">
+              <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
                 <span>{validationError}</span>
               </div>
             )}
 
             {/* Quick Route Shortcuts & Trust Strip */}
-            <div className="pt-3 border-t border-white/30 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div className="pt-3 border-t border-[#071A33]/8 flex flex-wrap items-center justify-between gap-3 text-xs">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-bold text-[#071A33] text-[11px] uppercase tracking-wider font-mono">
+                <span className="font-semibold text-[#071A33] text-xs">
                   Direct from Dhaka:
                 </span>
                 {QUICK_ROUTES.map((r) => {
@@ -810,24 +809,24 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                       key={r.code}
                       type="button"
                       onClick={() => handleSelectQuickRoute(r)}
-                      className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                      className={`px-3 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                         isCurrent
-                          ? 'bg-[#071A33] text-white shadow-sm border border-transparent'
-                          : 'bg-white/45 hover:bg-white/65 backdrop-blur-md text-[#071A33] border border-white/50 shadow-xs'
+                          ? 'bg-[#071A33] text-white'
+                          : 'bg-white/65 hover:bg-white text-[#071A33] border border-white/90 shadow-xs'
                       }`}
                     >
-                      DAC ➔ {r.city} ({r.code})
+                      DAC → {r.city} ({r.code})
                     </button>
                   );
                 })}
               </div>
-              <div className="hidden md:flex items-center gap-3 text-[11px] text-[#071A33]/85 font-bold">
-                <span className="inline-flex items-center gap-1">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#17BEBB]" />
-                  Verified Partner Fare Guarantee
+              <div className="hidden md:flex items-center gap-3 text-xs text-slate-600 font-medium">
+                <span className="inline-flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#086788]" />
+                  Partner Airline Fares
                 </span>
-                <span>•</span>
-                <span>Official PNR Tickets</span>
+                <span>·</span>
+                <span>Priced in {currency}</span>
               </div>
             </div>
           </form>
@@ -839,10 +838,10 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2 sm:gap-2.5 items-center">
               {/* Destination Input */}
               <div className="sm:col-span-2 lg:col-span-5 relative">
-                <div className="w-full h-[54px] px-3 py-1.5 bg-[#F4FAFD] hover:bg-white rounded-xl border border-[#E1EFF8] hover:border-[#1389E8] shadow-xs flex items-center gap-2 transition-all">
-                  <MapPin className="w-4 h-4 text-[#1389E8] shrink-0" />
+                <div className="w-full h-[54px] px-3 py-1.5 bg-[#FAF8F5] hover:bg-white rounded-xl border border-[#071A33]/12 focus-within:border-[#086788] flex items-center gap-2 transition-colors">
+                  <MapPin className="w-4 h-4 text-[#086788] shrink-0" />
                   <div className="flex-1 min-w-0">
-                    <label className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                    <label className="text-[11px] font-medium text-slate-500 block">
                       Where are you going?
                     </label>
                     <input
@@ -850,7 +849,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                       value={hotelCity}
                       onChange={(e) => setHotelCity(e.target.value)}
                       placeholder="e.g. Bangkok, Dubai, Maldives, Singapore..."
-                      className="w-full text-xs font-bold text-slate-900 bg-transparent border-none p-0 focus:outline-none placeholder-slate-400 truncate"
+                      className="w-full text-xs font-semibold text-slate-900 bg-transparent border-none p-0 focus:outline-none placeholder-slate-400 truncate"
                     />
                   </div>
                 </div>
@@ -858,13 +857,13 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
 
               {/* Check-in / Check-out Dates */}
               <div className="sm:col-span-1 lg:col-span-3 relative">
-                <div className="w-full h-[54px] px-3 py-1.5 bg-[#F4FAFD] hover:bg-white rounded-xl border border-[#E1EFF8] hover:border-[#1389E8] shadow-xs flex items-center gap-2 transition-all">
-                  <Calendar className="w-4 h-4 text-[#1389E8] shrink-0" />
+                <div className="w-full h-[54px] px-3 py-1.5 bg-[#FAF8F5] hover:bg-white rounded-xl border border-[#071A33]/12 focus-within:border-[#086788] flex items-center gap-2 transition-colors">
+                  <Calendar className="w-4 h-4 text-[#086788] shrink-0" />
                   <div className="flex-1 min-w-0">
-                    <label className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                    <label className="text-[11px] font-medium text-slate-500 block">
                       Check-in — Check-out
                     </label>
-                    <div className="text-xs font-bold text-slate-900 truncate">
+                    <div className="text-xs font-semibold text-slate-900 truncate tabular-nums">
                       {formatBookingDate(hotelCheckIn)} — {formatBookingDate(hotelCheckOut)}
                     </div>
                   </div>
@@ -873,17 +872,17 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
 
               {/* Guests */}
               <div className="sm:col-span-1 lg:col-span-2 relative">
-                <div className="w-full h-[54px] px-3 py-1.5 bg-[#F4FAFD] hover:bg-white rounded-xl border border-[#E1EFF8] hover:border-[#1389E8] shadow-xs flex items-center gap-2 transition-all">
-                  <Users className="w-4 h-4 text-[#1389E8] shrink-0" />
+                <div className="w-full h-[54px] px-3 py-1.5 bg-[#FAF8F5] hover:bg-white rounded-xl border border-[#071A33]/12 focus-within:border-[#086788] flex items-center gap-2 transition-colors">
+                  <Users className="w-4 h-4 text-[#086788] shrink-0" />
                   <div className="flex-1 min-w-0">
-                    <label className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
-                      Rooms & Guests
+                    <label className="text-[11px] font-medium text-slate-500 block">
+                      Rooms &amp; Guests
                     </label>
                     <input
                       type="text"
                       value={hotelGuests}
                       onChange={(e) => setHotelGuests(e.target.value)}
-                      className="w-full text-xs font-bold text-slate-900 bg-transparent border-none p-0 focus:outline-none truncate"
+                      className="w-full text-xs font-semibold text-slate-900 bg-transparent border-none p-0 focus:outline-none truncate"
                     />
                   </div>
                 </div>
@@ -894,15 +893,15 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigateToView('hotels')}
-                  className="w-full h-[54px] px-4 rounded-xl bg-[#1389E8] hover:bg-[#0E7FE3] text-white font-bold text-sm shadow-md transition-colors flex items-center justify-center gap-1 cursor-pointer min-h-[44px]"
+                  className="w-full h-[54px] px-4 rounded-xl bg-[#086788] hover:bg-[#075672] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-1.5 cursor-pointer min-h-[44px]"
                 >
                   <Search className="w-4 h-4" />
                   <span>Search Stays</span>
                 </button>
               </div>
             </div>
-            <div className="pt-2 border-t border-[#E1EFF8] text-xs text-slate-600 font-medium">
-              Vetted 4★ and 5★ luxury hotels with breakfast, airport transfers, and halal dining options.
+            <div className="pt-2 border-t border-[#071A33]/8 text-xs text-slate-600">
+              Curated hotels across Asian and Middle East hubs with transparent booking options.
             </div>
           </div>
         )}
@@ -913,22 +912,22 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2 sm:gap-2.5 items-center">
               {/* Destination Country */}
               <div className="sm:col-span-2 lg:col-span-5 relative">
-                <div className="w-full h-[54px] px-3 py-1.5 bg-[#F4FAFD] hover:bg-white rounded-xl border border-[#E1EFF8] hover:border-[#1389E8] shadow-xs flex items-center gap-2 transition-all">
-                  <Package className="w-4 h-4 text-[#F59E0B] shrink-0" />
+                <div className="w-full h-[54px] px-3 py-1.5 bg-[#FAF8F5] hover:bg-white rounded-xl border border-[#071A33]/12 focus-within:border-[#086788] flex items-center gap-2 transition-colors">
+                  <Package className="w-4 h-4 text-[#086788] shrink-0" />
                   <div className="flex-1 min-w-0">
-                    <label className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                    <label className="text-[11px] font-medium text-slate-500 block">
                       Destination Country
                     </label>
                     <select
                       value={packageCountry}
                       onChange={(e) => setPackageCountry(e.target.value)}
-                      className="w-full text-xs font-bold text-slate-900 bg-transparent border-none p-0 focus:outline-none cursor-pointer"
+                      className="w-full text-xs font-semibold text-slate-900 bg-transparent border-none p-0 focus:outline-none cursor-pointer"
                     >
                       <option value="Thailand">Thailand (Bangkok, Pattaya, Phuket)</option>
-                      <option value="UAE">United Arab Emirates (Dubai & Abu Dhabi)</option>
-                      <option value="Malaysia">Malaysia (Kuala Lumpur & Langkawi)</option>
-                      <option value="Maldives">Maldives (Overwater Luxury Resort)</option>
-                      <option value="Nepal">Nepal (Kathmandu & Pokhara)</option>
+                      <option value="UAE">United Arab Emirates (Dubai &amp; Abu Dhabi)</option>
+                      <option value="Malaysia">Malaysia (Kuala Lumpur &amp; Langkawi)</option>
+                      <option value="Maldives">Maldives (Island &amp; Resort)</option>
+                      <option value="Nepal">Nepal (Kathmandu &amp; Pokhara)</option>
                     </select>
                   </div>
                 </div>
@@ -936,20 +935,20 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
 
               {/* Package Type */}
               <div className="sm:col-span-1 lg:col-span-4 relative">
-                <div className="w-full h-[54px] px-3 py-1.5 bg-[#F4FAFD] hover:bg-white rounded-xl border border-[#E1EFF8] hover:border-[#1389E8] shadow-xs flex items-center gap-2 transition-all">
-                  <ShieldCheck className="w-4 h-4 text-[#1389E8] shrink-0" />
+                <div className="w-full h-[54px] px-3 py-1.5 bg-[#FAF8F5] hover:bg-white rounded-xl border border-[#071A33]/12 focus-within:border-[#086788] flex items-center gap-2 transition-colors">
+                  <ShieldCheck className="w-4 h-4 text-[#086788] shrink-0" />
                   <div className="flex-1 min-w-0">
-                    <label className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                    <label className="text-[11px] font-medium text-slate-500 block">
                       Travel Style
                     </label>
                     <select
                       value={packageStyle}
                       onChange={(e) => setPackageStyle(e.target.value)}
-                      className="w-full text-xs font-bold text-slate-900 bg-transparent border-none p-0 focus:outline-none cursor-pointer"
+                      className="w-full text-xs font-semibold text-slate-900 bg-transparent border-none p-0 focus:outline-none cursor-pointer"
                     >
                       <option value="Family Holiday">Family Holiday Package</option>
-                      <option value="Honeymoon Escape">Honeymoon & Couple Escape</option>
-                      <option value="Group & Corporate">Group & Corporate Tour</option>
+                      <option value="Honeymoon Escape">Honeymoon &amp; Couple Escape</option>
+                      <option value="Group & Corporate">Group &amp; Corporate Tour</option>
                       <option value="Budget Getaway">Budget-Friendly Getaway</option>
                     </select>
                   </div>
@@ -961,15 +960,15 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigateToView('packages')}
-                  className="w-full h-[54px] px-4 rounded-xl bg-[#1389E8] hover:bg-[#0E7FE3] text-white font-bold text-sm shadow-md transition-colors flex items-center justify-center gap-1 cursor-pointer min-h-[44px]"
+                  className="w-full h-[54px] px-4 rounded-xl bg-[#086788] hover:bg-[#075672] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-1.5 cursor-pointer min-h-[44px]"
                 >
                   <span>Explore Packages</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
             </div>
-            <div className="pt-2 border-t border-[#E1EFF8] text-xs text-slate-600 font-medium">
-              Handcrafted packages starting from BDT 14,999 with verified Dhaka desk concierge.
+            <div className="pt-2 border-t border-[#071A33]/8 text-xs text-slate-600">
+              Handcrafted multi-day packages priced in BDT with Dhaka desk support.
             </div>
           </div>
         )}
@@ -980,19 +979,19 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2 sm:gap-2.5 items-center">
               {/* Destination Country */}
               <div className="sm:col-span-2 lg:col-span-5 relative">
-                <div className="w-full h-[54px] px-3 py-1.5 bg-[#F4FAFD] hover:bg-white rounded-xl border border-[#E1EFF8] hover:border-[#1389E8] shadow-xs flex items-center gap-2 transition-all">
-                  <FileCheck2 className="w-4 h-4 text-[#10B981] shrink-0" />
+                <div className="w-full h-[54px] px-3 py-1.5 bg-[#FAF8F5] hover:bg-white rounded-xl border border-[#071A33]/12 focus-within:border-[#086788] flex items-center gap-2 transition-colors">
+                  <FileCheck2 className="w-4 h-4 text-[#086788] shrink-0" />
                   <div className="flex-1 min-w-0">
-                    <label className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                    <label className="text-[11px] font-medium text-slate-500 block">
                       Destination Embassy
                     </label>
                     <select
                       value={visaCountry}
                       onChange={(e) => setVisaCountry(e.target.value)}
-                      className="w-full text-xs font-bold text-slate-900 bg-transparent border-none p-0 focus:outline-none cursor-pointer"
+                      className="w-full text-xs font-semibold text-slate-900 bg-transparent border-none p-0 focus:outline-none cursor-pointer"
                     >
                       <option value="Thailand">Thailand (Tourist / Sticker Visa)</option>
-                      <option value="Malaysia">Malaysia (eVisa & Single Entry)</option>
+                      <option value="Malaysia">Malaysia (eVisa &amp; Single Entry)</option>
                       <option value="Singapore">Singapore (e-Visa via Dhaka Desk)</option>
                       <option value="UAE">United Arab Emirates (30/60 Days)</option>
                       <option value="Nepal">Nepal (On Arrival / Gratis Entry)</option>
@@ -1004,16 +1003,16 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
 
               {/* Passport Type */}
               <div className="sm:col-span-1 lg:col-span-4 relative">
-                <div className="w-full h-[54px] px-3 py-1.5 bg-[#F4FAFD] hover:bg-white rounded-xl border border-[#E1EFF8] hover:border-[#1389E8] shadow-xs flex items-center gap-2 transition-all">
-                  <ShieldCheck className="w-4 h-4 text-[#1389E8] shrink-0" />
+                <div className="w-full h-[54px] px-3 py-1.5 bg-[#FAF8F5] hover:bg-white rounded-xl border border-[#071A33]/12 focus-within:border-[#086788] flex items-center gap-2 transition-colors">
+                  <ShieldCheck className="w-4 h-4 text-[#086788] shrink-0" />
                   <div className="flex-1 min-w-0">
-                    <label className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                    <label className="text-[11px] font-medium text-slate-500 block">
                       Passport Type
                     </label>
                     <select
                       value={passportType}
                       onChange={(e) => setPassportType(e.target.value)}
-                      className="w-full text-xs font-bold text-slate-900 bg-transparent border-none p-0 focus:outline-none cursor-pointer"
+                      className="w-full text-xs font-semibold text-slate-900 bg-transparent border-none p-0 focus:outline-none cursor-pointer"
                     >
                       <option value="Bangladeshi Regular E-Passport">Bangladeshi Regular E-Passport</option>
                       <option value="Bangladeshi MRP Passport">Bangladeshi MRP Passport</option>
@@ -1031,15 +1030,15 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                     if (onOpenVisaModal) onOpenVisaModal(visaCountry);
                     else onNavigateToView('visa');
                   }}
-                  className="w-full h-[54px] px-4 rounded-xl bg-[#1389E8] hover:bg-[#0E7FE3] text-white font-bold text-sm shadow-md transition-colors flex items-center justify-center gap-1 cursor-pointer min-h-[44px]"
+                  className="w-full h-[54px] px-4 rounded-xl bg-[#086788] hover:bg-[#075672] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-1.5 cursor-pointer min-h-[44px]"
                 >
                   <span>Check Visa Info</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
             </div>
-            <div className="pt-2 border-t border-[#E1EFF8] text-xs text-slate-600 font-medium">
-              Clear document checklists, NOC templates, and application verification at our Dhaka desk.
+            <div className="pt-2 border-t border-[#071A33]/8 text-xs text-slate-600">
+              Document checklists, NOC templates, and application review at our Dhaka desk.
             </div>
           </div>
         )}
@@ -1050,18 +1049,18 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2 sm:gap-2.5 items-center">
               {/* Trip Dream & Prompt */}
               <div className="sm:col-span-2 lg:col-span-9 relative">
-                <div className="w-full h-[54px] px-3 py-1.5 bg-[#F4FAFD] hover:bg-white rounded-xl border border-[#E1EFF8] hover:border-[#1389E8] shadow-xs flex items-center gap-2 transition-all">
-                  <Sparkles className="w-4 h-4 text-sky-500 shrink-0" />
+                <div className="w-full h-[54px] px-3 py-1.5 bg-[#FAF8F5] hover:bg-white rounded-xl border border-[#071A33]/12 focus-within:border-[#086788] flex items-center gap-2 transition-colors">
+                  <Sparkles className="w-4 h-4 text-[#086788] shrink-0" />
                   <div className="flex-1 min-w-0">
-                    <label className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
-                      Describe your dream holiday (AI with Live Maps Grounding)
+                    <label className="text-[11px] font-medium text-slate-500 block">
+                      Describe your trip (day-by-day BDT itinerary)
                     </label>
                     <input
                       type="text"
                       value={plannerPrompt}
                       onChange={(e) => setPlannerPrompt(e.target.value)}
-                      placeholder="e.g., 5-day luxury family escape in Bangkok & Pattaya with halal seafood"
-                      className="w-full text-xs font-bold text-slate-900 bg-transparent border-none p-0 focus:outline-none placeholder:text-slate-400"
+                      placeholder="e.g., 5-day family trip in Bangkok & Pattaya"
+                      className="w-full text-xs font-semibold text-slate-900 bg-transparent border-none p-0 focus:outline-none placeholder:text-slate-400"
                     />
                   </div>
                 </div>
@@ -1072,22 +1071,22 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigateToView('planner', { destination: plannerPrompt })}
-                  className="w-full h-[54px] px-4 rounded-xl bg-gradient-to-r from-[#0D6EFD] to-[#0759B8] hover:from-blue-600 hover:to-blue-800 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 min-h-[44px]"
+                  className="w-full h-[54px] px-4 rounded-xl bg-[#071A33] hover:bg-[#086788] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-1.5 cursor-pointer min-h-[44px]"
                 >
-                  <Sparkles className="w-4 h-4 text-sky-200" />
+                  <Sparkles className="w-4 h-4 text-[#17BEBB]" />
                   <span>Plan with AI</span>
                 </button>
               </div>
             </div>
 
             {/* Quick Prompt Ideas */}
-            <div className="pt-2 border-t border-[#E1EFF8] flex flex-wrap items-center gap-1.5 text-xs text-slate-600">
-              <span className="text-[11px] font-semibold text-slate-400">Popular ideas:</span>
+            <div className="pt-2 border-t border-[#071A33]/8 flex flex-wrap items-center gap-1.5 text-xs text-slate-600">
+              <span className="text-xs font-medium text-slate-500">Popular ideas:</span>
               {[
                 '4-Day Bangkok Foodie & Shopping',
                 '7-Day Bali Island Honeymoon',
-                '5-Day Dubai Luxury & Desert Safari',
-                '6-Day Maldives Overwater Villa',
+                '5-Day Dubai Desert & City Tour',
+                '6-Day Maldives Island Resort',
               ].map((idea) => (
                 <button
                   key={idea}
@@ -1096,7 +1095,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                     setPlannerPrompt(idea);
                     onNavigateToView('planner', { destination: idea });
                   }}
-                  className="text-[11px] px-2.5 py-1 rounded-full bg-[#EAF7FF] hover:bg-[#DDF4FD] text-[#0759B8] font-medium border border-[#CDE9FB] transition-colors cursor-pointer"
+                  className="text-xs px-2.5 py-1 rounded-full bg-[#FAF8F5] hover:bg-[#086788]/10 text-[#071A33] font-medium border border-[#071A33]/12 transition-colors cursor-pointer"
                 >
                   {idea}
                 </button>

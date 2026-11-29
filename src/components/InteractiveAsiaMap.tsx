@@ -196,16 +196,15 @@ export const InteractiveAsiaMap: React.FC<InteractiveAsiaMapProps> = ({
       return;
     }
 
-    // 1. Add Dhaka Headquarters Special Gold Marker
+    // 1. Add Dhaka Headquarters Anchor Marker
     const dhakaIcon = L.divIcon({
       className: 'custom-dhaka-marker',
       html: `
         <div class="relative flex items-center justify-center cursor-pointer group" style="width: 44px; height: 44px;">
-          <span class="absolute -inset-1 rounded-full bg-amber-400/40 animate-ping"></span>
-          <div class="relative w-10 h-10 rounded-full bg-slate-950 border-2 border-amber-400 flex items-center justify-center shadow-2xl text-amber-300 font-bold text-xs group-hover:scale-110 transition-transform">
-            <span class="text-sm">👑</span>
+          <div class="relative w-9 h-9 rounded-full bg-[#071A33] border-2 border-[#17BEBB] flex items-center justify-center shadow-lg text-white font-semibold text-xs">
+            <span class="w-2.5 h-2.5 rounded-full border-2 border-white"></span>
           </div>
-          <div class="absolute -bottom-5 bg-slate-950/95 border border-amber-400/50 text-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap shadow-lg">
+          <div class="absolute -bottom-5 bg-[#071A33] border border-[#17BEBB]/60 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full whitespace-nowrap shadow-md">
             Dhaka HQ
           </div>
         </div>
@@ -217,23 +216,23 @@ export const InteractiveAsiaMap: React.FC<InteractiveAsiaMapProps> = ({
 
     const dhakaMarker = L.marker([DHAKA_HQ.lat, DHAKA_HQ.lng], { icon: dhakaIcon });
     dhakaMarker.bindPopup(`
-      <div class="p-3 bg-slate-950 text-white rounded-2xl max-w-xs space-y-2 border border-amber-400/40">
+      <div class="p-3 bg-[#071A33] text-white rounded-2xl max-w-xs space-y-2 border border-white/15">
         <div class="flex items-center gap-2">
-          <span class="text-lg">🇧🇩</span>
+          <span class="px-2 py-0.5 rounded bg-white/10 text-[#17BEBB] text-[10px] font-mono font-semibold">DAC</span>
           <div>
-            <h4 class="font-bold text-sm text-amber-300">Azraq Tours & Travels</h4>
+            <h4 class="font-semibold text-sm text-white">Azraq Tours &amp; Travels</h4>
             <p class="text-[11px] text-slate-300">Dhaka, Bangladesh</p>
           </div>
         </div>
         <p class="text-[11px] text-slate-300 leading-relaxed">
-          Headquarters for personalized visa processing, premium air ticketing, and Asian holiday packages.
+          Headquarters for visa checklists, air ticketing from DAC, and Asian holiday packages.
         </p>
         <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[11px]">
-          <span class="text-emerald-400 font-semibold flex items-center gap-1">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            Open 9 AM - 8 PM
+          <span class="text-[#17BEBB] font-semibold flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#17BEBB]"></span>
+            Sat–Thu 10 AM–8 PM
           </span>
-          <a href="tel:+8801851172032" class="text-sky-300 hover:underline font-bold">+880 1851-172032</a>
+          <a href="tel:+8801851172032" class="text-white hover:underline font-semibold">+880 1851-172032</a>
         </div>
       </div>
     `);
@@ -251,18 +250,17 @@ export const InteractiveAsiaMap: React.FC<InteractiveAsiaMapProps> = ({
       const visaStatus = getVisaStatusType(dest.country);
       const isSelected = activeDestination?.id === dest.id;
 
-      // Custom Azraq Luxury Pin with Stylized Ring
+      // Custom Azraq Pin
       const customIcon = L.divIcon({
         className: 'custom-destination-marker',
         html: `
           <div class="relative flex items-center justify-center cursor-pointer group" style="width: 46px; height: 46px;">
-            ${isSelected ? '<span class="absolute -inset-2 rounded-full bg-sky-400/50 animate-ping"></span>' : ''}
-            <div class="relative w-9 h-9 rounded-full bg-slate-950/95 border-2 ${
-              isSelected ? 'border-sky-300 scale-110 shadow-sky-500/50' : 'border-sky-400/70 hover:border-amber-300 shadow-black'
-            } flex items-center justify-center shadow-xl text-white font-bold text-xs group-hover:scale-110 transition-all duration-200" style="box-shadow: 0 0 14px ${visaStatus.color}66;">
-              <span class="text-sm">${dest.flag || '📍'}</span>
+            <div class="relative w-9 h-9 rounded-full bg-[#071A33] border-2 ${
+              isSelected ? 'border-[#17BEBB]' : 'border-white/75 hover:border-[#17BEBB]'
+            } flex items-center justify-center shadow-lg text-white font-semibold text-xs transition-colors duration-200">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#17BEBB]"></span>
             </div>
-            <div class="absolute -bottom-5 bg-slate-900/90 backdrop-blur-md border border-white/20 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full whitespace-nowrap shadow-md group-hover:bg-sky-500 group-hover:text-slate-950 transition-colors">
+            <div class="absolute -bottom-5 bg-[#071A33] border border-white/20 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full whitespace-nowrap shadow-md group-hover:bg-[#086788] transition-colors">
               ${dest.name}
             </div>
           </div>
@@ -274,45 +272,45 @@ export const InteractiveAsiaMap: React.FC<InteractiveAsiaMapProps> = ({
 
       const marker = L.marker([lat, lng], { icon: customIcon });
 
-      // Create Custom Rich Popup Content (10-word teaser, thumbnail, quote CTA)
+      // Create Custom Rich Popup Content
       const popupHtml = `
-        <div class="p-3.5 bg-slate-950 text-slate-100 rounded-2xl max-w-xs space-y-2.5 font-sans border border-sky-400/40 shadow-2xl">
+        <div class="p-3.5 bg-[#071A33] text-slate-100 rounded-2xl max-w-xs space-y-2.5 font-sans border border-white/15 shadow-2xl">
           <!-- Thumbnail & Badges -->
           <div class="relative h-28 w-full rounded-xl overflow-hidden bg-slate-800">
             <img src="${dest.imageUrl || dest.thumbnailUrl}" alt="${dest.name}" class="w-full h-full object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent"></div>
-            <span class="absolute top-2 left-2 bg-slate-950/80 backdrop-blur-md text-white text-[10px] font-bold px-2 py-0.5 rounded-full border border-white/20">
-              ${dest.flag} ${dest.country}
+            <div class="absolute inset-0 bg-gradient-to-t from-[#071A33]/92 via-transparent to-transparent"></div>
+            <span class="absolute top-2 left-2 bg-[#071A33]/90 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full border border-white/20">
+              ${dest.country}
             </span>
-            <span class="absolute top-2 right-2 ${visaStatus.badgeBg} text-[9px] font-bold px-2 py-0.5 rounded-full border shadow-sm">
+            <span class="absolute top-2 right-2 ${visaStatus.badgeBg} text-[9px] font-semibold px-2 py-0.5 rounded-full border">
               ${visaStatus.label.split(' ')[0]}
             </span>
-            <span class="absolute bottom-2 right-2 bg-black/75 backdrop-blur-md text-amber-300 font-bold text-[10px] px-2 py-0.5 rounded-full flex items-center gap-0.5">
+            <span class="absolute bottom-2 right-2 bg-[#071A33]/85 text-[#17BEBB] font-semibold text-[10px] px-2 py-0.5 rounded-full flex items-center gap-0.5">
               ★ ${dest.rating || 4.9}
             </span>
           </div>
 
-          <!-- Name & 10-Word Teaser -->
+          <!-- Name & Teaser -->
           <div class="space-y-1">
-            <h4 class="font-bold text-sm text-white">${dest.name}</h4>
+            <h4 class="font-semibold text-sm text-white">${dest.name}</h4>
             <p class="text-[11px] text-slate-300 line-clamp-2 leading-relaxed">
-              ${dest.description ? dest.description.substring(0, 75) + '...' : 'Explore magnificent sights, curated luxury stays, and seamless flight connections.'}
+              ${dest.description ? dest.description.substring(0, 75) + '...' : 'Explore key landmarks, curated stays, and routes from Dhaka.'}
             </p>
           </div>
 
           <!-- Quick Specs Row -->
           <div class="grid grid-cols-2 gap-1 text-[10px] pt-1.5 border-t border-white/10 text-slate-300">
-            <span class="text-emerald-300 truncate">🗓 ${dest.bestTimeToVisit || 'Nov - Mar'}</span>
-            <span class="text-sky-300 font-bold text-right truncate">${dest.priceRange || 'BDT 45k+'}</span>
+            <span class="text-[#17BEBB] truncate">Season: ${dest.bestTimeToVisit || 'Nov - Mar'}</span>
+            <span class="text-white font-semibold text-right truncate">${dest.priceRange || 'BDT 45k+'}</span>
           </div>
 
           <!-- Direct Quotation & Details Action Buttons -->
           <div class="flex items-center gap-1.5 pt-1">
-            <button id="map-quote-btn-${dest.id}" class="flex-1 py-2 px-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-bold text-[11px] transition-all shadow-md flex items-center justify-center gap-1 cursor-pointer">
+            <button id="map-quote-btn-${dest.id}" class="flex-1 py-2 px-2.5 rounded-xl bg-[#086788] hover:bg-[#09789E] text-white font-semibold text-[11px] transition-colors flex items-center justify-center gap-1 cursor-pointer">
               <span>Quote Trip</span>
               <span class="material-symbols-outlined text-[13px]">request_quote</span>
             </button>
-            <button id="map-explore-btn-${dest.id}" class="py-2 px-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-400 text-sky-200 hover:text-slate-950 font-bold text-[11px] border border-sky-400/30 transition-all flex items-center justify-center cursor-pointer">
+            <button id="map-explore-btn-${dest.id}" class="py-2 px-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-[11px] border border-white/15 transition-colors flex items-center justify-center cursor-pointer">
               <span>Guide</span>
             </button>
           </div>
@@ -439,9 +437,9 @@ export const InteractiveAsiaMap: React.FC<InteractiveAsiaMapProps> = ({
               className="bg-transparent text-white text-xs font-medium focus:outline-none cursor-pointer"
             >
               <option value="All" className="bg-slate-900">All Requirements</option>
-              <option value="voa" className="bg-slate-900">🟢 Visa on Arrival</option>
-              <option value="evisa" className="bg-slate-900">🔵 eVisa Available</option>
-              <option value="embassy" className="bg-slate-900">🟠 Embassy Sticker</option>
+              <option value="voa" className="bg-slate-900">Visa on Arrival</option>
+              <option value="evisa" className="bg-slate-900">eVisa Available</option>
+              <option value="embassy" className="bg-slate-900">Embassy Sticker</option>
             </select>
           </div>
 
@@ -449,10 +447,10 @@ export const InteractiveAsiaMap: React.FC<InteractiveAsiaMapProps> = ({
           <button
             onClick={() => setShowFlightCorridors(!showFlightCorridors)}
             title="Toggle Dhaka Flight Corridors"
-            className={`p-2 rounded-xl border text-xs font-semibold transition-all flex items-center gap-1 cursor-pointer min-h-[36px] ${
+            className={`p-2 rounded-xl border text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer min-h-[36px] ${
               showFlightCorridors
-                ? 'bg-sky-500/20 border-sky-400/40 text-sky-300'
-                : 'bg-white/5 border-white/10 text-slate-400 hover:text-white'
+                ? 'bg-[#086788]/30 border-[#17BEBB]/50 text-[#17BEBB]'
+                : 'bg-white/5 border-white/10 text-slate-300 hover:text-white'
             }`}
           >
             <span className="material-symbols-outlined text-sm">flight</span>
@@ -463,17 +461,17 @@ export const InteractiveAsiaMap: React.FC<InteractiveAsiaMapProps> = ({
           <button
             onClick={handleCenterDhaka}
             title="Center on Dhaka HQ"
-            className="p-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/40 text-amber-300 text-xs font-bold transition-all flex items-center gap-1 cursor-pointer min-h-[36px]"
+            className="p-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer min-h-[36px]"
           >
-            <span>🇧🇩</span>
-            <span className="hidden sm:inline">Dhaka HQ</span>
+            <span className="w-2 h-2 rounded-full bg-[#17BEBB]" />
+            <span>Dhaka HQ</span>
           </button>
 
           {/* Reset View */}
           <button
             onClick={handleFitAsia}
             title="Reset Map View to Full Asia"
-            className="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white text-xs transition-all flex items-center cursor-pointer min-h-[36px]"
+            className="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white text-xs transition-colors flex items-center cursor-pointer min-h-[36px]"
           >
             <span className="material-symbols-outlined text-sm">restart_alt</span>
           </button>
@@ -485,14 +483,14 @@ export const InteractiveAsiaMap: React.FC<InteractiveAsiaMapProps> = ({
         {/* Leaflet Map Div */}
         <div ref={mapContainerRef} className="w-full h-full" />
 
-        {/* Visual Corridor Legend & Pitch Floating Badge */}
-        <div className="absolute bottom-4 left-4 z-[400] max-w-[260px] sm:max-w-xs bg-slate-950/90 backdrop-blur-md p-3 rounded-2xl border border-sky-400/30 shadow-2xl text-[11px] text-slate-300 space-y-1.5 pointer-events-auto">
-          <div className="flex items-center gap-1.5 text-amber-300 font-bold text-xs border-b border-white/10 pb-1">
+        {/* Visual Corridor Legend */}
+        <div className="absolute bottom-4 left-4 z-[400] max-w-[260px] sm:max-w-xs bg-[#071A33] p-3 rounded-2xl border border-white/15 shadow-xl text-[11px] text-slate-300 space-y-1.5 pointer-events-auto">
+          <div className="flex items-center gap-1.5 text-[#17BEBB] font-semibold text-xs border-b border-white/10 pb-1">
             <span className="material-symbols-outlined text-sm">connecting_airports</span>
             <span>Dhaka Flight Corridors</span>
           </div>
           <p className="text-[10px] text-slate-300 leading-snug">
-            Specializing in direct & one-stop routes: <strong className="text-white">Dhaka ↔ Maldives</strong>, <strong className="text-white">Bangkok</strong>, <strong className="text-white">Dubai</strong>, and <strong className="text-white">Tokyo</strong>.
+            Direct and 1-stop routes from DAC: <strong className="text-white">Dhaka ↔ Maldives</strong>, <strong className="text-white">Bangkok</strong>, <strong className="text-white">Dubai</strong>, and <strong className="text-white">Tokyo</strong>.
           </p>
           <div className="flex flex-wrap gap-2 pt-1 text-[9px] font-semibold text-slate-400">
             <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-emerald-400"></span> VoA / Free</span>
@@ -502,9 +500,9 @@ export const InteractiveAsiaMap: React.FC<InteractiveAsiaMapProps> = ({
         </div>
 
         {/* Floating Quick Destination Rail */}
-        <div className="absolute top-4 right-4 z-[400] hidden lg:flex flex-col gap-1.5 max-h-[460px] overflow-y-auto hide-scrollbar p-2 bg-slate-950/85 backdrop-blur-md rounded-2xl border border-white/15 shadow-2xl max-w-[190px]">
-          <div className="text-[10px] font-bold text-sky-400 uppercase tracking-wider px-1 pb-1 border-b border-white/10">
-            15 Asian Wonders ({filteredList.length})
+        <div className="absolute top-4 right-4 z-[400] hidden lg:flex flex-col gap-1.5 max-h-[460px] overflow-y-auto hide-scrollbar p-2 bg-[#071A33]/95 rounded-2xl border border-white/15 shadow-xl max-w-[190px]">
+          <div className="text-xs font-semibold text-[#17BEBB] px-1 pb-1 border-b border-white/10">
+            Asian Hubs ({filteredList.length})
           </div>
           {filteredList.map((dest) => (
             <button

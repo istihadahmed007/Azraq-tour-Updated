@@ -18,7 +18,8 @@ import {
   Calendar,
   AlertCircle,
   Sparkles,
-  Info
+  Info,
+  GraduationCap
 } from 'lucide-react';
 import { SEOHead } from './SEOHead';
 import { Breadcrumbs } from './Breadcrumbs';
@@ -26,9 +27,10 @@ import { getBreadcrumbSchema, SITE_URL } from '../lib/seo';
 
 interface VisaViewProps {
   onOpenVisaQuote: (country?: string) => void;
+  onNavigateToView?: (view: string, extra?: any) => void;
 }
 
-export const VisaView: React.FC<VisaViewProps> = ({ onOpenVisaQuote }) => {
+export const VisaView: React.FC<VisaViewProps> = ({ onOpenVisaQuote, onNavigateToView }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCountry, setSelectedCountry] = useState<CanonicalCountryVisa>(CANONICAL_COUNTRY_VISAS[0]);
   const [selectedVariantId, setSelectedVariantId] = useState<string>(CANONICAL_COUNTRY_VISAS[0].primaryCategory.id);
@@ -85,81 +87,106 @@ export const VisaView: React.FC<VisaViewProps> = ({ onOpenVisaQuote }) => {
         ]}
       />
 
+      {/* Visa Center Section Switcher (Keep Tourist & Student Visas Strictly Separate) */}
+      <div className="flex flex-wrap items-center justify-between gap-3 p-2.5 rounded-2xl bg-[#FAF8F5] border border-slate-200/90 shadow-xs">
+        <div className="flex flex-wrap items-center gap-2">
+          <span
+            aria-current="page"
+            className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-xl bg-[#071A33] text-white text-xs sm:text-sm font-semibold shadow-xs"
+          >
+            <FileCheck2 className="w-4 h-4 text-[#17BEBB]" />
+            <span>Travel &amp; Tourist Visas</span>
+          </span>
+          <button
+            type="button"
+            onClick={() => onNavigateToView && onNavigateToView('student-visa')}
+            className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-xl bg-white hover:bg-[#EAF7F8] text-[#071A33] border border-slate-200 hover:border-[#086788]/40 text-xs sm:text-sm font-semibold transition-all cursor-pointer"
+          >
+            <GraduationCap className="w-4 h-4 text-[#086788]" />
+            <span>Student Visa Center</span>
+            <ArrowRight className="w-3.5 h-3.5 text-[#086788]" />
+          </button>
+        </div>
+        <p className="text-xs text-slate-600 px-2">
+          Dedicated international education, university admissions &amp; student visa guidance from Bangladesh.
+        </p>
+      </div>
+
       {/* Page Header */}
       <div className="max-w-3xl space-y-3">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAF7FF] border border-[#CDE9FB] text-[#0759B8] text-xs font-bold uppercase tracking-wider">
+        <div className="inline-flex items-center gap-2 text-xs font-medium text-[#086788]">
           <FileCheck2 className="w-3.5 h-3.5" />
-          <span>Official Visa & Embassy Guidance</span>
+          <span>Official Visa &amp; Embassy Guidance</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-black text-[#12304A] tracking-tight font-poppins">
+        <h1 className="text-3xl sm:text-4xl font-semibold text-[#071A33] tracking-[-0.02em] font-manrope">
           Visa Assistance for Bangladeshi Travelers
         </h1>
         <p className="text-slate-600 text-base leading-relaxed">
-          Accurate documentation checklists, bank solvency rules, embassy fee breakdowns, and end-to-end submission support for Bangladeshi passport holders.
+          Documentation checklists, bank solvency rules, embassy fee breakdowns, and submission support for Bangladeshi passport holders.
         </p>
       </div>
 
       {/* 3 Step Process Bar */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 rounded-2xl bg-white/70 backdrop-blur-xl border border-white/60 shadow-[0_8px_32px_rgba(7,26,51,0.05)]">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 rounded-2xl bg-white border border-[#071A33]/10 shadow-xs">
         <div className="flex items-start gap-4">
-          <div className="w-9 h-9 rounded-xl bg-[#EAF7FF] text-[#0759B8] font-black flex items-center justify-center shrink-0 text-sm">
+          <div className="w-9 h-9 rounded-xl bg-[#FAF8F5] border border-[#071A33]/10 text-[#086788] font-semibold flex items-center justify-center shrink-0 text-sm">
             1
           </div>
           <div>
-            <h3 className="text-sm font-bold text-[#12304A]">Choose Destination</h3>
-            <p className="text-xs text-slate-500 mt-0.5">Select from top countries visited by Bangladeshi tourists and business travelers.</p>
+            <h3 className="text-sm font-semibold text-[#071A33]">Choose Destination</h3>
+            <p className="text-xs text-slate-600 mt-0.5">Select from destinations visited by Bangladeshi tourists and business travelers.</p>
           </div>
         </div>
 
         <div className="flex items-start gap-4">
-          <div className="w-9 h-9 rounded-xl bg-[#EAF7FF] text-[#0759B8] font-black flex items-center justify-center shrink-0 text-sm">
+          <div className="w-9 h-9 rounded-xl bg-[#FAF8F5] border border-[#071A33]/10 text-[#086788] font-semibold flex items-center justify-center shrink-0 text-sm">
             2
           </div>
           <div>
-            <h3 className="text-sm font-bold text-[#12304A]">Verify Requirements</h3>
-            <p className="text-xs text-slate-500 mt-0.5">Check official embassy fees, 6-month bank statement rules, and occupation checklists.</p>
+            <h3 className="text-sm font-semibold text-[#071A33]">Verify Requirements</h3>
+            <p className="text-xs text-slate-600 mt-0.5">Check embassy fees, 6-month bank statement rules, and occupation checklists.</p>
           </div>
         </div>
 
         <div className="flex items-start gap-4">
-          <div className="w-9 h-9 rounded-xl bg-[#EAF7FF] text-[#0759B8] font-black flex items-center justify-center shrink-0 text-sm">
+          <div className="w-9 h-9 rounded-xl bg-[#FAF8F5] border border-[#071A33]/10 text-[#086788] font-semibold flex items-center justify-center shrink-0 text-sm">
             3
           </div>
           <div>
-            <h3 className="text-sm font-bold text-[#12304A]">Hassle-Free Submission</h3>
-            <p className="text-xs text-slate-500 mt-0.5">Our Dhaka visa desk verifies all papers before embassy / VFS submission.</p>
+            <h3 className="text-sm font-semibold text-[#071A33]">Submission Support</h3>
+            <p className="text-xs text-slate-600 mt-0.5">Our Dhaka visa desk reviews your papers before embassy or VFS submission.</p>
           </div>
         </div>
       </div>
 
       {/* Quick Destination Filter Pills */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-bold uppercase tracking-wider text-slate-500 mr-1">Popular:</span>
+        <span className="text-xs font-medium text-slate-500 mr-1">Popular:</span>
         {[
           { label: 'All Destinations', query: '' },
-          { label: '🇲🇾 Malaysia', query: 'Malaysia' },
-          { label: '🇹🇭 Thailand', query: 'Thailand' },
-          { label: '🇨🇳 China', query: 'China' },
-          { label: '🇸🇬 Singapore', query: 'Singapore' },
-          { label: '🇮🇩 Indonesia', query: 'Indonesia' },
-          { label: '🇮🇳 India', query: 'India' },
-          { label: '🇱🇰 Sri Lanka', query: 'Sri Lanka' },
-          { label: '🇦🇪 UAE / Dubai', query: 'United Arab Emirates' },
-          { label: '🇻🇳 Vietnam', query: 'Vietnam' },
-          { label: '🇯🇵 Japan', query: 'Japan' },
-          { label: '🇲🇻 Maldives', query: 'Maldives' },
-          { label: '🇳🇵 Nepal', query: 'Nepal' },
-          { label: '🇸🇦 Saudi Arabia', query: 'Saudi Arabia' },
-          { label: '🇹🇷 Turkey', query: 'Turkey' },
+          { label: 'Malaysia', query: 'Malaysia' },
+          { label: 'Thailand', query: 'Thailand' },
+          { label: 'China', query: 'China' },
+          { label: 'Singapore', query: 'Singapore' },
+          { label: 'Indonesia', query: 'Indonesia' },
+          { label: 'India', query: 'India' },
+          { label: 'Sri Lanka', query: 'Sri Lanka' },
+          { label: 'UAE / Dubai', query: 'United Arab Emirates' },
+          { label: 'Vietnam', query: 'Vietnam' },
+          { label: 'Japan', query: 'Japan' },
+          { label: 'Maldives', query: 'Maldives' },
+          { label: 'Nepal', query: 'Nepal' },
+          { label: 'Saudi Arabia', query: 'Saudi Arabia' },
+          { label: 'Turkey', query: 'Turkey' },
         ].map((f) => (
           <button
             key={f.label}
             type="button"
             onClick={() => setSearchQuery(f.query)}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
               searchQuery.toLowerCase() === f.query.toLowerCase()
-                ? 'bg-[#0759B8] text-white shadow-xs'
-                : 'bg-white/60 backdrop-blur-md border border-white/70 text-slate-700 hover:bg-white/90'
+                ? 'bg-[#071A33] text-white'
+                : 'bg-white/75 backdrop-blur-md border border-white/90 text-[#071A33] hover:bg-white shadow-xs'
             }`}
           >
             {f.label}
@@ -178,7 +205,7 @@ export const VisaView: React.FC<VisaViewProps> = ({ onOpenVisaQuote }) => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search destination (e.g. Malaysia, Thailand)..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/60 border border-white/70 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#1389E8] focus:bg-white/90 shadow-xs"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#071A33]/12 text-sm text-[#071A33] placeholder:text-slate-400 focus:outline-none focus:border-[#086788]"
             />
           </div>
 
@@ -189,24 +216,26 @@ export const VisaView: React.FC<VisaViewProps> = ({ onOpenVisaQuote }) => {
                 <button
                   key={item.id}
                   onClick={() => handleSelectCountry(item)}
-                  className={`w-full text-left p-4 rounded-xl border transition-all cursor-pointer flex items-center justify-between ${
+                  className={`w-full text-left p-4 rounded-xl border transition-colors cursor-pointer flex items-center justify-between ${
                     isSelected
-                      ? 'bg-[#EAF7FF] border-[#0759B8] shadow-xs ring-1 ring-[#0759B8]/20'
-                      : 'bg-white/65 backdrop-blur-md border border-white/60 hover:border-[#CDE9FB] hover:bg-white/85'
+                      ? 'bg-white/95 backdrop-blur-md border-[#086788] ring-1 ring-[#086788]/25 shadow-sm'
+                      : 'bg-white/74 backdrop-blur-md border-white/90 hover:bg-white/90 hover:border-[#086788]/40'
                   }`}
                 >
-                  <div className="flex items-center gap-3">
-                    <span className="text-2xl">{item.flagEmoji}</span>
-                    <div>
-                      <h4 className="font-bold text-sm text-[#12304A]">{item.country}</h4>
-                      <p className="text-xs text-slate-500 mt-0.5">{item.primaryCategory.name}</p>
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="w-9 h-9 rounded-lg bg-[#FAF8F5] border border-[#071A33]/10 flex items-center justify-center text-xs font-mono font-semibold text-[#086788] shrink-0">
+                      {item.id.slice(0, 2).toUpperCase()}
+                    </span>
+                    <div className="min-w-0">
+                      <h4 className="font-semibold text-sm text-[#071A33] truncate">{item.country}</h4>
+                      <p className="text-xs text-slate-500 mt-0.5 truncate">{item.primaryCategory.name}</p>
                     </div>
                   </div>
-                  <div className="text-right">
-                    <span className="text-xs font-bold text-[#0759B8] font-mono block">
+                  <div className="text-right shrink-0 ml-2">
+                    <span className="text-xs font-semibold text-[#086788] font-mono tabular-nums block">
                       {item.primaryCategory.totalEstimatedBDT}
                     </span>
-                    <span className="text-[10px] text-slate-400 font-medium">
+                    <span className="text-[11px] text-slate-500">
                       {item.primaryCategory.processingTime}
                     </span>
                   </div>
@@ -217,47 +246,49 @@ export const VisaView: React.FC<VisaViewProps> = ({ onOpenVisaQuote }) => {
         </div>
 
         {/* Right Column: Selected Country Details */}
-        <div className="lg:col-span-2 bg-white/75 backdrop-blur-xl rounded-2xl border border-white/60 p-6 sm:p-8 space-y-6 shadow-[0_8px_32px_rgba(7,26,51,0.05)]">
+        <div className="lg:col-span-2 liquid-glass rounded-2xl p-6 sm:p-8 space-y-6">
           {/* Header Row */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-2xl">{selectedCountry.flagEmoji}</span>
-                <span className="text-xs font-bold text-[#0759B8] uppercase tracking-wider">
+                <span className="px-2 py-0.5 rounded bg-[#FAF8F5] border border-[#071A33]/10 text-xs font-mono font-semibold text-[#086788]">
+                  {selectedCountry.id.slice(0, 2).toUpperCase()}
+                </span>
+                <span className="text-xs font-medium text-[#086788]">
                   {selectedCountry.targetNationality}
                 </span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#12304A] mt-1 font-poppins">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-[#071A33] mt-1 font-manrope">
                 {selectedCountry.country} Visa Guidelines
               </h2>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-slate-600 mt-1">
                 {selectedCountry.overview}
               </p>
             </div>
 
             <button
               onClick={() => onOpenVisaQuote(selectedCountry.country)}
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#1389E8] to-[#0759B8] hover:from-[#0E7FE3] hover:to-[#064B9C] text-white font-extrabold text-sm shadow-xs transition-all flex items-center gap-2 cursor-pointer shrink-0 self-start sm:self-auto"
+              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#071A33] hover:bg-[#086788] text-white font-semibold text-sm transition-colors flex items-center gap-2 cursor-pointer shrink-0 self-start sm:self-auto"
             >
               <span>Request Assistance</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 text-[#17BEBB]" />
             </button>
           </div>
 
           {/* Visa Sub-Variant Selector (if multiple exist for this country) */}
           {(selectedCountry.availableVariants && selectedCountry.availableVariants.length > 0) && (
-            <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                Available Visa Categories for {selectedCountry.country}:
+            <div className="p-3.5 bg-[#FAF8F5] rounded-xl border border-[#071A33]/10">
+              <label className="block text-xs font-semibold text-[#071A33] mb-2">
+                Available Visa Categories for {selectedCountry.country}
               </label>
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={() => setSelectedVariantId(selectedCountry.primaryCategory.id)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                     selectedVariantId === selectedCountry.primaryCategory.id
-                      ? 'bg-[#0759B8] text-white shadow-xs'
-                      : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
+                      ? 'bg-[#086788] text-white'
+                      : 'bg-white text-[#071A33] border border-[#071A33]/12 hover:bg-slate-50'
                   }`}
                 >
                   {selectedCountry.primaryCategory.name}
@@ -267,10 +298,10 @@ export const VisaView: React.FC<VisaViewProps> = ({ onOpenVisaQuote }) => {
                     key={variant.id}
                     type="button"
                     onClick={() => setSelectedVariantId(variant.id)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                       selectedVariantId === variant.id
-                        ? 'bg-[#0759B8] text-white shadow-xs'
-                        : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
+                        ? 'bg-[#086788] text-white'
+                        : 'bg-white text-[#071A33] border border-[#071A33]/12 hover:bg-slate-50'
                     }`}
                   >
                     {variant.name}
@@ -282,32 +313,32 @@ export const VisaView: React.FC<VisaViewProps> = ({ onOpenVisaQuote }) => {
 
           {/* Key Facts Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="p-3 rounded-xl bg-[#F4FAFD] border border-[#E1EFF8]">
-              <div className="flex items-center gap-1.5 text-xs text-slate-500">
-                <Clock className="w-3.5 h-3.5 text-slate-400" />
+            <div className="p-3 rounded-xl bg-[#FAF8F5] border border-[#071A33]/10">
+              <div className="flex items-center gap-1.5 text-xs text-slate-600">
+                <Clock className="w-3.5 h-3.5 text-[#086788]" />
                 <span>Processing Time</span>
               </div>
-              <p className="text-sm font-bold text-[#12304A] mt-1">
+              <p className="text-sm font-semibold text-[#071A33] mt-1 tabular-nums">
                 {currentVariant.processingTime}
               </p>
             </div>
 
-            <div className="p-3 rounded-xl bg-[#F4FAFD] border border-[#E1EFF8]">
-              <div className="flex items-center gap-1.5 text-xs text-slate-500">
-                <DollarSign className="w-3.5 h-3.5 text-slate-400" />
+            <div className="p-3 rounded-xl bg-[#FAF8F5] border border-[#071A33]/10">
+              <div className="flex items-center gap-1.5 text-xs text-slate-600">
+                <DollarSign className="w-3.5 h-3.5 text-[#086788]" />
                 <span>Total Estimated</span>
               </div>
-              <p className="text-sm font-bold text-[#0759B8] mt-1 font-mono">
+              <p className="text-sm font-semibold text-[#086788] mt-1 font-mono tabular-nums">
                 {currentVariant.totalEstimatedBDT}
               </p>
             </div>
 
-            <div className="p-3 rounded-xl bg-[#F4FAFD] border border-[#E1EFF8]">
-              <div className="flex items-center gap-1.5 text-xs text-slate-500">
-                <ShieldCheck className="w-3.5 h-3.5 text-slate-400" />
+            <div className="p-3 rounded-xl bg-[#FAF8F5] border border-[#071A33]/10">
+              <div className="flex items-center gap-1.5 text-xs text-slate-600">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#086788]" />
                 <span>Min Bank Balance</span>
               </div>
-              <p className="text-xs sm:text-sm font-bold text-[#12304A] mt-1 truncate">
+              <p className="text-xs sm:text-sm font-semibold text-[#071A33] mt-1 truncate tabular-nums">
                 {currentVariant.minBankBalanceBDT}
               </p>
             </div>
@@ -460,13 +491,19 @@ export const VisaView: React.FC<VisaViewProps> = ({ onOpenVisaQuote }) => {
           </div>
 
           {/* Photo & Passport Specifications */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-[#FAF8F5] p-4 rounded-xl border border-[#071A33]/10">
             <div>
-              <span className="font-bold text-slate-800 block mb-1">📸 Photo Specification:</span>
+              <span className="font-semibold text-[#071A33] flex items-center gap-1.5 mb-1">
+                <Info className="w-3.5 h-3.5 text-[#086788]" />
+                <span>Photo Specification</span>
+              </span>
               <p className="text-slate-600 leading-relaxed">{selectedCountry.photoSpec}</p>
             </div>
             <div>
-              <span className="font-bold text-slate-800 block mb-1">🛂 Passport Validity:</span>
+              <span className="font-semibold text-[#071A33] flex items-center gap-1.5 mb-1">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#086788]" />
+                <span>Passport Validity</span>
+              </span>
               <p className="text-slate-600 leading-relaxed">{selectedCountry.passportValidity}</p>
             </div>
           </div>

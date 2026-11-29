@@ -73,26 +73,26 @@ export const VisaSeoDetailView: React.FC<VisaSeoDetailViewProps> = ({
             className="text-white/80 mb-4"
           />
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-sky-200 text-xs font-bold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-2 text-xs font-medium text-[#17BEBB] mb-3">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Official Visa Information for Bangladeshi Citizens</span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[-0.02em] text-white">
             {visa.title || `${visa.country} Visa Requirements`}
           </h1>
 
-          <p className="mt-3 text-sm sm:text-base text-blue-100 leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-slate-200 leading-relaxed">
             {visa.metaDescription}
           </p>
 
-          <div className="mt-6 flex flex-wrap gap-4 text-xs font-semibold text-white/90">
-            <span className="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-lg backdrop-blur-xs">
-              <Calendar className="w-3.5 h-3.5 text-sky-300" />
+          <div className="mt-6 flex flex-wrap gap-3 text-xs font-medium text-white/95">
+            <span className="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-lg border border-white/15">
+              <Calendar className="w-3.5 h-3.5 text-[#17BEBB]" />
               <span>Last Verified: {visa.lastUpdated || 'August 2026'}</span>
             </span>
-            <span className="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-lg backdrop-blur-xs">
-              <Clock className="w-3.5 h-3.5 text-emerald-300" />
+            <span className="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-lg border border-white/15">
+              <Clock className="w-3.5 h-3.5 text-[#17BEBB]" />
               <span>Processing Time: {visa.processingTime || '3–5 Working Days'}</span>
             </span>
           </div>
@@ -102,42 +102,42 @@ export const VisaSeoDetailView: React.FC<VisaSeoDetailViewProps> = ({
       {/* Main Content Body */}
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 space-y-8">
         {/* Quick Highlights Bar */}
-        <div className="bg-white/75 backdrop-blur-xl rounded-2xl p-6 shadow-[0_8px_32px_rgba(7,26,51,0.05)] border border-white/60 grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div className="bg-white rounded-2xl p-6 shadow-xs border border-[#071A33]/10 grid grid-cols-2 sm:grid-cols-4 gap-4">
           <div>
-            <p className="text-[11px] uppercase tracking-wider font-semibold text-slate-600">Visa Type</p>
-            <p className="text-xs sm:text-sm font-bold text-slate-800 mt-0.5">{visa.visaType}</p>
+            <p className="text-xs font-medium text-slate-500">Visa Type</p>
+            <p className="text-xs sm:text-sm font-semibold text-[#071A33] mt-0.5">{visa.visaType}</p>
           </div>
 
           <div>
-            <p className="text-[11px] uppercase tracking-wider font-semibold text-slate-600">Validity / Stay</p>
-            <p className="text-xs sm:text-sm font-bold text-slate-800 mt-0.5">{visa.validity || '30–90 Days'}</p>
+            <p className="text-xs font-medium text-slate-500">Validity / Stay</p>
+            <p className="text-xs sm:text-sm font-semibold text-[#071A33] mt-0.5">{visa.validity || '30–90 Days'}</p>
           </div>
 
           <div>
-            <p className="text-[11px] uppercase tracking-wider font-semibold text-slate-600">Total Est. Cost</p>
-            <p className="text-xs sm:text-sm font-bold text-[#0759B8] mt-0.5 font-mono">{visa.totalEstimatedBDT || visa.governmentFeeBDT || 'Contact'}</p>
+            <p className="text-xs font-medium text-slate-500">Total Est. Cost</p>
+            <p className="text-xs sm:text-sm font-semibold text-[#086788] mt-0.5 font-mono tabular-nums">{visa.totalEstimatedBDT || visa.governmentFeeBDT || 'Contact'}</p>
           </div>
 
           <div>
-            <p className="text-[11px] uppercase tracking-wider font-semibold text-slate-600">Min Bank Balance</p>
-            <p className="text-xs sm:text-sm font-bold text-slate-800 mt-0.5">{visa.minimumBankBalanceBDT || visa.minBankBalance || 'BDT 100,000+'}</p>
+            <p className="text-xs font-medium text-slate-500">Min Bank Balance</p>
+            <p className="text-xs sm:text-sm font-semibold text-[#071A33] mt-0.5 tabular-nums">{visa.minimumBankBalanceBDT || visa.minBankBalance || 'BDT 100,000+'}</p>
           </div>
         </div>
 
         {/* Application Submission Center */}
-        <div className="bg-white/75 backdrop-blur-xl rounded-2xl p-6 sm:p-8 shadow-[0_8px_32px_rgba(7,26,51,0.05)] border border-white/60 space-y-3">
+        <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-[#071A33]/10 space-y-3">
           <div className="flex items-center justify-between flex-wrap gap-2">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0D6EFD]">
+            <div className="flex items-center gap-2 text-xs font-medium text-[#086788]">
               <Building className="w-4 h-4" />
               <span>Submission Center in Bangladesh</span>
             </div>
             {visa.lastUpdated && (
-              <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-200">
+              <span className="text-xs font-medium text-[#086788] bg-[#FAF8F5] px-2.5 py-0.5 rounded-md border border-[#071A33]/10">
                 Verified: {visa.lastUpdated}
               </span>
             )}
           </div>
-          <h2 className="text-lg font-bold text-slate-900">{visa.submissionCenter || 'Authorized Embassy / VFS Centre in Dhaka'}</h2>
+          <h2 className="text-lg font-semibold text-[#071A33]">{visa.submissionCenter || 'Authorized Embassy / VFS Centre in Dhaka'}</h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
             Applications for Bangladeshi citizens are processed either online (official e-Visa portal) or via authorized VAC centres / official embassy in Dhaka.
           </p>
@@ -147,7 +147,7 @@ export const VisaSeoDetailView: React.FC<VisaSeoDetailViewProps> = ({
                 href={visa.officialSourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs text-[#0759B8] hover:text-[#064B9C] font-bold hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs text-[#086788] hover:text-[#071A33] font-semibold hover:underline"
               >
                 <span>Official Consular Authority: {visa.officialAuthorityName || 'Official Immigration Website'}</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -157,21 +157,21 @@ export const VisaSeoDetailView: React.FC<VisaSeoDetailViewProps> = ({
         </div>
 
         {/* Required Documents Checklist */}
-        <section className="bg-white/75 backdrop-blur-xl rounded-2xl p-6 sm:p-8 shadow-[0_8px_32px_rgba(7,26,51,0.05)] border border-white/60">
-          <h2 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
-            <FileText className="w-5 h-5 text-[#0D6EFD]" />
+        <section className="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-[#071A33]/10">
+          <h2 className="text-xl font-semibold text-[#071A33] mb-4 flex items-center gap-2">
+            <FileText className="w-5 h-5 text-[#086788]" />
             <span>Required Documents Checklist (Bangladeshi Passport)</span>
           </h2>
           <div className="space-y-3">
             {(visa.requiredDocuments || visa.generalRequirements || []).map((doc: any, idx: number) => {
               const name = typeof doc === 'string' ? doc : doc.name || '';
               return (
-                <div key={idx} className="p-3.5 rounded-xl bg-slate-50/80 border border-slate-100 flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-md bg-white border border-slate-200 flex items-center justify-center font-bold text-xs text-[#0D6EFD] shrink-0">
+                <div key={idx} className="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#071A33]/8 flex items-start gap-3">
+                  <div className="w-6 h-6 rounded-md bg-white border border-[#071A33]/12 flex items-center justify-center font-semibold text-xs text-[#086788] shrink-0 tabular-nums">
                     {idx + 1}
                   </div>
                   <div>
-                    <h3 className="font-bold text-slate-800 text-xs sm:text-sm">{name}</h3>
+                    <h3 className="font-semibold text-[#071A33] text-xs sm:text-sm">{name}</h3>
                   </div>
                 </div>
               );
@@ -181,32 +181,32 @@ export const VisaSeoDetailView: React.FC<VisaSeoDetailViewProps> = ({
 
         {/* Photo & Passport Specs */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="bg-white/75 backdrop-blur-xl p-6 rounded-2xl border border-white/60 shadow-[0_8px_32px_rgba(7,26,51,0.05)]">
-            <h3 className="text-sm font-bold text-slate-900 mb-1">📸 Photo Specification</h3>
+          <div className="bg-white p-6 rounded-2xl border border-[#071A33]/10 shadow-xs">
+            <h3 className="text-sm font-semibold text-[#071A33] mb-1">Photo Specification</h3>
             <p className="text-xs text-slate-600 leading-relaxed">{visa.photoSpec || 'Standard passport photo (35mm x 45mm, white background).'}</p>
           </div>
-          <div className="bg-white/75 backdrop-blur-xl p-6 rounded-2xl border border-white/60 shadow-[0_8px_32px_rgba(7,26,51,0.05)]">
-            <h3 className="text-sm font-bold text-slate-900 mb-1">🛂 Passport Validity</h3>
+          <div className="bg-white p-6 rounded-2xl border border-[#071A33]/10 shadow-xs">
+            <h3 className="text-sm font-semibold text-[#071A33] mb-1">Passport Validity</h3>
             <p className="text-xs text-slate-600 leading-relaxed">{visa.passportValidity || 'Minimum 6 months validity from travel date.'}</p>
           </div>
         </div>
 
         {/* Professional Visa Support CTA Card */}
-        <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-[#002B66] to-[#0759B8] text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="p-6 sm:p-8 rounded-2xl bg-[#071A33] text-white border border-[#071A33]/15 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="space-y-2 text-center sm:text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-bold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 text-[#17BEBB] text-xs font-medium">
               <Sparkles className="w-3.5 h-3.5" />
               <span>AzraqTrips Visa Assistance</span>
             </div>
-            <h3 className="text-xl font-bold">Need Help with Your {visa.country} Visa?</h3>
-            <p className="text-xs sm:text-sm text-blue-100 max-w-md">
-              Our Dhaka-based visa specialists provide document vetting, appointment booking, hotel/flight itineraries, and full file preparation.
+            <h3 className="text-xl font-semibold">Need Help with Your {visa.country} Visa?</h3>
+            <p className="text-xs sm:text-sm text-slate-300 max-w-md">
+              Our Dhaka-based visa specialists provide document vetting, appointment booking, hotel/flight itineraries, and file preparation.
             </p>
           </div>
           <button
             type="button"
             onClick={() => onOpenVisaQuote(visa.country)}
-            className="px-6 py-3.5 rounded-xl bg-white text-[#002B66] font-extrabold text-xs sm:text-sm hover:bg-blue-50 transition-all shadow-lg shrink-0 cursor-pointer flex items-center gap-2"
+            className="min-h-[44px] px-6 py-3 rounded-xl bg-white text-[#071A33] font-semibold text-xs sm:text-sm hover:bg-[#FAF8F5] transition-colors shrink-0 cursor-pointer flex items-center gap-2"
           >
             <span>Request Visa Support</span>
             <ArrowRight className="w-4 h-4" />

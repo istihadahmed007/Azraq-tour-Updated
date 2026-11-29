@@ -38,26 +38,26 @@ export const FloatingWhatsAppButton: React.FC<FloatingWhatsAppButtonProps> = ({
     return (
       <button
         onClick={() => setIsDismissed(false)}
-        className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] right-4 md:bottom-6 md:right-6 z-30 min-h-[44px] min-w-[44px] px-3 py-2 rounded-full bg-emerald-600/90 hover:bg-emerald-600 text-white shadow-xl backdrop-blur-md text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer opacity-80 hover:opacity-100 touch-manipulation focus:outline-hidden focus:ring-2 focus:ring-emerald-400"
+        className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] right-3 md:bottom-6 md:right-6 z-30 min-h-[44px] min-w-[44px] px-3 py-2 rounded-full bg-[#0F766E] hover:bg-[#0B5E58] text-white shadow-md text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer touch-manipulation focus:outline-hidden focus:ring-2 focus:ring-[#17BEBB]"
         title="Open Concierge Chat"
         aria-label="Open Concierge Chat"
       >
         <MessageSquare className="w-4 h-4" />
-        <span className="hidden sm:inline text-[11px] font-bold">Chat</span>
+        <span className="hidden sm:inline text-[11px] font-semibold">Chat</span>
       </button>
     );
   }
 
   return (
-    <div className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] right-4 md:bottom-6 md:right-6 z-30 flex items-center gap-2 pointer-events-auto">
+    <div className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] right-3 md:bottom-6 md:right-6 z-30 flex items-center gap-2 pointer-events-auto">
       {/* Tooltip on hover / expanded */}
       <div
-        className={`hidden sm:flex items-center gap-2 bg-[#071A33]/95 text-white text-xs font-semibold py-2 px-3.5 rounded-2xl border border-emerald-400/40 shadow-2xl backdrop-blur-md transition-all duration-300 pointer-events-none select-none ${
-          showTooltip ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-3'
+        className={`hidden sm:flex items-center gap-2 bg-[#071A33] text-white text-xs font-medium py-2 px-3.5 rounded-xl border border-white/15 shadow-lg transition-opacity duration-200 pointer-events-none select-none ${
+          showTooltip ? 'opacity-100' : 'opacity-0'
         }`}
       >
-        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span>Chat with Dhaka Concierge (Online)</span>
+        <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>Chat with Dhaka Desk (Online)</span>
       </div>
 
       {/* Floating Action Container */}
@@ -71,14 +71,11 @@ export const FloatingWhatsAppButton: React.FC<FloatingWhatsAppButtonProps> = ({
           onFocus={() => setShowTooltip(true)}
           onBlur={() => setShowTooltip(false)}
           aria-label="Contact Azraq on WhatsApp"
-          className="group relative flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 min-h-[44px] min-w-[44px] rounded-full bg-gradient-to-tr from-emerald-600 to-emerald-400 text-white shadow-2xl hover:shadow-emerald-500/40 hover:scale-105 active:scale-95 transition-all duration-300 border-2 border-white/20 touch-manipulation focus:outline-hidden focus:ring-2 focus:ring-emerald-400"
+          className="group relative flex items-center justify-center w-12 h-12 sm:w-13 sm:h-13 min-h-[44px] min-w-[44px] rounded-full bg-[#0F766E] hover:bg-[#0B5E58] text-white shadow-md transition-colors duration-200 border border-white/25 touch-manipulation focus:outline-hidden focus:ring-2 focus:ring-[#17BEBB]"
         >
-          {/* Subtle pulse ring (respects motion preference) */}
-          <span className="absolute -inset-1 rounded-full bg-emerald-400/30 animate-pulse pointer-events-none motion-reduce:hidden"></span>
-
           {/* WhatsApp Vector Icon */}
           <svg
-            className="w-6 h-6 sm:w-7 sm:h-7 fill-current drop-shadow-md group-hover:rotate-12 transition-transform duration-300"
+            className="w-6 h-6 sm:w-6.5 sm:h-6.5 fill-current"
             viewBox="0 0 24 24"
             aria-hidden="true"
           >

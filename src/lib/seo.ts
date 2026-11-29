@@ -47,7 +47,7 @@ export function getOrganizationSchema() {
     name: 'AzraqTrips',
     alternateName: 'Azraq Tours & Travels',
     url: SITE_URL,
-    logo: `${SITE_URL}/icons/icon-512x512.png`,
+    logo: `${SITE_URL}/icons/icon-512.png`,
     image: DEFAULT_OG_IMAGE,
     description:
       'AzraqTrips is an AI-powered travel platform and travel services agency based in Dhaka, Bangladesh, providing personalized itineraries, visa assistance, and flight solutions.',

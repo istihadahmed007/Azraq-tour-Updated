@@ -80,7 +80,7 @@ export function ClientLayout({
   return (
     <NavbarContext.Provider value={{ navbarHeight }}>
       <div
-        className={className}
+        className={`isolate relative ${className}`}
         style={
           {
             '--navbar-height': `${navbarHeight}px`,
@@ -98,7 +98,7 @@ export function ClientLayout({
         {typeof navbar === 'function' ? (
           navbar(navbarRef)
         ) : (
-          <div ref={navbarRef as React.RefObject<HTMLDivElement>} className="w-full">
+          <div ref={navbarRef as React.RefObject<HTMLDivElement>} className="w-full relative z-40">
             {navbar}
           </div>
         )}

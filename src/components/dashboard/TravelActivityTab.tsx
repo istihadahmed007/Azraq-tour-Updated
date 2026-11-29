@@ -235,6 +235,8 @@ export const TravelActivityTab: React.FC<TravelActivityTabProps> = ({
                     <h4 className="text-base font-bold text-white">
                       {isFlight
                         ? `${q.from} ➔ ${q.to}`
+                        : (q as any).studentAssessment
+                        ? `${(q as any).studentAssessment.preferredCountry} — ${(q as any).studentAssessment.studyLevel} Assessment`
                         : `${(q as any).destinationCountry || 'International'} Visa`}
                     </h4>
                     <p className="text-xs text-[#CBD5E1]">
@@ -347,6 +349,57 @@ export const TravelActivityTab: React.FC<TravelActivityTabProps> = ({
                   <span className="font-bold text-[#2DD4BF]">{selectedQuote.phone}</span>
                 </div>
               </div>
+
+              {(selectedQuote as any).studentAssessment && (
+                <div className="p-4 rounded-xl bg-[#071426]/70 border border-white/10 space-y-2 text-xs">
+                  <span className="text-xs font-semibold text-sky-200 uppercase tracking-wider block">
+                    Student Visa Enquiry
+                  </span>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <div>
+                      <span className="text-[#CBD5E1]">Destination:</span>{' '}
+                      <strong className="text-white">{(selectedQuote as any).studentAssessment.preferredCountry}</strong>
+                    </div>
+                    <div>
+                      <span className="text-[#CBD5E1]">Program:</span>{' '}
+                      <strong className="text-[#2DD4BF]">{(selectedQuote as any).studentAssessment.desiredCourse}</strong>
+                    </div>
+                    <div>
+                      <span className="text-[#CBD5E1]">Qualification:</span>{' '}
+                      <strong className="text-white">{(selectedQuote as any).studentAssessment.academicBackground || '—'}</strong>
+                    </div>
+                    <div>
+                      <span className="text-[#CBD5E1]">Service Charge:</span>{' '}
+                      <strong className="text-white">৳50,000</strong>
+                    </div>
+                  </div>
+                  {((selectedQuote as any).studentAssessment.additionalNotes || (selectedQuote as any).studentAssessment.studyGapExplanation) && (
+                    <div className="pt-1 text-[#CBD5E1]">
+                      Message: <span className="text-white">{(selectedQuote as any).studentAssessment.additionalNotes || (selectedQuote as any).studentAssessment.studyGapExplanation}</span>
+                    </div>
+                  )}
+                  {Array.isArray((selectedQuote as any).studentAssessment.uploadedDocuments) &&
+                    (selectedQuote as any).studentAssessment.uploadedDocuments.length > 0 && (
+                      <div className="pt-2 border-t border-white/10 space-y-1.5">
+                        <span className="text-[#CBD5E1] block">Uploaded Documents:</span>
+                        <div className="flex flex-wrap gap-2">
+                          {(selectedQuote as any).studentAssessment.uploadedDocuments.map((doc: any) => (
+                            <a
+                              key={doc.id}
+                              href={`/api/student-visa/documents/${encodeURIComponent(doc.id)}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#2563EB]/20 hover:bg-[#2563EB]/30 border border-[#2563EB]/40 text-sky-200 font-semibold transition-colors"
+                            >
+                              <FileText className="w-3.5 h-3.5" />
+                              <span>{doc.fileName}</span>
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                </div>
+              )}
 
               {/* Quoted Price if any */}
               {selectedQuote.quotedPrice && (

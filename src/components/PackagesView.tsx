@@ -20,6 +20,13 @@ import {
   Scale,
 } from 'lucide-react';
 import { getOptimizedUnsplashUrl, getUnsplashSrcSet } from '../utils/imageOptimization';
+import { RouteLineMotif } from './shared/RouteLineMotif';
+
+const formatPackageLabel = (value: string) =>
+  value.replace(/\bSrilanka\b/gi, 'Sri Lanka').replace(/\bSingapure\b/gi, 'Singapore');
+
+const FALLBACK_DESTINATION_THUMB =
+  'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=75';
 
 export const PackagesView: React.FC = () => {
   const {
@@ -75,48 +82,47 @@ export const PackagesView: React.FC = () => {
       />
 
       {/* Hero Banner */}
-      <section aria-labelledby="packages-hero-heading" className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#002f6c] via-[#0759B8] to-[#003B80] border border-white/20 shadow-xl p-6 sm:p-10 text-white">
+      <section aria-labelledby="packages-hero-heading" className="relative rounded-2xl sm:rounded-3xl overflow-hidden liquid-glass-dark p-6 sm:p-10 text-white">
         <div className="relative z-10 max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 text-white border border-white/20 text-xs font-bold uppercase tracking-wider backdrop-blur-md">
-            <FileText className="w-4 h-4 text-[#5BC7F4]" aria-hidden="true" />
-            Verified Agency PDF Packages
-          </div>
+          <RouteLineMotif
+            origin="DAC"
+            destination="Asia"
+            label="Curated Holiday Programs"
+            tone="dark"
+          />
 
-          <h1 id="packages-hero-heading" className="text-3xl sm:text-5xl font-black text-white tracking-tight font-poppins">
-            Explore Curated <span className="text-[#5BC7F4]">Tour Packages</span>
+          <h1 id="packages-hero-heading" className="text-3xl sm:text-5xl font-semibold text-white tracking-[-0.02em] font-manrope">
+            Explore Curated Tour Packages
           </h1>
 
-          <p className="text-sm sm:text-base text-sky-100 font-medium leading-relaxed">
-            Browse verified travel itineraries, pricing tiers, and complete day-by-day tour programs curated by Azraq Bangladesh.
+          <p className="text-sm sm:text-base text-slate-200 font-normal leading-relaxed">
+            Browse multi-day itineraries, accommodation tiers, and transparent BDT package rates coordinated from our Dhaka desk.
           </p>
 
           {/* Quick Metrics Badge */}
-          <div className="pt-2 flex flex-wrap items-center gap-3 text-xs font-semibold text-white">
-            <span className="flex items-center gap-1.5 bg-white/15 backdrop-blur-md px-3.5 py-1.5 rounded-xl border border-white/25 text-white font-extrabold text-sm shadow-xs">
-              <Compass className="w-4 h-4 text-[#5BC7F4]" aria-hidden="true" />
+          <div className="pt-2 flex flex-wrap items-center gap-3 text-xs font-medium text-white">
+            <span className="flex items-center gap-1.5 bg-white/10 px-3.5 py-1.5 rounded-xl border border-white/15 text-white font-semibold text-xs sm:text-sm tabular-nums">
+              <Compass className="w-4 h-4 text-[#17BEBB]" aria-hidden="true" />
               {filteredPackages.length === packages.length
                 ? `${packages.length} Tour Packages Available`
                 : `${filteredPackages.length} of ${packages.length} Packages Showing`}
             </span>
-            <span className="flex items-center gap-1.5 bg-black/20 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/15 text-sky-200">
-              <MapPin className="w-4 h-4 text-amber-300" aria-hidden="true" />
-              {destinations.length} Destination Spots ({allCountries.length} Countries)
+            <span className="flex items-center gap-1.5 bg-white/8 px-3 py-1.5 rounded-xl border border-white/12 text-slate-200 tabular-nums">
+              <MapPin className="w-4 h-4 text-[#17BEBB]" aria-hidden="true" />
+              {destinations.length} Destinations ({allCountries.length} Countries)
             </span>
           </div>
         </div>
-
-        {/* Ambient Glow background */}
-        <div className="absolute top-0 right-0 -mt-12 -mr-12 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
       </section>
 
       {/* Filter and Search Control Bar */}
-      <section aria-label="Search and Filter Tour Packages" className="bg-white/70 backdrop-blur-xl p-5 rounded-2xl border border-white/60 shadow-[0_8px_32px_rgba(7,26,51,0.05)] space-y-4">
+      <section aria-label="Search and Filter Tour Packages" className="liquid-glass p-5 rounded-2xl space-y-4">
         {/* Search Input */}
         <div className="relative w-full">
           <label htmlFor="package-search-input" className="sr-only">
             Search tour packages
           </label>
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#0759B8]" aria-hidden="true" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#086788]" aria-hidden="true" />
           <input
             id="package-search-input"
             name="searchQuery"
@@ -124,13 +130,13 @@ export const PackagesView: React.FC = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by package name, destination, country, or hotel..."
-            className="w-full pl-12 pr-4 py-3 rounded-xl bg-white/60 border border-white/80 text-[#12304A] placeholder-slate-400 text-sm focus:outline-none focus:border-[#1389E8] focus:bg-white/90 transition-colors shadow-xs focus-visible:ring-2 focus-visible:ring-[#1389E8]"
+            className="w-full pl-12 pr-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#071A33]/12 text-[#071A33] placeholder-slate-400 text-sm focus:outline-none focus:border-[#086788] focus:bg-white transition-colors focus-visible:ring-2 focus-visible:ring-[#086788]"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 hover:text-slate-700 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#0759B8] focus-visible:outline-none rounded"
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-500 hover:text-[#071A33] cursor-pointer focus-visible:ring-2 focus-visible:ring-[#086788] focus-visible:outline-none rounded"
               aria-label="Clear package search query"
             >
               Clear
@@ -139,11 +145,11 @@ export const PackagesView: React.FC = () => {
         </div>
 
         {/* Selectors Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-3 border-t border-white/60">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-3 border-t border-[#071A33]/8">
           {/* Country Filter */}
           <div>
-            <label htmlFor="package-country-select" className="block text-xs font-bold text-[#12304A] uppercase tracking-wider mb-1 flex items-center gap-1">
-              <MapPin className="w-3.5 h-3.5 text-[#1389E8]" aria-hidden="true" />
+            <label htmlFor="package-country-select" className="block text-xs font-semibold text-[#071A33] mb-1.5 flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-[#086788]" aria-hidden="true" />
               Country
             </label>
             <select
@@ -154,12 +160,12 @@ export const PackagesView: React.FC = () => {
                 setSelectedCountry(e.target.value);
                 setSelectedDestinationId('All');
               }}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/60 border border-white/70 text-[#12304A] text-sm font-semibold focus:outline-none focus:border-[#1389E8] focus:bg-white/90 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#1389E8]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#071A33]/12 text-[#071A33] text-sm font-medium focus:outline-none focus:border-[#086788] focus:bg-white cursor-pointer focus-visible:ring-2 focus-visible:ring-[#086788]"
             >
               <option value="All">All Countries ({allCountries.length})</option>
               {allCountries.map((country) => (
                 <option key={country} value={country}>
-                  {country}
+                  {formatPackageLabel(country)}
                 </option>
               ))}
             </select>
@@ -167,8 +173,8 @@ export const PackagesView: React.FC = () => {
 
           {/* Destination Filter */}
           <div>
-            <label htmlFor="package-destination-select" className="block text-[11px] font-bold text-[#12304A] uppercase tracking-wider mb-1 flex items-center gap-1">
-              <Compass className="w-3.5 h-3.5 text-[#1389E8]" aria-hidden="true" />
+            <label htmlFor="package-destination-select" className="block text-xs font-semibold text-[#071A33] mb-1.5 flex items-center gap-1.5">
+              <Compass className="w-3.5 h-3.5 text-[#086788]" aria-hidden="true" />
               Destination
             </label>
             <select
@@ -176,14 +182,14 @@ export const PackagesView: React.FC = () => {
               name="destination"
               value={selectedDestinationId}
               onChange={(e) => setSelectedDestinationId(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl bg-[#F4FAFD] border border-[#E1EFF8] text-[#12304A] text-xs font-semibold focus:outline-none focus:border-[#1389E8] cursor-pointer focus-visible:ring-2 focus-visible:ring-[#1389E8]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#071A33]/12 text-[#071A33] text-sm font-medium focus:outline-none focus:border-[#086788] focus:bg-white cursor-pointer focus-visible:ring-2 focus-visible:ring-[#086788]"
             >
               <option value="All">All Destinations ({destinations.length})</option>
               {destinations
                 .filter((d) => selectedCountry === 'All' || d.country === selectedCountry)
                 .map((d) => (
                   <option key={d.id} value={d.id}>
-                    {d.name} ({d.packageCount} pkg)
+                    {formatPackageLabel(d.name)} ({d.packageCount} pkg)
                   </option>
                 ))}
             </select>
@@ -191,8 +197,8 @@ export const PackagesView: React.FC = () => {
 
           {/* Duration Filter */}
           <div>
-            <label htmlFor="package-duration-select" className="block text-[11px] font-bold text-[#12304A] uppercase tracking-wider mb-1 flex items-center gap-1">
-              <Calendar className="w-3.5 h-3.5 text-[#1389E8]" aria-hidden="true" />
+            <label htmlFor="package-duration-select" className="block text-xs font-semibold text-[#071A33] mb-1.5 flex items-center gap-1.5">
+              <Calendar className="w-3.5 h-3.5 text-[#086788]" aria-hidden="true" />
               Duration
             </label>
             <select
@@ -200,7 +206,7 @@ export const PackagesView: React.FC = () => {
               name="duration"
               value={selectedDuration}
               onChange={(e) => setSelectedDuration(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl bg-[#F4FAFD] border border-[#E1EFF8] text-[#12304A] text-xs font-semibold focus:outline-none focus:border-[#1389E8] cursor-pointer focus-visible:ring-2 focus-visible:ring-[#1389E8]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#071A33]/12 text-[#071A33] text-sm font-medium focus:outline-none focus:border-[#086788] focus:bg-white cursor-pointer focus-visible:ring-2 focus-visible:ring-[#086788]"
             >
               <option value="All">All Durations</option>
               <option value="Short (1-3 Days)">Short (1-3 Days)</option>
@@ -211,12 +217,12 @@ export const PackagesView: React.FC = () => {
 
           {/* Price Range Slider */}
           <div>
-            <div className="flex justify-between items-center mb-1">
-              <label htmlFor="package-price-range" className="text-[11px] font-bold text-[#12304A] uppercase tracking-wider flex items-center gap-1">
-                <DollarSign className="w-3.5 h-3.5 text-[#0759B8]" aria-hidden="true" />
+            <div className="flex justify-between items-center mb-1.5">
+              <label htmlFor="package-price-range" className="text-xs font-semibold text-[#071A33] flex items-center gap-1.5">
+                <DollarSign className="w-3.5 h-3.5 text-[#086788]" aria-hidden="true" />
                 Max Price
               </label>
-              <span className="text-xs font-mono font-extrabold text-[#0759B8]">
+              <span className="text-xs font-mono font-semibold text-[#086788] tabular-nums">
                 ৳ {maxPriceFilter.toLocaleString()}
               </span>
             </div>
@@ -228,7 +234,7 @@ export const PackagesView: React.FC = () => {
               step={1000}
               value={maxPriceFilter}
               onChange={(e) => setMaxPriceFilter(Number(e.target.value))}
-              className="w-full accent-[#0759B8] cursor-pointer"
+              className="w-full accent-[#086788] cursor-pointer"
             />
           </div>
         </div>
@@ -281,8 +287,8 @@ export const PackagesView: React.FC = () => {
       {destinations.length > 0 && (
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-extrabold text-[#12304A] flex items-center gap-2 font-poppins">
-              <Compass className="w-5 h-5 text-[#0759B8]" />
+            <h2 className="text-lg font-semibold text-[#071A33] flex items-center gap-2 font-manrope">
+              <Compass className="w-5 h-5 text-[#086788]" />
               Popular Destinations ({destinations.length})
             </h2>
           </div>
@@ -301,24 +307,31 @@ export const PackagesView: React.FC = () => {
                       setSelectedCountry(dest.country);
                     }
                   }}
-                  className={`relative rounded-2xl overflow-hidden h-28 border text-left group transition-all cursor-pointer ${
+                  className={`relative rounded-xl overflow-hidden h-28 border text-left group transition-colors cursor-pointer bg-[#071A33] ${
                     isSelected
-                      ? 'border-[#0759B8] ring-2 ring-[#1389E8]/50 shadow-md scale-105'
-                      : 'border-[#E1EFF8] hover:border-[#5BC7F4] hover:shadow-sm'
+                      ? 'border-[#086788] ring-2 ring-[#086788]/40'
+                      : 'border-[#071A33]/12 hover:border-[#086788]/60'
                   }`}
                 >
                   <img
                     src={getOptimizedUnsplashUrl(dest.image, 300, 70)}
                     srcSet={getUnsplashSrcSet(dest.image, [200, 350], 70)}
                     sizes="(max-width: 640px) 120px, 160px"
-                    alt={dest.name}
+                    alt={formatPackageLabel(dest.name)}
                     loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    onError={(e) => {
+                      const img = e.currentTarget;
+                      if (img.dataset.fallbackApplied) return;
+                      img.dataset.fallbackApplied = '1';
+                      img.srcset = '';
+                      img.src = FALLBACK_DESTINATION_THUMB;
+                    }}
+                    className="w-full h-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#002f6c]/90 via-[#002f6c]/30 to-transparent" />
-                  <div className="absolute bottom-2 left-2 right-2">
-                    <p className="text-xs font-bold text-white truncate">{dest.name}</p>
-                    <p className="text-[10px] text-sky-200 font-medium">{dest.country}</p>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#071A33]/92 via-[#071A33]/35 to-transparent" />
+                  <div className="absolute bottom-2 left-2.5 right-2.5">
+                    <p className="text-xs font-semibold text-white truncate">{formatPackageLabel(dest.name)}</p>
+                    <p className="text-[11px] text-slate-200 font-medium">{formatPackageLabel(dest.country)}</p>
                   </div>
                 </button>
               );
@@ -330,8 +343,8 @@ export const PackagesView: React.FC = () => {
       {/* Tour Packages Grid Header & Compare Trigger */}
       <div className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <h2 className="text-xl font-extrabold text-[#12304A] flex items-center gap-2 font-poppins">
-            <Sparkles className="w-5 h-5 text-[#0759B8]" />
+          <h2 className="text-xl font-semibold text-[#071A33] flex items-center gap-2 font-manrope">
+            <Sparkles className="w-5 h-5 text-[#086788]" />
             Tour Packages List ({filteredPackages.length})
           </h2>
 
@@ -339,9 +352,9 @@ export const PackagesView: React.FC = () => {
             {selectedForCompare.length > 0 && (
               <button
                 onClick={() => setIsCompareModalOpen(true)}
-                className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-xs transition-all shadow-md flex items-center gap-1.5 cursor-pointer animate-pulse"
+                className="min-h-[44px] px-4 py-2 rounded-xl bg-[#086788] hover:bg-[#071A33] text-white font-semibold text-xs transition-colors flex items-center gap-1.5 cursor-pointer"
               >
-                <Scale className="w-4 h-4" />
+                <Scale className="w-4 h-4 text-[#17BEBB]" />
                 <span>Compare Selected ({selectedForCompare.length}/3)</span>
               </button>
             )}
@@ -352,9 +365,9 @@ export const PackagesView: React.FC = () => {
                   setSelectedForCompare(filteredPackages.slice(0, 3).map((p) => p.id));
                   setIsCompareModalOpen(true);
                 }}
-                className="px-3.5 py-2 rounded-xl bg-white/80 backdrop-blur-md hover:bg-white text-[#0759B8] border border-white/60 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
+                className="min-h-[44px] px-3.5 py-2 rounded-xl bg-white hover:bg-[#FAF8F5] text-[#071A33] border border-[#071A33]/15 text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
               >
-                <Scale className="w-4 h-4 text-amber-500" />
+                <Scale className="w-4 h-4 text-[#086788]" />
                 <span>Quick Compare Top 3</span>
               </button>
             )}
@@ -366,43 +379,43 @@ export const PackagesView: React.FC = () => {
             {filteredPackages.map((pkg) => {
               const isCompared = selectedForCompare.includes(pkg.id);
               return (
-                <div key={pkg.id} className="relative flex flex-col">
-                  {/* Floating Compare Checkbox */}
-                  <div className="absolute top-3 right-3 z-20">
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        toggleCompare(pkg.id);
-                      }}
-                      className={`px-2.5 py-1 rounded-lg text-[10px] font-extrabold backdrop-blur-md border transition-all flex items-center gap-1 cursor-pointer ${
-                        isCompared
-                          ? 'bg-amber-400 text-slate-950 border-amber-300 shadow-md scale-105'
-                          : 'bg-slate-950/80 text-slate-300 border-slate-700/60 hover:text-white'
-                      }`}
-                      title="Add to side-by-side comparison"
-                    >
-                      <Scale className="w-3 h-3" />
-                      <span>{isCompared ? 'Comparing' : '+ Compare'}</span>
-                    </button>
+                <div key={pkg.id} className="flex flex-col gap-2">
+                  <div className="flex-1 flex flex-col">
+                    <PackageCard
+                      pkg={pkg}
+                      onViewDetails={setActivePackageModal}
+                      onRequestQuote={setActiveQuotationModal}
+                    />
                   </div>
-
-                  <PackageCard
-                    pkg={pkg}
-                    onViewDetails={setActivePackageModal}
-                    onRequestQuote={setActiveQuotationModal}
-                  />
+                  {/* Aligned Compare Toggle (no overlap with photo heart icon) */}
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleCompare(pkg.id);
+                    }}
+                    className={`w-full min-h-[40px] py-2 px-3 rounded-xl text-xs font-semibold border transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
+                      isCompared
+                        ? 'bg-[#086788] text-white border-[#086788]'
+                        : 'bg-white hover:bg-[#FAF8F5] text-[#071A33] border-[#071A33]/12'
+                    }`}
+                    title="Add to side-by-side comparison"
+                  >
+                    <Scale className="w-3.5 h-3.5" />
+                    <span>{isCompared ? 'Added to Comparison' : 'Add to Compare'}</span>
+                  </button>
                 </div>
               );
             })}
           </div>
         ) : (
-          <div className="bg-white/75 backdrop-blur-xl rounded-3xl border border-white/60 p-12 text-center space-y-4 max-w-xl mx-auto shadow-[0_8px_32px_rgba(7,26,51,0.05)]">
-            <div className="w-16 h-16 rounded-full bg-blue-50 text-[#0759B8] border border-blue-100 flex items-center justify-center text-3xl mx-auto shadow-inner">
-              🌴
+          <div className="bg-white rounded-2xl border border-[#071A33]/10 p-12 text-center space-y-4 max-w-xl mx-auto shadow-xs">
+            <div className="w-14 h-14 rounded-2xl bg-[#FAF8F5] text-[#086788] border border-[#071A33]/10 flex items-center justify-center mx-auto">
+              <Compass className="w-6 h-6" strokeWidth={1.5} />
             </div>
-            <h3 className="text-lg font-bold text-slate-900">No Tour Packages Found</h3>
+            <h3 className="text-lg font-semibold text-[#071A33]">No Tour Packages Found</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              No tour packages matched your selected search criteria or price filters. Try resetting your search filters or browse all destinations.
+              No tour packages matched your selected search criteria or price filters. Reset your filters to browse all itineraries.
             </p>
             <button
               onClick={() => {
@@ -412,7 +425,7 @@ export const PackagesView: React.FC = () => {
                 setMaxPriceFilter(100000);
                 setSearchQuery('');
               }}
-              className="px-5 py-2.5 rounded-xl bg-[#0D6EFD] hover:bg-blue-600 text-white font-bold text-xs transition-all shadow-md cursor-pointer"
+              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#071A33] hover:bg-[#086788] text-white font-semibold text-xs transition-colors cursor-pointer"
             >
               Show All Packages
             </button>

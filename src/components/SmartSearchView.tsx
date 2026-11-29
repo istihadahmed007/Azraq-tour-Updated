@@ -129,7 +129,10 @@ export const SmartSearchView: React.FC<SmartSearchViewProps> = ({
   const handleResultAction = (result: SmartSearchResultItem) => {
     const targetUrl = (result.url || '').toLowerCase();
 
-    if (targetUrl === 'visa') {
+    if (targetUrl.startsWith('student-visa')) {
+      const [viewPart, slugPart] = (result.url || '').split(':');
+      onNavigateToView(viewPart as NavView, slugPart ? { slug: slugPart } : undefined);
+    } else if (targetUrl === 'visa') {
       if (onOpenVisaQuote) {
         onOpenVisaQuote();
       } else {
@@ -413,8 +416,8 @@ export const SmartSearchView: React.FC<SmartSearchViewProps> = ({
                 {searchData.interpreted_intent}
               </h2>
 
-              <div className="p-4 bg-white/10 rounded-2xl border border-white/15 text-xs sm:text-sm text-sky-50 font-medium leading-relaxed">
-                💡 <span className="font-semibold text-white">{searchData.answer}</span>
+              <div className="p-4 bg-white/10 rounded-xl border border-white/15 text-xs sm:text-sm text-slate-100 font-medium leading-relaxed">
+                <span className="font-semibold text-white">{searchData.answer}</span>
               </div>
             </div>
 

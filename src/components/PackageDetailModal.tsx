@@ -344,8 +344,8 @@ export const PackageDetailModal: React.FC<PackageDetailModalProps> = ({
                               </ul>
                               {(dayItem.meals || dayItem.overnight) && (
                                 <div className="pt-3 border-t border-slate-800 flex flex-wrap gap-4 text-xs font-semibold text-sky-200">
-                                  {dayItem.meals && <span>🍽️ Meals: {dayItem.meals}</span>}
-                                  {dayItem.overnight && <span>🏨 Overnight: {dayItem.overnight}</span>}
+                                  {dayItem.meals && <span>Meals: {dayItem.meals}</span>}
+                                  {dayItem.overnight && <span>Overnight: {dayItem.overnight}</span>}
                                 </div>
                               )}
                             </div>

@@ -261,7 +261,7 @@ export const AZRAQ_SOURCE_PACKAGES_PART6: TourPackage[] = [
     status: "published",
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
-    images: ["https://images.unsplash.com/photo-1588258524675-c61919a008c2?auto=format&fit=crop&w=800&q=75"],
+    images: ["https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=75"],
     highlights: ["BEST WESTERN Colombo 4-Star Hotel", "Daily Breakfast & Dinner (Half Board) Included", "Colombo City Tour & Lotus Tower Exploration", "Private Transfers with Chauffeur Guide"]
   },
 

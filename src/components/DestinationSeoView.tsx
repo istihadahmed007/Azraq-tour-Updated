@@ -139,18 +139,18 @@ export const DestinationSeoView: React.FC<DestinationSeoViewProps> = ({
           />
 
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-semibold uppercase tracking-wider mb-3">
-              <MapPin className="w-3.5 h-3.5 text-[#38BDF8]" />
-              <span>{destination.country} {destination.flag}</span>
+            <div className="inline-flex items-center gap-2 text-xs font-medium text-[#17BEBB] mb-3">
+              <MapPin className="w-3.5 h-3.5 text-[#17BEBB]" />
+              <span>{destination.country}</span>
               {destination.badge && (
                 <>
                   <span className="w-1 h-1 rounded-full bg-white/50" />
-                  <span className="text-[#38BDF8]">{destination.badge}</span>
+                  <span className="text-slate-200">{destination.badge}</span>
                 </>
               )}
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight drop-shadow-md">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-white tracking-[-0.02em]">
               {destination.name}
             </h1>
 
@@ -162,9 +162,9 @@ export const DestinationSeoView: React.FC<DestinationSeoViewProps> = ({
               <button
                 type="button"
                 onClick={() => onPlanTripPrompt(`${destination.name}, ${destination.country}`)}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#1389E8] to-[#0759B8] hover:from-[#0E7FE3] hover:to-[#064B9C] text-white font-bold text-xs sm:text-sm shadow-lg hover:shadow-blue-500/25 transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#086788] hover:bg-[#09789E] text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
               >
-                <Sparkles className="w-4 h-4 text-amber-300" />
+                <Sparkles className="w-4 h-4 text-[#17BEBB]" />
                 <span>Create AI Itinerary for {destination.name}</span>
               </button>
 
@@ -172,9 +172,9 @@ export const DestinationSeoView: React.FC<DestinationSeoViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenVisaQuote(destination.country)}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm backdrop-blur-md border border-white/20 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm border border-white/20 transition-colors cursor-pointer"
                 >
-                  <FileText className="w-4 h-4 text-[#38BDF8]" />
+                  <FileText className="w-4 h-4 text-[#17BEBB]" />
                   <span>Check Visa from Dhaka</span>
                 </button>
               )}
@@ -190,44 +190,44 @@ export const DestinationSeoView: React.FC<DestinationSeoViewProps> = ({
       {/* Main Content Body */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
         {/* Quick Highlights Bar */}
-        <div className="bg-white/75 backdrop-blur-xl rounded-2xl p-4 sm:p-6 shadow-[0_8px_32px_rgba(7,26,51,0.05)] border border-white/60 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 mb-10">
+        <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-xs border border-[#071A33]/10 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 mb-10">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-[#0D6EFD] shrink-0">
-              <Calendar className="w-5 h-5" />
+            <div className="w-10 h-10 rounded-xl bg-[#FAF8F5] border border-[#071A33]/10 flex items-center justify-center text-[#086788] shrink-0">
+              <Calendar className="w-5 h-5" strokeWidth={1.5} />
             </div>
             <div>
-              <p className="text-[11px] uppercase tracking-wider font-semibold text-slate-600">Best Season</p>
-              <p className="text-xs sm:text-sm font-bold text-slate-800">{destination.bestTimeToVisit || 'Nov – Mar'}</p>
+              <p className="text-xs font-medium text-slate-500">Best Season</p>
+              <p className="text-xs sm:text-sm font-semibold text-[#071A33]">{destination.bestTimeToVisit || 'Nov – Mar'}</p>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600 shrink-0">
-              <Clock className="w-5 h-5" />
+            <div className="w-10 h-10 rounded-xl bg-[#FAF8F5] border border-[#071A33]/10 flex items-center justify-center text-[#086788] shrink-0">
+              <Clock className="w-5 h-5" strokeWidth={1.5} />
             </div>
             <div>
-              <p className="text-[11px] uppercase tracking-wider font-semibold text-slate-600">Ideal Duration</p>
-              <p className="text-xs sm:text-sm font-bold text-slate-800">{destination.recommendedDays || '4 – 6 Days'}</p>
+              <p className="text-xs font-medium text-slate-500">Ideal Duration</p>
+              <p className="text-xs sm:text-sm font-semibold text-[#071A33]">{destination.recommendedDays || '4 – 6 Days'}</p>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600 shrink-0">
-              <DollarSign className="w-5 h-5" />
+            <div className="w-10 h-10 rounded-xl bg-[#FAF8F5] border border-[#071A33]/10 flex items-center justify-center text-[#086788] shrink-0">
+              <DollarSign className="w-5 h-5" strokeWidth={1.5} />
             </div>
             <div>
-              <p className="text-[11px] uppercase tracking-wider font-semibold text-slate-600">Est. Budget</p>
-              <p className="text-xs sm:text-sm font-bold text-slate-800">{destination.priceRange || destination.estimatedBudget || '৳55k – ৳85k'}</p>
+              <p className="text-xs font-medium text-slate-500">Est. Budget</p>
+              <p className="text-xs sm:text-sm font-semibold text-[#071A33] tabular-nums">{destination.priceRange || destination.estimatedBudget || '৳55k – ৳85k'}</p>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-purple-50 flex items-center justify-center text-purple-600 shrink-0">
-              <ShieldCheck className="w-5 h-5" />
+            <div className="w-10 h-10 rounded-xl bg-[#FAF8F5] border border-[#071A33]/10 flex items-center justify-center text-[#086788] shrink-0">
+              <ShieldCheck className="w-5 h-5" strokeWidth={1.5} />
             </div>
             <div>
-              <p className="text-[11px] uppercase tracking-wider font-semibold text-slate-600">Visa Status</p>
-              <p className="text-xs sm:text-sm font-bold text-slate-800 truncate max-w-[130px] sm:max-w-none">
+              <p className="text-xs font-medium text-slate-500">Visa Status</p>
+              <p className="text-xs sm:text-sm font-semibold text-[#071A33] truncate max-w-[130px] sm:max-w-none">
                 {destination.country === 'Maldives' ? 'Free 30-Day On Arrival' : 'Tourist Visa / eVisa'}
               </p>
             </div>
@@ -255,9 +255,9 @@ export const DestinationSeoView: React.FC<DestinationSeoViewProps> = ({
                     {destination.localFood.map((food, idx) => (
                       <span
                         key={idx}
-                        className="px-3 py-1.5 rounded-lg bg-orange-50 text-orange-800 text-xs font-semibold border border-orange-100"
+                        className="px-3 py-1.5 rounded-lg bg-[#FAF8F5] text-[#071A33] text-xs font-medium border border-[#071A33]/10"
                       >
-                        🍲 {food}
+                        {food}
                       </span>
                     ))}
                   </div>

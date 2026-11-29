@@ -351,7 +351,7 @@ export const AZRAQ_SOURCE_PACKAGES_PART8: TourPackage[] = [
     status: "published",
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
-    images: ["https://images.unsplash.com/photo-1588258524675-c61919a008c2?auto=format&fit=crop&w=800&q=75"],
+    images: ["https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=75"],
     highlights: ["3 Nights Budget Colombo Stay", "Airport Return Pick & Drop Included", "Free exploration of Galle Face Green & Pettah"]
   },
 
@@ -547,7 +547,7 @@ export const AZRAQ_SOURCE_PACKAGES_PART8: TourPackage[] = [
     status: "published",
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
-    images: ["https://images.unsplash.com/photo-1548013146-72479768bbaa?auto=format&fit=crop&w=800&q=75"],
+    images: ["/images/student-visa/dest-china.jpg"],
     highlights: ["The Bund & Huangpu River Waterfront", "Shanghai Museum & Former French Concession", "Nanjing Road Pedestrian Shopping Street", "Private 5-Seater Vehicle City Tour"]
   },
 
@@ -643,7 +643,7 @@ export const AZRAQ_SOURCE_PACKAGES_PART8: TourPackage[] = [
     status: "published",
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
-    images: ["https://images.unsplash.com/photo-1548013146-72479768bbaa?auto=format&fit=crop&w=800&q=75"],
+    images: ["/images/student-visa/dest-china.jpg"],
     highlights: ["Terracotta Warriors & Horses Museum", "Xi'an Ancient City Wall Excursion", "8-Hour Private Car City Tour", "Private 5-Seater Airport Transfers"]
   },
 
@@ -735,7 +735,7 @@ export const AZRAQ_SOURCE_PACKAGES_PART8: TourPackage[] = [
     status: "published",
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
-    images: ["https://images.unsplash.com/photo-1548013146-72479768bbaa?auto=format&fit=crop&w=800&q=75"],
+    images: ["/images/student-visa/dest-china.jpg"],
     highlights: ["Tianmen Mountain & Heaven's Gate (Tianmen Cave)", "Glass Skywalk & Avatar-inspired Landscapes", "Private 5-Seater Vehicle & Professional Driver", "Zhangjiajie Hehua Airport Return Transfers"]
   }
 ];
