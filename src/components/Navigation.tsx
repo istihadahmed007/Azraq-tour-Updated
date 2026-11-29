@@ -325,7 +325,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
               </button>
 
               {/* DESKTOP NAVIGATION LINKS */}
-              <nav className="hidden xl:flex items-center gap-0.5 2xl:gap-1 min-w-0 shrink">
+              <nav className="hidden xl:flex items-center gap-0.5 2xl:gap-1 shrink-0">
                 {desktopNavItems.map((item) => {
                   const isActive = !!item.isActive;
 
@@ -336,7 +336,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
                         href={item.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group relative flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-xl text-[12px] 2xl:text-[13px] font-medium transition-all duration-200 whitespace-nowrap cursor-pointer text-[#071A33]/80 hover:text-[#071A33] hover:bg-white/70 border border-transparent hover:border-white/80"
+                        className="group relative flex items-center gap-1.5 px-2 xl:px-2.5 2xl:px-3 py-1.5 rounded-xl text-[12px] 2xl:text-[13px] font-medium transition-all duration-200 whitespace-nowrap cursor-pointer text-[#071A33]/80 hover:text-[#071A33] hover:bg-white/70 border border-transparent hover:border-white/80 shrink-0"
                       >
                         <span className="text-[#086788]/80 group-hover:text-[#086788] transition-colors">
                           {item.icon}
@@ -357,7 +357,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
                           handleNavigate(item.view);
                         }
                       }}
-                      className={`group relative flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-xl text-[12px] 2xl:text-[13px] font-medium transition-all duration-200 whitespace-nowrap cursor-pointer ${
+                      className={`group relative flex items-center gap-1.5 px-2 xl:px-2.5 2xl:px-3 py-1.5 rounded-xl text-[12px] 2xl:text-[13px] font-medium transition-all duration-200 whitespace-nowrap cursor-pointer shrink-0 ${
                         isActive
                           ? 'bg-white/88 text-[#071A33] font-semibold border border-white shadow-[inset_0_1px_0_rgba(255,255,255,1),0_2px_8px_rgba(7,26,51,0.06)]'
                           : 'text-[#071A33]/80 hover:text-[#071A33] hover:bg-white/65 border border-transparent hover:border-white/75'
@@ -387,13 +387,13 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
               </nav>
 
               {/* RIGHT SIDE UTILITIES */}
-              <div className="flex items-center gap-1.5 sm:gap-2 lg:gap-3 shrink-0 ml-auto">
+              <div className="flex items-center gap-1.5 sm:gap-2 xl:gap-2.5 shrink-0 ml-auto">
                 
                 {/* Search Quick Action (Desktop & Tablet) */}
                 <button
                   type="button"
                   onClick={() => handleNavigate('search')}
-                  className={`hidden sm:flex items-center gap-1.5 p-2 2xl:px-3 2xl:py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer shrink-0 ${
+                  className={`hidden sm:flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] p-2.5 2xl:px-3 2xl:py-2 rounded-xl border text-xs font-semibold transition-all cursor-pointer shrink-0 ${
                     currentView === 'search'
                       ? 'bg-[#17BEBB] text-[#071A33] border-[#17BEBB] shadow-xs'
                       : 'bg-white/65 hover:bg-white/90 text-[#071A33] border-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]'
@@ -416,10 +416,10 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
                       setNotifDropdownOpen(!notifDropdownOpen);
                       setUserDropdownOpen(false);
                     }}
-                    className={`relative p-2 sm:p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border transition-all cursor-pointer shrink-0 ${
+                    className={`relative p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border transition-all cursor-pointer shrink-0 ${
                       notifDropdownOpen
-                        ? 'bg-[#17BEBB]/20 text-[#17BEBB] border-[#17BEBB]'
-                        : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
+                        ? 'bg-[#17BEBB]/20 text-[#071A33] border-[#17BEBB]'
+                        : 'bg-white/65 hover:bg-white/90 text-[#071A33] border-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]'
                     }`}
                     aria-label="View notifications"
                     title="Travel Alerts & Notifications"
@@ -536,11 +536,11 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
                   )}
                 </div>
 
-                {/* Primary CTA: Plan a Trip */}
+                {/* Primary CTA: Plan a Trip (shown on tablet hamburger view & 1420px+ where inline nav has headroom) */}
                 <button
                   type="button"
                   onClick={() => handleNavigate('planner')}
-                  className="hidden lg:inline-flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-xl text-xs font-semibold text-white bg-[#071A33] hover:bg-[#086788] transition-colors cursor-pointer"
+                  className="hidden lg:inline-flex xl:hidden min-[1420px]:inline-flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-xl text-xs font-semibold text-white bg-[#071A33] hover:bg-[#086788] transition-colors cursor-pointer shrink-0 whitespace-nowrap"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-[#17BEBB]" />
                   <span>Plan a Trip</span>
