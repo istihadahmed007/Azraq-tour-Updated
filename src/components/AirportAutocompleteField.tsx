@@ -288,7 +288,7 @@ export const AirportAutocompleteField: React.FC<AirportAutocompleteFieldProps> =
         aria-controls={listboxId}
         className={`w-full ${
           variant === 'hero'
-            ? 'h-[76px] min-h-[76px] p-3 sm:px-3.5 sm:py-2.5 bg-[#FAF8F5] hover:bg-white focus-within:bg-white rounded-2xl border border-[#071A33]/12 hover:border-[#086788]/50 focus:ring-2 focus:ring-[#086788] focus:outline-none'
+            ? 'h-[76px] min-h-[76px] p-3 sm:px-3.5 sm:py-2.5 bg-white/74 hover:bg-white/92 focus-within:bg-white/95 backdrop-blur-md rounded-2xl border border-white/85 hover:border-[#086788]/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] focus:ring-2 focus:ring-[#086788] focus:outline-none'
             : 'h-[52px] px-3 py-2 bg-white rounded-lg border border-slate-300 hover:border-[#071A33] focus:ring-2 focus:ring-[#086788] focus:outline-none shadow-xs'
         } flex items-center justify-between cursor-pointer transition-colors text-left group`}
       >

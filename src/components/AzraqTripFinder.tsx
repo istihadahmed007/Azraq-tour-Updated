@@ -283,7 +283,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
     <div className={`w-full max-w-full ${className}`}>
       {/* 1. Mode Category Tabs */}
       <div className="flex items-center gap-1 sm:gap-2 pb-3">
-        <div className="flex flex-wrap sm:inline-flex p-1.5 rounded-2xl liquid-glass-dark gap-1">
+        <div className="flex flex-wrap sm:inline-flex p-1.5 rounded-2xl bg-[#071A33]/68 backdrop-blur-xl border border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_12px_28px_rgba(7,26,51,0.16)] gap-1">
           <button
             type="button"
             onClick={() => setActiveTab('flights')}
@@ -352,7 +352,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
       </div>
 
       {/* 2. Main Search Container */}
-      <div className="w-full liquid-glass rounded-2xl sm:rounded-3xl p-4 sm:p-5 lg:p-6 text-[#071A33] relative z-20">
+      <div className="w-full hero-liquid-glass rounded-2xl sm:rounded-3xl p-4 sm:p-5 lg:p-6 text-[#071A33] relative z-20">
 
         {/* ================= MODE 1: FLIGHTS ================= */}
         {activeTab === 'flights' && (
@@ -361,7 +361,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-2.5 pb-2.5 border-b border-[#071A33]/8">
               <div className="flex flex-wrap items-center gap-2">
                 {/* Trip Type Segmented Control */}
-                <div className="inline-flex p-1 rounded-xl bg-white/65 border border-white/85 text-xs font-medium shadow-xs">
+                <div className="inline-flex p-1 rounded-xl bg-white/75 backdrop-blur-md border border-white/90 text-xs font-medium shadow-xs">
                   <button
                     type="button"
                     onClick={() => setTripType('round')}
@@ -402,7 +402,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                   <button
                     type="button"
                     onClick={() => setOpenCabinMenu(!openCabinMenu)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF8F5] hover:bg-slate-100 border border-[#071A33]/12 text-xs font-semibold text-[#071A33] transition-colors cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/75 hover:bg-white/95 backdrop-blur-md border border-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] text-xs font-semibold text-[#071A33] transition-colors cursor-pointer"
                   >
                     <span>{cabinClass}</span>
                     <ChevronDown className="w-3.5 h-3.5 text-slate-500" />
@@ -434,7 +434,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                   <button
                     type="button"
                     onClick={() => setOpenTravelersMenu(!openTravelersMenu)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF8F5] hover:bg-slate-100 border border-[#071A33]/12 text-xs font-semibold text-[#071A33] transition-colors cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/75 hover:bg-white/95 backdrop-blur-md border border-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] text-xs font-semibold text-[#071A33] transition-colors cursor-pointer"
                   >
                     <Users className="w-3.5 h-3.5 text-[#086788]" />
                     <span>
@@ -553,7 +553,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                   <button
                     type="button"
                     onClick={() => setOpenCurrencyMenu(!openCurrencyMenu)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF8F5] hover:bg-slate-100 border border-[#071A33]/12 text-xs font-semibold text-[#071A33] transition-colors cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/75 hover:bg-white/95 backdrop-blur-md border border-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] text-xs font-semibold text-[#071A33] transition-colors cursor-pointer"
                   >
                     <span className="font-mono text-[#086788] font-semibold">
                       {currency === 'BDT' ? '৳' : currency === 'USD' ? '$' : '€'}
@@ -625,7 +625,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                     type="button"
                     onClick={handleSwapAirports}
                     aria-label="Swap departure and arrival airports"
-                    className="w-8 h-8 rounded-full bg-[#FAF8F5] hover:bg-[#086788]/10 border border-[#071A33]/12 text-[#071A33] hover:text-[#086788] transition-colors flex items-center justify-center cursor-pointer"
+                    className="w-8 h-8 rounded-full bg-white/80 hover:bg-white backdrop-blur-md border border-white/90 text-[#071A33] hover:text-[#086788] shadow-xs transition-colors flex items-center justify-center cursor-pointer"
                     title="Swap origin and destination"
                   >
                     <ArrowRightLeft className="w-3.5 h-3.5" />
@@ -638,7 +638,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                     type="button"
                     onClick={handleSwapAirports}
                     aria-label="Swap departure and arrival airports"
-                    className="px-3 py-1 rounded-full bg-[#FAF8F5] hover:bg-slate-100 border border-[#071A33]/12 text-xs font-medium text-[#071A33] flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="px-3 py-1 rounded-full bg-white/80 hover:bg-white backdrop-blur-md border border-white/90 text-xs font-medium text-[#071A33] flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
                   >
                     <ArrowRightLeft className="w-3.5 h-3.5 text-[#086788]" />
                     <span>Swap cities</span>
@@ -665,10 +665,10 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                 <div className="min-w-0">
                   <div
                     onClick={() => setOpenDatePicker('departure')}
-                    className={`w-full h-[76px] min-h-[76px] p-3 sm:px-3.5 sm:py-2.5 bg-[#FAF8F5] hover:bg-white rounded-2xl border ${
+                    className={`w-full h-[76px] min-h-[76px] p-3 sm:px-3.5 sm:py-2.5 backdrop-blur-md rounded-2xl border ${
                       openDatePicker === 'departure'
-                        ? 'border-[#086788] ring-2 ring-[#086788]/20 bg-white'
-                        : 'border-[#071A33]/12 hover:border-[#086788]/50'
+                        ? 'border-[#086788] ring-2 ring-[#086788]/20 bg-white/95'
+                        : 'bg-white/74 hover:bg-white/92 border-white/85 hover:border-[#086788]/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]'
                     } flex items-center justify-between cursor-pointer transition-colors relative group select-none`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0 pr-1 flex-1">
@@ -703,12 +703,12 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                       }
                       setOpenDatePicker('return');
                     }}
-                    className={`w-full h-[76px] min-h-[76px] p-3 sm:px-3.5 sm:py-2.5 rounded-2xl border flex items-center justify-between cursor-pointer transition-colors relative group select-none ${
+                    className={`w-full h-[76px] min-h-[76px] p-3 sm:px-3.5 sm:py-2.5 backdrop-blur-md rounded-2xl border flex items-center justify-between cursor-pointer transition-colors relative group select-none ${
                       openDatePicker === 'return'
-                        ? 'border-[#086788] ring-2 ring-[#086788]/20 bg-white'
+                        ? 'border-[#086788] ring-2 ring-[#086788]/20 bg-white/95'
                         : tripType === 'oneway'
-                        ? 'bg-[#FAF8F5]/70 hover:bg-white border-dashed border-[#071A33]/25 text-slate-600'
-                        : 'bg-[#FAF8F5] hover:bg-white border-[#071A33]/12 hover:border-[#086788]/50'
+                        ? 'bg-white/55 hover:bg-white/85 border-dashed border-[#071A33]/25 text-slate-600'
+                        : 'bg-white/74 hover:bg-white/92 border-white/85 hover:border-[#086788]/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0 pr-1 flex-1">
@@ -778,7 +778,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                   <button
                     type="button"
                     onClick={() => onOpenVoiceModal()}
-                    className="w-[56px] sm:w-[76px] h-[56px] sm:h-[76px] rounded-2xl bg-[#FAF8F5] hover:bg-slate-100 border border-[#071A33]/12 text-[#071A33] transition-colors flex items-center justify-center cursor-pointer shrink-0"
+                    className="w-[56px] sm:w-[76px] h-[56px] sm:h-[76px] rounded-2xl bg-white/75 hover:bg-white/95 backdrop-blur-md border border-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] text-[#071A33] transition-colors flex items-center justify-center cursor-pointer shrink-0"
                     title="Voice Flight Search"
                     aria-label="Voice Flight Search"
                   >
