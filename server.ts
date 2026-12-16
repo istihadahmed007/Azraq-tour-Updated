@@ -111,7 +111,8 @@ function getGenAI(): GoogleGenAI {
 
 // Supported Gemini Models with Multi-Tier Fast-Response Hierarchy
 function geminiModels() {
-  return [...new Set([process.env.GEMINI_MODEL?.trim() || "gemini-flash-latest", "gemini-flash-lite-latest"])];
+  const primary = process.env.GEMINI_MODEL?.trim() || "gemini-flash-latest";
+  return [primary, primary === "gemini-flash-lite-latest" ? "gemini-flash-latest" : "gemini-flash-lite-latest"];
 }
 
 interface GenerateGeminiOptions {
