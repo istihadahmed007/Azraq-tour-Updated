@@ -1,3 +1,4 @@
+import { reportEnquiry } from '../../services/nexus';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
@@ -39,6 +40,7 @@ export const StudentAssessmentForm: React.FC<StudentAssessmentFormProps> = ({ pr
   const [academicBackground, setAcademicBackground] = useState<string>('');
   const [additionalNotes, setAdditionalNotes] = useState<string>('');
 
+  const submitting = React.useRef(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [submittedRequestId, setSubmittedRequestId] = useState<string | null>(null);
@@ -108,6 +110,8 @@ export const StudentAssessmentForm: React.FC<StudentAssessmentFormProps> = ({ pr
       return;
     }
 
+    if (submitting.current) return;
+    submitting.current = true;
     setIsSubmitting(true);
     try {
       const countryObj = STUDENT_COUNTRIES.find((c) => c.slug === preferredCountry);
@@ -139,11 +143,13 @@ export const StudentAssessmentForm: React.FC<StudentAssessmentFormProps> = ({ pr
         throw new Error(data.error || 'Could not submit enquiry. Please try again.');
       }
 
+      reportEnquiry('student_visa', data, { name: customerName, phone, email });
       setSubmittedRequestId(data.requestId);
       showToast('Student enquiry submitted successfully', 'success');
     } catch (err: any) {
       setErrorMsg(err?.message || 'Unable to submit enquiry right now.');
     } finally {
+      submitting.current = false;
       setIsSubmitting(false);
     }
   };

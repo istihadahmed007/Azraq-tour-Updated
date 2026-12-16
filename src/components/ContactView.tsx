@@ -1,3 +1,4 @@
+import { reportEnquiry } from '../services/nexus';
 import React, { useState } from 'react';
 import { Phone, Mail, MapPin, MessageSquare, Send, CheckCircle2, Clock } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -11,6 +12,7 @@ export const ContactView: React.FC = () => {
   const [phone, setPhone] = useState(user?.phone || '');
   const [subject, setSubject] = useState('Tour Package Inquiry');
   const [message, setMessage] = useState('');
+  const submitting = React.useRef(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submittedRequestId, setSubmittedRequestId] = useState<string | null>(null);
@@ -21,6 +23,8 @@ export const ContactView: React.FC = () => {
       showToast('Please fill in your name, contact phone, and message.', 'error');
       return;
     }
+    if (submitting.current) return;
+    submitting.current = true;
     setIsSubmitting(true);
     try {
       const res = await fetch('/api/requests/create', {
@@ -46,12 +50,14 @@ export const ContactView: React.FC = () => {
         throw new Error(data.error || 'Failed to submit inquiry. Please try again.');
       }
 
+      reportEnquiry('contact', data, { name, phone, email });
       setSubmittedRequestId(data.request?.request_id || null);
       setSubmitted(true);
       showToast('Inquiry submitted successfully! Our team will contact you shortly.', 'success');
     } catch (err: any) {
       showToast(err.message || 'Unable to submit your inquiry right now. Please reach out via WhatsApp.', 'error');
     } finally {
+      submitting.current = false;
       setIsSubmitting(false);
     }
   };

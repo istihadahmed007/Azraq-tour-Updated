@@ -1,3 +1,4 @@
+import { reportEnquiry } from '../services/nexus';
 import React, { useState, useMemo } from 'react';
 import { SEOHead } from './SEOHead';
 import { Breadcrumbs } from './Breadcrumbs';
@@ -352,6 +353,7 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView }) => {
 
   // Hotel Quotation Modal
   const [activeHotelQuote, setActiveHotelQuote] = useState<HotelItem | null>(null);
+  const submitting = React.useRef(false);
   const [isSubmittingQuote, setIsSubmittingQuote] = useState(false);
   const [quoteForm, setQuoteForm] = useState({
     name: user?.fullName || '',
@@ -426,6 +428,8 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView }) => {
       return;
     }
 
+    if (submitting.current) return;
+    submitting.current = true;
     setIsSubmittingQuote(true);
     try {
       const res = await hotelService.requestHotelQuote({
@@ -442,12 +446,14 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView }) => {
         specialRequests: quoteForm.specialNotes,
       });
 
+      reportEnquiry('hotel', res, { name: quoteForm.name, phone: quoteForm.phone, email: quoteForm.email });
       const genuineId = res.id || res.quote?.id || 'SUBMITTED';
       showToast(`Hotel quote request for ${activeHotelQuote.name} submitted! Reference ID: ${genuineId}. Our Dhaka desk will contact you via WhatsApp.`, 'success');
       setActiveHotelQuote(null);
     } catch (err: any) {
       showToast(err.message || 'Could not submit quote. Please contact +880 1851-172032 directly.', 'error');
     } finally {
+      submitting.current = false;
       setIsSubmittingQuote(false);
     }
   };

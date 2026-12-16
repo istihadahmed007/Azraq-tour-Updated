@@ -1,3 +1,4 @@
+import { reportEnquiry } from '../services/nexus';
 import React, { useState, useEffect } from 'react';
 import { FlightQuoteRequest } from '../types';
 import { useAuth } from '../context/AuthContext';
@@ -56,6 +57,7 @@ export const FlightQuoteModal: React.FC<FlightQuoteModalProps> = ({
   }, [user, isOpen, initialDestination]);
 
   // UI state
+  const submitting = React.useRef(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [submittedQuote, setSubmittedQuote] = useState<FlightQuoteRequest | null>(null);
@@ -136,6 +138,8 @@ export const FlightQuoteModal: React.FC<FlightQuoteModalProps> = ({
     e.preventDefault();
     if (!validateStep3()) return;
 
+    if (submitting.current) return;
+    submitting.current = true;
     setIsSubmitting(true);
     setErrorMessage('');
 
@@ -168,6 +172,7 @@ export const FlightQuoteModal: React.FC<FlightQuoteModalProps> = ({
         throw new Error(data.error || 'Failed to submit flight quotation request.');
       }
 
+      reportEnquiry('flight', data, { name: customerName, phone, email });
       setSubmittedQuote(data.quote);
       setStep(4);
       if (onSuccessSubmitted) onSuccessSubmitted(data.quote);
@@ -175,6 +180,7 @@ export const FlightQuoteModal: React.FC<FlightQuoteModalProps> = ({
       console.error('Flight quote submission error:', err);
       setErrorMessage(err.message || 'An unexpected error occurred while submitting.');
     } finally {
+      submitting.current = false;
       setIsSubmitting(false);
     }
   };

@@ -1,3 +1,4 @@
+import { reportEnquiry } from '../services/nexus';
 import React, { useState, useEffect, useMemo } from 'react';
 import { VisaQuoteRequest } from '../types';
 import { useAuth } from '../context/AuthContext';
@@ -57,6 +58,7 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
   }, [user, isOpen, initialCountry]);
 
   // UI state
+  const submitting = React.useRef(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [submittedQuote, setSubmittedQuote] = useState<VisaQuoteRequest | null>(null);
@@ -139,6 +141,8 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
     e.preventDefault();
     if (!validateStep3()) return;
 
+    if (submitting.current) return;
+    submitting.current = true;
     setIsSubmitting(true);
     setErrorMessage('');
 
@@ -170,6 +174,7 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
         throw new Error(data.error || 'Failed to submit visa quotation request.');
       }
 
+      reportEnquiry('visa', data, { name: customerName, phone, email });
       setSubmittedQuote(data.quote);
       setStep(4);
       if (onSuccessSubmitted) onSuccessSubmitted(data.quote);
@@ -177,6 +182,7 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
       console.error('Visa quote submission error:', err);
       setErrorMessage(err.message || 'An error occurred while submitting.');
     } finally {
+      submitting.current = false;
       setIsSubmitting(false);
     }
   };

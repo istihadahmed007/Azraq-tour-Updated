@@ -31,6 +31,7 @@ export const PackageQuotationModal: React.FC<PackageQuotationModalProps> = ({ pk
     }
   }, [user]);
 
+  const submitting = React.useRef(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -47,6 +48,8 @@ export const PackageQuotationModal: React.FC<PackageQuotationModalProps> = ({ pk
       return;
     }
 
+    if (submitting.current) return;
+    submitting.current = true;
     setIsSubmitting(true);
     try {
       const res = await submitPackageQuote({
@@ -74,6 +77,7 @@ export const PackageQuotationModal: React.FC<PackageQuotationModalProps> = ({ pk
     } catch (err: any) {
       setErrorMessage('An unexpected error occurred. Please try again.');
     } finally {
+      submitting.current = false;
       setIsSubmitting(false);
     }
   };

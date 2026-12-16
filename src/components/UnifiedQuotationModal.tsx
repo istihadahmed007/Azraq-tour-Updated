@@ -1,3 +1,4 @@
+import { reportEnquiry } from '../services/nexus';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { getVisaFeeForDestination, getVisaRequirement } from '../data/visaRequirementsData';
@@ -83,6 +84,7 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
   const [tripDurationDays, setTripDurationDays] = useState<number>(5);
 
   // Status & Confirmation
+  const submitting = React.useRef(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [submittedQuoteId, setSubmittedQuoteId] = useState<string | null>(null);
@@ -194,6 +196,8 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
     e.preventDefault();
     if (!validateStep3()) return;
 
+    if (submitting.current) return;
+    submitting.current = true;
     setIsSubmitting(true);
     setErrorMessage('');
 
@@ -282,6 +286,7 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
         throw new Error(data.error || 'Failed to submit quotation request. Please try again.');
       }
 
+      reportEnquiry(serviceType, data, { name: customerName, phone, email });
       const generatedId = data.requestId || data.quote?.id || data.request?.request_id || `AZQ-${Date.now().toString().slice(-6)}`;
       setSubmittedQuoteId(generatedId);
       setStep(4);
@@ -291,6 +296,7 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
       console.error('Quote submission error:', err);
       setErrorMessage(err.message || 'An unexpected error occurred. Please contact our WhatsApp desk.');
     } finally {
+      submitting.current = false;
       setIsSubmitting(false);
     }
   };

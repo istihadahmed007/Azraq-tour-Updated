@@ -2,6 +2,7 @@ import {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
+import { initNexus } from './services/nexus';
 
 // Gracefully handle external third-party script fetch rejections (e.g. Travelpayouts widget partner URL fetches)
 if (typeof window !== 'undefined') {
@@ -50,6 +51,8 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>,
 );
+
+initNexus();
 
 // Register Service Worker for PWA
 if ('serviceWorker' in navigator) {

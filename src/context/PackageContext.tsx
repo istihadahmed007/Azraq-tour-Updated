@@ -1,3 +1,4 @@
+import { reportEnquiry } from '../services/nexus';
 import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
 import { TourPackage, DestinationRecord, PackageQuoteRequest } from '../types';
 import { INITIAL_TOUR_PACKAGES, INITIAL_DESTINATIONS } from '../data/initialPackagesData';
@@ -461,6 +462,7 @@ export const PackageProvider: React.FC<{ children: React.ReactNode }> = ({ child
         throw new Error(data.error || 'Failed to submit quotation');
       }
 
+      reportEnquiry('package', data, { name: quote.customerName, phone: quote.phone, email: quote.email });
       return {
         success: true,
         message: data.message || 'Quotation submitted successfully!',
