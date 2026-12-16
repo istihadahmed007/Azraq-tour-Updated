@@ -1,3 +1,5 @@
+import "dotenv/config";
+import { tripDate } from "./src/utils/tripDates";
 import express from "express";
 import path from "path";
 import fs from "fs";
@@ -90,7 +92,7 @@ function getCloudinary() {
 // Initialize Gemini API client lazily on request with instance caching
 let _genAIClient: GoogleGenAI | null = null;
 function getGenAI(): GoogleGenAI {
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY?.trim() || process.env.GOOGLE_API_KEY?.trim();
   if (!apiKey) {
     throw new Error("GEMINI_API_KEY environment variable is missing.");
   }
@@ -108,8 +110,9 @@ function getGenAI(): GoogleGenAI {
 }
 
 // Supported Gemini Models with Multi-Tier Fast-Response Hierarchy
-const GEMINI_PRIMARY_MODEL = "gemini-3.7-flash";
-const GEMINI_FALLBACK_MODELS = ["gemini-flash-latest", "gemini-3.1-flash-lite"];
+function geminiModels() {
+  return [...new Set([process.env.GEMINI_MODEL?.trim() || "gemini-flash-latest", "gemini-flash-lite-latest"])];
+}
 
 interface GenerateGeminiOptions {
   prompt?: string;
@@ -134,141 +137,37 @@ function extractCleanJson(rawText: string): any {
   }
 }
 
-// Check if error is transient (network disconnect, rate limit, overload, fetch failed)
-function isTransientError(errMsg: string): boolean {
-  const lower = (errMsg || "").toLowerCase();
-  return (
-    lower.includes("fetch failed") ||
-    lower.includes("503") ||
-    lower.includes("high demand") ||
-    lower.includes("429") ||
-    lower.includes("quota") ||
-    lower.includes("unavailable") ||
-    lower.includes("resourceexhausted") ||
-    lower.includes("overloaded") ||
-    lower.includes("econnreset") ||
-    lower.includes("etimedout") ||
-    lower.includes("enotfound") ||
-    lower.includes("und_err") ||
-    lower.includes("socket") ||
-    lower.includes("timeout") ||
-    lower.includes("network") ||
-    lower.includes("aborted")
-  );
-}
-
-// Ultra-Fast & Resilient Gemini Content Generator with multi-tier fallback
 async function generateGeminiContentWithRetry(options: GenerateGeminiOptions): Promise<string> {
   const ai = getGenAI();
-  const modelsToTry = [GEMINI_PRIMARY_MODEL, ...GEMINI_FALLBACK_MODELS];
-  let lastError: any = null;
-
-  for (const model of modelsToTry) {
-    for (let attempt = 1; attempt <= 2; attempt++) {
-      try {
-        const config: any = {};
-        if (options.systemInstruction) config.systemInstruction = options.systemInstruction;
-        if (options.responseMimeType) config.responseMimeType = options.responseMimeType;
-        if (options.responseSchema) config.responseSchema = options.responseSchema;
-        if (options.temperature !== undefined) config.temperature = options.temperature;
-
-        const contents = options.contents || options.prompt;
-        
-        // 30s timeout race to allow complete generation
-        const callPromise = ai.models.generateContent({
-          model,
-          contents,
-          config,
-        });
-        const timeoutPromise = new Promise((_, reject) =>
-          setTimeout(() => reject(new Error(`Timeout on model ${model}`)), 30000)
-        );
-
-        const response: any = await Promise.race([callPromise, timeoutPromise]);
-        const text = response?.text || "";
-        if (text) {
-          return text;
-        }
-      } catch (err: any) {
-        lastError = err;
-        const errMsg = err?.message || String(err);
-        const isTransient = isTransientError(errMsg);
-
-        if (errMsg.includes("429") || errMsg.includes("quota") || errMsg.includes("RESOURCE_EXHAUSTED")) {
-          break; // Immediately move to next fallback model
-        }
-
-        if (attempt < 2 && isTransient) {
-          await new Promise((r) => setTimeout(r, 250));
-          continue;
-        }
-        break;
-      }
+  const { prompt, contents, ...config } = options;
+  let lastError: unknown;
+  for (const model of geminiModels()) {
+    try {
+      const result = await ai.models.generateContent({
+        model,
+        contents: contents || prompt,
+        config: { ...config, abortSignal: AbortSignal.timeout(25000) },
+      });
+      if (result.text?.trim()) return result.text;
+      lastError = new Error("Empty model response");
+    } catch (error: any) {
+      if ([401, 403].includes(error.status)) throw error;
+      lastError = error;
     }
   }
-
-  throw lastError || new Error("All Gemini models temporarily unavailable");
+  throw lastError || new Error("Gemini unavailable");
 }
 
-// Fast & Resilient Gemini Chat helper
-async function sendGeminiChatWithRetry(
-  message: string,
-  history?: any[],
-  systemInstruction?: string,
-  temperature: number = 0.7
-): Promise<string> {
-  const ai = getGenAI();
-  const modelsToTry = [GEMINI_PRIMARY_MODEL, ...GEMINI_FALLBACK_MODELS];
-  let lastError: any = null;
+function chatHistory(history: unknown) {
+  if (!Array.isArray(history)) return [];
+  const turns = history.slice(-10).filter(h => typeof h?.message === "string" && h.message.trim())
+    .map(h => ({
+      role: h.role === "model" ? "model" : "user",
+      parts: [{ text: h.message.slice(0, 4000) }],
+    }));
+  while (turns[0]?.role === "model") turns.shift();
+  return turns;
 
-  for (const model of modelsToTry) {
-    for (let attempt = 1; attempt <= 2; attempt++) {
-      try {
-        const config: any = {};
-        if (systemInstruction) config.systemInstruction = systemInstruction;
-        if (temperature !== undefined) config.temperature = temperature;
-
-        const chat = ai.chats.create({
-          model,
-          config,
-        });
-
-        if (history && Array.isArray(history)) {
-          for (const h of history) {
-            if (h.message) {
-              await chat.sendMessage({ message: h.message });
-            }
-          }
-        }
-
-        const callPromise = chat.sendMessage({ message });
-        const timeoutPromise = new Promise((_, reject) =>
-          setTimeout(() => reject(new Error(`Chat timeout on ${model}`)), 30000)
-        );
-
-        const result: any = await Promise.race([callPromise, timeoutPromise]);
-        if (result && result.text) {
-          return result.text;
-        }
-      } catch (err: any) {
-        lastError = err;
-        const errMsg = err?.message || String(err);
-        const isTransient = isTransientError(errMsg);
-
-        if (errMsg.includes("429") || errMsg.includes("quota") || errMsg.includes("RESOURCE_EXHAUSTED")) {
-          break;
-        }
-
-        if (attempt < 2 && isTransient) {
-          await new Promise((r) => setTimeout(r, 250));
-          continue;
-        }
-        break;
-      }
-    }
-  }
-
-  throw lastError || new Error("All Gemini chat models temporarily unavailable");
 }
 
 // --- Secure Password Hashing Helpers ---
@@ -1583,7 +1482,7 @@ function buildContextualFallbackItinerary(
   if (startDate && endDate) {
     try {
       const diffMs = new Date(endDate).getTime() - new Date(startDate).getTime();
-      const diffDays = Math.round(diffMs / (1000 * 60 * 60 * 24));
+      const diffDays = 1 + Math.round(diffMs / 86400000);
       if (diffDays >= 1 && diffDays <= 30) {
         durationDays = diffDays;
       }
@@ -1783,10 +1682,12 @@ function buildContextualFallbackItinerary(
 
 // High-Reliability Google Maps Grounded Generator (using Google Maps tool with Gemini)
 async function generateGeminiWithMapsGrounding({
+  history,
   prompt,
   userLat,
   userLng,
 }: {
+  history?: unknown;
   prompt: string;
   userLat?: number;
   userLng?: number;
@@ -1801,7 +1702,7 @@ async function generateGeminiWithMapsGrounding({
   }>;
 }> {
   const ai = getGenAI();
-  const modelsToTry = [GEMINI_PRIMARY_MODEL, ...GEMINI_FALLBACK_MODELS];
+  const modelsToTry = geminiModels();
   let lastError: any = null;
 
   for (const model of modelsToTry) {
@@ -1820,16 +1721,11 @@ async function generateGeminiWithMapsGrounding({
         };
       }
 
-      const callPromise = ai.models.generateContent({
+      const response = await ai.models.generateContent({
         model,
-        contents: prompt,
-        config,
+        contents: [...chatHistory(history), { role: "user", parts: [{ text: prompt }] }],
+        config: { ...config, abortSignal: AbortSignal.timeout(8000) },
       });
-      const timeoutPromise = new Promise((_, reject) =>
-        setTimeout(() => reject(new Error(`Maps grounding timeout on ${model}`)), 30000)
-      );
-
-      const response: any = await Promise.race([callPromise, timeoutPromise]);
 
       const text = response?.text || "";
       const candidate = response?.candidates?.[0];
@@ -1877,7 +1773,7 @@ async function generateGeminiWithMapsGrounding({
 app.post("/api/ai/chat", async (req, res) => {
   try {
     const { message, history, userLat, userLng, useMapsGrounding } = req.body;
-    if (!message) {
+    if (typeof message !== "string" || !message.trim()) {
       return res.status(400).json({ error: "Message is required" });
     }
 
@@ -1907,7 +1803,7 @@ app.post("/api/ai/chat", async (req, res) => {
       lower.includes("phuket") ||
       lower.includes("japan") ||
       lower.includes("tokyo") ||
-      lower.includes("kyoto");
+      lower.includes("kyoto") || /কোথায়|কোথায়|হোটেল|রেস্তোরাঁ|দর্শনীয়|কাছাকাছি/.test(lower);
 
     if (isPlaceQuery) {
       try {
@@ -1917,6 +1813,7 @@ Provide clear bullet points and highlight authentic sights, transit options, and
 
         const mapsResult = await generateGeminiWithMapsGrounding({
           prompt: mapsPrompt,
+          history,
           userLat: typeof userLat === "number" ? userLat : undefined,
           userLng: typeof userLng === "number" ? userLng : undefined,
         });
@@ -1926,7 +1823,7 @@ Provide clear bullet points and highlight authentic sights, transit options, and
             response: mapsResult.text,
             groundingChunks: mapsResult.groundingChunks,
             places: mapsResult.places,
-            isMapsGrounded: true,
+            isMapsGrounded: mapsResult.places.length > 0,
           });
         }
       } catch (mapsErr) {
@@ -1939,7 +1836,10 @@ You assist travelers with destination ideas, flight options, travel itineraries,
 Keep your tone warm, sophisticated, concise, and inspiring. Provide bulleted highlights and practical advice. Mention relevant flight routes (e.g. from Dhaka Hazrat Shahjalal DAC) when appropriate.`;
 
     try {
-      const responseText = await sendGeminiChatWithRetry(message, history, systemInstruction, 0.7);
+      const responseText = await generateGeminiContentWithRetry({
+        contents: [...chatHistory(history), { role: "user", parts: [{ text: message }] }],
+        systemInstruction, temperature: 0.7,
+      });
       return res.json({ response: responseText });
     } catch (aiErr: any) {
       console.warn("Gemini AI Chat fallback engaged:", aiErr?.message || aiErr);
@@ -1977,7 +1877,7 @@ Feel free to refine your dates or destination, or connect with our Dhaka flight 
 • **How to apply**: Open our Visa Services tab or reach out directly to our visa specialists via WhatsApp.`;
       }
 
-      return res.json({ response: fallbackReply });
+      return res.json({ fallback: true, response: fallbackReply });
     }
   } catch (err: any) {
     console.error("Error in /api/ai/chat:", err);
@@ -2023,8 +1923,13 @@ app.post("/api/ai/itinerary", async (req, res) => {
       return res.status(400).json({ error: "Destination is required" });
     }
 
-    const start = startDate || "2026-11-01";
-    const end = endDate || "2026-11-05";
+    const start = startDate || tripDate(7);
+    if (!Number.isFinite(Date.parse(start))) return res.status(400).json({ error: "Invalid start date" });
+    const end = endDate || tripDate(4, start);
+    const daysRequested = (Date.parse(end) - Date.parse(start)) / 86400000 + 1;
+    if (!Number.isInteger(daysRequested) || daysRequested < 1 || daysRequested > 30) {
+      return res.status(400).json({ error: "Choose a trip of 1 to 30 days" });
+    }
     const vibesList = vibes && vibes.length > 0 ? vibes : ["Culture", "Local Cuisine", "Sightseeing"];
     const pax = travelerCount || 2;
     const tier = budgetTier || "economy"; // 'backpacker' | 'economy' | 'moderate' | 'luxury'
@@ -2046,7 +1951,7 @@ app.post("/api/ai/itinerary", async (req, res) => {
 
     try {
       const prompt = `Create a detailed, high-quality, authentic travel itinerary for "${destination}".
-Dates/Duration: ${start} to ${end}.
+Dates/Duration: ${start} to ${end}, exactly ${daysRequested} days inclusive.
 Vibes / Interests: ${vibesList.join(", ")}.
 Travelers: ${pax} traveler(s).
 Budget Tier: ${tier.toUpperCase()}.
@@ -2158,14 +2063,14 @@ Also include weather summary, smart packing list categories, and realistic budge
         return res.json({
           ...itineraryData,
           days: enrichedDays,
-          isMapsGrounded: true,
+          isMapsGrounded: false,
         });
       }
       throw new Error("Invalid itinerary JSON schema received from model");
     } catch (geminiErr: any) {
       console.warn("Gemini Itinerary resilient fallback activated:", geminiErr?.message || geminiErr);
       const contextualItinerary = buildContextualFallbackItinerary(destination, start, end, vibesList, pax, tier, targetBudget, curr);
-      return res.json(contextualItinerary);
+      return res.json({ ...contextualItinerary, fallback: true, aiSummary: "Sample itinerary (AI unavailable). Verify prices and opening hours before booking." });
     }
   } catch (err: any) {
     console.error("Error in /api/ai/itinerary:", err);
@@ -2186,7 +2091,7 @@ app.post("/api/ai/parse-voice-trip", async (req, res) => {
     // Default dates (2 weeks from now)
     const today = new Date();
     const defaultStart = new Date(today.getTime() + 14 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
-    const defaultEnd = new Date(today.getTime() + 19 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+    const defaultEnd = new Date(today.getTime() + 18 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
 
     try {
       const responseSchema = {
@@ -2500,7 +2405,7 @@ Output strictly valid JSON matching the schema:
           destination: `${destCity}, ${destCountry}`,
           durationDays,
           startDate: defaultStart,
-          endDate: defaultEnd,
+          endDate: tripDate(durationDays - 1, defaultStart),
           vibes: ["Culture", "Local Cuisine", "Sightseeing"],
           travelerCount: adults + children,
           travelStyle: "Curated Holiday",
@@ -2518,7 +2423,7 @@ Output strictly valid JSON matching the schema:
             destinationCountry: destCountry,
             tripType: isOneWay ? "oneway" : "round",
             departureDate: defaultStart,
-            returnDate: isOneWay ? defaultStart : defaultEnd,
+            returnDate: isOneWay ? defaultStart : tripDate(durationDays - 1, defaultStart),
             adults,
             children,
             infants: 0,

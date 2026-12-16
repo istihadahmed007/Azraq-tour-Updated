@@ -1,3 +1,4 @@
+import { tripDate } from './utils/tripDates';
 import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { BrandTheme, Destination, Itinerary, NavView, Spot } from './types';
@@ -12,7 +13,7 @@ import {
   getCanonicalVisaByCountry,
 } from './data/visaRequirementsData';
 
-import { AuthProvider } from './context/AuthContext';
+import { AuthProvider, useAuth } from './context/AuthContext';
 import { PackageProvider } from './context/PackageContext';
 import { FeedProvider } from './context/FeedContext';
 import { AuthModal } from './components/AuthModal';
@@ -348,6 +349,7 @@ function getViewUrl(view: NavView, slug?: string): string {
 }
 
 function AppContent() {
+  const { showToast } = useAuth();
   const shouldReduceMotion = useReducedMotion();
   const [routeState, setRouteState] = useState<RouteState>(() => parseUrlToRoute());
 
@@ -517,6 +519,7 @@ function AppContent() {
           structuredPrompt?: string;
           prompt?: string;
           durationDays?: number;
+          budgetLevel?: string;
         }
   ) => {
     handleNavigate('planner');
@@ -525,8 +528,8 @@ function AppContent() {
       typeof input === 'string'
         ? input
         : input.destination || input.structuredPrompt || input.prompt || 'Bangkok, Thailand';
-    let startDate = typeof input === 'object' && input.startDate ? input.startDate : '2026-11-01';
-    let endDate = typeof input === 'object' && input.endDate ? input.endDate : '2026-11-07';
+    let startDate = typeof input === 'object' && input.startDate ? input.startDate : tripDate(7);
+    let endDate = typeof input === 'object' && input.endDate ? input.endDate : tripDate((typeof input === "object" && input.durationDays || 7) - 1, startDate);
     let vibes = typeof input === 'object' && input.vibes ? input.vibes : ['Culture', 'Local Cuisine', 'Sightseeing'];
     let travelerCount = typeof input === 'object' && input.travelerCount ? input.travelerCount : 2;
 
@@ -540,10 +543,15 @@ function AppContent() {
           endDate,
           vibes,
           travelerCount,
+          budgetTier: typeof input === 'object' && input.budgetLevel
+            ? /luxury/i.test(input.budgetLevel) ? 'luxury' : /budget/i.test(input.budgetLevel) ? 'backpacker' : 'moderate'
+            : 'economy',
         }),
       });
       const data = await response.json();
-      if (data && data.title) {
+      if (!response.ok || !data?.title || !data.days?.length) throw new Error('Invalid itinerary');
+      if (data.fallback) showToast('AI unavailable. Showing a sample itinerary.', 'info');
+      {
         const generatedItinerary: Itinerary = {
           id: Date.now().toString(),
           title: data.title,
@@ -553,13 +561,14 @@ function AppContent() {
           weatherSummary: data.weatherSummary || '20°C Mild & Pleasant',
           aiSummary: data.aiSummary || 'AI curated itinerary based on your voice travel preferences.',
           days: data.days || [],
+          budget: data.budget,
           packingList: data.packingList || [],
           savedAt: new Date().toISOString(),
         };
         setCurrentItinerary(generatedItinerary);
       }
     } catch (err) {
-      console.error('Quick generation error:', err);
+      showToast('Could not generate your trip. Check your dates and try again.', 'error');
     }
   };
 

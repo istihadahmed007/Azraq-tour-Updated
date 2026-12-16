@@ -1,3 +1,4 @@
+import { tripDate } from '../utils/tripDates';
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChatMessage, Destination, Itinerary, Spot, BudgetTier, BUDGET_TIER_OPTIONS } from '../types';
@@ -85,8 +86,8 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
 
   // Parameters state
   const [destinationInput, setDestinationInput] = useState(currentItinerary.destination || 'Kyoto, Japan');
-  const [startDate, setStartDate] = useState('2026-10-12');
-  const [endDate, setEndDate] = useState('2026-10-18');
+  const [startDate, setStartDate] = useState(() => tripDate(7));
+  const [endDate, setEndDate] = useState(() => tripDate(13));
   const [selectedVibes, setSelectedVibes] = useState<string[]>(['Culture', 'Food', 'Nature']);
   const [selectedBudgetTier, setSelectedBudgetTier] = useState<BudgetTier>('economy');
   const [customVibeInput, setCustomVibeInput] = useState('');
@@ -146,15 +147,19 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message: textToSend,
-          useMapsGrounding: true,
+          history: chatMessages.slice(1).slice(-10).map(msg => ({
+            role: msg.sender === 'user' ? 'user' : 'model',
+            message: msg.text,
+          })),
         }),
       });
       const data = await response.json();
 
+      if (!response.ok || !data.response) throw new Error('Chat unavailable');
       const aiMsg: ChatMessage = {
         id: (Date.now() + 1).toString(),
         sender: 'ai',
-        text: data.response || 'I am happy to assist you with your travel plans!',
+        text: data.fallback ? 'AI unavailable. General travel guidance follows.\n\n' + data.response : data.response,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         places: data.places || undefined,
         isMapsGrounded: data.isMapsGrounded || false,
@@ -177,6 +182,11 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
   const handleGenerateItinerary = async (targetDest?: string) => {
     const dest = (targetDest || destinationInput).trim();
     if (!dest || isGenerating) return;
+    const span = Date.parse(endDate) - Date.parse(startDate);
+    if (!Number.isFinite(span) || span < 0 || span >= 30 * 86400000) {
+      showToast('Choose dates for a trip of 1 to 30 days.', 'error');
+      return;
+    }
     setIsGenerating(true);
 
     try {
@@ -193,7 +203,9 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
       });
 
       const data = await response.json();
-      if (data && data.title) {
+      if (!response.ok || !data?.title || !data.days?.length) throw new Error('Invalid itinerary');
+      if (data.fallback) showToast('AI unavailable. Showing a sample itinerary.', 'info');
+      {
         const newItinerary: Itinerary = {
           id: Date.now().toString(),
           title: data.title,
