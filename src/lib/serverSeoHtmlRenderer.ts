@@ -1167,6 +1167,29 @@ export function renderSeoPage(pathname: string, htmlTemplate: string): SeoRender
   }
 
   // 18. Trip Planner Workspace Page
+  if (['/feed', '/buddies', '/community'].includes(cleanPath)) {
+    const title = 'Travel Buddies – Find Travel Companions | Azraq Trips';
+    const description = 'Meet travelers from Bangladesh, share destination tips and travel stories, and explore upcoming group trips with the Azraq Trips Travel Buddies community.';
+    return {
+      statusCode: 200,
+      html: injectSeo(htmlTemplate, {
+        title,
+        description,
+        canonical: `${SITE_URL}/feed`,
+        ogImage: DEFAULT_OG_IMAGE,
+        ogType: 'website',
+        schemas: [
+          getOrganizationSchema(),
+          getBreadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'Travel Buddies', url: '/feed' }]),
+        ],
+        bodySnippet: `<main class="max-w-6xl mx-auto p-6 text-ink">
+          <h1 class="text-3xl font-bold">Travel Buddies</h1>
+          <p class="mt-3 text-muted">${escapeHtml(description)}</p>
+        </main>`,
+      }),
+    };
+  }
+
   if (cleanPath === '/planner' || cleanPath === '/trip-planner') {
     const title = 'Interactive Trip Planner & Asia Map – AzraqTrips';
     const description =
