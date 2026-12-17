@@ -354,8 +354,35 @@
     0 12px 32px -6px rgba(7, 26, 51, 0.08);
 }
 
+/* Keep the island visible above the search controls as the form changes height. */
+.coastal-hero {
+  background: linear-gradient(#03627b 40%, #067e89 74%, #e7f1f8);
+}
+.coastal-hero picture {
+  display: block;
+  height: clamp(565px, 46vw, 730px);
+  mask-image: linear-gradient(black 79%, transparent);
+}
+.coastal-hero img { object-position: 66% 60%; }
+.coastal-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #041e3bd9, #04294d99 37%, transparent 72%);
+  mask-image: linear-gradient(black 50%, transparent 94%);
+}
+@media (max-width: 1023px) {
+  .coastal-hero::after { background: linear-gradient(110deg, #041e3bd9, #04294899 57%, transparent 86%); }
+}
+@media (max-width: 639px) {
+  .coastal-hero picture { height: 630px; }
+  .coastal-hero img { object-position: 53% center; }
+  .coastal-hero::after {
+    background: linear-gradient(180deg, #041c39b8, #03203b99 275px, transparent 415px);
+  }
+}
 .hero-liquid-glass {
-  background: rgba(255, 255, 255, 0.58);
+  background: rgba(255, 255, 255, 0.68);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   border: 1px solid rgba(255, 255, 255, 0.88);

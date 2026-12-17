@@ -25,44 +25,17 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
 
   return (
     <section className="relative w-full text-white pt-8 sm:pt-12 lg:pt-14 pb-10 sm:pb-14 min-h-[580px] lg:min-h-[670px] flex flex-col justify-between bg-[#0B3C6D]">
-      {/* Authentic International Airport, Aircraft & Asian Bayfront Skyline Travel Photograph */}
-      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <picture className="w-full h-full block">
-          <source srcSet="/images/hero/azraq-hero-skyline.webp" type="image/webp" />
+      <div aria-hidden="true" className="coastal-hero absolute inset-0 overflow-hidden pointer-events-none">
+        <picture>
+          <source media="(max-width: 639px)" srcSet="/images/hero/coast-mobile.webp" />
           <img
-            src="/images/hero/azraq-hero-skyline.jpg"
-            alt="Widebody passenger jetliner parked at a glass international airport terminal overlooking a sunlit Asian coastal city skyline across blue waters"
+            src="/images/hero/coast.webp"
+            alt=""
             fetchPriority="high"
             loading="eager"
-            decoding="sync"
-            className="w-full h-full object-cover object-[72%_52%] sm:object-[center_52%] opacity-100 brightness-100"
+            className="w-full h-full object-cover"
           />
         </picture>
-
-        {/* Localized subtle navy readability protection ONLY behind left headline; keeps right skyline, aircraft, and blue sky crystal clear */}
-        <div
-          className="hidden sm:block absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(90deg, rgba(7, 26, 51, 0.56) 0%, rgba(7, 26, 51, 0.30) 42%, rgba(7, 26, 51, 0.06) 68%, rgba(7, 26, 51, 0) 100%)',
-          }}
-        />
-        <div
-          className="sm:hidden absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(7, 26, 51, 0.56) 0%, rgba(7, 26, 51, 0.24) 48%, rgba(7, 26, 51, 0.08) 100%)',
-          }}
-        />
-
-        {/* Delicate lower-edge dissolve into coastal Liquid Glass page canvas */}
-        <div
-          className="absolute inset-x-0 bottom-0 h-16"
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(231, 241, 248, 0) 0%, rgba(231, 241, 248, 0.45) 60%, rgba(231, 241, 248, 0.92) 100%)',
-          }}
-        />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 flex-1 flex flex-col justify-between gap-8 sm:gap-12">
