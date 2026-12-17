@@ -623,6 +623,7 @@ html, body, #root {
 
 /* Shared package, hotel and activity cards */
 .catalog-card {
+  width: 100%;
   @apply rounded-2xl overflow-hidden bg-white border border-[#071A33]/10 shadow-xs transition-shadow;
   container-type: inline-size;
 }
@@ -636,4 +637,153 @@ html, body, #root {
 }
 @container (min-width: 400px) {
   .catalog-actions { flex-direction: row; align-items: center; justify-content: space-between; }
+}
+
+/* Desktop shell. Leave phone sizing and the bottom tab bar independent. */
+@media (min-width: 1024px) {
+  :root {
+    --text-xs: .875rem;
+    --text-sm: .9375rem;
+    --panel-edge: 1px solid rgb(255 255 255 / 85%);
+    --panel-depth: 0 2px 5px #12375406, 0 12px 32px -12px #143c5b29;
+  }
+  body {
+    background: radial-gradient(ellipse at 85% 0, #c5ecee, transparent 55%),
+      linear-gradient(130deg,#e0edf9,#f2f7fb 60%,#e3f3f4);
+    background-attachment: fixed;
+  }
+  #main-navigation-header {
+    width: min(calc(100% - 32px), 1660px);
+    margin-inline: auto;
+    top: 12px;
+    border: var(--panel-edge);
+    border-radius: 24px;
+    background: linear-gradient(110deg, #ffffffbf, #edfaff94 54%, #ffffffba);
+    backdrop-filter: blur(22px) saturate(155%);
+    -webkit-backdrop-filter: blur(22px) saturate(155%);
+    box-shadow: inset 0 1px #ffffff91, 0 8px 32px #07294519;
+    overflow: visible;
+  }
+  #main-navigation-header[data-scrolled="true"] { background: rgb(247 252 255 / 82%); }
+  #main-navigation-header > div:first-child { max-width: none; padding-inline: clamp(14px, 1.4vw, 26px); }
+  .site-toolbar { height: 80px; gap: 10px; }
+  .site-toolbar > button > span {
+    background: transparent;
+    padding: 0;
+    box-shadow: none;
+    border: none;
+  }
+  .site-toolbar picture img { width: clamp(154px, 12vw, 192px); }
+  .site-links { gap: 2px; margin-inline: auto; }
+  .site-links > :is(button,a) {
+    min-height: 48px;
+    padding-inline: clamp(6px, calc(2.5vw - 30px), 14px);
+    font-size: clamp(15px, 1vw, 16px);
+    font-weight: 600;
+    color: #102c43;
+    letter-spacing: -.018em;
+    border-radius: 15px;
+  }
+  .site-links svg, .site-tools > button svg, .site-tools > div > button > svg {
+    width: 19px;
+    height: 19px;
+    color: #075e76;
+  }
+  .site-links > :is(button,a):hover { background: #ffffffa6; }
+  .site-links > [aria-current="page"] {
+    color: #004f58;
+    background: #ffffffcf;
+    border: var(--panel-edge);
+    box-shadow: 0 3px 12px #0a39451a;
+  }
+  .site-tools { margin-left: 0; gap: 4px; }
+  .site-tools > div > button { font-size: .9375rem; }
+  .site-tools > button, .site-tools > div > button[aria-label="View notifications"] {
+    background: #ffffff5e;
+    box-shadow: none;
+    border-color: #ffffff6e;
+  }
+  #main-content { padding-top: 16px; }
+  .coastal-hero { top: calc(-1 * var(--navbar-height) - 16px); }
+  .coastal-hero picture { height: calc(clamp(565px,46vw,730px) + var(--navbar-height)); }
+  .finder-tabs { background: rgb(4 31 56 / 60%); }
+  .finder-tabs > button { font-size: 16px; min-height: 46px; padding-inline: 20px; }
+  .finder-tabs svg { width: 19px; height: 19px; }
+  .hero-liquid-glass { background: rgb(255 255 255 / 62%); }
+  #main-content :is(.max-w-7xl, .studio-page, .trip-studio) {
+    max-width: clamp(1280px, 91vw, 1520px);
+  }
+  #main-content :is(.catalog-card,.ocean-card,.glass-card,.profile-card,.studio-card,.liquid-glass,
+    .rounded-2xl.bg-white.border,.rounded-3xl.bg-white.border,.rounded-2xl.bg-white\/75.overflow-hidden):not(button,a,input,select) {
+    background-color: rgb(255 255 255 / 78%);
+    border-color: #ffffffed;
+    border-radius: 22px;
+    box-shadow: var(--panel-depth);
+  }
+  #main-content :is(.catalog-card,.ocean-card,.group.rounded-2xl.border):hover {
+    box-shadow: 0 14px 34px -12px #083e6242;
+    border-color: #87cdcf;
+  }
+  #main-content .catalog-card { background: #ffffffed; }
+  .catalog-card .h-52 { height: clamp(220px,16vw,268px); }
+  .catalog-card .p-5:not(.pt-3), .ocean-card.p-5 { padding: 24px; }
+  .catalog-card .mx-5 { margin-inline: 24px; }
+  .catalog-card .mb-5 { margin-bottom: 24px; }
+  .catalog-title, .ocean-card h3, .studio-grid h2,
+  #main-content .group.rounded-2xl.overflow-hidden h3 {
+    font-size: clamp(18px,1.32vw,21px);
+    line-height: 1.32;
+    font-weight: 700;
+    letter-spacing: -.025em;
+  }
+  :is(.catalog-card,.ocean-card,.glass-card) p { font-size: .9375rem; line-height: 1.55; }
+  :is(.catalog-card,.ocean-card,.glass-card) :is(button,a).min-h-\[44px\] { min-height: 48px; font-size: .9375rem; }
+  #main-content :is(.studio-grid fieldset,.trip-studio button,.studio-page button) { font-size: 15px; }
+  #main-content .sticky { scroll-margin-top: calc(var(--navbar-height) + 24px); }
+  html { scroll-padding-top: 108px; }
+}
+@media (1024px <= width < 1280px) {
+  .site-toolbar { flex-wrap: wrap; height: auto; padding-block: 9px; gap: 6px; }
+  .site-links { order: 3; width: 100%; justify-content: space-evenly; border-top: 1px solid #ffffffa6; padding-top: 5px; }
+  .site-links > :is(button,a) { padding-inline: 10px; }
+  html { scroll-padding-top: 150px; }
+}
+@media (1280px <= width < 1400px) {
+  .site-links > :is(button,a) > span:first-child { display: none; }
+  .site-links > :is(button,a) { gap: 0; padding-inline: 9px; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  #main-navigation-header { background: #f7fcff; }
+}
+
+@media (1400px <= width < 1460px) {
+  .site-links > :is(button,a) { padding-inline: 5px; gap: 4px; }
+}
+@media (min-width: 1024px) {
+  .catalog-card :is(.text-\[10px\],.text-\[11px\]) { font-size: 13px; }
+  .catalog-card .text-\[12px\] { font-size: 14px; }
+  .catalog-card .catalog-actions { padding-top: 18px; }
+  .catalog-card .catalog-actions button { white-space: nowrap; }
+  #main-content .group.rounded-2xl.overflow-hidden :is(h2,h3) { font-weight: 700; }
+  #main-content .group.rounded-2xl.overflow-hidden > .h-44 { height: clamp(210px, 16vw, 256px); }
+  .hero-liquid-glass :is(.text-\[10px\],.text-\[11px\]) { font-size: 13px; }
+  .site-toolbar > button:focus-visible { outline: 2px solid #006e71; }
+}
+@container (max-width: 315px) {
+  .catalog-card .grid.grid-cols-2 > button { font-size: 14px; }
+}
+
+@media (min-width: 1024px) {
+  #main-content .section-toolbar {
+    background: rgb(249 253 255 / 66%);
+    border: var(--panel-edge);
+    box-shadow: var(--panel-depth);
+    backdrop-filter: blur(20px) saturate(145%);
+    -webkit-backdrop-filter: blur(20px) saturate(145%);
+  }
+  .section-toolbar :is(button, [aria-current="page"]) {
+    min-height: 46px;
+    font-size: .9375rem;
+  }
+  .section-toolbar button svg { width: 18px; height: 18px; }
 }

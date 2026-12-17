@@ -172,7 +172,7 @@ export const ActivitiesSection: React.FC<ActivitiesSectionProps> = ({
               ease: 'easeOut',
             }}
             whileHover={shouldReduceMotion ? undefined : { y: -3 }}
-            className="min-w-[270px] xs:min-w-[290px] sm:min-w-0 w-[82vw] max-w-[340px] sm:w-full snap-start shrink-0 sm:shrink group rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col justify-between"
+            className="min-w-[270px] xs:min-w-[290px] sm:min-w-0 w-[82vw] max-w-[340px] sm:max-w-none sm:w-full snap-start shrink-0 sm:shrink group rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col justify-between"
           >
             {/* Image */}
             <div className="relative h-44 sm:h-48 w-full overflow-hidden bg-slate-100">

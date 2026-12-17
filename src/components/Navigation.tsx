@@ -294,6 +294,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
         <header
           ref={ref}
           id="main-navigation-header"
+          data-scrolled={isScrolled}
           className={`sticky top-0 left-0 right-0 w-full z-50 transition-all duration-200 backdrop-blur-xl text-[#071A33] border-b overflow-x-clip ${
             isScrolled
               ? 'bg-white/80 border-white/80 shadow-[0_8px_28px_rgba(7,26,51,0.08)]'
@@ -301,7 +302,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
           }`}
         >
           <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-4 lg:px-6 2xl:px-8">
-            <div className="h-16 lg:h-[4.5rem] flex items-center justify-between gap-2 sm:gap-3 xl:gap-4">
+            <div className="site-toolbar h-16 lg:h-[4.5rem] flex items-center justify-between gap-2 sm:gap-3 xl:gap-4">
               
               {/* BRAND AREA — Official Azraq Trips Brand Lockup */}
               <button
@@ -316,7 +317,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
               </button>
 
               {/* DESKTOP NAVIGATION LINKS */}
-              <nav className="hidden xl:flex items-center gap-0.5 2xl:gap-1 shrink-0">
+              <nav aria-label="Main navigation" className="site-links hidden lg:flex items-center shrink-0">
                 {desktopNavItems.map((item) => {
                   const isActive = !!item.isActive;
 
@@ -327,7 +328,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
                         href={item.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group relative flex items-center gap-1.5 min-h-[44px] px-1.5 2xl:px-3 py-1.5 rounded-xl text-[12px] 2xl:text-[13px] font-medium transition-all duration-200 whitespace-nowrap cursor-pointer text-[#071A33]/80 hover:text-[#071A33] hover:bg-white/70 border border-transparent hover:border-white/80 shrink-0"
+                        className="group relative flex items-center gap-1.5 min-h-[44px] px-1.5 2xl:px-3 py-1.5 rounded-xl text-[15px] font-medium transition-all duration-200 whitespace-nowrap cursor-pointer text-[#071A33]/80 hover:text-[#071A33] hover:bg-white/70 border border-transparent hover:border-white/80 shrink-0"
                       >
                         <span className="text-[#086788]/80 group-hover:text-[#086788] transition-colors">
                           {item.icon}
@@ -349,7 +350,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
                           handleNavigate(item.view);
                         }
                       }}
-                      className={`group relative flex items-center gap-1.5 min-h-[44px] px-1.5 2xl:px-3 py-1.5 rounded-xl text-[12px] 2xl:text-[13px] font-medium transition-all duration-200 whitespace-nowrap cursor-pointer shrink-0 ${
+                      className={`group relative flex items-center gap-1.5 min-h-[44px] px-1.5 2xl:px-3 py-1.5 rounded-xl text-[15px] font-medium transition-all duration-200 whitespace-nowrap cursor-pointer shrink-0 ${
                         isActive
                           ? 'bg-white/88 text-[#071A33] font-semibold border border-white shadow-[inset_0_1px_0_rgba(255,255,255,1),0_2px_8px_rgba(7,26,51,0.06)]'
                           : 'text-[#071A33]/80 hover:text-[#071A33] hover:bg-white/65 border border-transparent hover:border-white/75'
@@ -379,7 +380,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
               </nav>
 
               {/* RIGHT SIDE UTILITIES */}
-              <div className="flex items-center gap-0 sm:gap-1 2xl:gap-2 shrink-0 ml-auto">
+              <div className="site-tools flex items-center gap-0 sm:gap-1 2xl:gap-2 shrink-0 ml-auto">
                 
                 {/* Search Quick Action (Desktop & Tablet) */}
                 <button
@@ -394,10 +395,6 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
                   aria-label="Search"
                 >
                   <Search className="w-4 h-4 text-[#086788]" />
-                  <span className="hidden 2xl:inline">Search</span>
-                  <kbd className="hidden 2xl:inline-flex items-center px-1 py-0.2 text-[9px] font-mono rounded bg-[#071A33]/8 text-[#071A33]/75">
-                    ⌘K
-                  </kbd>
                 </button>
 
                 <WhatsAppLink />
@@ -530,16 +527,6 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
                   )}
                 </div>
 
-                {/* Primary CTA: Plan a Trip (shown on tablet hamburger view & 1420px+ where inline nav has headroom) */}
-                <button
-                  type="button"
-                  onClick={() => handleNavigate('ai-planner')}
-                  className="hidden lg:inline-flex xl:hidden min-[1420px]:inline-flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-xl text-xs font-semibold text-white bg-[#071A33] hover:bg-[#086788] transition-colors cursor-pointer shrink-0 whitespace-nowrap"
-                >
-                  <Sparkles className="w-3.5 h-3.5 text-[#17BEBB]" />
-                  <span>Plan a Trip</span>
-                </button>
-
                 {/* USER PROFILE OR SIGN IN CTA */}
                 {!isGuest && user ? (
                   /* AUTHENTICATED USER AVATAR & DROPDOWN */
@@ -659,7 +646,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
                     setUserDropdownOpen(false);
                     setMobileMenuOpen(!mobileMenuOpen);
                   }}
-                  className="xl:hidden p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-[#071A33] hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
+                  className="lg:hidden p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-[#071A33] hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
                   aria-label="Toggle navigation menu"
                 >
                   {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -670,7 +657,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
 
           {/* SECONDARY MOBILE / TABLET DRAWER */}
           {mobileMenuOpen && (
-            <div className="xl:hidden max-h-[calc(100dvh-9rem-env(safe-area-inset-bottom,0px))] md:max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain border-t border-white/60 bg-white/95 backdrop-blur-2xl px-4 pt-4 pb-6 space-y-4 shadow-[0_18px_40px_rgba(7,26,51,0.12)] text-slate-800">
+            <div className="lg:hidden max-h-[calc(100dvh-9rem-env(safe-area-inset-bottom,0px))] md:max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain border-t border-white/60 bg-white/95 backdrop-blur-2xl px-4 pt-4 pb-6 space-y-4 shadow-[0_18px_40px_rgba(7,26,51,0.12)] text-slate-800">
               <div className="flex flex-col gap-1.5">
                 {allNavItems.map((item) => (
                   <button

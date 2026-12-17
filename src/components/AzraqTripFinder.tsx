@@ -275,7 +275,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
     <div className={`w-full max-w-full ${className}`}>
       {/* 1. Mode Category Tabs */}
       <div className="flex items-center gap-1 sm:gap-2 pb-3">
-        <div className="flex flex-wrap sm:inline-flex p-1.5 rounded-2xl bg-[#071A33]/68 backdrop-blur-xl border border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_12px_28px_rgba(7,26,51,0.16)] gap-1">
+        <div className="finder-tabs flex flex-wrap sm:inline-flex p-1.5 rounded-2xl bg-[#071A33]/68 backdrop-blur-xl border border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_12px_28px_rgba(7,26,51,0.16)] gap-1">
           <button
             type="button"
             onClick={() => setActiveTab('flights')}
@@ -595,9 +595,9 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
             </div>
 
             {/* Main Primary Search Row (Unified Flight Engine Grid) */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1.2fr)_auto] gap-2 sm:gap-2.5 items-stretch relative z-20">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,1.2fr)_auto] gap-2 sm:gap-2.5 items-stretch relative z-20">
               {/* Departure Airport (Origin) & Arrival Airport (Destination) with Dedicated Center Swap Button */}
-              <div className="md:col-span-2 lg:col-span-1 grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-1.5 h-full">
+              <div className="md:col-span-2 xl:col-span-1 grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-1.5 h-full">
                 {/* Departure (Origin) Field */}
                 <div className="min-w-0">
                   <AirportAutocompleteField
@@ -652,7 +652,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
               </div>
 
               {/* Departure & Return Dates Container */}
-              <div className="md:col-span-2 lg:col-span-1 relative grid grid-cols-1 sm:grid-cols-2 gap-2 h-full">
+              <div className="md:col-span-2 xl:col-span-1 relative grid grid-cols-1 sm:grid-cols-2 gap-2 h-full">
                 {/* Departure Date Card */}
                 <div className="min-w-0">
                   <div
@@ -748,7 +748,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
               </div>
 
               {/* Primary Search CTA Button with Voice Search Option */}
-              <div className="md:col-span-2 lg:col-span-1 flex items-center gap-2">
+              <div className="md:col-span-2 xl:col-span-1 flex items-center gap-2">
                 <button
                   type="submit"
                   disabled={isSubmitting}

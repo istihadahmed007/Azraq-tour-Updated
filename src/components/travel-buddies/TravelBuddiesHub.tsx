@@ -251,7 +251,7 @@ export const TravelBuddiesHub: React.FC<TravelBuddiesHubProps> = ({
           {/* ================================================================= */}
           {/* LEFT COLUMN: Community Navigation & Safety Guidelines (Desktop)    */}
           {/* ================================================================= */}
-          <aside className="hidden lg:block lg:col-span-3 sticky top-24 space-y-5">
+          <aside className="hidden lg:block lg:col-span-3 sticky top-[calc(var(--navbar-height)+1rem)] space-y-5">
             {/* Branding Card */}
             <div className="bg-white border border-line rounded-3xl p-5 shadow-studio backdrop-blur-xl">
               <div className="flex items-center gap-3 mb-4">
@@ -593,7 +593,7 @@ export const TravelBuddiesHub: React.FC<TravelBuddiesHubProps> = ({
           {/* ================================================================= */}
           {/* RIGHT COLUMN: Real Upcoming Companion Trips & Live Handoff (Desktop)*/}
           {/* ================================================================= */}
-          <aside className="hidden lg:block lg:col-span-3 sticky top-24 space-y-5">
+          <aside className="hidden lg:block lg:col-span-3 sticky top-[calc(var(--navbar-height)+1rem)] space-y-5">
             {/* Quick Traveler Account Status */}
             <div className="bg-white border border-line rounded-3xl p-5 shadow-studio backdrop-blur-xl">
               {user && !isGuest ? (

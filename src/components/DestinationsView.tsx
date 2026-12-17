@@ -1,3 +1,4 @@
+import { showCardPlaceholder } from '../utils/cardImage';
 import React, { useState, useMemo } from 'react';
 import { Destination } from '../types';
 import { Search, MapPin, ArrowRight, Star, Sparkles, Filter } from 'lucide-react';
@@ -151,6 +152,7 @@ export const DestinationsView: React.FC<DestinationsViewProps> = ({
                 onClick={() => onSelectDestination(dest)}
               >
                 <img
+                  onError={showCardPlaceholder}
                   src={getOptimizedUnsplashUrl(dest.imageUrl, 600, 80)}
                   srcSet={getUnsplashSrcSet(dest.imageUrl, [300, 600, 800], 80)}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"

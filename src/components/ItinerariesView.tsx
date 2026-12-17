@@ -1,3 +1,4 @@
+import { showCardPlaceholder } from '../utils/cardImage';
 import React from 'react';
 import { CURATED_ITINERARIES, CuratedItinerary } from '../data/itinerariesData';
 import { Breadcrumbs } from './Breadcrumbs';
@@ -79,6 +80,7 @@ export const ItinerariesView: React.FC<ItinerariesViewProps> = ({
             >
               <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-slate-100">
                 <img
+                  onError={showCardPlaceholder}
                   src={itinerary.heroImage}
                   alt={itinerary.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

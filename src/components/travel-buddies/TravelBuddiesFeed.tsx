@@ -193,7 +193,7 @@ export const TravelBuddiesFeed: React.FC<TravelBuddiesFeedProps> = ({
   return (
     <div className="space-y-5">
       {/* Feed Filter Bar: Explore vs Following vs Saved */}
-      <div className="sticky top-20 z-20 flex flex-wrap items-center justify-between gap-2 p-2 rounded-2xl bg-white backdrop-blur-xl border border-line shadow-studio">
+      <div className="section-toolbar sticky top-[calc(var(--navbar-height)+1rem)] z-20 flex flex-wrap items-center justify-between gap-2 p-2 rounded-2xl bg-white backdrop-blur-xl border border-line shadow-studio">
         <div className="flex items-center gap-1.5">
           <button
             onClick={() => {

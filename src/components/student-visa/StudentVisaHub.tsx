@@ -79,7 +79,7 @@ export const StudentVisaHub: React.FC<StudentVisaHubProps> = ({
       />
 
       {/* Clean Visa Center Mode Bar (Tourist vs Student Visas Kept Strictly Separate) */}
-      <div className="bg-white/95 backdrop-blur-md border-b border-[#071A33]/10 md:sticky md:top-[4.5rem] z-30">
+      <div className="section-toolbar bg-white/95 backdrop-blur-md border-b border-[#071A33]/10 md:sticky md:top-[calc(var(--navbar-height)+1rem)] z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-xs text-slate-600">
             <GraduationCap className="w-4 h-4 text-[#086788]" strokeWidth={1.5} />

@@ -48,7 +48,7 @@ export const FeaturedPackagesSection: React.FC<FeaturedPackagesSectionProps> = (
         )}
       </div>
 
-      <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 overflow-x-auto sm:overflow-x-visible no-scrollbar pb-3 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 snap-x snap-mandatory sm:snap-none">
+      <div className="flex sm:grid sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5 overflow-x-auto sm:overflow-x-visible no-scrollbar pb-3 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 snap-x snap-mandatory sm:snap-none">
         {featured.map((pkg, idx) => (
           <motion.div
             key={pkg.id}
@@ -59,7 +59,7 @@ export const FeaturedPackagesSection: React.FC<FeaturedPackagesSectionProps> = (
               delay: shouldReduceMotion ? 0 : idx * 0.05,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="min-w-[270px] xs:min-w-[290px] sm:min-w-0 w-[82vw] max-w-[330px] sm:w-full snap-start shrink-0 sm:shrink flex"
+            className="min-w-[270px] xs:min-w-[290px] sm:min-w-0 w-[82vw] max-w-[330px] sm:max-w-none sm:w-full snap-start shrink-0 sm:shrink flex"
           >
             <PackageCard
               pkg={pkg}

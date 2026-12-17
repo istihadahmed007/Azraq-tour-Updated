@@ -1,3 +1,4 @@
+import { showCardPlaceholder } from '../utils/cardImage';
 import React, { useState } from 'react';
 import { TRAVEL_GUIDES, TravelGuide } from '../data/travelGuidesData';
 import { Breadcrumbs } from './Breadcrumbs';
@@ -124,6 +125,7 @@ export const TravelGuidesView: React.FC<TravelGuidesViewProps> = ({
             >
               <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-slate-900">
                 <img
+                  onError={showCardPlaceholder}
                   src={guide.featuredImage}
                   alt={guide.imageAlt}
                   className="w-full h-full object-cover"

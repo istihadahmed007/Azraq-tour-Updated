@@ -196,7 +196,7 @@ export const DealsSection: React.FC<DealsSectionProps> = ({
               ease: 'easeOut',
             }}
             whileHover={shouldReduceMotion ? undefined : { y: -3 }}
-            className="min-w-[280px] xs:min-w-[300px] md:min-w-0 w-[84vw] max-w-[340px] md:w-full snap-start shrink-0 md:shrink group rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col justify-between"
+            className="min-w-[280px] xs:min-w-[300px] md:min-w-0 w-[84vw] max-w-[340px] md:max-w-none md:w-full snap-start shrink-0 md:shrink group rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col justify-between"
           >
             {/* Image Banner */}
             <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-slate-100">

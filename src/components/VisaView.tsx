@@ -88,7 +88,7 @@ export const VisaView: React.FC<VisaViewProps> = ({ onOpenVisaQuote, onNavigateT
       />
 
       {/* Visa Center Section Switcher (Keep Tourist & Student Visas Strictly Separate) */}
-      <div className="flex flex-wrap items-center justify-between gap-3 p-2.5 rounded-2xl bg-[#FAF8F5] border border-slate-200/90 shadow-xs">
+      <div className="section-toolbar flex flex-wrap items-center justify-between gap-3 p-2.5 rounded-2xl bg-[#FAF8F5] border border-slate-200/90 shadow-xs">
         <div className="flex flex-wrap items-center gap-2">
           <span
             aria-current="page"
