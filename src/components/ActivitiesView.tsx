@@ -252,27 +252,27 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
       />
 
       {/* Header Section */}
-      <section className="bg-[#071A33] text-white pt-8 pb-12 px-4 sm:px-6 lg:px-8 border-b border-white/10">
+      <section className="bg-transparent text-ink pt-8 pb-12 px-4 sm:px-6 lg:px-8 border-b border-line">
         <div className="max-w-7xl mx-auto space-y-6">
           <Breadcrumbs
             items={[
               { name: 'Home', onClick: () => onNavigateToView && onNavigateToView('discover') },
               { name: 'Activities & Day Tours' },
             ]}
-            className="text-slate-300"
+            className="text-muted"
           />
 
           <div className="max-w-3xl space-y-3">
-            <div className="inline-flex items-center gap-2 text-xs font-medium text-[#17BEBB]">
-              <Ticket className="w-3.5 h-3.5 text-[#17BEBB]" />
+            <div className="inline-flex items-center gap-2 text-xs font-medium text-sea">
+              <Ticket className="w-3.5 h-3.5 text-sea" />
               <span>Day Tours &amp; Attraction Passes</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.02em] text-white font-manrope">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.02em] text-ink font-manrope">
               Top Activities &amp; Theme Park Passes
             </h1>
 
-            <p className="text-sm sm:text-base text-slate-200 max-w-2xl leading-relaxed">
+            <p className="text-sm sm:text-base text-muted max-w-2xl leading-relaxed">
               Browse attraction passes, island boat tours, and guided city experiences via Klook with indicative BDT references.
             </p>
           </div>

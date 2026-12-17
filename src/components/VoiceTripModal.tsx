@@ -391,21 +391,21 @@ export const VoiceTripModal: React.FC<VoiceTripModalProps> = ({
         className="bg-white rounded-3xl shadow-2xl border border-slate-200/80 w-full max-w-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-200"
       >
         {/* Header */}
-        <div className="p-5 sm:p-6 bg-gradient-to-r from-[#073B4C] via-[#086788] to-[#073B4C] text-white flex items-center justify-between relative overflow-hidden">
+        <div className="p-5 sm:p-6 bg-gradient-to-r from-mist via-white to-teal-50 text-ink flex items-center justify-between relative overflow-hidden">
           <div className="flex items-center gap-3 relative z-10">
-            <div className="w-10 h-10 rounded-2xl bg-white/15 backdrop-blur-md flex items-center justify-center border border-white/20 text-[#17BEBB]">
+            <div className="w-10 h-10 rounded-2xl bg-mist backdrop-blur-md flex items-center justify-center border border-line text-sea">
               <Mic className="w-5 h-5 animate-pulse" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-lg sm:text-xl font-bold tracking-tight text-white font-serif-display">
+                <h2 className="text-lg sm:text-xl font-bold tracking-tight text-ink font-serif-display">
                   Azraq Voice AI Assistant
                 </h2>
-                <span className="px-2 py-0.5 rounded-full bg-[#17BEBB]/20 text-[#EAF7F8] border border-[#17BEBB]/30 text-[10px] font-bold tracking-wider uppercase font-mono">
+                <span className="px-2 py-0.5 rounded-full bg-[#17BEBB]/20 text-sea border border-[#17BEBB]/30 text-xs font-bold tracking-wider uppercase font-mono">
                   Gemini Voice
                 </span>
               </div>
-              <p className="text-xs text-slate-200 font-normal">
+              <p className="text-xs text-muted font-normal">
                 Speak flight routes or custom holidays in English or Bangla
               </p>
             </div>
@@ -413,14 +413,14 @@ export const VoiceTripModal: React.FC<VoiceTripModalProps> = ({
 
           <div className="flex items-center gap-2 relative z-10">
             {/* Language Switcher */}
-            <div className="flex items-center bg-white/10 rounded-xl p-1 border border-white/15">
+            <div className="flex items-center bg-mist rounded-xl p-1 border border-line">
               <button
                 type="button"
                 onClick={() => setSelectedLang('en-US')}
                 className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                   selectedLang === 'en-US'
                     ? 'bg-white text-[#073B4C] shadow-xs'
-                    : 'text-white/80 hover:text-white'
+                    : 'text-ink hover:text-ink'
                 }`}
               >
                 English
@@ -431,7 +431,7 @@ export const VoiceTripModal: React.FC<VoiceTripModalProps> = ({
                 className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                   selectedLang === 'bn-BD'
                     ? 'bg-white text-[#073B4C] shadow-xs'
-                    : 'text-white/80 hover:text-white'
+                    : 'text-ink hover:text-ink'
                 }`}
               >
                 বাংলা
@@ -443,10 +443,10 @@ export const VoiceTripModal: React.FC<VoiceTripModalProps> = ({
               <button
                 type="button"
                 onClick={stopSpeaking}
-                className="w-9 h-9 rounded-xl bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-xl bg-mist hover:bg-teal-50 text-ink flex items-center justify-center transition-colors cursor-pointer"
                 title="Stop AI voice speech"
               >
-                <VolumeX className="w-4 h-4 text-white animate-pulse" />
+                <VolumeX className="w-4 h-4 text-ink animate-pulse" />
               </button>
             )}
 

@@ -22,16 +22,16 @@ export const CommunityActivityTab: React.FC<CommunityActivityTabProps> = ({ onNa
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Header Banner */}
-      <div className="rounded-2xl p-6 sm:p-8 border border-white/12 bg-[#0F2339]/95 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="rounded-2xl p-6 sm:p-8 border border-line bg-white shadow-studio flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full text-xs font-semibold bg-[#2563EB]/20 text-sky-200 border border-[#2563EB]/40">
-            <Users className="w-3.5 h-3.5 text-[#2DD4BF]" />
+          <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full text-xs font-semibold bg-sea/20 text-sea border border-[#2563EB]/40">
+            <Users className="w-3.5 h-3.5 text-sea" />
             <span>Travel Buddies & Social Feed</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-white">
+          <h2 className="text-xl sm:text-2xl font-bold text-ink">
             Community Activity & Saved Stories
           </h2>
-          <p className="text-xs sm:text-sm text-[#CBD5E1] max-w-xl">
+          <p className="text-xs sm:text-sm text-muted max-w-xl">
             Manage your published travel stories, group buddy requests, and bookmarked travel guides from fellow travelers.
           </p>
         </div>
@@ -40,7 +40,7 @@ export const CommunityActivityTab: React.FC<CommunityActivityTabProps> = ({ onNa
           <button
             type="button"
             onClick={onNavigateToFeed}
-            className="px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-xs sm:text-sm shadow-md transition-colors flex items-center justify-center gap-2 cursor-pointer shrink-0 min-h-[44px] focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]"
+            className="px-5 py-2.5 rounded-xl bg-sea hover:bg-teal-800 text-white font-bold text-xs sm:text-sm shadow-md transition-colors flex items-center justify-center gap-2 cursor-pointer shrink-0 min-h-[44px] focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]"
           >
             <Compass className="w-4 h-4" />
             <span>Explore Travel Feed</span>
@@ -49,14 +49,14 @@ export const CommunityActivityTab: React.FC<CommunityActivityTabProps> = ({ onNa
       </div>
 
       {/* Sub Tab Switcher */}
-      <div className="flex items-center gap-2 border-b border-white/10 pb-3">
+      <div className="flex items-center gap-2 border-b border-line pb-3">
         <button
           type="button"
           onClick={() => setSubTab('my_posts')}
           className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer min-h-[40px] ${
             subTab === 'my_posts'
-              ? 'bg-[#2563EB] text-white font-bold shadow-xs'
-              : 'bg-[#0F2339]/80 hover:bg-[#0F2339] text-[#CBD5E1] border border-white/10'
+              ? 'bg-sea text-white font-bold shadow-xs'
+              : 'bg-white hover:bg-teal-50 text-muted border border-line'
           }`}
         >
           <Users className="w-4 h-4" />
@@ -68,8 +68,8 @@ export const CommunityActivityTab: React.FC<CommunityActivityTabProps> = ({ onNa
           onClick={() => setSubTab('bookmarks')}
           className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer min-h-[40px] ${
             subTab === 'bookmarks'
-              ? 'bg-[#2563EB] text-white font-bold shadow-xs'
-              : 'bg-[#0F2339]/80 hover:bg-[#0F2339] text-[#CBD5E1] border border-white/10'
+              ? 'bg-sea text-white font-bold shadow-xs'
+              : 'bg-white hover:bg-teal-50 text-muted border border-line'
           }`}
         >
           <Bookmark className="w-4 h-4" />
@@ -81,13 +81,13 @@ export const CommunityActivityTab: React.FC<CommunityActivityTabProps> = ({ onNa
       {subTab === 'my_posts' && (
         <div className="space-y-4">
           {userPosts.length === 0 ? (
-            <div className="rounded-2xl p-10 sm:p-12 text-center border border-white/10 bg-[#0F2339]/80 space-y-4 max-w-lg mx-auto">
-              <div className="w-14 h-14 rounded-2xl bg-[#2563EB]/15 text-sky-400 flex items-center justify-center mx-auto shadow-inner">
+            <div className="rounded-2xl p-10 sm:p-12 text-center border border-line bg-white space-y-4 max-w-lg mx-auto">
+              <div className="w-14 h-14 rounded-2xl bg-sea/15 text-sea flex items-center justify-center mx-auto shadow-inner">
                 <Users className="w-7 h-7" />
               </div>
               <div className="space-y-1.5">
-                <h3 className="text-base sm:text-lg font-bold text-white">No stories published yet</h3>
-                <p className="text-xs sm:text-sm text-[#CBD5E1] max-w-md mx-auto leading-relaxed">
+                <h3 className="text-base sm:text-lg font-bold text-ink">No stories published yet</h3>
+                <p className="text-xs sm:text-sm text-muted max-w-md mx-auto leading-relaxed">
                   Share your recent trip photos, find travel companions for your upcoming journey, or post travel tips for the Azraq community.
                 </p>
               </div>
@@ -96,7 +96,7 @@ export const CommunityActivityTab: React.FC<CommunityActivityTabProps> = ({ onNa
                 <button
                   type="button"
                   onClick={onNavigateToFeed}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-xs sm:text-sm transition-all shadow-md cursor-pointer min-h-[44px]"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-sea hover:bg-teal-800 text-white font-bold text-xs sm:text-sm transition-all shadow-md cursor-pointer min-h-[44px]"
                 >
                   <Compass className="w-4 h-4" />
                   <span>Create First Post</span>
@@ -108,11 +108,11 @@ export const CommunityActivityTab: React.FC<CommunityActivityTabProps> = ({ onNa
               {userPosts.map((post) => (
                 <div
                   key={post.id}
-                  className="rounded-2xl border border-white/10 bg-[#0F2339]/90 shadow-md overflow-hidden hover:border-[#2563EB]/50 transition-all flex flex-col justify-between"
+                  className="rounded-2xl border border-line bg-white shadow-md overflow-hidden hover:border-[#2563EB]/50 transition-all flex flex-col justify-between"
                 >
                   <div>
                     {post.imageUrl && (
-                      <div className="h-44 w-full relative overflow-hidden bg-[#071426]">
+                      <div className="h-44 w-full relative overflow-hidden bg-white">
                         <img
                           src={post.imageUrl}
                           alt={post.caption || 'Travel Post'}
@@ -120,7 +120,7 @@ export const CommunityActivityTab: React.FC<CommunityActivityTabProps> = ({ onNa
                           referrerPolicy="no-referrer"
                         />
                         {post.badgeLabel && (
-                          <span className="absolute top-3 left-3 px-3 py-0.5 rounded-full text-xs font-semibold bg-[#071426]/90 text-[#2DD4BF] border border-white/15">
+                          <span className="absolute top-3 left-3 px-3 py-0.5 rounded-full text-xs font-semibold bg-white text-sea border border-line">
                             {post.badgeLabel}
                           </span>
                         )}
@@ -128,22 +128,22 @@ export const CommunityActivityTab: React.FC<CommunityActivityTabProps> = ({ onNa
                     )}
 
                     <div className="p-5 space-y-3">
-                      <div className="flex items-center justify-between text-xs text-[#CBD5E1]">
-                        <span className="flex items-center gap-1 text-sky-300 font-semibold">
+                      <div className="flex items-center justify-between text-xs text-muted">
+                        <span className="flex items-center gap-1 text-sea font-semibold">
                           <MapPin className="w-3.5 h-3.5" />
                           <span>{post.location}</span>
                         </span>
                         <span>{post.timeAgo || 'Recently'}</span>
                       </div>
 
-                      <p className="text-xs sm:text-sm text-[#F8FAFC] line-clamp-3 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-ink line-clamp-3 leading-relaxed">
                         {post.caption}
                       </p>
 
                       {post.hashtags && post.hashtags.length > 0 && (
                         <div className="flex flex-wrap gap-1.5 pt-1">
                           {post.hashtags.slice(0, 3).map((tag, idx) => (
-                            <span key={idx} className="text-xs font-mono text-[#2DD4BF]">
+                            <span key={idx} className="text-xs font-mono text-sea">
                               #{tag.replace(/^#/, '')}
                             </span>
                           ))}
@@ -152,13 +152,13 @@ export const CommunityActivityTab: React.FC<CommunityActivityTabProps> = ({ onNa
                     </div>
                   </div>
 
-                  <div className="p-4 bg-[#071426]/70 border-t border-white/10 flex items-center justify-between">
-                    <div className="flex items-center gap-3 text-xs text-[#CBD5E1]">
-                      <span className="flex items-center gap-1 font-semibold text-rose-300">
+                  <div className="p-4 bg-white border-t border-line flex items-center justify-between">
+                    <div className="flex items-center gap-3 text-xs text-muted">
+                      <span className="flex items-center gap-1 font-semibold text-rose-700">
                         <Heart className="w-3.5 h-3.5 fill-rose-500/20" />
                         <span>{post.likes || 0}</span>
                       </span>
-                      <span className="flex items-center gap-1 font-semibold text-sky-300">
+                      <span className="flex items-center gap-1 font-semibold text-sea">
                         <MessageCircle className="w-3.5 h-3.5" />
                         <span>{post.commentsCount || 0}</span>
                       </span>
@@ -167,7 +167,7 @@ export const CommunityActivityTab: React.FC<CommunityActivityTabProps> = ({ onNa
                     <button
                       type="button"
                       onClick={() => deletePost(post.id)}
-                      className="p-2 rounded-lg bg-white/5 hover:bg-rose-500/20 text-[#CBD5E1] hover:text-rose-300 transition-colors cursor-pointer"
+                      className="p-2 rounded-lg bg-mist hover:bg-rose-500/20 text-muted hover:text-rose-700 transition-colors cursor-pointer"
                       title="Delete post"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -184,13 +184,13 @@ export const CommunityActivityTab: React.FC<CommunityActivityTabProps> = ({ onNa
       {subTab === 'bookmarks' && (
         <div className="space-y-4">
           {bookmarkedPosts.length === 0 ? (
-            <div className="rounded-2xl p-10 sm:p-12 text-center border border-white/10 bg-[#0F2339]/80 space-y-4 max-w-lg mx-auto">
-              <div className="w-14 h-14 rounded-2xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center mx-auto shadow-inner">
+            <div className="rounded-2xl p-10 sm:p-12 text-center border border-line bg-white space-y-4 max-w-lg mx-auto">
+              <div className="w-14 h-14 rounded-2xl bg-indigo-500/15 text-indigo-700 flex items-center justify-center mx-auto shadow-inner">
                 <Bookmark className="w-7 h-7" />
               </div>
               <div className="space-y-1.5">
-                <h3 className="text-base sm:text-lg font-bold text-white">No bookmarked stories</h3>
-                <p className="text-xs sm:text-sm text-[#CBD5E1] max-w-md mx-auto leading-relaxed">
+                <h3 className="text-base sm:text-lg font-bold text-ink">No bookmarked stories</h3>
+                <p className="text-xs sm:text-sm text-muted max-w-md mx-auto leading-relaxed">
                   Browse the Travel Buddies social feed and click the bookmark icon on posts to save trip ideas for later.
                 </p>
               </div>
@@ -199,7 +199,7 @@ export const CommunityActivityTab: React.FC<CommunityActivityTabProps> = ({ onNa
                 <button
                   type="button"
                   onClick={onNavigateToFeed}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-xs sm:text-sm transition-all shadow-md cursor-pointer min-h-[44px]"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-sea hover:bg-teal-800 text-white font-bold text-xs sm:text-sm transition-all shadow-md cursor-pointer min-h-[44px]"
                 >
                   <Compass className="w-4 h-4" />
                   <span>Browse Travel Feed</span>
@@ -211,11 +211,11 @@ export const CommunityActivityTab: React.FC<CommunityActivityTabProps> = ({ onNa
               {bookmarkedPosts.map((post) => (
                 <div
                   key={post.id}
-                  className="rounded-2xl border border-white/10 bg-[#0F2339]/90 shadow-md overflow-hidden hover:border-[#2563EB]/50 transition-all flex flex-col justify-between"
+                  className="rounded-2xl border border-line bg-white shadow-md overflow-hidden hover:border-[#2563EB]/50 transition-all flex flex-col justify-between"
                 >
                   <div>
                     {post.imageUrl && (
-                      <div className="h-44 w-full relative overflow-hidden bg-[#071426]">
+                      <div className="h-44 w-full relative overflow-hidden bg-white">
                         <img
                           src={post.imageUrl}
                           alt={post.caption || 'Saved Post'}
@@ -225,7 +225,7 @@ export const CommunityActivityTab: React.FC<CommunityActivityTabProps> = ({ onNa
                         <button
                           type="button"
                           onClick={() => toggleBookmark(post.id)}
-                          className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#071426]/80 text-[#2DD4BF] flex items-center justify-center cursor-pointer"
+                          className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-sea flex items-center justify-center cursor-pointer"
                           title="Remove bookmark"
                         >
                           <Bookmark className="w-4 h-4 fill-[#2DD4BF]" />
@@ -234,25 +234,25 @@ export const CommunityActivityTab: React.FC<CommunityActivityTabProps> = ({ onNa
                     )}
 
                     <div className="p-5 space-y-3">
-                      <div className="flex items-center justify-between text-xs text-[#CBD5E1]">
-                        <span className="flex items-center gap-1 text-sky-300 font-semibold">
+                      <div className="flex items-center justify-between text-xs text-muted">
+                        <span className="flex items-center gap-1 text-sea font-semibold">
                           <MapPin className="w-3.5 h-3.5" />
                           <span>{post.location}</span>
                         </span>
                         <span>by {post.authorName}</span>
                       </div>
 
-                      <p className="text-xs sm:text-sm text-[#F8FAFC] line-clamp-3 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-ink line-clamp-3 leading-relaxed">
                         {post.caption}
                       </p>
                     </div>
                   </div>
 
-                  <div className="p-4 bg-[#071426]/70 border-t border-white/10 flex items-center justify-between">
+                  <div className="p-4 bg-white border-t border-line flex items-center justify-between">
                     <button
                       type="button"
                       onClick={() => toggleLike(post.id)}
-                      className="flex items-center gap-1.5 text-xs text-rose-300 hover:text-rose-200 transition-colors cursor-pointer"
+                      className="flex items-center gap-1.5 text-xs text-rose-700 hover:text-rose-700 transition-colors cursor-pointer"
                     >
                       <Heart className="w-3.5 h-3.5" />
                       <span>{post.likes || 0}</span>
@@ -262,7 +262,7 @@ export const CommunityActivityTab: React.FC<CommunityActivityTabProps> = ({ onNa
                       <button
                         type="button"
                         onClick={onNavigateToFeed}
-                        className="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs flex items-center gap-1 cursor-pointer"
+                        className="px-3.5 py-1.5 rounded-xl bg-mist hover:bg-teal-50 text-ink font-semibold text-xs flex items-center gap-1 cursor-pointer"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                         <span>View in Feed</span>

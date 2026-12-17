@@ -89,39 +89,39 @@ export const PackageQuotationModal: React.FC<PackageQuotationModalProps> = ({ pk
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative w-full max-w-2xl bg-slate-900 border border-sky-500/30 rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <div className="relative w-full max-w-2xl bg-white border border-sky-500/30 rounded-2xl sm:rounded-3xl shadow-studio overflow-hidden my-auto max-h-[92vh] flex flex-col">
         {/* Header - Fixed at Top */}
-        <div className="shrink-0 bg-gradient-to-r from-sky-950 via-slate-900 to-slate-950 p-4 sm:p-6 border-b border-sky-500/20 relative">
+        <div className="shrink-0 bg-gradient-to-r from-mist via-white to-mist p-4 sm:p-6 border-b border-sky-500/20 relative">
           <button
             onClick={onClose}
-            className="absolute top-3 sm:top-4 right-3 sm:right-4 p-2 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 transition-colors cursor-pointer"
+            className="absolute top-3 sm:top-4 right-3 sm:right-4 p-2 rounded-full bg-mist hover:bg-teal-50 text-muted transition-colors cursor-pointer"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
           </button>
 
-          <div className="flex items-center gap-2 text-xs font-bold text-sky-400 uppercase tracking-wider mb-1">
+          <div className="flex items-center gap-2 text-xs font-bold text-sea uppercase tracking-wider mb-1">
             <FileText className="w-4 h-4" />
             Official Package Quotation Request
           </div>
 
-          <h2 className="text-lg sm:text-2xl font-extrabold text-white pr-8">{pkg.package_name}</h2>
+          <h2 className="text-lg sm:text-2xl font-extrabold text-ink pr-8">{pkg.package_name}</h2>
 
-          <div className="mt-2 flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-medium text-sky-200/90">
-            <span className="flex items-center gap-1 bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700">
-              <MapPin className="w-3.5 h-3.5 text-sky-400" />
+          <div className="mt-2 flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-medium text-sea">
+            <span className="flex items-center gap-1 bg-mist px-2.5 py-1 rounded-lg border border-line">
+              <MapPin className="w-3.5 h-3.5 text-sea" />
               {pkg.destination_name} ({pkg.country})
             </span>
-            <span className="flex items-center gap-1 bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700">
-              <Calendar className="w-3.5 h-3.5 text-sky-400" />
+            <span className="flex items-center gap-1 bg-mist px-2.5 py-1 rounded-lg border border-line">
+              <Calendar className="w-3.5 h-3.5 text-sea" />
               {pkg.duration}
             </span>
-            <span className="flex items-center gap-1 bg-emerald-950/60 text-emerald-400 font-extrabold px-2.5 py-1 rounded-lg border border-emerald-500/30">
+            <span className="flex items-center gap-1 bg-mist text-emerald-700 font-extrabold px-2.5 py-1 rounded-lg border border-emerald-500/30">
               Starting from {pkg.currency === 'BDT' ? '৳' : pkg.currency} {pkg.price.toLocaleString()} / pax
             </span>
-            <span className="flex items-center gap-1 bg-teal-950/80 text-teal-300 font-bold px-2.5 py-1 rounded-lg border border-teal-500/30">
+            <span className="flex items-center gap-1 bg-mist text-sea font-bold px-2.5 py-1 rounded-lg border border-teal-500/30">
               <span>Visa Fee:</span>
-              <span className="text-white font-extrabold">{pkg.visa_fee || getVisaFeeForDestination(pkg.country || pkg.destination_name)}</span>
+              <span className="text-ink font-extrabold">{pkg.visa_fee || getVisaFeeForDestination(pkg.country || pkg.destination_name)}</span>
             </span>
           </div>
         </div>
@@ -129,32 +129,32 @@ export const PackageQuotationModal: React.FC<PackageQuotationModalProps> = ({ pk
         {/* Body Form - Scrollable Content */}
         <div className="overflow-y-auto p-4 sm:p-7 space-y-5">
           {successMessage ? (
-            <div className="p-6 rounded-2xl bg-emerald-950/40 border border-emerald-500/40 text-center space-y-3">
-              <CheckCircle2 className="w-12 h-12 text-emerald-400 mx-auto animate-bounce" />
-              <h3 className="text-lg font-bold text-white">Quotation Submitted!</h3>
-              <p className="text-xs text-emerald-200 leading-relaxed">{successMessage}</p>
+            <div className="p-6 rounded-2xl bg-mist border border-emerald-500/40 text-center space-y-3">
+              <CheckCircle2 className="w-12 h-12 text-emerald-700 mx-auto animate-bounce" />
+              <h3 className="text-lg font-bold text-ink">Quotation Submitted!</h3>
+              <p className="text-xs text-emerald-700 leading-relaxed">{successMessage}</p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Destination Costs Breakdown Card */}
-              <div className="p-3.5 rounded-2xl bg-slate-950/80 border border-teal-500/30 space-y-2">
-                <div className="flex items-center justify-between text-xs font-bold text-teal-300">
+              <div className="p-3.5 rounded-2xl bg-mist border border-teal-500/30 space-y-2">
+                <div className="flex items-center justify-between text-xs font-bold text-sea">
                   <span className="flex items-center gap-1.5">
-                    <ShieldCheck className="w-4 h-4 text-teal-400" />
+                    <ShieldCheck className="w-4 h-4 text-sea" />
                     <span>Cost & Visa Fee Transparency</span>
                   </span>
-                  <span className="text-emerald-400 font-mono text-xs">Verified DB Rates</span>
+                  <span className="text-emerald-700 font-mono text-xs">Verified DB Rates</span>
                 </div>
-                <div className="grid grid-cols-2 gap-3 text-xs pt-2 border-t border-white/10">
+                <div className="grid grid-cols-2 gap-3 text-xs pt-2 border-t border-line">
                   <div>
-                    <span className="text-slate-400 text-[11px] block">Tour Package Rate:</span>
-                    <span className="font-extrabold text-slate-100">
+                    <span className="text-muted text-xs block">Tour Package Rate:</span>
+                    <span className="font-extrabold text-muted">
                       {pkg.currency === 'BDT' ? '৳' : pkg.currency} {pkg.price.toLocaleString()} / person
                     </span>
                   </div>
                   <div>
-                    <span className="text-slate-400 text-[11px] block">Destination Visa Fee ({pkg.country}):</span>
-                    <span className="font-extrabold text-teal-300">
+                    <span className="text-muted text-xs block">Destination Visa Fee ({pkg.country}):</span>
+                    <span className="font-extrabold text-sea">
                       {pkg.visa_fee || getVisaFeeForDestination(pkg.country || pkg.destination_name)}
                     </span>
                   </div>
@@ -162,7 +162,7 @@ export const PackageQuotationModal: React.FC<PackageQuotationModalProps> = ({ pk
               </div>
 
               {errorMessage && (
-                <div className="p-3.5 rounded-xl bg-rose-950/50 border border-rose-500/40 text-rose-200 text-xs font-semibold">
+                <div className="p-3.5 rounded-xl bg-rose-950/50 border border-rose-500/40 text-rose-700 text-xs font-semibold">
                   {errorMessage}
                 </div>
               )}
@@ -170,8 +170,8 @@ export const PackageQuotationModal: React.FC<PackageQuotationModalProps> = ({ pk
               {/* Personal Information */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-sky-200 mb-1">
-                    Full Name <span className="text-rose-400">*</span>
+                  <label className="block text-xs font-bold text-sea mb-1">
+                    Full Name <span className="text-rose-700">*</span>
                   </label>
                   <input
                     type="text"
@@ -179,13 +179,13 @@ export const PackageQuotationModal: React.FC<PackageQuotationModalProps> = ({ pk
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder="John Doe"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-sky-400"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-mist border border-line text-ink placeholder-slate-500 text-xs focus:outline-none focus:border-sky-400"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-sky-200 mb-1">
-                    Email Address <span className="text-rose-400">*</span>
+                  <label className="block text-xs font-bold text-sea mb-1">
+                    Email Address <span className="text-rose-700">*</span>
                   </label>
                   <input
                     type="email"
@@ -193,15 +193,15 @@ export const PackageQuotationModal: React.FC<PackageQuotationModalProps> = ({ pk
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="john@example.com"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-sky-400"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-mist border border-line text-ink placeholder-slate-500 text-xs focus:outline-none focus:border-sky-400"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-sky-200 mb-1">
-                    WhatsApp / Phone Number <span className="text-rose-400">*</span>
+                  <label className="block text-xs font-bold text-sea mb-1">
+                    WhatsApp / Phone Number <span className="text-rose-700">*</span>
                   </label>
                   <input
                     type="tel"
@@ -209,17 +209,17 @@ export const PackageQuotationModal: React.FC<PackageQuotationModalProps> = ({ pk
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+880 1851-172032"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-sky-400"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-mist border border-line text-ink placeholder-slate-500 text-xs focus:outline-none focus:border-sky-400"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-sky-200 mb-1">Expected Travel Date</label>
+                  <label className="block text-xs font-bold text-sea mb-1">Expected Travel Date</label>
                   <input
                     type="date"
                     value={travelDate}
                     onChange={(e) => setTravelDate(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-sky-400"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-mist border border-line text-ink placeholder-slate-500 text-xs focus:outline-none focus:border-sky-400"
                   />
                 </div>
               </div>
@@ -227,33 +227,33 @@ export const PackageQuotationModal: React.FC<PackageQuotationModalProps> = ({ pk
               {/* Travelers count */}
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-sky-200 mb-1">Adults (12+ yrs)</label>
+                  <label className="block text-xs font-bold text-sea mb-1">Adults (12+ yrs)</label>
                   <input
                     type="number"
                     min={1}
                     max={50}
                     value={adults}
                     onChange={(e) => setAdults(Number(e.target.value))}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-white text-xs focus:outline-none focus:border-sky-400 font-bold"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-mist border border-line text-ink text-xs focus:outline-none focus:border-sky-400 font-bold"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-sky-200 mb-1">Children (2-11 yrs)</label>
+                  <label className="block text-xs font-bold text-sea mb-1">Children (2-11 yrs)</label>
                   <input
                     type="number"
                     min={0}
                     max={20}
                     value={children}
                     onChange={(e) => setChildren(Number(e.target.value))}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-white text-xs focus:outline-none focus:border-sky-400 font-bold"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-mist border border-line text-ink text-xs focus:outline-none focus:border-sky-400 font-bold"
                   />
                 </div>
               </div>
 
               {/* Special Requirements */}
               <div>
-                <label className="block text-xs font-bold text-sky-200 mb-1">
+                <label className="block text-xs font-bold text-sea mb-1">
                   Special Requirements (Hotel tier, Food preference, Airfare needed)
                 </label>
                 <input
@@ -261,19 +261,19 @@ export const PackageQuotationModal: React.FC<PackageQuotationModalProps> = ({ pk
                   value={specialRequirements}
                   onChange={(e) => setSpecialRequirements(e.target.value)}
                   placeholder="e.g. 4-Star Hotel upgrade, Halal Food, Airport Pick-up"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-sky-400"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-mist border border-line text-ink placeholder-slate-500 text-xs focus:outline-none focus:border-sky-400"
                 />
               </div>
 
               {/* Message */}
               <div>
-                <label className="block text-xs font-bold text-sky-200 mb-1">Additional Message / Note</label>
+                <label className="block text-xs font-bold text-sea mb-1">Additional Message / Note</label>
                 <textarea
                   rows={3}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Any extra details regarding flight preferences or visa assistance..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-sky-400 resize-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-mist border border-line text-ink placeholder-slate-500 text-xs focus:outline-none focus:border-sky-400 resize-none"
                 />
               </div>
 
@@ -281,7 +281,7 @@ export const PackageQuotationModal: React.FC<PackageQuotationModalProps> = ({ pk
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs transition-colors cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-mist hover:bg-teal-50 text-muted font-bold text-xs transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -289,7 +289,7 @@ export const PackageQuotationModal: React.FC<PackageQuotationModalProps> = ({ pk
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 hover:from-sky-400 hover:to-emerald-400 text-slate-950 font-extrabold text-xs shadow-lg transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 hover:from-sky-400 hover:to-emerald-400 text-slate-950 font-extrabold text-xs shadow-studio transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   <Send className="w-4 h-4" />
                   <span>{isSubmitting ? 'Submitting Request...' : 'Submit Quotation Request'}</span>

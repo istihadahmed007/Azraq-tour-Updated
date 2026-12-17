@@ -520,36 +520,36 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
   const confirmedCount = quotes.filter((q) => ['Customer Confirmed', 'Booked', 'Closed'].includes(q.status)).length;
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-4 md:px-8 pt-4 pb-24 space-y-8 animate-fade-in text-slate-100">
+    <div className="w-full max-w-7xl mx-auto px-4 md:px-8 pt-4 pb-24 space-y-8 animate-fade-in text-muted">
       <SEOHead title="Admin Dashboard" noindex={true} />
       {/* Top Banner & Role Switcher */}
-      <div className="p-6 md:p-8 rounded-3xl bg-[#071A33]/92 backdrop-blur-xl border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_20px_48px_rgba(7,26,51,0.28)] flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden">
+      <div className="p-6 md:p-8 rounded-3xl bg-white backdrop-blur-xl border border-line shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_20px_48px_rgba(7,26,51,0.28)] flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden">
         <div className="flex flex-col sm:flex-row sm:items-center gap-4 z-10">
           <AzraqLogo
             size={40}
             surface="pill"
-            className="px-3.5 py-2 rounded-2xl shadow-lg self-start sm:self-auto"
+            className="px-3.5 py-2 rounded-2xl shadow-studio self-start sm:self-auto"
           />
 
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#17BEBB]/20 text-[#17BEBB] border border-[#17BEBB]/35 flex items-center gap-1.5">
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#17BEBB]/20 text-sea border border-[#17BEBB]/35 flex items-center gap-1.5">
                 <Shield className="w-3.5 h-3.5" />
                 <span>Azraq Management Suite</span>
               </span>
 
               {/* Active Staff & Role Indicator */}
-              <div className="flex items-center gap-2 bg-white/8 px-3 py-1 rounded-full border border-white/12 text-xs">
+              <div className="flex items-center gap-2 bg-white/8 px-3 py-1 rounded-full border border-line text-xs">
                 <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-                <span className="text-slate-300">Staff: <strong className="text-white">{currentStaff.name}</strong></span>
-                <span className="text-[#17BEBB] font-semibold">({currentRole === 'super_admin' ? 'Super Admin' : 'Support Agent'})</span>
+                <span className="text-muted">Staff: <strong className="text-ink">{currentStaff.name}</strong></span>
+                <span className="text-sea font-semibold">({currentRole === 'super_admin' ? 'Super Admin' : 'Support Agent'})</span>
               </div>
             </div>
 
-            <h1 className="text-2xl md:text-3xl font-semibold text-white tracking-tight">
+            <h1 className="text-2xl md:text-3xl font-semibold text-ink tracking-tight">
               Azraq Trips — Admin Operations
             </h1>
-            <p className="text-xs md:text-sm text-slate-300">
+            <p className="text-xs md:text-sm text-muted">
               Real-time quote management, staff ticket assignments, PDF package pipeline, user audits &amp; security.
             </p>
           </div>
@@ -564,12 +564,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                 setIsNotifDrawerOpen(!isNotifDrawerOpen);
                 if (!isNotifDrawerOpen) handleMarkNotificationsRead();
               }}
-              className="p-3 rounded-2xl bg-slate-800/90 hover:bg-slate-700 text-sky-300 border border-white/10 transition-all text-xs font-bold flex items-center gap-1.5 cursor-pointer relative"
+              className="p-3 rounded-2xl bg-mist hover:bg-teal-50 text-sea border border-line transition-all text-xs font-bold flex items-center gap-1.5 cursor-pointer relative"
               title="Notifications"
             >
               <Bell className="w-4 h-4" />
               {unreadNotifsCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rose-500 text-white font-mono text-[10px] font-black flex items-center justify-center border-2 border-slate-950 animate-bounce">
+                <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rose-500 text-white font-mono text-xs font-bold flex items-center justify-center border-2 border-slate-950 animate-bounce">
                   {unreadNotifsCount}
                 </span>
               )}
@@ -577,15 +577,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
 
             {/* Notifications Popover */}
             {isNotifDrawerOpen && (
-              <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-3xl bg-slate-900 border border-amber-400/30 shadow-2xl p-4 z-50 space-y-3">
-                <div className="flex items-center justify-between border-b border-white/10 pb-2">
-                  <div className="flex items-center gap-2 text-xs font-bold text-white">
-                    <Bell className="w-4 h-4 text-amber-300" />
+              <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-3xl bg-white border border-amber-400/30 shadow-studio p-4 z-50 space-y-3">
+                <div className="flex items-center justify-between border-b border-line pb-2">
+                  <div className="flex items-center gap-2 text-xs font-bold text-ink">
+                    <Bell className="w-4 h-4 text-amber-700" />
                     <span>Real-Time Alerts ({notifications.length})</span>
                   </div>
                   <button
                     onClick={() => setIsNotifDrawerOpen(false)}
-                    className="text-slate-400 hover:text-white text-xs"
+                    className="text-muted hover:text-ink text-xs"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -593,24 +593,24 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
 
                 <div className="max-h-64 overflow-y-auto space-y-2 text-xs">
                   {notifications.length === 0 ? (
-                    <div className="p-4 text-center text-slate-400">No new alerts.</div>
+                    <div className="p-4 text-center text-muted">No new alerts.</div>
                   ) : (
                     notifications.map((n) => (
                       <div
                         key={n.id}
                         className={`p-3 rounded-2xl border transition-all ${
                           n.isRead
-                            ? 'bg-slate-800/50 border-white/5 text-slate-300'
-                            : 'bg-amber-500/10 border-amber-400/30 text-amber-200'
+                            ? 'bg-mist border-line text-muted'
+                            : 'bg-amber-500/10 border-amber-400/30 text-amber-700'
                         }`}
                       >
-                        <div className="font-bold text-white text-xs flex justify-between">
+                        <div className="font-bold text-ink text-xs flex justify-between">
                           <span>{n.title}</span>
-                          <span className="text-[10px] text-slate-400 font-mono">
+                          <span className="text-xs text-muted font-mono">
                             {new Date(n.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                           </span>
                         </div>
-                        <p className="text-[11px] text-slate-300 mt-1 leading-snug">{n.message}</p>
+                        <p className="text-xs text-muted mt-1 leading-snug">{n.message}</p>
                       </div>
                     ))
                   )}
@@ -629,7 +629,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                 setCurrentRole(staff.role);
               }
             }}
-            className="px-3 py-2 rounded-2xl bg-slate-800 border border-white/10 text-xs font-bold text-sky-200 focus:outline-none cursor-pointer"
+            className="px-3 py-2 rounded-2xl bg-mist border border-line text-xs font-bold text-sea focus:outline-none cursor-pointer"
           >
             {STAFF_MEMBERS.map((s) => (
               <option key={s.id} value={s.id}>
@@ -641,7 +641,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
           {onClose && (
             <button
               onClick={onClose}
-              className="px-4 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white transition-all text-xs font-bold cursor-pointer"
+              className="px-4 py-2.5 rounded-2xl bg-mist hover:bg-teal-50 text-ink transition-all text-xs font-bold cursor-pointer"
             >
               Exit to Portal
             </button>
@@ -650,13 +650,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
       </div>
 
       {/* Main Tab Navigation */}
-      <div className="flex items-center gap-2 border-b border-white/10 pb-3 overflow-x-auto hide-scrollbar">
+      <div className="flex items-center gap-2 border-b border-line pb-3 overflow-x-auto hide-scrollbar">
         <button
           onClick={() => setActiveTab('quotes')}
           className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 cursor-pointer ${
             activeTab === 'quotes'
-              ? 'bg-gradient-to-r from-amber-400 to-emerald-400 text-slate-950 shadow-md font-black'
-              : 'bg-white/5 text-slate-300 hover:text-white'
+              ? 'bg-gradient-to-r from-amber-400 to-emerald-400 text-slate-950 shadow-md font-bold'
+              : 'bg-mist text-muted hover:text-ink'
           }`}
         >
           <FileText className="w-4 h-4" />
@@ -667,8 +667,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
           onClick={() => setActiveTab('packages')}
           className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 cursor-pointer ${
             activeTab === 'packages'
-              ? 'bg-gradient-to-r from-amber-400 to-emerald-400 text-slate-950 shadow-md font-black'
-              : 'bg-white/5 text-slate-300 hover:text-white'
+              ? 'bg-gradient-to-r from-amber-400 to-emerald-400 text-slate-950 shadow-md font-bold'
+              : 'bg-mist text-muted hover:text-ink'
           }`}
         >
           <Globe className="w-4 h-4" />
@@ -679,8 +679,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
           onClick={() => setActiveTab('users')}
           className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 cursor-pointer ${
             activeTab === 'users'
-              ? 'bg-gradient-to-r from-amber-400 to-emerald-400 text-slate-950 shadow-md font-black'
-              : 'bg-white/5 text-slate-300 hover:text-white'
+              ? 'bg-gradient-to-r from-amber-400 to-emerald-400 text-slate-950 shadow-md font-bold'
+              : 'bg-mist text-muted hover:text-ink'
           }`}
         >
           <Users className="w-4 h-4" />
@@ -691,8 +691,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
           onClick={() => setActiveTab('activity_logs')}
           className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 cursor-pointer ${
             activeTab === 'activity_logs'
-              ? 'bg-gradient-to-r from-amber-400 to-emerald-400 text-slate-950 shadow-md font-black'
-              : 'bg-white/5 text-slate-300 hover:text-white'
+              ? 'bg-gradient-to-r from-amber-400 to-emerald-400 text-slate-950 shadow-md font-bold'
+              : 'bg-mist text-muted hover:text-ink'
           }`}
         >
           <Activity className="w-4 h-4" />
@@ -705,33 +705,33 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
         <div className="space-y-6 animate-fade-in">
           {/* Stat Overview Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-            <div className="p-4 bg-slate-900/80 rounded-2xl border border-white/10">
-              <div className="text-2xl font-extrabold text-white font-serif-display">{totalCount}</div>
-              <div className="text-xs text-slate-400 mt-0.5">Total Requests</div>
+            <div className="p-4 bg-white rounded-2xl border border-line">
+              <div className="text-2xl font-extrabold text-ink font-serif-display">{totalCount}</div>
+              <div className="text-xs text-muted mt-0.5">Total Requests</div>
             </div>
             <div className="p-4 bg-amber-950/40 rounded-2xl border border-amber-500/30">
-              <div className="text-2xl font-extrabold text-amber-300 font-serif-display">{newCount}</div>
-              <div className="text-xs text-amber-200/80 mt-0.5">🟡 New / Pending</div>
+              <div className="text-2xl font-extrabold text-amber-700 font-serif-display">{newCount}</div>
+              <div className="text-xs text-amber-700 mt-0.5">🟡 New / Pending</div>
             </div>
-            <div className="p-4 bg-sky-950/40 rounded-2xl border border-sky-500/30">
-              <div className="text-2xl font-extrabold text-sky-300 font-serif-display">{reviewingCount}</div>
-              <div className="text-xs text-sky-200/80 mt-0.5">🔵 In Processing</div>
+            <div className="p-4 bg-mist rounded-2xl border border-sky-500/30">
+              <div className="text-2xl font-extrabold text-sea font-serif-display">{reviewingCount}</div>
+              <div className="text-xs text-sea mt-0.5">🔵 In Processing</div>
             </div>
-            <div className="p-4 bg-teal-950/40 rounded-2xl border border-teal-500/30">
-              <div className="text-2xl font-extrabold text-teal-300 font-serif-display">{sentCount}</div>
-              <div className="text-xs text-teal-200/80 mt-0.5">🟢 Quote Sent</div>
+            <div className="p-4 bg-mist rounded-2xl border border-teal-500/30">
+              <div className="text-2xl font-extrabold text-sea font-serif-display">{sentCount}</div>
+              <div className="text-xs text-sea mt-0.5">🟢 Quote Sent</div>
             </div>
             <div className="p-4 bg-purple-950/40 rounded-2xl border border-purple-500/30 col-span-2 sm:col-span-1">
-              <div className="text-2xl font-extrabold text-purple-300 font-serif-display">{confirmedCount}</div>
-              <div className="text-xs text-purple-200/80 mt-0.5">🟣 Confirmed / Booked</div>
+              <div className="text-2xl font-extrabold text-purple-700 font-serif-display">{confirmedCount}</div>
+              <div className="text-xs text-purple-700 mt-0.5">🟣 Confirmed / Booked</div>
             </div>
           </div>
 
           {/* Filter & Search Bar */}
-          <div className="p-4 bg-slate-900/80 rounded-2xl border border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="p-4 bg-white rounded-2xl border border-line flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
               {/* Type Switcher */}
-              <div className="flex p-1 bg-slate-800 rounded-xl border border-white/10 text-xs">
+              <div className="flex p-1 bg-mist rounded-xl border border-line text-xs">
                 {(['all', 'flight', 'visa'] as const).map((t) => (
                   <button
                     key={t}
@@ -749,7 +749,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
               <select
                 value={filterStatus}
                 onChange={(e) => setFilterStatus(e.target.value)}
-                className="px-3 py-2 rounded-xl bg-slate-800 border border-white/10 text-xs text-white focus:outline-none cursor-pointer"
+                className="px-3 py-2 rounded-xl bg-mist border border-line text-xs text-ink focus:outline-none cursor-pointer"
               >
                 <option value="all">All Statuses</option>
                 <option value="New">🟡 New (Received)</option>
@@ -764,7 +764,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
               <select
                 value={filterStaff}
                 onChange={(e) => setFilterStaff(e.target.value)}
-                className="px-3 py-2 rounded-xl bg-slate-800 border border-white/10 text-xs text-sky-200 focus:outline-none cursor-pointer"
+                className="px-3 py-2 rounded-xl bg-mist border border-line text-xs text-sea focus:outline-none cursor-pointer"
               >
                 <option value="all">All Staff Members</option>
                 <option value="unassigned">Unassigned</option>
@@ -778,32 +778,32 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
 
             {/* Search Input */}
             <div className="relative w-full md:w-72">
-              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
               <input
                 type="text"
                 placeholder="Search ID, Name, Destination..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-800 border border-white/10 text-white text-xs placeholder-slate-400 focus:outline-none focus:border-sky-400"
+                className="w-full pl-9 pr-4 py-2 rounded-xl bg-mist border border-line text-ink text-xs placeholder-slate-400 focus:outline-none focus:border-sky-400"
               />
             </div>
           </div>
 
           {/* Bulk Actions Floating Bar */}
           {selectedQuoteIds.length > 0 && (
-            <div className="p-3.5 rounded-2xl bg-amber-400/20 border border-amber-400/40 flex flex-wrap items-center justify-between gap-3 text-xs animate-fade-in shadow-xl backdrop-blur-md">
+            <div className="p-3.5 rounded-2xl bg-amber-400/20 border border-amber-400/40 flex flex-wrap items-center justify-between gap-3 text-xs animate-fade-in shadow-studio backdrop-blur-md">
               <div className="flex items-center gap-2">
-                <span className="font-extrabold text-amber-300 font-mono">
+                <span className="font-extrabold text-amber-700 font-mono">
                   {selectedQuoteIds.length} Selected
                 </span>
-                <span className="text-slate-300">• Perform bulk operation:</span>
+                <span className="text-muted">• Perform bulk operation:</span>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   onClick={() => handleBulkAction('status_update', 'Reviewing')}
                   disabled={isBulkProcessing}
-                  className="px-3 py-1.5 rounded-xl bg-sky-500 text-slate-950 font-bold hover:bg-sky-400 transition-all cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl bg-sky-500 text-slate-950 font-bold hover:bg-teal-800 transition-all cursor-pointer"
                 >
                   Mark Processing 🔵
                 </button>
@@ -817,7 +817,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                 <button
                   onClick={() => handleBulkAction('status_update', 'Customer Confirmed')}
                   disabled={isBulkProcessing}
-                  className="px-3 py-1.5 rounded-xl bg-purple-500 text-white font-bold hover:bg-purple-400 transition-all cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl bg-purple-500 text-ink font-bold hover:bg-purple-400 transition-all cursor-pointer"
                 >
                   Mark Booked 🟣
                 </button>
@@ -825,14 +825,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                   <button
                     onClick={() => handleBulkAction('delete')}
                     disabled={isBulkProcessing}
-                    className="px-3 py-1.5 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-400/40 font-bold hover:bg-rose-500 hover:text-white transition-all cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl bg-rose-500/20 text-rose-700 border border-rose-400/40 font-bold hover:bg-rose-500 hover:text-ink transition-all cursor-pointer"
                   >
                     Delete Selected
                   </button>
                 )}
                 <button
                   onClick={() => setSelectedQuoteIds([])}
-                  className="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 hover:text-white cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl bg-mist text-muted hover:text-ink cursor-pointer"
                 >
                   Clear Selection
                 </button>
@@ -842,28 +842,28 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
 
           {/* Quotes Table */}
           {isLoading ? (
-            <div className="p-12 text-center text-slate-400 flex flex-col items-center gap-3">
-              <RefreshCw className="w-8 h-8 animate-spin text-sky-400" />
+            <div className="p-12 text-center text-muted flex flex-col items-center gap-3">
+              <RefreshCw className="w-8 h-8 animate-spin text-sea" />
               <span>Loading quotation database...</span>
             </div>
           ) : filteredQuotes.length === 0 ? (
-            <div className="p-12 text-center bg-slate-900/90 rounded-3xl border border-white/10 text-slate-400 space-y-2">
+            <div className="p-12 text-center bg-white rounded-3xl border border-line text-muted space-y-2">
               <FileText className="w-12 h-12 text-slate-600 mx-auto" />
-              <div className="text-base font-semibold text-white">No Quotation Requests Found</div>
-              <div className="text-xs text-slate-400">Try adjusting your filters or search query.</div>
+              <div className="text-base font-semibold text-ink">No Quotation Requests Found</div>
+              <div className="text-xs text-muted">Try adjusting your filters or search query.</div>
             </div>
           ) : (
-            <div className="bg-slate-900/90 rounded-3xl border border-white/10 shadow-2xl overflow-x-auto">
+            <div className="bg-white rounded-3xl border border-line shadow-studio overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-white/10 bg-slate-800/80 text-sky-200 uppercase font-semibold tracking-wider text-[11px]">
+                  <tr className="border-b border-line bg-mist text-sea uppercase font-semibold tracking-wider text-xs">
                     <th className="p-4 w-10">
                       <button
                         onClick={toggleSelectAll}
-                        className="text-slate-400 hover:text-white cursor-pointer"
+                        className="text-muted hover:text-ink cursor-pointer"
                       >
                         {selectedQuoteIds.length === filteredQuotes.length ? (
-                          <CheckSquare className="w-4 h-4 text-amber-400" />
+                          <CheckSquare className="w-4 h-4 text-amber-700" />
                         ) : (
                           <Square className="w-4 h-4" />
                         )}
@@ -878,7 +878,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                     <th className="p-4 text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5 text-slate-200">
+                <tbody className="divide-y divide-line text-muted">
                   {filteredQuotes.map((q) => {
                     const isFlight = q.type === 'flight';
                     const cleanPhone = q.phone.replace(/[^0-9+]/g, '');
@@ -888,17 +888,17 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                       <tr
                         key={q.id}
                         onClick={() => openEditModal(q)}
-                        className={`hover:bg-white/5 transition-colors cursor-pointer ${
+                        className={`hover:bg-teal-50 transition-colors cursor-pointer ${
                           isSelected ? 'bg-amber-500/10' : ''
                         }`}
                       >
                         <td className="p-4" onClick={(e) => e.stopPropagation()}>
                           <button
                             onClick={() => toggleSelectQuote(q.id)}
-                            className="text-slate-400 hover:text-white cursor-pointer"
+                            className="text-muted hover:text-ink cursor-pointer"
                           >
                             {isSelected ? (
-                              <CheckSquare className="w-4 h-4 text-amber-400" />
+                              <CheckSquare className="w-4 h-4 text-amber-700" />
                             ) : (
                               <Square className="w-4 h-4" />
                             )}
@@ -908,26 +908,26 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                         {/* ID & Type */}
                         <td className="p-4">
                           <div className="flex items-center gap-2">
-                            <span className="p-1.5 rounded-lg bg-sky-500/20 text-sky-300">
+                            <span className="p-1.5 rounded-lg bg-sky-500/20 text-sea">
                               {isFlight ? <Plane className="w-3.5 h-3.5" /> : <Stamp className="w-3.5 h-3.5" />}
                             </span>
                             <div>
-                              <div className="font-mono font-bold text-amber-300">{q.id}</div>
-                              <div className="text-[10px] text-slate-400 uppercase font-medium">{q.type}</div>
+                              <div className="font-mono font-bold text-amber-700">{q.id}</div>
+                              <div className="text-xs text-muted uppercase font-medium">{q.type}</div>
                             </div>
                           </div>
                         </td>
 
                         {/* Customer Info */}
                         <td className="p-4">
-                          <div className="font-bold text-white">{q.customerName}</div>
-                          <div className="text-[11px] text-slate-300">{q.email}</div>
+                          <div className="font-bold text-ink">{q.customerName}</div>
+                          <div className="text-xs text-muted">{q.email}</div>
                           <a
                             href={`https://wa.me/${cleanPhone}`}
                             target="_blank"
                             rel="noreferrer"
                             onClick={(e) => e.stopPropagation()}
-                            className="text-[10px] text-emerald-400 hover:underline inline-flex items-center gap-1 mt-0.5"
+                            className="text-xs text-emerald-700 hover:underline inline-flex items-center gap-1 mt-0.5"
                           >
                             <MessageSquare className="w-3 h-3" />
                             <span>{q.phone}</span>
@@ -938,37 +938,37 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                         <td className="p-4">
                           {isFlight ? (
                             <div>
-                              <div className="font-bold text-white">{(q as any).from} ✈️ {(q as any).to}</div>
-                              <div className="text-[10px] text-slate-400">{(q as any).departureDate} ({(q as any).tripType})</div>
+                              <div className="font-bold text-ink">{(q as any).from} ✈️ {(q as any).to}</div>
+                              <div className="text-xs text-muted">{(q as any).departureDate} ({(q as any).tripType})</div>
                             </div>
                           ) : (
                             <div>
-                              <div className="font-bold text-white">{(q as any).destinationCountry}</div>
-                              <div className="text-[10px] text-slate-400">{(q as any).visaType} Visa • {(q as any).intendedTravelDate}</div>
+                              <div className="font-bold text-ink">{(q as any).destinationCountry}</div>
+                              <div className="text-xs text-muted">{(q as any).visaType} Visa • {(q as any).intendedTravelDate}</div>
                             </div>
                           )}
                         </td>
 
                         {/* Assigned Staff */}
                         <td className="p-4">
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 text-sky-300 font-semibold text-[11px] border border-white/10">
-                            <UserCheck className="w-3 h-3 text-amber-300" />
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-mist text-sea font-semibold text-xs border border-line">
+                            <UserCheck className="w-3 h-3 text-amber-700" />
                             <span>{q.assignedStaff || 'Unassigned'}</span>
                           </span>
                         </td>
 
                         {/* Submission Date */}
-                        <td className="p-4 text-slate-400 text-[11px] font-mono">
+                        <td className="p-4 text-muted text-xs font-mono">
                           {new Date(q.createdAt).toLocaleDateString()}
                         </td>
 
                         {/* Status */}
                         <td className="p-4">
-                          <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider inline-block ${
-                            q.status === 'New' || q.status === 'Pending' ? 'bg-amber-500/20 text-amber-300 border border-amber-400/30' :
-                            q.status === 'Reviewing' || q.status === 'Processing' ? 'bg-sky-500/20 text-sky-300 border border-sky-400/30' :
-                            q.status === 'Quotation Prepared' || q.status === 'Sent' || q.status === 'Quoted' ? 'bg-teal-500/20 text-teal-300 border border-teal-400/30' :
-                            'bg-purple-500/20 text-purple-300 border border-purple-400/30'
+                          <span className={`px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider inline-block ${
+                            q.status === 'New' || q.status === 'Pending' ? 'bg-amber-500/20 text-amber-700 border border-amber-400/30' :
+                            q.status === 'Reviewing' || q.status === 'Processing' ? 'bg-sky-500/20 text-sea border border-sky-400/30' :
+                            q.status === 'Quotation Prepared' || q.status === 'Sent' || q.status === 'Quoted' ? 'bg-teal-500/20 text-sea border border-teal-400/30' :
+                            'bg-purple-500/20 text-purple-700 border border-purple-400/30'
                           }`}>
                             {q.status}
                           </span>
@@ -981,7 +981,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                               e.stopPropagation();
                               openEditModal(q);
                             }}
-                            className="px-3.5 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500 text-sky-300 hover:text-slate-950 font-bold text-xs transition-all cursor-pointer inline-flex items-center gap-1"
+                            className="px-3.5 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500 text-sea hover:text-slate-950 font-bold text-xs transition-all cursor-pointer inline-flex items-center gap-1"
                           >
                             <span>Manage</span>
                             <ChevronRight className="w-3.5 h-3.5" />
@@ -1001,17 +1001,17 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
       {activeTab === 'packages' && (
         <div className="space-y-8 animate-fade-in">
           {/* PDF Extraction Card */}
-          <div className="p-6 sm:p-8 rounded-3xl bg-slate-900/90 border border-amber-400/30 shadow-2xl space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+          <div className="p-6 sm:p-8 rounded-3xl bg-white border border-amber-400/30 shadow-studio space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line pb-4">
               <div>
-                <div className="flex items-center gap-2 text-xs font-bold text-amber-400 uppercase tracking-wider">
-                  <Sparkles className="w-4 h-4 text-amber-400" />
+                <div className="flex items-center gap-2 text-xs font-bold text-amber-700 uppercase tracking-wider">
+                  <Sparkles className="w-4 h-4 text-amber-700" />
                   Gemini AI PDF Extraction Pipeline
                 </div>
-                <h2 className="text-xl sm:text-2xl font-extrabold text-white mt-1">
+                <h2 className="text-xl sm:text-2xl font-extrabold text-ink mt-1">
                   Upload Tour Brochure PDF Files
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-300">
+                <p className="text-xs sm:text-sm text-muted">
                   Upload brochure PDFs. Gemini AI reads the document, extracts destinations, itineraries, meal inclusions, and prices, and adds them directly to the database.
                 </p>
               </div>
@@ -1023,7 +1023,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                     await refreshPackages();
                     setExtractionSuccess('Successfully loaded all 37 agency tour packages!');
                   }}
-                  className="px-4 py-2 rounded-xl bg-amber-400/20 hover:bg-amber-400 text-amber-300 hover:text-slate-950 text-xs font-extrabold transition-all flex items-center gap-1.5 cursor-pointer shadow-md"
+                  className="px-4 py-2 rounded-xl bg-amber-400/20 hover:bg-amber-400 text-amber-700 hover:text-slate-950 text-xs font-extrabold transition-all flex items-center gap-1.5 cursor-pointer shadow-md"
                 >
                   <Sparkles className="w-4 h-4" />
                   <span>Sync 37 PDF Packages</span>
@@ -1037,7 +1037,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                         clearAllPackages();
                       }
                     }}
-                    className="px-4 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500 text-rose-300 hover:text-white text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500 text-rose-700 hover:text-ink text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" />
                     <span>Clear Packages</span>
@@ -1049,28 +1049,28 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
             {/* Upload Form */}
             <form onSubmit={handlePdfUploadSubmit} className="space-y-4">
               {extractionSuccess && (
-                <div className="p-4 rounded-2xl bg-emerald-950/50 border border-emerald-500/40 text-emerald-200 text-xs font-semibold flex items-center gap-3">
-                  <CheckCircle2 className="w-6 h-6 text-emerald-400 shrink-0" />
+                <div className="p-4 rounded-2xl bg-mist border border-emerald-500/40 text-emerald-700 text-xs font-semibold flex items-center gap-3">
+                  <CheckCircle2 className="w-6 h-6 text-emerald-700 shrink-0" />
                   <div>
-                    <div className="font-extrabold text-white">Extraction Successful!</div>
+                    <div className="font-extrabold text-ink">Extraction Successful!</div>
                     <div>{extractionSuccess}</div>
                   </div>
                 </div>
               )}
 
               {extractionError && (
-                <div className="p-4 rounded-2xl bg-rose-950/50 border border-rose-500/40 text-rose-200 text-xs font-semibold">
-                  <div className="font-extrabold text-white">Extraction Error:</div>
+                <div className="p-4 rounded-2xl bg-rose-950/50 border border-rose-500/40 text-rose-700 text-xs font-semibold">
+                  <div className="font-extrabold text-ink">Extraction Error:</div>
                   <div>{extractionError}</div>
                 </div>
               )}
 
-              <div className="border-2 border-dashed border-sky-400/30 hover:border-amber-400/60 rounded-3xl p-8 text-center transition-all bg-slate-950/50 flex flex-col items-center justify-center gap-4">
-                <FileUp className="w-12 h-12 text-sky-400" />
+              <div className="border-2 border-dashed border-sky-400/30 hover:border-amber-400/60 rounded-3xl p-8 text-center transition-all bg-mist flex flex-col items-center justify-center gap-4">
+                <FileUp className="w-12 h-12 text-sea" />
                 <div>
                   <label
                     htmlFor="pdf-upload-input"
-                    className="px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-emerald-400 text-slate-950 font-black text-xs sm:text-sm shadow-xl cursor-pointer hover:brightness-110 active:scale-95 inline-block"
+                    className="px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-emerald-400 text-slate-950 font-bold text-xs sm:text-sm shadow-studio cursor-pointer hover:brightness-110 active:scale-95 inline-block"
                   >
                     Choose PDF Brochures
                   </label>
@@ -1086,7 +1086,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                     }}
                     className="hidden"
                   />
-                  <p className="text-xs text-slate-400 mt-2">
+                  <p className="text-xs text-muted mt-2">
                     {selectedFiles.length > 0
                       ? `${selectedFiles.length} file(s) selected: ${selectedFiles.map((f) => f.name).join(', ')}`
                       : 'Drag and drop PDF files here, or click to browse'}
@@ -1097,7 +1097,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                   <button
                     type="submit"
                     disabled={isExtractingPdf}
-                    className="px-8 py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs sm:text-sm shadow-xl cursor-pointer disabled:opacity-50 flex items-center gap-2"
+                    className="px-8 py-3 rounded-2xl bg-sky-500 hover:bg-teal-800 text-slate-950 font-bold text-xs sm:text-sm shadow-studio cursor-pointer disabled:opacity-50 flex items-center gap-2"
                   >
                     {isExtractingPdf ? (
                       <>
@@ -1119,16 +1119,16 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
           {/* Active Packages Table */}
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                <Globe className="w-5 h-5 text-amber-300" />
+              <h3 className="text-xl font-bold text-ink flex items-center gap-2">
+                <Globe className="w-5 h-5 text-amber-700" />
                 Active Tour Packages ({packages.length})
               </h3>
             </div>
 
-            <div className="bg-slate-900/90 rounded-3xl border border-white/10 shadow-2xl overflow-x-auto">
+            <div className="bg-white rounded-3xl border border-line shadow-studio overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-white/10 bg-slate-800/80 text-sky-200 uppercase font-semibold tracking-wider text-[11px]">
+                  <tr className="border-b border-line bg-mist text-sea uppercase font-semibold tracking-wider text-xs">
                     <th className="p-4">Package Name</th>
                     <th className="p-4">Destination & Country</th>
                     <th className="p-4">Duration</th>
@@ -1137,21 +1137,21 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                     <th className="p-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5 text-slate-200">
+                <tbody className="divide-y divide-line text-muted">
                   {packages.map((pkg) => (
-                    <tr key={pkg.id} className="hover:bg-white/5 transition-colors">
-                      <td className="p-4 font-bold text-white">{pkg.package_name}</td>
+                    <tr key={pkg.id} className="hover:bg-teal-50 transition-colors">
+                      <td className="p-4 font-bold text-ink">{pkg.package_name}</td>
                       <td className="p-4">
-                        <span className="font-semibold text-sky-300">{pkg.destination_name}</span>
-                        <span className="text-slate-400 text-[11px] block">{pkg.country}</span>
+                        <span className="font-semibold text-sea">{pkg.destination_name}</span>
+                        <span className="text-muted text-xs block">{pkg.country}</span>
                       </td>
                       <td className="p-4 font-mono">{pkg.duration}</td>
-                      <td className="p-4 font-bold text-emerald-400 font-mono">
+                      <td className="p-4 font-bold text-emerald-700 font-mono">
                         ৳{pkg.price.toLocaleString()}
                       </td>
                       <td className="p-4">
-                        <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold ${
-                          pkg.is_published ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-400'
+                        <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${
+                          pkg.is_published ? 'bg-emerald-500/20 text-emerald-700' : 'bg-mist text-muted'
                         }`}>
                           {pkg.is_published ? 'Published' : 'Hidden'}
                         </span>
@@ -1159,7 +1159,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                       <td className="p-4 text-right space-x-2">
                         <button
                           onClick={() => togglePackagePublished(pkg.id)}
-                          className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 cursor-pointer"
+                          className="p-1.5 rounded-lg bg-mist hover:bg-teal-50 text-sea cursor-pointer"
                         >
                           {pkg.is_published ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                         </button>
@@ -1168,7 +1168,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                             onClick={() => {
                               if (confirm(`Delete "${pkg.package_name}"?`)) deletePackage(pkg.id);
                             }}
-                            className="p-1.5 rounded-lg bg-rose-500/20 text-rose-300 hover:bg-rose-500 hover:text-white cursor-pointer"
+                            className="p-1.5 rounded-lg bg-rose-500/20 text-rose-700 hover:bg-rose-500 hover:text-ink cursor-pointer"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -1187,34 +1187,34 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
       {activeTab === 'users' && (
         <div className="space-y-6 animate-fade-in">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="p-4 bg-slate-900/80 rounded-2xl border border-white/10">
-              <div className="text-2xl font-bold text-white">{users.length}</div>
-              <div className="text-xs text-slate-400 mt-0.5">Total Registered Users</div>
+            <div className="p-4 bg-white rounded-2xl border border-line">
+              <div className="text-2xl font-bold text-ink">{users.length}</div>
+              <div className="text-xs text-muted mt-0.5">Total Registered Users</div>
             </div>
-            <div className="p-4 bg-emerald-950/40 rounded-2xl border border-emerald-500/30">
-              <div className="text-2xl font-bold text-emerald-300">
+            <div className="p-4 bg-mist rounded-2xl border border-emerald-500/30">
+              <div className="text-2xl font-bold text-emerald-700">
                 {users.filter((u) => u.emailVerified).length}
               </div>
-              <div className="text-xs text-emerald-200/80 mt-0.5">Email Verified</div>
+              <div className="text-xs text-emerald-700 mt-0.5">Email Verified</div>
             </div>
             <div className="p-4 bg-amber-950/40 rounded-2xl border border-amber-500/30">
-              <div className="text-2xl font-bold text-amber-300">
+              <div className="text-2xl font-bold text-amber-700">
                 {users.filter((u) => u.phoneVerified).length}
               </div>
-              <div className="text-xs text-amber-200/80 mt-0.5">Phone Verified</div>
+              <div className="text-xs text-amber-700 mt-0.5">Phone Verified</div>
             </div>
             <div className="p-4 bg-rose-950/40 rounded-2xl border border-rose-500/30">
-              <div className="text-2xl font-bold text-rose-300">
+              <div className="text-2xl font-bold text-rose-700">
                 {users.filter((u) => u.isSuspended).length}
               </div>
-              <div className="text-xs text-rose-200/80 mt-0.5">Suspended Accounts</div>
+              <div className="text-xs text-rose-700 mt-0.5">Suspended Accounts</div>
             </div>
           </div>
 
-          <div className="bg-slate-900/90 rounded-3xl border border-white/10 shadow-2xl overflow-x-auto">
+          <div className="bg-white rounded-3xl border border-line shadow-studio overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-white/10 bg-slate-800/80 text-sky-200 uppercase font-semibold tracking-wider text-[11px]">
+                <tr className="border-b border-line bg-mist text-sea uppercase font-semibold tracking-wider text-xs">
                   <th className="p-4">User Details</th>
                   <th className="p-4">Contact Info</th>
                   <th className="p-4">Email Verification</th>
@@ -1222,22 +1222,22 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                   <th className="p-4 text-right">Account Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5 text-slate-200">
+              <tbody className="divide-y divide-line text-muted">
                 {users.map((u) => (
-                  <tr key={u.email} className="hover:bg-slate-800/40 transition-colors">
+                  <tr key={u.email} className="hover:bg-teal-50 transition-colors">
                     <td className="p-4">
-                      <div className="font-bold text-white">{u.fullName}</div>
-                      <div className="text-[11px] text-slate-400">{u.country || 'Bangladesh'}</div>
+                      <div className="font-bold text-ink">{u.fullName}</div>
+                      <div className="text-xs text-muted">{u.country || 'Bangladesh'}</div>
                     </td>
                     <td className="p-4 font-mono">
                       <div>{u.email}</div>
-                      <div className="text-teal-300 text-[11px]">{u.phone || 'No phone'}</div>
+                      <div className="text-sea text-xs">{u.phone || 'No phone'}</div>
                     </td>
                     <td className="p-4">
                       <button
                         onClick={() => handleToggleUserVerification(u.email, 'email')}
-                        className={`px-3 py-1 rounded-full text-[11px] font-bold ${
-                          u.emailVerified ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'
+                        className={`px-3 py-1 rounded-full text-xs font-bold ${
+                          u.emailVerified ? 'bg-emerald-500/20 text-emerald-700' : 'bg-rose-500/20 text-rose-700'
                         }`}
                       >
                         {u.emailVerified ? '✓ Verified' : '✕ Unverified'}
@@ -1246,8 +1246,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                     <td className="p-4">
                       <button
                         onClick={() => handleToggleUserVerification(u.email, 'phone')}
-                        className={`px-3 py-1 rounded-full text-[11px] font-bold ${
-                          u.phoneVerified ? 'bg-amber-500/20 text-amber-300' : 'bg-slate-800 text-slate-400'
+                        className={`px-3 py-1 rounded-full text-xs font-bold ${
+                          u.phoneVerified ? 'bg-amber-500/20 text-amber-700' : 'bg-mist text-muted'
                         }`}
                       >
                         {u.phoneVerified ? '✓ Phone Verified' : '✕ Unverified'}
@@ -1276,22 +1276,22 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
         <div className="space-y-6 animate-fade-in">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-xl font-serif-display font-bold text-white">System Audit & Activity Logs</h2>
-              <p className="text-xs text-sky-200/80">Every quotation creation, status modification, and staff assignment is permanently recorded.</p>
+              <h2 className="text-xl font-serif-display font-bold text-ink">System Audit & Activity Logs</h2>
+              <p className="text-xs text-sea">Every quotation creation, status modification, and staff assignment is permanently recorded.</p>
             </div>
             <button
               onClick={fetchActivityLogs}
-              className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-sky-200 flex items-center gap-1.5"
+              className="px-4 py-2 rounded-xl bg-mist hover:bg-teal-50 text-xs font-bold text-sea flex items-center gap-1.5"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Refresh Logs</span>
             </button>
           </div>
 
-          <div className="bg-slate-900/90 rounded-3xl border border-white/10 shadow-2xl overflow-x-auto">
+          <div className="bg-white rounded-3xl border border-line shadow-studio overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-white/10 bg-slate-800/80 text-sky-200 uppercase font-semibold tracking-wider text-[11px]">
+                <tr className="border-b border-line bg-mist text-sea uppercase font-semibold tracking-wider text-xs">
                   <th className="p-4">Timestamp</th>
                   <th className="p-4">Quote ID</th>
                   <th className="p-4">Action</th>
@@ -1299,20 +1299,20 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                   <th className="p-4">Audit Details</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5 text-slate-200">
+              <tbody className="divide-y divide-line text-muted">
                 {activityLogs.map((log) => (
-                  <tr key={log.id} className="hover:bg-white/5 font-mono text-[11px]">
-                    <td className="p-4 text-slate-400">
+                  <tr key={log.id} className="hover:bg-teal-50 font-mono text-xs">
+                    <td className="p-4 text-muted">
                       {new Date(log.timestamp).toLocaleString()}
                     </td>
-                    <td className="p-4 font-bold text-amber-300">{log.quoteId}</td>
+                    <td className="p-4 font-bold text-amber-700">{log.quoteId}</td>
                     <td className="p-4">
-                      <span className="px-2.5 py-1 rounded-md bg-sky-500/20 text-sky-300 font-bold font-sans">
+                      <span className="px-2.5 py-1 rounded-md bg-sky-500/20 text-sea font-bold font-sans">
                         {log.action}
                       </span>
                     </td>
-                    <td className="p-4 text-white font-semibold font-sans">{log.performedBy}</td>
-                    <td className="p-4 text-slate-300 font-sans">{log.details || '—'}</td>
+                    <td className="p-4 text-ink font-semibold font-sans">{log.performedBy}</td>
+                    <td className="p-4 text-muted font-sans">{log.details || '—'}</td>
                   </tr>
                 ))}
               </tbody>
@@ -1324,21 +1324,21 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
       {/* DETAILED SLIDE-OVER / EDIT QUOTE MODAL */}
       {selectedQuote && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto animate-fade-in">
-          <div className="relative w-full max-w-3xl bg-slate-900 border border-amber-400/30 rounded-3xl shadow-2xl overflow-hidden my-8 text-slate-100 max-h-[90vh] flex flex-col">
+          <div className="relative w-full max-w-3xl bg-white border border-amber-400/30 rounded-3xl shadow-studio overflow-hidden my-8 text-muted max-h-[90vh] flex flex-col">
             {/* Modal Header */}
-            <div className="px-6 py-5 bg-gradient-to-r from-slate-950 via-slate-900 to-[#0a192f] border-b border-white/10 flex items-center justify-between shrink-0">
+            <div className="px-6 py-5 bg-gradient-to-r from-mist via-white to-[#0a192f] border-b border-line flex items-center justify-between shrink-0">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-2xl bg-amber-400/20 border border-amber-400/30 flex items-center justify-center text-xl">
                   {selectedQuote.type === 'flight' ? '✈️' : '🛂'}
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-mono font-bold text-amber-300">{selectedQuote.id}</span>
-                    <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/20 text-sky-300">
+                    <span className="text-xs font-mono font-bold text-amber-700">{selectedQuote.id}</span>
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/20 text-sea">
                       {selectedQuote.type === 'flight' ? 'Flight Quotation' : 'Visa Application'}
                     </span>
                   </div>
-                  <h3 className="text-lg font-serif-display font-bold text-white">
+                  <h3 className="text-lg font-serif-display font-bold text-ink">
                     Quotation Management — {selectedQuote.customerName}
                   </h3>
                 </div>
@@ -1346,7 +1346,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
 
               <button
                 onClick={() => setSelectedQuote(null)}
-                className="p-2 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white"
+                className="p-2 rounded-full bg-mist hover:bg-teal-50 text-muted hover:text-ink"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1355,16 +1355,16 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
             {/* Modal Scrollable Body */}
             <div className="p-6 overflow-y-auto space-y-6">
               {updateSuccess && (
-                <div className="p-3 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs text-center font-bold">
+                <div className="p-3 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-700 text-xs text-center font-bold">
                   ✓ {updateSuccess}
                 </div>
               )}
 
               {/* Direct Quick Contact CTAs */}
-              <div className="p-4 rounded-2xl bg-slate-950/80 border border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <div className="p-4 rounded-2xl bg-mist border border-line flex flex-wrap items-center justify-between gap-3 text-xs">
                 <div className="flex items-center gap-2">
-                  <span className="text-slate-400">Direct Client Connect:</span>
-                  <strong className="text-white">{selectedQuote.customerName}</strong>
+                  <span className="text-muted">Direct Client Connect:</span>
+                  <strong className="text-ink">{selectedQuote.customerName}</strong>
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -1384,7 +1384,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                     href={`mailto:${selectedQuote.email}?subject=${encodeURIComponent(
                       `Azraq Trips — Quotation Update for ${selectedQuote.id}`
                     )}`}
-                    className="px-4 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500 text-sky-300 hover:text-slate-950 font-bold transition-all flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500 text-sea hover:text-slate-950 font-bold transition-all flex items-center gap-1.5"
                   >
                     <Mail className="w-4 h-4" />
                     <span>Email Offer</span>
@@ -1393,28 +1393,28 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
               </div>
 
               {/* Client Request Details Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 bg-slate-950/60 rounded-2xl border border-white/5 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 bg-mist rounded-2xl border border-line text-xs">
                 {selectedQuote.type === 'flight' ? (
                   <>
-                    <div><span className="text-slate-400">Route:</span> <strong className="text-white">{(selectedQuote as any).from} ✈️ {(selectedQuote as any).to}</strong></div>
-                    <div><span className="text-slate-400">Trip Type:</span> <strong className="text-white">{(selectedQuote as any).tripType}</strong></div>
-                    <div><span className="text-slate-400">Dates:</span> <strong className="text-white">{(selectedQuote as any).departureDate} to {(selectedQuote as any).returnDate || 'One-Way'}</strong></div>
-                    <div><span className="text-slate-400">Pax:</span> <strong className="text-white">{(selectedQuote as any).adults} Adults, {(selectedQuote as any).cabinClass}</strong></div>
-                    <div><span className="text-slate-400">Special Notes:</span> <strong className="text-amber-300">{(selectedQuote as any).additionalRequirements || 'None'}</strong></div>
+                    <div><span className="text-muted">Route:</span> <strong className="text-ink">{(selectedQuote as any).from} ✈️ {(selectedQuote as any).to}</strong></div>
+                    <div><span className="text-muted">Trip Type:</span> <strong className="text-ink">{(selectedQuote as any).tripType}</strong></div>
+                    <div><span className="text-muted">Dates:</span> <strong className="text-ink">{(selectedQuote as any).departureDate} to {(selectedQuote as any).returnDate || 'One-Way'}</strong></div>
+                    <div><span className="text-muted">Pax:</span> <strong className="text-ink">{(selectedQuote as any).adults} Adults, {(selectedQuote as any).cabinClass}</strong></div>
+                    <div><span className="text-muted">Special Notes:</span> <strong className="text-amber-700">{(selectedQuote as any).additionalRequirements || 'None'}</strong></div>
                   </>
                 ) : (selectedQuote as any).studentAssessment ? (
                   <>
-                    <div><span className="text-slate-400">Study Country:</span> <strong className="text-white">{(selectedQuote as any).studentAssessment.preferredCountry}</strong></div>
-                    <div><span className="text-slate-400">Preferred Program:</span> <strong className="text-teal-300">{(selectedQuote as any).studentAssessment.desiredCourse}</strong></div>
-                    <div><span className="text-slate-400">Qualification:</span> <strong className="text-white">{(selectedQuote as any).studentAssessment.academicBackground || (selectedQuote as any).studentAssessment.academicResults || '—'}</strong></div>
-                    <div><span className="text-slate-400">Institution Pref:</span> <strong className="text-white">{(selectedQuote as any).studentAssessment.preferredInstitution}</strong></div>
-                    <div><span className="text-slate-400">Service Charge:</span> <strong className="text-amber-300">৳50,000</strong></div>
+                    <div><span className="text-muted">Study Country:</span> <strong className="text-ink">{(selectedQuote as any).studentAssessment.preferredCountry}</strong></div>
+                    <div><span className="text-muted">Preferred Program:</span> <strong className="text-sea">{(selectedQuote as any).studentAssessment.desiredCourse}</strong></div>
+                    <div><span className="text-muted">Qualification:</span> <strong className="text-ink">{(selectedQuote as any).studentAssessment.academicBackground || (selectedQuote as any).studentAssessment.academicResults || '—'}</strong></div>
+                    <div><span className="text-muted">Institution Pref:</span> <strong className="text-ink">{(selectedQuote as any).studentAssessment.preferredInstitution}</strong></div>
+                    <div><span className="text-muted">Service Charge:</span> <strong className="text-amber-700">৳50,000</strong></div>
                     {((selectedQuote as any).studentAssessment.additionalNotes || (selectedQuote as any).studentAssessment.studyGapExplanation || (selectedQuote as any).additionalNotes) && (
-                      <div className="sm:col-span-2"><span className="text-slate-400">Message / Notes:</span> <span className="text-slate-200">{(selectedQuote as any).studentAssessment.additionalNotes || (selectedQuote as any).studentAssessment.studyGapExplanation || (selectedQuote as any).additionalNotes}</span></div>
+                      <div className="sm:col-span-2"><span className="text-muted">Message / Notes:</span> <span className="text-muted">{(selectedQuote as any).studentAssessment.additionalNotes || (selectedQuote as any).studentAssessment.studyGapExplanation || (selectedQuote as any).additionalNotes}</span></div>
                     )}
                     {Array.isArray((selectedQuote as any).studentAssessment.uploadedDocuments) && (selectedQuote as any).studentAssessment.uploadedDocuments.length > 0 && (
-                      <div className="sm:col-span-2 pt-2 border-t border-white/10 space-y-1.5">
-                        <span className="text-slate-400 block">Uploaded Student Documents:</span>
+                      <div className="sm:col-span-2 pt-2 border-t border-line space-y-1.5">
+                        <span className="text-muted block">Uploaded Student Documents:</span>
                         <div className="flex flex-wrap gap-2">
                           {(selectedQuote as any).studentAssessment.uploadedDocuments.map((doc: any) => (
                             <a
@@ -1422,11 +1422,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                               href={`/api/student-visa/documents/${encodeURIComponent(doc.id)}`}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#086788]/40 hover:bg-[#086788]/60 border border-[#17BEBB]/40 text-teal-200 font-semibold transition-colors"
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sea/40 hover:bg-teal-800/60 border border-[#17BEBB]/40 text-sea font-semibold transition-colors"
                             >
                               <FileText className="w-3.5 h-3.5" />
                               <span>{doc.fileName}</span>
-                              {doc.category && <span className="text-[10px] text-slate-300">({doc.category})</span>}
+                              {doc.category && <span className="text-xs text-muted">({doc.category})</span>}
                             </a>
                           ))}
                         </div>
@@ -1435,11 +1435,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                   </>
                 ) : (
                   <>
-                    <div><span className="text-slate-400">Destination:</span> <strong className="text-white">{(selectedQuote as any).destinationCountry}</strong></div>
-                    <div><span className="text-slate-400">Visa Type:</span> <strong className="text-white">{(selectedQuote as any).visaType} Visa</strong></div>
-                    <div><span className="text-slate-400">Travel Date:</span> <strong className="text-white">{(selectedQuote as any).intendedTravelDate}</strong></div>
-                    <div><span className="text-slate-400">Applicants:</span> <strong className="text-white">{(selectedQuote as any).applicantsCount} Person(s)</strong></div>
-                    <div><span className="text-slate-400">Embassy Fee:</span> <strong className="text-teal-300">{(selectedQuote as any).visaFee || getVisaFeeForDestination((selectedQuote as any).destinationCountry || (selectedQuote as any).destination || '')}</strong></div>
+                    <div><span className="text-muted">Destination:</span> <strong className="text-ink">{(selectedQuote as any).destinationCountry}</strong></div>
+                    <div><span className="text-muted">Visa Type:</span> <strong className="text-ink">{(selectedQuote as any).visaType} Visa</strong></div>
+                    <div><span className="text-muted">Travel Date:</span> <strong className="text-ink">{(selectedQuote as any).intendedTravelDate}</strong></div>
+                    <div><span className="text-muted">Applicants:</span> <strong className="text-ink">{(selectedQuote as any).applicantsCount} Person(s)</strong></div>
+                    <div><span className="text-muted">Embassy Fee:</span> <strong className="text-sea">{(selectedQuote as any).visaFee || getVisaFeeForDestination((selectedQuote as any).destinationCountry || (selectedQuote as any).destination || '')}</strong></div>
                   </>
                 )}
               </div>
@@ -1449,11 +1449,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Status */}
                   <div className="space-y-1">
-                    <label className="text-xs font-semibold text-sky-200">Status Workflow</label>
+                    <label className="text-xs font-semibold text-sea">Status Workflow</label>
                     <select
                       value={editStatus}
                       onChange={(e) => setEditStatus(e.target.value as QuoteStatus)}
-                      className="w-full px-4 py-2.5 rounded-2xl bg-slate-800 border border-white/10 text-white text-xs font-bold focus:outline-none"
+                      className="w-full px-4 py-2.5 rounded-2xl bg-mist border border-line text-ink text-xs font-bold focus:outline-none"
                     >
                       <option value="New">🟡 New (Received)</option>
                       <option value="Reviewing">🔵 Reviewing / Checking Availability</option>
@@ -1467,11 +1467,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
 
                   {/* Staff Assignment */}
                   <div className="space-y-1">
-                    <label className="text-xs font-semibold text-sky-200">Assign Staff Agent</label>
+                    <label className="text-xs font-semibold text-sea">Assign Staff Agent</label>
                     <select
                       value={editAssignedStaff}
                       onChange={(e) => setEditAssignedStaff(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-2xl bg-slate-800 border border-white/10 text-white text-xs font-bold focus:outline-none"
+                      className="w-full px-4 py-2.5 rounded-2xl bg-mist border border-line text-ink text-xs font-bold focus:outline-none"
                     >
                       <option value="">Select Staff Member</option>
                       {STAFF_MEMBERS.map((s) => (
@@ -1485,7 +1485,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
 
                 {/* Quoted Price */}
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-sky-200">
+                  <label className="text-xs font-semibold text-sea">
                     Official Quoted Price / Rate Lock (e.g. BDT 48,500 / Person)
                   </label>
                   <input
@@ -1493,13 +1493,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                     placeholder="e.g. BDT 52,000 / Person (All inclusive)"
                     value={editPrice}
                     onChange={(e) => setEditPrice(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-2xl bg-slate-800 border border-white/10 text-white text-xs focus:outline-none"
+                    className="w-full px-4 py-2.5 rounded-2xl bg-mist border border-line text-ink text-xs focus:outline-none"
                   />
                 </div>
 
                 {/* Staff Note sent to Customer */}
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-sky-200">
+                  <label className="text-xs font-semibold text-sea">
                     Public Note / Airline Options (Visible to Customer on My Azraq)
                   </label>
                   <textarea
@@ -1507,13 +1507,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                     placeholder="e.g. Flight options available: Thai Airways TG322 @ BDT 48,500. Seats held till tomorrow 5 PM."
                     value={editStaffNote}
                     onChange={(e) => setEditStaffNote(e.target.value)}
-                    className="w-full px-4 py-2 rounded-2xl bg-slate-800 border border-white/10 text-white text-xs focus:outline-none"
+                    className="w-full px-4 py-2 rounded-2xl bg-mist border border-line text-ink text-xs focus:outline-none"
                   />
                 </div>
 
                 {/* Internal Notes Thread (Staff Only) */}
-                <div className="p-4 rounded-2xl bg-slate-950 border border-amber-400/20 space-y-3">
-                  <div className="flex items-center gap-2 text-xs font-bold text-amber-300">
+                <div className="p-4 rounded-2xl bg-mist border border-amber-400/20 space-y-3">
+                  <div className="flex items-center gap-2 text-xs font-bold text-amber-700">
                     <Lock className="w-4 h-4" />
                     <span>Internal Staff Notes (Staff Eyes Only - Not Visible to Client)</span>
                   </div>
@@ -1521,10 +1521,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                   {selectedQuote.internalNotes && selectedQuote.internalNotes.length > 0 && (
                     <div className="space-y-2 max-h-32 overflow-y-auto text-xs">
                       {selectedQuote.internalNotes.map((note) => (
-                        <div key={note.id} className="p-2.5 rounded-xl bg-slate-900 border border-white/5 text-slate-300">
-                          <div className="flex justify-between text-[10px] text-amber-400 font-bold mb-1">
+                        <div key={note.id} className="p-2.5 rounded-xl bg-white border border-line text-muted">
+                          <div className="flex justify-between text-xs text-amber-700 font-bold mb-1">
                             <span>{note.authorName} ({note.authorRole})</span>
-                            <span className="text-slate-400 font-mono">{new Date(note.createdAt).toLocaleString()}</span>
+                            <span className="text-muted font-mono">{new Date(note.createdAt).toLocaleString()}</span>
                           </div>
                           <p>{note.text}</p>
                         </div>
@@ -1537,7 +1537,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                     placeholder="Add internal staff note (e.g. Called customer on WhatsApp, will decide by Sunday)..."
                     value={newInternalNoteText}
                     onChange={(e) => setNewInternalNoteText(e.target.value)}
-                    className="w-full px-4 py-2 rounded-xl bg-slate-900 border border-white/10 text-white text-xs focus:outline-none"
+                    className="w-full px-4 py-2 rounded-xl bg-white border border-line text-ink text-xs focus:outline-none"
                   />
                 </div>
 
@@ -1546,14 +1546,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                   <button
                     type="button"
                     onClick={() => setSelectedQuote(null)}
-                    className="px-5 py-2.5 rounded-2xl bg-slate-800 text-slate-300 text-xs font-bold cursor-pointer"
+                    className="px-5 py-2.5 rounded-2xl bg-mist text-muted text-xs font-bold cursor-pointer"
                   >
                     Close
                   </button>
                   <button
                     type="submit"
                     disabled={isUpdating}
-                    className="px-7 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-emerald-400 text-slate-950 font-black text-xs shadow-xl cursor-pointer disabled:opacity-50 flex items-center gap-1.5"
+                    className="px-7 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-emerald-400 text-slate-950 font-bold text-xs shadow-studio cursor-pointer disabled:opacity-50 flex items-center gap-1.5"
                   >
                     {isUpdating ? 'Saving Update...' : 'Save & Notify Customer'}
                   </button>

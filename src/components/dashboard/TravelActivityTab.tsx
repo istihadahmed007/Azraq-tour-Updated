@@ -64,7 +64,7 @@ export const TravelActivityTab: React.FC<TravelActivityTabProps> = ({
       case 'Booked':
       case 'Customer Confirmed':
         return (
-          <span className="px-3 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 flex items-center gap-1">
+          <span className="px-3 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-700 border border-emerald-400/30 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             <span>Confirmed</span>
           </span>
@@ -74,7 +74,7 @@ export const TravelActivityTab: React.FC<TravelActivityTabProps> = ({
       case 'Quoted via Email':
       case 'Sent':
         return (
-          <span className="px-3 py-0.5 rounded-full text-xs font-semibold bg-teal-500/15 text-[#2DD4BF] border border-teal-400/30 flex items-center gap-1">
+          <span className="px-3 py-0.5 rounded-full text-xs font-semibold bg-teal-500/15 text-sea border border-teal-400/30 flex items-center gap-1">
             <DollarSign className="w-3.5 h-3.5" />
             <span>Quotation Ready</span>
           </span>
@@ -82,14 +82,14 @@ export const TravelActivityTab: React.FC<TravelActivityTabProps> = ({
       case 'Processing':
       case 'Quotation Prepared':
         return (
-          <span className="px-3 py-0.5 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/30 flex items-center gap-1">
+          <span className="px-3 py-0.5 rounded-full text-xs font-semibold bg-sky-500/15 text-sea border border-sky-400/30 flex items-center gap-1">
             <Clock className="w-3.5 h-3.5 animate-spin" />
             <span>Processing</span>
           </span>
         );
       default:
         return (
-          <span className="px-3 py-0.5 rounded-full text-xs font-semibold bg-white/5 text-[#CBD5E1] border border-white/10 flex items-center gap-1">
+          <span className="px-3 py-0.5 rounded-full text-xs font-semibold bg-mist text-muted border border-line flex items-center gap-1">
             <Clock className="w-3.5 h-3.5" />
             <span>Reviewing</span>
           </span>
@@ -100,16 +100,16 @@ export const TravelActivityTab: React.FC<TravelActivityTabProps> = ({
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Header Banner */}
-      <div className="rounded-2xl p-6 sm:p-8 border border-white/12 bg-[#0F2339]/95 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="rounded-2xl p-6 sm:p-8 border border-line bg-white shadow-studio flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full text-xs font-semibold bg-[#2563EB]/20 text-sky-200 border border-[#2563EB]/40">
-            <Activity className="w-3.5 h-3.5 text-[#2DD4BF]" />
+          <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full text-xs font-semibold bg-sea/20 text-sea border border-[#2563EB]/40">
+            <Activity className="w-3.5 h-3.5 text-sea" />
             <span>Live Quotation Tracking</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-white">
+          <h2 className="text-xl sm:text-2xl font-bold text-ink">
             Travel Activity & Quote History ({userQuotes.length})
           </h2>
-          <p className="text-xs sm:text-sm text-[#CBD5E1] max-w-xl">
+          <p className="text-xs sm:text-sm text-muted max-w-xl">
             Live tracking of your flight fare holds, visa assessments, and operations desk updates for your trips.
           </p>
         </div>
@@ -118,7 +118,7 @@ export const TravelActivityTab: React.FC<TravelActivityTabProps> = ({
           <button
             type="button"
             onClick={onRefreshQuotes}
-            className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-[#CBD5E1] hover:text-white flex items-center gap-2 transition-colors cursor-pointer min-h-[44px]"
+            className="px-4 py-2.5 rounded-xl bg-mist hover:bg-teal-50 border border-line text-xs font-semibold text-muted hover:text-ink flex items-center gap-2 transition-colors cursor-pointer min-h-[44px]"
           >
             <RefreshCw className={`w-4 h-4 ${isLoadingQuotes ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
@@ -127,30 +127,30 @@ export const TravelActivityTab: React.FC<TravelActivityTabProps> = ({
       </div>
 
       {/* Search & Filter Controls */}
-      <div className="rounded-2xl p-4 sm:p-5 border border-white/10 bg-[#0F2339]/90 shadow-md flex flex-col md:flex-row gap-3 items-center justify-between">
+      <div className="rounded-2xl p-4 sm:p-5 border border-line bg-white shadow-md flex flex-col md:flex-row gap-3 items-center justify-between">
         {/* Search */}
         <div className="relative w-full md:w-72">
-          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search quote ID, route, country..."
-            className="w-full pl-10 pr-4 py-2 rounded-xl bg-[#071426] border border-white/15 text-white text-xs focus:outline-none focus:ring-2 focus:ring-[#2563EB] min-h-[40px]"
+            className="w-full pl-10 pr-4 py-2 rounded-xl bg-white border border-line text-ink text-xs focus:outline-none focus:ring-2 focus:ring-[#2563EB] min-h-[40px]"
           />
         </div>
 
         {/* Filters */}
         <div className="flex flex-wrap items-center gap-2 w-full md:w-auto justify-end">
           {/* Type filters */}
-          <div className="flex bg-[#071426] rounded-xl p-1 border border-white/10">
+          <div className="flex bg-white rounded-xl p-1 border border-line">
             {(['all', 'flight', 'visa'] as const).map((t) => (
               <button
                 key={t}
                 type="button"
                 onClick={() => setTypeFilter(t)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold capitalize transition-all cursor-pointer ${
-                  typeFilter === t ? 'bg-[#2563EB] text-white shadow-xs' : 'text-[#CBD5E1] hover:text-white'
+                  typeFilter === t ? 'bg-sea text-white shadow-xs' : 'text-muted hover:text-white'
                 }`}
               >
                 {t === 'all' ? 'All Services' : t === 'flight' ? 'Flights' : 'Visas'}
@@ -162,7 +162,7 @@ export const TravelActivityTab: React.FC<TravelActivityTabProps> = ({
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3.5 py-2 rounded-xl bg-[#071426] border border-white/15 text-xs text-white font-semibold focus:outline-none focus:ring-2 focus:ring-[#2563EB] min-h-[40px]"
+            className="px-3.5 py-2 rounded-xl bg-white border border-line text-xs text-ink font-semibold focus:outline-none focus:ring-2 focus:ring-[#2563EB] min-h-[40px]"
           >
             <option value="all">All Statuses</option>
             <option value="pending">Reviewing / Pending</option>
@@ -175,13 +175,13 @@ export const TravelActivityTab: React.FC<TravelActivityTabProps> = ({
 
       {/* Quote Cards Grid */}
       {filteredQuotes.length === 0 ? (
-        <div className="rounded-2xl p-10 sm:p-12 text-center border border-white/10 bg-[#0F2339]/80 space-y-4 max-w-lg mx-auto">
-          <div className="w-14 h-14 rounded-2xl bg-[#2563EB]/15 text-[#2DD4BF] flex items-center justify-center mx-auto shadow-inner">
+        <div className="rounded-2xl p-10 sm:p-12 text-center border border-line bg-white space-y-4 max-w-lg mx-auto">
+          <div className="w-14 h-14 rounded-2xl bg-sea/15 text-sea flex items-center justify-center mx-auto shadow-inner">
             <Activity className="w-7 h-7" />
           </div>
           <div className="space-y-1.5">
-            <h3 className="text-base sm:text-lg font-bold text-white">No matching quotes found</h3>
-            <p className="text-xs sm:text-sm text-[#CBD5E1] max-w-md mx-auto leading-relaxed">
+            <h3 className="text-base sm:text-lg font-bold text-ink">No matching quotes found</h3>
+            <p className="text-xs sm:text-sm text-muted max-w-md mx-auto leading-relaxed">
               {userQuotes.length === 0
                 ? 'You have not submitted any flight or visa quotation requests yet. Request an instant quote to view live agent status here.'
                 : 'Try adjusting your search query or filters above.'}
@@ -194,7 +194,7 @@ export const TravelActivityTab: React.FC<TravelActivityTabProps> = ({
                 <button
                   type="button"
                   onClick={onOpenFlightQuote}
-                  className="px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-xs shadow-md transition-colors flex items-center gap-1.5 cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-sea hover:bg-teal-800 text-white font-bold text-xs shadow-md transition-colors flex items-center gap-1.5 cursor-pointer"
                 >
                   <Plane className="w-4 h-4" />
                   <span>Request Flight Quote</span>
@@ -204,7 +204,7 @@ export const TravelActivityTab: React.FC<TravelActivityTabProps> = ({
                 <button
                   type="button"
                   onClick={onOpenVisaQuote}
-                  className="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs shadow-md transition-colors flex items-center gap-1.5 cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-sea text-white font-bold text-xs shadow-md transition-colors flex items-center gap-1.5 cursor-pointer"
                 >
                   <Stamp className="w-4 h-4" />
                   <span>Request Visa Quote</span>
@@ -220,46 +220,46 @@ export const TravelActivityTab: React.FC<TravelActivityTabProps> = ({
             return (
               <div
                 key={q.id}
-                className="rounded-2xl border border-white/10 bg-[#0F2339]/90 shadow-md overflow-hidden hover:border-[#2563EB]/50 transition-all flex flex-col justify-between"
+                className="rounded-2xl border border-line bg-white shadow-md overflow-hidden hover:border-[#2563EB]/50 transition-all flex flex-col justify-between"
               >
                 <div className="p-5 space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#2563EB]/20 text-sky-200 border border-[#2563EB]/30 flex items-center gap-1">
-                      {isFlight ? <Plane className="w-3 h-3" /> : <Stamp className="w-3 h-3 text-[#2DD4BF]" />}
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sea/20 text-sea border border-[#2563EB]/30 flex items-center gap-1">
+                      {isFlight ? <Plane className="w-3 h-3" /> : <Stamp className="w-3 h-3 text-sea" />}
                       <span className="capitalize">{q.type} Request</span>
                     </span>
                     {getStatusBadge(q.status)}
                   </div>
 
                   <div className="space-y-1">
-                    <h4 className="text-base font-bold text-white">
+                    <h4 className="text-base font-bold text-ink">
                       {isFlight
                         ? `${q.from} ➔ ${q.to}`
                         : (q as any).studentAssessment
                         ? `${(q as any).studentAssessment.preferredCountry} — ${(q as any).studentAssessment.studyLevel} Assessment`
                         : `${(q as any).destinationCountry || 'International'} Visa`}
                     </h4>
-                    <p className="text-xs text-[#CBD5E1]">
-                      Ref: <span className="font-mono text-white font-semibold">{q.id}</span>
+                    <p className="text-xs text-muted">
+                      Ref: <span className="font-mono text-ink font-semibold">{q.id}</span>
                     </p>
                   </div>
 
                   {q.quotedPrice && (
-                    <div className="p-3 rounded-xl bg-[#071426]/70 border border-white/5 flex items-center justify-between">
-                      <span className="text-xs text-[#CBD5E1]">Quoted Price:</span>
-                      <span className="text-sm font-bold text-[#2DD4BF]">{q.quotedPrice}</span>
+                    <div className="p-3 rounded-xl bg-white border border-line flex items-center justify-between">
+                      <span className="text-xs text-muted">Quoted Price:</span>
+                      <span className="text-sm font-bold text-sea">{q.quotedPrice}</span>
                     </div>
                   )}
                 </div>
 
-                <div className="p-4 bg-[#071426]/70 border-t border-white/10 flex items-center justify-between text-xs">
-                  <span className="text-xs text-[#CBD5E1]">
+                <div className="p-4 bg-white border-t border-line flex items-center justify-between text-xs">
+                  <span className="text-xs text-muted">
                     {new Date(q.createdAt).toLocaleDateString()}
                   </span>
                   <button
                     type="button"
                     onClick={() => setSelectedQuote(q)}
-                    className="px-3.5 py-1.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-xs transition-colors flex items-center gap-1.5 cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-xl bg-sea hover:bg-teal-800 text-white font-bold text-xs transition-colors flex items-center gap-1.5 cursor-pointer"
                   >
                     <Eye className="w-3.5 h-3.5" />
                     <span>View Details</span>
@@ -273,28 +273,28 @@ export const TravelActivityTab: React.FC<TravelActivityTabProps> = ({
 
       {/* Live Activity Timeline Section */}
       {timelineEvents.length > 0 && (
-        <div className="rounded-2xl p-6 border border-white/10 bg-[#0F2339]/90 shadow-md space-y-4 pt-6 mt-8">
-          <div className="flex items-center justify-between border-b border-white/10 pb-3">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
-              <Activity className="w-4 h-4 text-[#2DD4BF]" />
+        <div className="rounded-2xl p-6 border border-line bg-white shadow-md space-y-4 pt-6 mt-8">
+          <div className="flex items-center justify-between border-b border-line pb-3">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-ink flex items-center gap-2">
+              <Activity className="w-4 h-4 text-sea" />
               <span>Operations Milestone Updates</span>
             </h3>
-            <span className="text-xs text-slate-400">{timelineEvents.length} events logged</span>
+            <span className="text-xs text-muted">{timelineEvents.length} events logged</span>
           </div>
 
-          <div className="relative pl-6 space-y-4 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-white/10">
+          <div className="relative pl-6 space-y-4 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-mist">
             {timelineEvents.slice(0, 5).map((evt, idx) => (
               <div key={evt.id || idx} className="relative group">
                 <div className="absolute -left-6 top-1.5 w-3 h-3 rounded-full bg-[#2DD4BF] ring-4 ring-[#2DD4BF]/20" />
-                <div className="p-4 rounded-xl bg-[#071426]/80 border border-white/10 text-xs space-y-1">
+                <div className="p-4 rounded-xl bg-white border border-line text-xs space-y-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono font-bold text-sky-200">{evt.quoteId}</span>
-                    <span className="text-xs text-[#CBD5E1]">
+                    <span className="font-mono font-bold text-sea">{evt.quoteId}</span>
+                    <span className="text-xs text-muted">
                       {new Date(evt.timestamp).toLocaleString()}
                     </span>
                   </div>
-                  <h5 className="font-bold text-white text-sm">{evt.title}</h5>
-                  <p className="text-[#CBD5E1]">{evt.description}</p>
+                  <h5 className="font-bold text-ink text-sm">{evt.title}</h5>
+                  <p className="text-muted">{evt.description}</p>
                 </div>
               </div>
             ))}
@@ -305,16 +305,16 @@ export const TravelActivityTab: React.FC<TravelActivityTabProps> = ({
       {/* Quote Details Modal */}
       {selectedQuote && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto animate-fade-in">
-          <div className="relative w-full max-w-xl bg-[#0F2339] border border-white/15 rounded-2xl shadow-2xl overflow-hidden my-6 text-[#F8FAFC] flex flex-col max-h-[90vh]">
+          <div className="relative w-full max-w-xl bg-white border border-line rounded-2xl shadow-studio overflow-hidden my-6 text-ink flex flex-col max-h-[90vh]">
             {/* Modal Header */}
-            <div className="px-6 py-4 bg-[#071426] border-b border-white/10 flex items-center justify-between shrink-0">
+            <div className="px-6 py-4 bg-white border-b border-line flex items-center justify-between shrink-0">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-[#2563EB]/20 border border-[#2563EB]/30 flex items-center justify-center text-[#2DD4BF]">
+                <div className="w-9 h-9 rounded-xl bg-sea/20 border border-[#2563EB]/30 flex items-center justify-center text-sea">
                   <FileText className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base sm:text-lg font-bold text-white">Quotation Assessment</h3>
-                  <p className="text-xs text-[#CBD5E1]">Ref: {selectedQuote.id}</p>
+                  <h3 className="text-base sm:text-lg font-bold text-ink">Quotation Assessment</h3>
+                  <p className="text-xs text-muted">Ref: {selectedQuote.id}</p>
                 </div>
               </div>
 
@@ -322,7 +322,7 @@ export const TravelActivityTab: React.FC<TravelActivityTabProps> = ({
                 type="button"
                 onClick={() => setSelectedQuote(null)}
                 aria-label="Close dialog"
-                className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-[#CBD5E1] hover:text-white transition-colors cursor-pointer"
+                className="p-2 rounded-lg bg-mist hover:bg-teal-50 text-muted hover:text-ink transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -330,58 +330,58 @@ export const TravelActivityTab: React.FC<TravelActivityTabProps> = ({
 
             {/* Modal Body */}
             <div className="p-6 overflow-y-auto space-y-4 flex-1 hide-scrollbar text-xs sm:text-sm">
-              <div className="flex items-center justify-between p-4 rounded-xl bg-[#071426]/70 border border-white/10">
+              <div className="flex items-center justify-between p-4 rounded-xl bg-white border border-line">
                 <div>
-                  <span className="text-xs text-slate-400 uppercase tracking-wider block">Service</span>
-                  <span className="text-sm font-bold text-white capitalize">{selectedQuote.type} Request</span>
+                  <span className="text-xs text-muted uppercase tracking-wider block">Service</span>
+                  <span className="text-sm font-bold text-ink capitalize">{selectedQuote.type} Request</span>
                 </div>
                 {getStatusBadge(selectedQuote.status)}
               </div>
 
               {/* Customer Info */}
               <div className="grid grid-cols-2 gap-3.5">
-                <div className="p-3.5 rounded-xl bg-[#071426]/70 border border-white/5 space-y-1">
-                  <span className="text-xs text-[#CBD5E1] block">Customer Name</span>
-                  <span className="font-bold text-white">{selectedQuote.customerName}</span>
+                <div className="p-3.5 rounded-xl bg-white border border-line space-y-1">
+                  <span className="text-xs text-muted block">Customer Name</span>
+                  <span className="font-bold text-ink">{selectedQuote.customerName}</span>
                 </div>
-                <div className="p-3.5 rounded-xl bg-[#071426]/70 border border-white/5 space-y-1">
-                  <span className="text-xs text-[#CBD5E1] block">Phone / WhatsApp</span>
-                  <span className="font-bold text-[#2DD4BF]">{selectedQuote.phone}</span>
+                <div className="p-3.5 rounded-xl bg-white border border-line space-y-1">
+                  <span className="text-xs text-muted block">Phone / WhatsApp</span>
+                  <span className="font-bold text-sea">{selectedQuote.phone}</span>
                 </div>
               </div>
 
               {(selectedQuote as any).studentAssessment && (
-                <div className="p-4 rounded-xl bg-[#071426]/70 border border-white/10 space-y-2 text-xs">
-                  <span className="text-xs font-semibold text-sky-200 uppercase tracking-wider block">
+                <div className="p-4 rounded-xl bg-white border border-line space-y-2 text-xs">
+                  <span className="text-xs font-semibold text-sea uppercase tracking-wider block">
                     Student Visa Enquiry
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div>
-                      <span className="text-[#CBD5E1]">Destination:</span>{' '}
-                      <strong className="text-white">{(selectedQuote as any).studentAssessment.preferredCountry}</strong>
+                      <span className="text-muted">Destination:</span>{' '}
+                      <strong className="text-ink">{(selectedQuote as any).studentAssessment.preferredCountry}</strong>
                     </div>
                     <div>
-                      <span className="text-[#CBD5E1]">Program:</span>{' '}
-                      <strong className="text-[#2DD4BF]">{(selectedQuote as any).studentAssessment.desiredCourse}</strong>
+                      <span className="text-muted">Program:</span>{' '}
+                      <strong className="text-sea">{(selectedQuote as any).studentAssessment.desiredCourse}</strong>
                     </div>
                     <div>
-                      <span className="text-[#CBD5E1]">Qualification:</span>{' '}
-                      <strong className="text-white">{(selectedQuote as any).studentAssessment.academicBackground || '—'}</strong>
+                      <span className="text-muted">Qualification:</span>{' '}
+                      <strong className="text-ink">{(selectedQuote as any).studentAssessment.academicBackground || '—'}</strong>
                     </div>
                     <div>
-                      <span className="text-[#CBD5E1]">Service Charge:</span>{' '}
-                      <strong className="text-white">৳50,000</strong>
+                      <span className="text-muted">Service Charge:</span>{' '}
+                      <strong className="text-ink">৳50,000</strong>
                     </div>
                   </div>
                   {((selectedQuote as any).studentAssessment.additionalNotes || (selectedQuote as any).studentAssessment.studyGapExplanation) && (
-                    <div className="pt-1 text-[#CBD5E1]">
-                      Message: <span className="text-white">{(selectedQuote as any).studentAssessment.additionalNotes || (selectedQuote as any).studentAssessment.studyGapExplanation}</span>
+                    <div className="pt-1 text-muted">
+                      Message: <span className="text-ink">{(selectedQuote as any).studentAssessment.additionalNotes || (selectedQuote as any).studentAssessment.studyGapExplanation}</span>
                     </div>
                   )}
                   {Array.isArray((selectedQuote as any).studentAssessment.uploadedDocuments) &&
                     (selectedQuote as any).studentAssessment.uploadedDocuments.length > 0 && (
-                      <div className="pt-2 border-t border-white/10 space-y-1.5">
-                        <span className="text-[#CBD5E1] block">Uploaded Documents:</span>
+                      <div className="pt-2 border-t border-line space-y-1.5">
+                        <span className="text-muted block">Uploaded Documents:</span>
                         <div className="flex flex-wrap gap-2">
                           {(selectedQuote as any).studentAssessment.uploadedDocuments.map((doc: any) => (
                             <a
@@ -389,7 +389,7 @@ export const TravelActivityTab: React.FC<TravelActivityTabProps> = ({
                               href={`/api/student-visa/documents/${encodeURIComponent(doc.id)}`}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#2563EB]/20 hover:bg-[#2563EB]/30 border border-[#2563EB]/40 text-sky-200 font-semibold transition-colors"
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sea/20 hover:bg-teal-800/30 border border-[#2563EB]/40 text-sea font-semibold transition-colors"
                             >
                               <FileText className="w-3.5 h-3.5" />
                               <span>{doc.fileName}</span>
@@ -405,31 +405,31 @@ export const TravelActivityTab: React.FC<TravelActivityTabProps> = ({
               {selectedQuote.quotedPrice && (
                 <div className="p-4 rounded-xl bg-teal-500/10 border border-teal-500/30 flex items-center justify-between">
                   <div>
-                    <span className="text-xs text-[#2DD4BF] font-semibold uppercase tracking-wider block">
+                    <span className="text-xs text-sea font-semibold uppercase tracking-wider block">
                       Confirmed Fare / Fee
                     </span>
-                    <p className="text-xs text-[#CBD5E1]">Verified rate via Azraq Travel Desk</p>
+                    <p className="text-xs text-muted">Verified rate via Azraq Travel Desk</p>
                   </div>
-                  <span className="text-lg font-bold text-white">{selectedQuote.quotedPrice}</span>
+                  <span className="text-lg font-bold text-ink">{selectedQuote.quotedPrice}</span>
                 </div>
               )}
 
               {/* Staff Notes */}
               {selectedQuote.staffNote && (
-                <div className="p-4 rounded-xl bg-[#071426]/80 border border-white/10 space-y-1.5">
-                  <span className="text-xs font-semibold text-sky-200 uppercase tracking-wider flex items-center gap-1.5">
-                    <ShieldCheck className="w-4 h-4 text-[#2DD4BF]" />
+                <div className="p-4 rounded-xl bg-white border border-line space-y-1.5">
+                  <span className="text-xs font-semibold text-sea uppercase tracking-wider flex items-center gap-1.5">
+                    <ShieldCheck className="w-4 h-4 text-sea" />
                     <span>Travel Desk Notes</span>
                   </span>
-                  <p className="text-xs text-[#CBD5E1] leading-relaxed">{selectedQuote.staffNote}</p>
+                  <p className="text-xs text-muted leading-relaxed">{selectedQuote.staffNote}</p>
                 </div>
               )}
 
               {/* WhatsApp direct agent link */}
               <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <h4 className="text-xs font-bold text-emerald-300">Need Instant Booking or Hold?</h4>
-                  <p className="text-xs text-[#CBD5E1]">Direct WhatsApp desk for quote #{selectedQuote.id}</p>
+                  <h4 className="text-xs font-bold text-emerald-700">Need Instant Booking or Hold?</h4>
+                  <p className="text-xs text-muted">Direct WhatsApp desk for quote #{selectedQuote.id}</p>
                 </div>
 
                 <a
@@ -447,11 +447,11 @@ export const TravelActivityTab: React.FC<TravelActivityTabProps> = ({
             </div>
 
             {/* Modal Footer */}
-            <div className="p-4 bg-[#071426] border-t border-white/10 flex items-center justify-end">
+            <div className="p-4 bg-white border-t border-line flex items-center justify-end">
               <button
                 type="button"
                 onClick={() => setSelectedQuote(null)}
-                className="px-5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs transition-colors cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-mist hover:bg-teal-50 text-ink font-semibold text-xs transition-colors cursor-pointer"
               >
                 Close
               </button>

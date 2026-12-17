@@ -123,7 +123,7 @@ export const PostCard: React.FC<PostCardProps> = ({
           <button
             key={index}
             onClick={() => onHashtagClick && onHashtagClick(part)}
-            className="text-sky-400 hover:text-sky-300 font-semibold transition-colors cursor-pointer mr-1"
+            className="text-sea hover:text-sea font-semibold transition-colors cursor-pointer mr-1"
           >
             {part}
           </button>
@@ -175,19 +175,19 @@ export const PostCard: React.FC<PostCardProps> = ({
     switch (postType) {
       case 'buddy_request':
         return (
-          <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-bold text-emerald-300 flex items-center gap-1">
+          <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-xs font-bold text-emerald-700 flex items-center gap-1">
             Buddy Request
           </span>
         );
       case 'trip_plan':
         return (
-          <span className="px-2 py-0.5 rounded-md bg-indigo-500/15 border border-indigo-500/30 text-[10px] font-bold text-indigo-300 flex items-center gap-1">
+          <span className="px-2 py-0.5 rounded-md bg-indigo-500/15 border border-indigo-500/30 text-xs font-bold text-indigo-700 flex items-center gap-1">
             Trip Plan
           </span>
         );
       case 'update':
         return (
-          <span className="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/30 text-[10px] font-bold text-amber-300 flex items-center gap-1">
+          <span className="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/30 text-xs font-bold text-amber-700 flex items-center gap-1">
             Travel Update
           </span>
         );
@@ -197,7 +197,7 @@ export const PostCard: React.FC<PostCardProps> = ({
   };
 
   return (
-    <article className="bg-slate-900/80 backdrop-blur-md border border-white/10 rounded-3xl overflow-hidden shadow-xl transition-all hover:border-white/20">
+    <article className="bg-white backdrop-blur-md border border-line rounded-3xl overflow-hidden shadow-studio transition-all hover:border-line">
       {/* Post Header */}
       <div className="p-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -205,7 +205,7 @@ export const PostCard: React.FC<PostCardProps> = ({
             <img
               src={authorAvatar}
               alt={post.profile?.username || 'Traveler'}
-              className="w-10 h-10 rounded-full object-cover border border-white/15 shadow-sm"
+              className="w-10 h-10 rounded-full object-cover border border-line shadow-sm"
               onError={(e) => {
                 (e.target as HTMLImageElement).src = `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(
                   post.profile?.username || 'traveler'
@@ -213,7 +213,7 @@ export const PostCard: React.FC<PostCardProps> = ({
               }}
             />
             {isAzraqOfficial && (
-              <span className="absolute -bottom-1 -right-1 w-4 h-4 bg-amber-400 rounded-full flex items-center justify-center text-[10px] text-slate-950 font-bold border border-slate-900">
+              <span className="absolute -bottom-1 -right-1 w-4 h-4 bg-amber-400 rounded-full flex items-center justify-center text-xs text-slate-950 font-bold border border-line">
                 ★
               </span>
             )}
@@ -221,18 +221,18 @@ export const PostCard: React.FC<PostCardProps> = ({
 
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs md:text-sm font-bold text-white">
+              <span className="text-xs md:text-sm font-bold text-ink">
                 @{post.profile?.username || 'traveler'}
               </span>
               {(post.profile?.is_verified || isAzraqOfficial) && (
-                <CheckCircle2 className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-sea shrink-0" />
               )}
               {renderTypeBadge()}
             </div>
-            <div className="flex items-center gap-2 text-[11px] text-slate-400">
+            <div className="flex items-center gap-2 text-xs text-muted">
               {post.location && (
-                <span className="flex items-center gap-0.5 text-slate-300">
-                  <MapPin className="w-3 h-3 text-rose-400 shrink-0" />
+                <span className="flex items-center gap-0.5 text-muted">
+                  <MapPin className="w-3 h-3 text-rose-700 shrink-0" />
                   {post.location}
                 </span>
               )}
@@ -246,16 +246,16 @@ export const PostCard: React.FC<PostCardProps> = ({
         <div className="relative">
           <button
             onClick={() => setShowMenu((v) => !v)}
-            className="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full hover:bg-teal-50 flex items-center justify-center text-muted hover:text-ink transition-colors cursor-pointer"
           >
             <MoreVertical className="w-4 h-4" />
           </button>
 
           {showMenu && (
-            <div className="absolute right-0 top-9 w-40 bg-slate-900/95 backdrop-blur-xl border border-white/20 rounded-2xl shadow-2xl py-1.5 z-30 animate-in fade-in duration-100 text-xs">
+            <div className="absolute right-0 top-9 w-40 bg-white backdrop-blur-xl border border-line rounded-2xl shadow-studio py-1.5 z-30 animate-in fade-in duration-100 text-xs">
               <button
                 onClick={handleCopyLink}
-                className="w-full px-3 py-2 text-left text-slate-300 hover:text-white hover:bg-white/10 flex items-center gap-2"
+                className="w-full px-3 py-2 text-left text-muted hover:text-ink hover:bg-teal-50 flex items-center gap-2"
               >
                 <Copy className="w-3.5 h-3.5" />
                 Copy Link
@@ -266,7 +266,7 @@ export const PostCard: React.FC<PostCardProps> = ({
                   setShowMenu(false);
                   showToast('Post hidden from your feed.', 'info');
                 }}
-                className="w-full px-3 py-2 text-left text-slate-300 hover:text-white hover:bg-white/10 flex items-center gap-2"
+                className="w-full px-3 py-2 text-left text-muted hover:text-ink hover:bg-teal-50 flex items-center gap-2"
               >
                 <EyeOff className="w-3.5 h-3.5" />
                 Hide Post
@@ -286,9 +286,9 @@ export const PostCard: React.FC<PostCardProps> = ({
                     showToast('Report submitted.', 'info');
                   }
                 }}
-                className="w-full px-3 py-2 text-left text-slate-300 hover:text-white hover:bg-white/10 flex items-center gap-2 cursor-pointer"
+                className="w-full px-3 py-2 text-left text-muted hover:text-ink hover:bg-teal-50 flex items-center gap-2 cursor-pointer"
               >
-                <Flag className="w-3.5 h-3.5 text-amber-400" />
+                <Flag className="w-3.5 h-3.5 text-amber-700" />
                 Report Post
               </button>
               {isAuthor && onDeletePost && (
@@ -303,7 +303,7 @@ export const PostCard: React.FC<PostCardProps> = ({
                       onDeletePost(post.id);
                     }
                   }}
-                  className="w-full px-3 py-2 text-left text-rose-400 hover:bg-rose-500/10 flex items-center gap-2 border-t border-white/10 cursor-pointer"
+                  className="w-full px-3 py-2 text-left text-rose-700 hover:bg-rose-500/10 flex items-center gap-2 border-t border-line cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   Delete Post
@@ -316,12 +316,12 @@ export const PostCard: React.FC<PostCardProps> = ({
 
       {/* Structured Trip Plan Details Card (if available) */}
       {tripDetails && (
-        <div className="mx-4 mb-3 p-3 rounded-2xl bg-slate-950/80 border border-white/10 text-xs space-y-2">
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-slate-300">
+        <div className="mx-4 mb-3 p-3 rounded-2xl bg-mist border border-line text-xs space-y-2">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-muted">
             {tripDetails.start_date && (
               <div>
-                <span className="text-[10px] text-slate-500 block">Dates</span>
-                <span className="font-semibold text-sky-300">
+                <span className="text-xs text-slate-500 block">Dates</span>
+                <span className="font-semibold text-sea">
                   {new Date(tripDetails.start_date).toLocaleDateString('en-US', {
                     month: 'short',
                     day: 'numeric',
@@ -332,16 +332,16 @@ export const PostCard: React.FC<PostCardProps> = ({
             )}
             {tripDetails.estimated_budget && (
               <div>
-                <span className="text-[10px] text-slate-500 block">Est. Budget</span>
-                <span className="font-semibold text-emerald-400">
+                <span className="text-xs text-slate-500 block">Est. Budget</span>
+                <span className="font-semibold text-emerald-700">
                   {tripDetails.estimated_budget}
                 </span>
               </div>
             )}
             {tripDetails.spots_available && (
               <div>
-                <span className="text-[10px] text-slate-500 block">Spots Open</span>
-                <span className="font-semibold text-amber-300">
+                <span className="text-xs text-slate-500 block">Spots Open</span>
+                <span className="font-semibold text-amber-700">
                   {tripDetails.spots_available} travelers
                 </span>
               </div>
@@ -357,7 +357,7 @@ export const PostCard: React.FC<PostCardProps> = ({
 
       {/* Caption Body */}
       {post.caption && (
-        <div className="px-4 pt-3 pb-1 text-xs md:text-sm text-slate-200 leading-relaxed break-words">
+        <div className="px-4 pt-3 pb-1 text-xs md:text-sm text-muted leading-relaxed break-words">
           {renderCaptionWithHashtags(post.caption)}
         </div>
       )}

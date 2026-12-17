@@ -72,23 +72,23 @@ export const WhyRequestQuoteSection: React.FC<WhyRequestQuoteSectionProps> = ({
 
   return (
     <section className="w-full my-6" id="why-azraq-quote" aria-labelledby="why-azraq-heading">
-      <div className="relative overflow-hidden rounded-3xl bg-[#091523]/95 border border-sky-500/25 p-6 sm:p-8 md:p-10 shadow-2xl backdrop-blur-2xl">
+      <div className="relative overflow-hidden rounded-3xl bg-white border border-sky-500/25 p-6 sm:p-8 md:p-10 shadow-studio backdrop-blur-2xl">
         {/* Subtle Background Glows */}
         <div className="absolute top-0 right-1/3 w-80 h-80 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
         <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
         {/* Section Header */}
         <div className="relative text-center max-w-3xl mx-auto mb-8 space-y-2">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-bold uppercase tracking-wider">
-            <span className="material-symbols-outlined text-sm text-sky-400">verified</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sea text-xs font-bold uppercase tracking-wider">
+            <span className="material-symbols-outlined text-sm text-sea">verified</span>
             <span>Agency Guarantee & Trust Standards</span>
           </div>
 
-          <h2 id="why-azraq-heading" className="text-2xl sm:text-3xl md:text-4xl font-serif-display font-extrabold text-white tracking-tight">
+          <h2 id="why-azraq-heading" className="text-2xl sm:text-3xl md:text-4xl font-serif-display font-extrabold text-ink tracking-tight">
             Why Book Your Travel with Azraq Tours?
           </h2>
 
-          <p className="text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-xs sm:text-sm text-muted max-w-2xl mx-auto leading-relaxed">
             We bridge international flight corridors and consular visa procedures with personalized human care from Dhaka.
           </p>
         </div>
@@ -99,29 +99,29 @@ export const WhyRequestQuoteSection: React.FC<WhyRequestQuoteSectionProps> = ({
             <div
               key={feature.id}
               onClick={feature.onClick}
-              className="group relative rounded-2xl bg-[#0F1D2E]/90 hover:bg-[#14263B] border border-cyan-500/20 hover:border-cyan-400/60 p-5 flex flex-col justify-between gap-3 transition-all duration-200 cursor-pointer shadow-lg hover:shadow-cyan-500/10 hover:-translate-y-0.5"
+              className="group relative rounded-2xl bg-mist hover:bg-teal-50 border border-cyan-500/20 hover:border-cyan-400/60 p-5 flex flex-col justify-between gap-3 transition-all duration-200 cursor-pointer shadow-studio hover:shadow-cyan-500/10 hover:-translate-y-0.5"
             >
               <div className="flex items-start justify-between gap-3">
-                <div className="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-400/30 text-cyan-400 flex items-center justify-center group-hover:scale-105 transition-transform shrink-0">
+                <div className="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-400/30 text-sea flex items-center justify-center group-hover:scale-105 transition-transform shrink-0">
                   <span className="material-symbols-outlined text-2xl">
                     {feature.icon}
                   </span>
                 </div>
-                <span className="px-2.5 py-0.5 rounded-full bg-slate-900 text-sky-300 text-[10px] font-bold border border-sky-400/30 uppercase tracking-wider">
+                <span className="px-2.5 py-0.5 rounded-full bg-white text-sea text-xs font-bold border border-sky-400/30 uppercase tracking-wider">
                   {feature.tag}
                 </span>
               </div>
 
               <div className="space-y-1">
-                <h3 className="text-sm sm:text-base font-bold text-white group-hover:text-cyan-300 transition-colors">
+                <h3 className="text-sm sm:text-base font-bold text-ink group-hover:text-sea transition-colors">
                   {feature.title}
                 </h3>
-                <p className="text-xs text-slate-300 leading-relaxed">
+                <p className="text-xs text-muted leading-relaxed">
                   {feature.description}
                 </p>
               </div>
 
-              <div className="pt-2 border-t border-white/5 flex items-center justify-between text-xs font-semibold text-cyan-400 group-hover:text-cyan-300">
+              <div className="pt-2 border-t border-line flex items-center justify-between text-xs font-semibold text-sea group-hover:text-sea">
                 <span>{feature.actionLabel}</span>
                 <span className="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">
                   arrow_forward
@@ -132,19 +132,19 @@ export const WhyRequestQuoteSection: React.FC<WhyRequestQuoteSectionProps> = ({
         </div>
 
         {/* Trust Evidence & Disclaimers Footer */}
-        <div className="mt-8 pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400 text-center md:text-left relative z-10">
+        <div className="mt-8 pt-6 border-t border-line flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted text-center md:text-left relative z-10">
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-4">
-            <span className="flex items-center gap-1.5 text-slate-300">
-              <span className="material-symbols-outlined text-sm text-emerald-400">check_circle</span>
+            <span className="flex items-center gap-1.5 text-muted">
+              <span className="material-symbols-outlined text-sm text-emerald-700">check_circle</span>
               Dhaka Trade License & Civil Aviation Compliant
             </span>
-            <span className="flex items-center gap-1.5 text-slate-300">
-              <span className="material-symbols-outlined text-sm text-sky-400">lock</span>
+            <span className="flex items-center gap-1.5 text-muted">
+              <span className="material-symbols-outlined text-sm text-sea">lock</span>
               Encrypted Data Privacy
             </span>
           </div>
 
-          <p className="text-[11px] text-slate-400 max-w-md">
+          <p className="text-xs text-muted max-w-md">
             *Visa fees, embassy processing times, and airline seat availability are subject to official authority verification at time of booking.
           </p>
         </div>

@@ -202,19 +202,19 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
         if (e.target === e.currentTarget) handleClose();
       }}
     >
-      <div className="relative w-full max-w-2xl max-h-[92vh] sm:max-h-[88vh] bg-slate-900 border border-teal-400/30 rounded-3xl shadow-2xl flex flex-col overflow-hidden text-slate-100">
+      <div className="relative w-full max-w-2xl max-h-[92vh] sm:max-h-[88vh] bg-white border border-teal-400/30 rounded-3xl shadow-studio flex flex-col overflow-hidden text-muted">
         
         {/* Fixed Header */}
-        <div className="shrink-0 relative px-5 sm:px-6 py-4 bg-gradient-to-r from-teal-950/90 via-slate-900 to-sky-950/90 border-b border-teal-500/20 flex items-center justify-between">
+        <div className="shrink-0 relative px-5 sm:px-6 py-4 bg-gradient-to-r from-mist via-white to-mist border-b border-teal-500/20 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-[#17BEBB] shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-mist border border-line flex items-center justify-center text-sea shrink-0">
               <span className="material-symbols-outlined text-xl">verified_user</span>
             </div>
             <div>
-              <h2 className="text-lg sm:text-xl font-serif-display font-bold text-white tracking-tight">
+              <h2 className="text-lg sm:text-xl font-serif-display font-bold text-ink tracking-tight">
                 Visa Quotation & Guidance
               </h2>
-              <p className="text-[11px] sm:text-xs text-teal-200/80">
+              <p className="text-xs sm:text-xs text-sea">
                 Customized visa assistance, document checklists & fee quotes
               </p>
             </div>
@@ -223,7 +223,7 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
           <button
             type="button"
             onClick={handleClose}
-            className="p-2 sm:px-3 sm:py-1.5 rounded-2xl bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white transition-all border border-white/10 flex items-center gap-1.5 text-xs font-bold cursor-pointer shrink-0"
+            className="p-2 sm:px-3 sm:py-1.5 rounded-2xl bg-mist hover:bg-teal-50 text-muted hover:text-ink transition-all border border-line flex items-center gap-1.5 text-xs font-bold cursor-pointer shrink-0"
             title="Close Modal & Return to Website"
           >
             <span className="hidden sm:inline">Close</span>
@@ -233,13 +233,13 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
 
         {/* Fixed Step Indicator */}
         {step < 4 && (
-          <div className="shrink-0 px-5 sm:px-6 py-3 bg-slate-900/95 border-b border-white/5 flex items-center justify-between text-xs font-medium text-teal-200/70 overflow-x-auto">
+          <div className="shrink-0 px-5 sm:px-6 py-3 bg-white border-b border-line flex items-center justify-between text-xs font-medium text-sea overflow-x-auto">
             <button
               type="button"
               onClick={() => setStep(1)}
-              className={`flex items-center gap-2 pb-1 border-b-2 transition-all cursor-pointer shrink-0 ${step === 1 ? 'border-teal-400 text-teal-400 font-bold' : 'border-transparent hover:text-white'}`}
+              className={`flex items-center gap-2 pb-1 border-b-2 transition-all cursor-pointer shrink-0 ${step === 1 ? 'border-teal-400 text-sea font-bold' : 'border-transparent hover:text-ink'}`}
             >
-              <span className="w-5 h-5 rounded-full bg-teal-500/20 flex items-center justify-center text-[10px]">1</span>
+              <span className="w-5 h-5 rounded-full bg-teal-500/20 flex items-center justify-center text-xs">1</span>
               <span>Destination & Visa</span>
             </button>
 
@@ -248,9 +248,9 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
               onClick={() => {
                 if (validateStep1()) setStep(2);
               }}
-              className={`flex items-center gap-2 pb-1 border-b-2 transition-all cursor-pointer shrink-0 ${step === 2 ? 'border-teal-400 text-teal-400 font-bold' : 'border-transparent hover:text-white'}`}
+              className={`flex items-center gap-2 pb-1 border-b-2 transition-all cursor-pointer shrink-0 ${step === 2 ? 'border-teal-400 text-sea font-bold' : 'border-transparent hover:text-ink'}`}
             >
-              <span className="w-5 h-5 rounded-full bg-teal-500/20 flex items-center justify-center text-[10px]">2</span>
+              <span className="w-5 h-5 rounded-full bg-teal-500/20 flex items-center justify-center text-xs">2</span>
               <span>Applicant Profile</span>
             </button>
 
@@ -259,9 +259,9 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
               onClick={() => {
                 if (validateStep1() && validateStep2()) setStep(3);
               }}
-              className={`flex items-center gap-2 pb-1 border-b-2 transition-all cursor-pointer shrink-0 ${step === 3 ? 'border-teal-400 text-teal-400 font-bold' : 'border-transparent hover:text-white'}`}
+              className={`flex items-center gap-2 pb-1 border-b-2 transition-all cursor-pointer shrink-0 ${step === 3 ? 'border-teal-400 text-sea font-bold' : 'border-transparent hover:text-ink'}`}
             >
-              <span className="w-5 h-5 rounded-full bg-teal-500/20 flex items-center justify-center text-[10px]">3</span>
+              <span className="w-5 h-5 rounded-full bg-teal-500/20 flex items-center justify-center text-xs">3</span>
               <span>Contact Details</span>
             </button>
           </div>
@@ -269,8 +269,8 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
 
         {/* Error Banner */}
         {errorMessage && (
-          <div className="shrink-0 mx-5 sm:mx-6 mt-3 p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs flex items-center gap-2">
-            <span className="material-symbols-outlined text-base text-red-400">error</span>
+          <div className="shrink-0 mx-5 sm:mx-6 mt-3 p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-700 text-xs flex items-center gap-2">
+            <span className="material-symbols-outlined text-base text-red-700">error</span>
             <span>{errorMessage}</span>
           </div>
         )}
@@ -283,11 +283,11 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
               {/* Destination Country */}
               <div>
                 <div className="flex justify-between items-center mb-1">
-                  <label className="block text-xs font-semibold text-teal-200">Destination Country *</label>
+                  <label className="block text-xs font-semibold text-sea">Destination Country *</label>
                   <button
                     type="button"
                     onClick={() => setShowAllPricesTable(true)}
-                    className="text-xs text-[#17BEBB] hover:text-white bg-white/10 hover:bg-white/15 px-3 py-1 rounded-full border border-white/15 font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="text-xs text-sea hover:text-ink bg-mist hover:bg-teal-50 px-3 py-1 rounded-full border border-line font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <span className="material-symbols-outlined text-sm">payments</span>
                     <span>View All Visa Prices Directory</span>
@@ -301,7 +301,7 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
                       setDestinationCountry(e.target.value);
                       setErrorMessage('');
                     }}
-                    className="w-full px-4 py-2.5 rounded-2xl bg-slate-800/80 border border-teal-300/20 text-white text-sm focus:outline-none focus:border-teal-400 cursor-pointer"
+                    className="w-full px-4 py-2.5 rounded-2xl bg-mist border border-teal-300/20 text-ink text-sm focus:outline-none focus:border-teal-400 cursor-pointer"
                   >
                     <option value="">Select Popular Country or Option...</option>
                     <option value="China">China Single Entry (Regular) — ৳10,000</option>
@@ -336,7 +336,7 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
                       setDestinationCountry(e.target.value);
                       setErrorMessage('');
                     }}
-                    className="w-full px-4 py-2.5 rounded-2xl bg-slate-800/80 border border-teal-300/20 text-white text-sm focus:outline-none focus:border-teal-400"
+                    className="w-full px-4 py-2.5 rounded-2xl bg-mist border border-teal-300/20 text-ink text-sm focus:outline-none focus:border-teal-400"
                   />
                 </div>
 
@@ -365,7 +365,7 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
                       className={`px-3 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                         destinationCountry.toLowerCase().includes(c.val.toLowerCase()) || c.val.toLowerCase().includes(destinationCountry.toLowerCase()) && destinationCountry.length > 2
                           ? 'bg-[#17BEBB] text-[#071A33] font-semibold'
-                          : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-white border border-white/10'
+                          : 'bg-mist text-muted hover:bg-teal-50 hover:text-ink border border-line'
                       }`}
                     >
                       {c.label}
@@ -376,25 +376,25 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
 
               {/* Official Visa Requirement Card Preview */}
               {activeVisaReq && (
-                <div className="p-4 rounded-2xl bg-[#071A33] border border-teal-400/30 space-y-3">
-                  <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
+                <div className="p-4 rounded-2xl bg-white border border-teal-400/30 space-y-3">
+                  <div className="flex items-center justify-between border-b border-line pb-2.5">
                     <div className="flex items-center gap-2.5">
-                      <span className="material-symbols-outlined text-lg text-[#17BEBB]">assignment</span>
+                      <span className="material-symbols-outlined text-lg text-sea">assignment</span>
                       <div>
-                        <h4 className="text-sm font-semibold text-white flex items-center gap-1.5">
+                        <h4 className="text-sm font-semibold text-ink flex items-center gap-1.5">
                           <span>{activeVisaReq.country}</span>
-                          <span className="text-xs px-2 py-0.5 rounded-full bg-teal-500/20 text-[#17BEBB] border border-teal-400/30">
+                          <span className="text-xs px-2 py-0.5 rounded-full bg-teal-500/20 text-sea border border-teal-400/30">
                             {activeVisaReq.entryType}
                           </span>
                         </h4>
-                        <div className="text-[11px] text-slate-300">
+                        <div className="text-xs text-muted">
                           Official Embassy Visa Checklist &amp; Solvency Rules
                         </div>
                       </div>
                     </div>
 
                     {activeVisaReq.validity && (
-                      <span className="text-[11px] font-semibold text-emerald-300 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
+                      <span className="text-xs font-semibold text-emerald-700 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
                         {activeVisaReq.validity}
                       </span>
                     )}
@@ -402,49 +402,49 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
 
                   {/* Visa Fee & Price Breakdown Box */}
                   {(activeVisaReq.embassyFeeBDT || activeVisaReq.totalEstimatedBDT) && (
-                    <div className="p-3 rounded-xl bg-slate-950/60 border border-white/10 space-y-1.5">
-                      <div className="flex items-center justify-between text-xs font-semibold text-[#17BEBB]">
+                    <div className="p-3 rounded-xl bg-mist border border-line space-y-1.5">
+                      <div className="flex items-center justify-between text-xs font-semibold text-sea">
                         <span className="flex items-center gap-1.5">
                           <span className="material-symbols-outlined text-sm">payments</span>
                           <span>Estimated Visa Pricing Breakdown</span>
                         </span>
-                        <span className="text-emerald-300 text-sm font-semibold tabular-nums">{activeVisaReq.totalEstimatedBDT}</span>
+                        <span className="text-emerald-700 text-sm font-semibold tabular-nums">{activeVisaReq.totalEstimatedBDT}</span>
                       </div>
-                      <div className="grid grid-cols-3 gap-2 text-[11px] pt-1 border-t border-white/10">
+                      <div className="grid grid-cols-3 gap-2 text-xs pt-1 border-t border-line">
                         <div>
-                          <span className="text-slate-400 block">Embassy Fee:</span>
-                          <span className="font-semibold text-slate-200">{activeVisaReq.embassyFeeBDT || 'Included'}</span>
+                          <span className="text-muted block">Embassy Fee:</span>
+                          <span className="font-semibold text-muted">{activeVisaReq.embassyFeeBDT || 'Included'}</span>
                         </div>
                         <div>
-                          <span className="text-slate-400 block">Agency Processing:</span>
-                          <span className="font-semibold text-slate-200">{activeVisaReq.serviceChargeBDT || 'BDT 1,500'}</span>
+                          <span className="text-muted block">Agency Processing:</span>
+                          <span className="font-semibold text-muted">{activeVisaReq.serviceChargeBDT || 'BDT 1,500'}</span>
                         </div>
                         <div>
-                          <span className="text-slate-400 block">Total Est. Price:</span>
-                          <span className="font-bold text-teal-300">{activeVisaReq.totalEstimatedBDT}</span>
+                          <span className="text-muted block">Total Est. Price:</span>
+                          <span className="font-bold text-sea">{activeVisaReq.totalEstimatedBDT}</span>
                         </div>
                       </div>
                     </div>
                   )}
 
                   {/* Highlights Grid */}
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px]">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
                     {activeVisaReq.processingTime && (
-                      <div className="p-2 rounded-xl bg-slate-800/70 border border-white/5 space-y-0.5">
-                        <div className="text-slate-400">Processing Time</div>
-                        <div className="font-semibold text-amber-300">{activeVisaReq.processingTime}</div>
+                      <div className="p-2 rounded-xl bg-mist border border-line space-y-0.5">
+                        <div className="text-muted">Processing Time</div>
+                        <div className="font-semibold text-amber-700">{activeVisaReq.processingTime}</div>
                       </div>
                     )}
                     {activeVisaReq.minBankBalance && (
-                      <div className="p-2 rounded-xl bg-slate-800/70 border border-white/5 space-y-0.5">
-                        <div className="text-slate-400">Min Bank Balance</div>
-                        <div className="font-semibold text-emerald-300">{activeVisaReq.minBankBalance}</div>
+                      <div className="p-2 rounded-xl bg-mist border border-line space-y-0.5">
+                        <div className="text-muted">Min Bank Balance</div>
+                        <div className="font-semibold text-emerald-700">{activeVisaReq.minBankBalance}</div>
                       </div>
                     )}
                     {activeVisaReq.photoSpec && (
-                      <div className="p-2 rounded-xl bg-slate-800/70 border border-white/5 space-y-0.5 col-span-2 sm:col-span-1">
-                        <div className="text-slate-400">Photo Format</div>
-                        <div className="font-semibold text-sky-300 truncate" title={activeVisaReq.photoSpec}>
+                      <div className="p-2 rounded-xl bg-mist border border-line space-y-0.5 col-span-2 sm:col-span-1">
+                        <div className="text-muted">Photo Format</div>
+                        <div className="font-semibold text-sea truncate" title={activeVisaReq.photoSpec}>
                           {activeVisaReq.photoSpec}
                         </div>
                       </div>
@@ -454,15 +454,15 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
                   {/* Occupation Tabs for Checklist */}
                   {activeVisaReq.occupationRequirements && (
                     <div className="pt-1">
-                      <div className="text-[11px] font-semibold text-teal-200 mb-1.5">Filter Requirements by Occupation:</div>
+                      <div className="text-xs font-semibold text-sea mb-1.5">Filter Requirements by Occupation:</div>
                       <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
                         <button
                           type="button"
                           onClick={() => setActiveOccupationTab('all')}
-                          className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all ${
+                          className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
                             activeOccupationTab === 'all'
                               ? 'bg-teal-400 text-slate-950'
-                              : 'bg-slate-800 text-slate-300 hover:text-white'
+                              : 'bg-mist text-muted hover:text-ink'
                           }`}
                         >
                           All General Docs
@@ -471,10 +471,10 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
                           <button
                             type="button"
                             onClick={() => setActiveOccupationTab('business')}
-                            className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all ${
+                            className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
                               activeOccupationTab === 'business'
                                 ? 'bg-teal-400 text-slate-950'
-                                : 'bg-slate-800 text-slate-300 hover:text-white'
+                                : 'bg-mist text-muted hover:text-ink'
                             }`}
                           >
                             Business Person
@@ -484,10 +484,10 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
                           <button
                             type="button"
                             onClick={() => setActiveOccupationTab('job')}
-                            className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all ${
+                            className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
                               activeOccupationTab === 'job'
                                 ? 'bg-teal-400 text-slate-950'
-                                : 'bg-slate-800 text-slate-300 hover:text-white'
+                                : 'bg-mist text-muted hover:text-ink'
                             }`}
                           >
                             Job Holder
@@ -497,10 +497,10 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
                           <button
                             type="button"
                             onClick={() => setActiveOccupationTab('student')}
-                            className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all ${
+                            className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
                               activeOccupationTab === 'student'
                                 ? 'bg-teal-400 text-slate-950'
-                                : 'bg-slate-800 text-slate-300 hover:text-white'
+                                : 'bg-mist text-muted hover:text-ink'
                             }`}
                           >
                             Student / Minor
@@ -514,32 +514,32 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
                   <div className="space-y-1 pt-1 max-h-52 overflow-y-auto pr-1 text-xs">
                     {/* General Requirements always shown */}
                     {activeVisaReq.generalRequirements.map((req, i) => (
-                      <div key={`gen-${i}`} className="flex items-start gap-2 p-1.5 rounded-lg bg-slate-800/40 text-slate-200">
-                        <span className="text-teal-400 mt-0.5">•</span>
+                      <div key={`gen-${i}`} className="flex items-start gap-2 p-1.5 rounded-lg bg-mist text-muted">
+                        <span className="text-sea mt-0.5">•</span>
                         <span>{req}</span>
                       </div>
                     ))}
 
                     {/* Business Person Specific */}
                     {(activeOccupationTab === 'business' || activeOccupationTab === 'all') && activeVisaReq.occupationRequirements?.businessPerson?.map((req, i) => (
-                      <div key={`biz-${i}`} className="flex items-start gap-2 p-1.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-200">
-                        <span className="text-amber-400 font-bold mt-0.5">[Business]</span>
+                      <div key={`biz-${i}`} className="flex items-start gap-2 p-1.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-700">
+                        <span className="text-amber-700 font-bold mt-0.5">[Business]</span>
                         <span>{req}</span>
                       </div>
                     ))}
 
                     {/* Job Holder Specific */}
                     {(activeOccupationTab === 'job' || activeOccupationTab === 'all') && activeVisaReq.occupationRequirements?.jobHolder?.map((req, i) => (
-                      <div key={`job-${i}`} className="flex items-start gap-2 p-1.5 rounded-lg bg-sky-500/10 border border-sky-500/20 text-sky-200">
-                        <span className="text-sky-400 font-bold mt-0.5">[Job Holder]</span>
+                      <div key={`job-${i}`} className="flex items-start gap-2 p-1.5 rounded-lg bg-sky-500/10 border border-sky-500/20 text-sea">
+                        <span className="text-sea font-bold mt-0.5">[Job Holder]</span>
                         <span>{req}</span>
                       </div>
                     ))}
 
                     {/* Student Specific */}
                     {(activeOccupationTab === 'student' || activeOccupationTab === 'all') && activeVisaReq.occupationRequirements?.student?.map((req, i) => (
-                      <div key={`stud-${i}`} className="flex items-start gap-2 p-1.5 rounded-lg bg-purple-500/10 border border-purple-500/20 text-purple-200">
-                        <span className="text-purple-400 font-bold mt-0.5">[Student]</span>
+                      <div key={`stud-${i}`} className="flex items-start gap-2 p-1.5 rounded-lg bg-purple-500/10 border border-purple-500/20 text-purple-700">
+                        <span className="text-purple-700 font-bold mt-0.5">[Student]</span>
                         <span>{req}</span>
                       </div>
                     ))}
@@ -547,9 +547,9 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
 
                   {/* Important Notes */}
                   {activeVisaReq.notes && activeVisaReq.notes.length > 0 && (
-                    <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-[11px] text-amber-200 space-y-1">
+                    <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-700 space-y-1">
                       <div className="font-bold flex items-center gap-1">
-                        <span className="material-symbols-outlined text-xs text-amber-400">info</span>
+                        <span className="material-symbols-outlined text-xs text-amber-700">info</span>
                         <span>Important Embassy Note:</span>
                       </div>
                       {activeVisaReq.notes.map((n, idx) => (
@@ -562,7 +562,7 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
 
               {/* Visa Type */}
               <div>
-                <label className="block text-xs font-semibold text-teal-200 mb-2 uppercase tracking-wider">
+                <label className="block text-xs font-semibold text-sea mb-2 uppercase tracking-wider">
                   Visa Type *
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -573,8 +573,8 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
                       onClick={() => setVisaType(vt)}
                       className={`py-2 px-3 rounded-xl text-xs font-semibold border transition-all ${
                         visaType === vt
-                          ? 'bg-teal-500/20 border-teal-400 text-teal-300 shadow-md'
-                          : 'bg-slate-800/50 border-white/10 text-slate-300 hover:bg-slate-800'
+                          ? 'bg-teal-500/20 border-teal-400 text-sea shadow-md'
+                          : 'bg-mist border-line text-muted hover:bg-teal-50'
                       }`}
                     >
                       {vt}
@@ -586,31 +586,31 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
               {/* Travel Date & Number of Applicants */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-teal-200 mb-1">Intended Travel Date *</label>
+                  <label className="block text-xs font-semibold text-sea mb-1">Intended Travel Date *</label>
                   <input
                     type="date"
                     required
                     value={intendedTravelDate}
                     onChange={(e) => setIntendedTravelDate(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-2xl bg-slate-800/80 border border-teal-300/20 text-white text-sm focus:outline-none focus:border-teal-400"
+                    className="w-full px-4 py-2.5 rounded-2xl bg-mist border border-teal-300/20 text-ink text-sm focus:outline-none focus:border-teal-400"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-teal-200 mb-1">Number of Applicants *</label>
-                  <div className="flex items-center gap-3 p-1.5 bg-slate-800/80 rounded-2xl border border-teal-300/20">
+                  <label className="block text-xs font-semibold text-sea mb-1">Number of Applicants *</label>
+                  <div className="flex items-center gap-3 p-1.5 bg-mist rounded-2xl border border-teal-300/20">
                     <button
                       type="button"
                       onClick={() => setApplicantsCount(Math.max(1, applicantsCount - 1))}
-                      className="w-8 h-8 rounded-xl bg-slate-700 hover:bg-slate-600 font-bold text-sm"
+                      className="w-8 h-8 rounded-xl bg-mist hover:bg-slate-600 font-bold text-sm"
                     >
                       -
                     </button>
-                    <span className="flex-1 text-center font-bold text-white text-sm">{applicantsCount} applicant(s)</span>
+                    <span className="flex-1 text-center font-bold text-ink text-sm">{applicantsCount} applicant(s)</span>
                     <button
                       type="button"
                       onClick={() => setApplicantsCount(applicantsCount + 1)}
-                      className="w-8 h-8 rounded-xl bg-slate-700 hover:bg-slate-600 font-bold text-sm"
+                      className="w-8 h-8 rounded-xl bg-mist hover:bg-slate-600 font-bold text-sm"
                     >
                       +
                     </button>
@@ -620,7 +620,7 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
 
               {/* Required Service */}
               <div>
-                <label className="block text-xs font-semibold text-teal-200 mb-2 uppercase tracking-wider">
+                <label className="block text-xs font-semibold text-sea mb-2 uppercase tracking-wider">
                   Required Assistance Level *
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -631,12 +631,12 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
                       onClick={() => setRequiredService(srv)}
                       className={`p-3 rounded-2xl border text-left transition-all ${
                         requiredService === srv
-                          ? 'bg-teal-500/20 border-teal-400 text-teal-300 shadow-md'
-                          : 'bg-slate-800/40 border-white/10 text-slate-300 hover:bg-slate-800'
+                          ? 'bg-teal-500/20 border-teal-400 text-sea shadow-md'
+                          : 'bg-mist border-line text-muted hover:bg-teal-50'
                       }`}
                     >
                       <div className="font-semibold text-xs">{srv}</div>
-                      <div className="text-[11px] text-slate-400 mt-0.5">
+                      <div className="text-xs text-muted mt-0.5">
                         {srv === 'Full Package' && 'End-to-end filing, appointments & documents'}
                         {srv === 'Visa Processing' && 'Form submission & Embassy application tracking'}
                         {srv === 'Consultation' && 'Expert eligibility assessment & strategy'}
@@ -648,11 +648,11 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
               </div>
 
               {/* Step 1 Actions */}
-              <div className="pt-3 flex items-center justify-between gap-3 border-t border-white/10">
+              <div className="pt-3 flex items-center justify-between gap-3 border-t border-line">
                 <button
                   type="button"
                   onClick={handleClose}
-                  className="px-5 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer"
+                  className="px-5 py-2.5 rounded-2xl bg-mist hover:bg-teal-50 text-muted hover:text-ink text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer"
                 >
                   <span className="material-symbols-outlined text-sm">arrow_back</span>
                   <span>Back / Exit</span>
@@ -663,7 +663,7 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
                   onClick={() => {
                     if (validateStep1()) setStep(2);
                   }}
-                  className="px-6 py-3 rounded-2xl bg-teal-400 hover:bg-teal-300 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-teal-500/20 flex items-center gap-2 cursor-pointer"
+                  className="px-6 py-3 rounded-2xl bg-teal-400 hover:bg-teal-300 text-slate-950 font-bold text-sm transition-all shadow-studio shadow-teal-500/20 flex items-center gap-2 cursor-pointer"
                 >
                   <span>Continue to Applicant Info</span>
                   <span className="material-symbols-outlined text-base">arrow_forward</span>
@@ -677,7 +677,7 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
             <div className="space-y-5 animate-fade-in">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-teal-200 mb-1">Applicant Nationality *</label>
+                  <label className="block text-xs font-semibold text-sea mb-1">Applicant Nationality *</label>
                   <input
                     type="text"
                     required
@@ -687,7 +687,7 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
                       setApplicantNationality(e.target.value);
                       setErrorMessage('');
                     }}
-                    className="w-full px-4 py-2.5 rounded-2xl bg-slate-800/80 border border-teal-300/20 text-white text-sm focus:outline-none focus:border-teal-400 mb-2"
+                    className="w-full px-4 py-2.5 rounded-2xl bg-mist border border-teal-300/20 text-ink text-sm focus:outline-none focus:border-teal-400 mb-2"
                   />
                   <div className="flex flex-wrap gap-1">
                     {['Bangladeshi', 'Indian', 'American', 'British', 'Canadian', 'Malaysian'].map((nat) => (
@@ -698,10 +698,10 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
                           setApplicantNationality(nat);
                           setErrorMessage('');
                         }}
-                        className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium transition-all cursor-pointer ${
+                        className={`px-2.5 py-0.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
                           applicantNationality.toLowerCase() === nat.toLowerCase()
                             ? 'bg-teal-400 text-slate-950 font-bold'
-                            : 'bg-slate-800 text-slate-300 hover:text-white border border-white/10'
+                            : 'bg-mist text-muted hover:text-ink border border-line'
                         }`}
                       >
                         {nat}
@@ -711,24 +711,24 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-teal-200 mb-1">Current Country of Residence</label>
+                  <label className="block text-xs font-semibold text-sea mb-1">Current Country of Residence</label>
                   <input
                     type="text"
                     placeholder="e.g. United States (same if left empty)"
                     value={currentResidence}
                     onChange={(e) => setCurrentResidence(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-2xl bg-slate-800/80 border border-teal-300/20 text-white text-sm focus:outline-none focus:border-teal-400"
+                    className="w-full px-4 py-2.5 rounded-2xl bg-mist border border-teal-300/20 text-ink text-sm focus:outline-none focus:border-teal-400"
                   />
                 </div>
               </div>
 
               {/* Passport Validity */}
               <div>
-                <label className="block text-xs font-semibold text-teal-200 mb-1">Passport Validity *</label>
+                <label className="block text-xs font-semibold text-sea mb-1">Passport Validity *</label>
                 <select
                   value={passportValidity}
                   onChange={(e) => setPassportValidity(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-2xl bg-slate-800/80 border border-teal-300/20 text-white text-sm focus:outline-none focus:border-teal-400"
+                  className="w-full px-4 py-2.5 rounded-2xl bg-mist border border-teal-300/20 text-ink text-sm focus:outline-none focus:border-teal-400"
                 >
                   <option value="More than 6 months">More than 6 months remaining</option>
                   <option value="3 to 6 months">3 to 6 months remaining</option>
@@ -738,46 +738,46 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
 
               {/* Questions: Previous Visa & Refusals */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="p-3 bg-slate-800/50 rounded-2xl border border-white/5 flex items-center justify-between">
+                <div className="p-3 bg-mist rounded-2xl border border-line flex items-center justify-between">
                   <div>
-                    <div className="text-xs font-semibold text-white">Previous Visa Held?</div>
-                    <div className="text-[11px] text-slate-400">For this country or Schengen/US/UK</div>
+                    <div className="text-xs font-semibold text-ink">Previous Visa Held?</div>
+                    <div className="text-xs text-muted">For this country or Schengen/US/UK</div>
                   </div>
                   <div className="flex items-center gap-1">
                     <button
                       type="button"
                       onClick={() => setPreviousVisa('Yes')}
-                      className={`px-3 py-1 rounded-xl text-xs font-semibold ${previousVisa === 'Yes' ? 'bg-teal-500 text-white' : 'bg-slate-700 text-slate-300'}`}
+                      className={`px-3 py-1 rounded-xl text-xs font-semibold ${previousVisa === 'Yes' ? 'bg-sea text-white' : 'bg-mist text-muted'}`}
                     >
                       Yes
                     </button>
                     <button
                       type="button"
                       onClick={() => setPreviousVisa('No')}
-                      className={`px-3 py-1 rounded-xl text-xs font-semibold ${previousVisa === 'No' ? 'bg-teal-500 text-white' : 'bg-slate-700 text-slate-300'}`}
+                      className={`px-3 py-1 rounded-xl text-xs font-semibold ${previousVisa === 'No' ? 'bg-sea text-white' : 'bg-mist text-muted'}`}
                     >
                       No
                     </button>
                   </div>
                 </div>
 
-                <div className="p-3 bg-slate-800/50 rounded-2xl border border-white/5 flex items-center justify-between">
+                <div className="p-3 bg-mist rounded-2xl border border-line flex items-center justify-between">
                   <div>
-                    <div className="text-xs font-semibold text-white">Previous Visa Refusal?</div>
-                    <div className="text-[11px] text-slate-400">Any prior visa rejections</div>
+                    <div className="text-xs font-semibold text-ink">Previous Visa Refusal?</div>
+                    <div className="text-xs text-muted">Any prior visa rejections</div>
                   </div>
                   <div className="flex items-center gap-1">
                     <button
                       type="button"
                       onClick={() => setPreviousRefusal('Yes')}
-                      className={`px-3 py-1 rounded-xl text-xs font-semibold ${previousRefusal === 'Yes' ? 'bg-teal-500 text-white' : 'bg-slate-700 text-slate-300'}`}
+                      className={`px-3 py-1 rounded-xl text-xs font-semibold ${previousRefusal === 'Yes' ? 'bg-sea text-white' : 'bg-mist text-muted'}`}
                     >
                       Yes
                     </button>
                     <button
                       type="button"
                       onClick={() => setPreviousRefusal('No')}
-                      className={`px-3 py-1 rounded-xl text-xs font-semibold ${previousRefusal === 'No' ? 'bg-teal-500 text-white' : 'bg-slate-700 text-slate-300'}`}
+                      className={`px-3 py-1 rounded-xl text-xs font-semibold ${previousRefusal === 'No' ? 'bg-sea text-white' : 'bg-mist text-muted'}`}
                     >
                       No
                     </button>
@@ -787,13 +787,13 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
 
               {/* Additional Notes */}
               <div>
-                <label className="block text-xs font-semibold text-teal-200 mb-1">Additional Information (Optional)</label>
+                <label className="block text-xs font-semibold text-sea mb-1">Additional Information (Optional)</label>
                 <textarea
                   rows={2}
                   placeholder="e.g. Travel purpose details, invitation letter status, family members..."
                   value={additionalInfo}
                   onChange={(e) => setAdditionalInfo(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-2xl bg-slate-800/80 border border-teal-300/20 text-white text-sm placeholder-slate-400 focus:outline-none focus:border-teal-400"
+                  className="w-full px-4 py-2.5 rounded-2xl bg-mist border border-teal-300/20 text-ink text-sm placeholder-slate-400 focus:outline-none focus:border-teal-400"
                 />
               </div>
 
@@ -802,7 +802,7 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="px-5 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition-all"
+                  className="px-5 py-2.5 rounded-2xl bg-mist hover:bg-teal-50 text-muted text-xs font-semibold transition-all"
                 >
                   Back
                 </button>
@@ -811,7 +811,7 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
                   onClick={() => {
                     if (validateStep2()) setStep(3);
                   }}
-                  className="px-6 py-3 rounded-2xl bg-teal-400 hover:bg-teal-300 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-teal-500/20 flex items-center gap-2"
+                  className="px-6 py-3 rounded-2xl bg-teal-400 hover:bg-teal-300 text-slate-950 font-bold text-sm transition-all shadow-studio shadow-teal-500/20 flex items-center gap-2"
                 >
                   <span>Continue to Contact</span>
                   <span className="material-symbols-outlined text-base">arrow_forward</span>
@@ -823,46 +823,46 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
           {/* STEP 3: Contact & Submit */}
           {step === 3 && (
             <form onSubmit={handleSubmit} className="space-y-4 animate-fade-in">
-              <div className="p-3 bg-teal-950/40 border border-teal-400/20 rounded-2xl text-xs text-teal-200">
-                <span className="font-semibold text-white">Summary: </span>
+              <div className="p-3 bg-mist border border-teal-400/20 rounded-2xl text-xs text-sea">
+                <span className="font-semibold text-ink">Summary: </span>
                 {destinationCountry} ({visaType} Visa) • {applicantsCount} Applicant(s) ({applicantNationality}) • Service: {requiredService}
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-teal-200 mb-1">Full Name *</label>
+                <label className="block text-xs font-semibold text-sea mb-1">Full Name *</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Sarah Jenkins"
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
-                  className="w-full px-4 py-3 rounded-2xl bg-slate-800/80 border border-teal-300/20 text-white text-sm focus:outline-none focus:border-teal-400 min-h-[44px]"
+                  className="w-full px-4 py-3 rounded-2xl bg-mist border border-teal-300/20 text-ink text-sm focus:outline-none focus:border-teal-400 min-h-[44px]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-teal-200 mb-1">Email Address *</label>
+                <label className="block text-xs font-semibold text-sea mb-1">Email Address *</label>
                 <input
                   type="email"
                   required
                   placeholder="e.g. sarah@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-4 py-3 rounded-2xl bg-slate-800/80 border border-teal-300/20 text-white text-sm focus:outline-none focus:border-teal-400 min-h-[44px]"
+                  className="w-full px-4 py-3 rounded-2xl bg-mist border border-teal-300/20 text-ink text-sm focus:outline-none focus:border-teal-400 min-h-[44px]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-teal-200 mb-1">WhatsApp / Phone Number *</label>
+                <label className="block text-xs font-semibold text-sea mb-1">WhatsApp / Phone Number *</label>
                 <input
                   type="tel"
                   required
                   placeholder="e.g. +880 1851-172032"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full px-4 py-3 rounded-2xl bg-slate-800/80 border border-teal-300/20 text-white text-sm focus:outline-none focus:border-teal-400 min-h-[44px]"
+                  className="w-full px-4 py-3 rounded-2xl bg-mist border border-teal-300/20 text-ink text-sm focus:outline-none focus:border-teal-400 min-h-[44px]"
                 />
-                <span className="text-[11px] text-slate-400 mt-1 block">
+                <span className="text-xs text-muted mt-1 block">
                   Our visa specialists will review your requirements and provide document guidance via WhatsApp or Email.
                 </span>
               </div>
@@ -872,7 +872,7 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="px-5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition-all min-h-[44px]"
+                  className="px-5 py-3 rounded-2xl bg-mist hover:bg-teal-50 text-muted text-xs font-semibold transition-all min-h-[44px]"
                 >
                   Back
                 </button>
@@ -880,7 +880,7 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-teal-400 to-emerald-400 hover:from-teal-300 hover:to-emerald-300 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-teal-500/25 flex items-center gap-2 disabled:opacity-50 min-h-[44px] cursor-pointer"
+                  className="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-teal-400 to-emerald-400 hover:from-teal-300 hover:to-emerald-300 text-slate-950 font-bold text-sm transition-all shadow-studio shadow-teal-500/25 flex items-center gap-2 disabled:opacity-50 min-h-[44px] cursor-pointer"
                 >
                   {isSubmitting ? (
                     <>
@@ -901,32 +901,32 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
           {/* STEP 4: Success Display */}
           {step === 4 && submittedQuote && (
             <div className="text-center py-6 space-y-5 animate-fade-in">
-              <div className="w-16 h-16 rounded-full bg-teal-500/20 border border-teal-400/40 text-teal-300 flex items-center justify-center text-3xl mx-auto shadow-xl">
+              <div className="w-16 h-16 rounded-full bg-teal-500/20 border border-teal-400/40 text-sea flex items-center justify-center text-3xl mx-auto shadow-studio">
                 ✓
               </div>
 
               <div>
-                <span className="inline-block px-3 py-1 rounded-full bg-teal-500/20 border border-teal-400/30 text-teal-300 text-xs font-bold uppercase tracking-wider mb-2">
+                <span className="inline-block px-3 py-1 rounded-full bg-teal-500/20 border border-teal-400/30 text-sea text-xs font-bold uppercase tracking-wider mb-2">
                   Quote Request Received
                 </span>
-                <h3 className="text-2xl font-serif-display font-bold text-white">
+                <h3 className="text-2xl font-serif-display font-bold text-ink">
                   Visa Request Submitted, {submittedQuote.customerName}!
                 </h3>
-                <p className="text-sm text-slate-300 max-w-md mx-auto mt-1">
+                <p className="text-sm text-muted max-w-md mx-auto mt-1">
                   Our visa consultants have received your application details for {submittedQuote.destinationCountry}.
                 </p>
               </div>
 
               {/* Request ID Box */}
-              <div className="p-4 bg-slate-800/90 border border-teal-400/30 rounded-2xl max-w-md mx-auto text-left flex items-center justify-between">
+              <div className="p-4 bg-mist border border-teal-400/30 rounded-2xl max-w-md mx-auto text-left flex items-center justify-between">
                 <div>
-                  <div className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Visa Request ID</div>
-                  <div className="text-lg font-mono font-bold text-teal-300">{submittedQuote.id}</div>
+                  <div className="text-xs font-medium text-muted uppercase tracking-wider">Visa Request ID</div>
+                  <div className="text-lg font-mono font-bold text-sea">{submittedQuote.id}</div>
                 </div>
                 <button
                   type="button"
                   onClick={handleCopyId}
-                  className="px-3 py-1.5 rounded-xl bg-teal-500/20 hover:bg-teal-500/30 border border-teal-400/30 text-teal-300 text-xs font-semibold transition-all flex items-center gap-1"
+                  className="px-3 py-1.5 rounded-xl bg-teal-500/20 hover:bg-teal-500/30 border border-teal-400/30 text-sea text-xs font-semibold transition-all flex items-center gap-1"
                 >
                   <span className="material-symbols-outlined text-sm">{copied ? 'done' : 'content_copy'}</span>
                   <span>{copied ? 'Copied!' : 'Copy ID'}</span>
@@ -934,23 +934,23 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
               </div>
 
               {/* Summary */}
-              <div className="p-4 bg-slate-800/40 rounded-2xl border border-white/5 text-xs text-left max-w-md mx-auto space-y-1.5 text-slate-300">
-                <div><strong className="text-slate-100">Destination & Visa:</strong> {submittedQuote.destinationCountry} ({submittedQuote.visaType})</div>
-                <div><strong className="text-slate-100">Travel Date:</strong> {submittedQuote.intendedTravelDate} • {submittedQuote.applicantsCount} Applicant(s)</div>
-                <div><strong className="text-slate-100">Service:</strong> {submittedQuote.requiredService}</div>
-                <div><strong className="text-slate-100">Contact:</strong> {submittedQuote.email} ({submittedQuote.phone})</div>
+              <div className="p-4 bg-mist rounded-2xl border border-line text-xs text-left max-w-md mx-auto space-y-1.5 text-muted">
+                <div><strong className="text-muted">Destination & Visa:</strong> {submittedQuote.destinationCountry} ({submittedQuote.visaType})</div>
+                <div><strong className="text-muted">Travel Date:</strong> {submittedQuote.intendedTravelDate} • {submittedQuote.applicantsCount} Applicant(s)</div>
+                <div><strong className="text-muted">Service:</strong> {submittedQuote.requiredService}</div>
+                <div><strong className="text-muted">Contact:</strong> {submittedQuote.email} ({submittedQuote.phone})</div>
               </div>
 
               {/* Post-Quote Prompt: Want to track this quote? Create an account */}
               {!user && (
-                <div className="p-4 bg-gradient-to-r from-teal-500/15 via-slate-800/80 to-emerald-500/15 border border-teal-400/40 rounded-2xl max-w-md mx-auto text-left flex flex-col gap-3 shadow-lg">
+                <div className="p-4 bg-gradient-to-r from-teal-500/15 via-mist to-emerald-500/15 border border-teal-400/40 rounded-2xl max-w-md mx-auto text-left flex flex-col gap-3 shadow-studio">
                   <div className="flex items-start gap-2.5">
-                    <div className="w-8 h-8 rounded-xl bg-teal-400/20 border border-teal-400/40 flex items-center justify-center text-[#17BEBB] shrink-0">
+                    <div className="w-8 h-8 rounded-xl bg-teal-400/20 border border-teal-400/40 flex items-center justify-center text-sea shrink-0">
                       <span className="material-symbols-outlined text-base">notifications</span>
                     </div>
                     <div>
-                      <h4 className="text-xs font-bold text-teal-300">Want to track this visa quote?</h4>
-                      <p className="text-[11px] text-slate-200 mt-0.5 leading-snug">
+                      <h4 className="text-xs font-bold text-sea">Want to track this visa quote?</h4>
+                      <p className="text-xs text-muted mt-0.5 leading-snug">
                         Create an account to save your visa application request and receive real-time document verification updates.
                       </p>
                     </div>
@@ -973,7 +973,7 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
                 <button
                   type="button"
                   onClick={handleClose}
-                  className="px-8 py-3 rounded-2xl bg-teal-400 hover:bg-teal-300 text-slate-950 font-bold text-sm transition-all shadow-lg min-h-[44px] cursor-pointer"
+                  className="px-8 py-3 rounded-2xl bg-teal-400 hover:bg-teal-300 text-slate-950 font-bold text-sm transition-all shadow-studio min-h-[44px] cursor-pointer"
                 >
                   Done
                 </button>
@@ -986,21 +986,21 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
       {/* ALL DESTINATIONS VISA PRICES DIRECTORY OVERLAY MODAL */}
       {showAllPricesTable && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-lg animate-fade-in">
-          <div className="relative w-full max-w-4xl max-h-[85vh] bg-slate-900 border border-teal-400/40 rounded-3xl shadow-2xl flex flex-col overflow-hidden text-slate-100">
+          <div className="relative w-full max-w-4xl max-h-[85vh] bg-white border border-teal-400/40 rounded-3xl shadow-studio flex flex-col overflow-hidden text-muted">
             {/* Header */}
-            <div className="p-5 bg-gradient-to-r from-teal-950 via-slate-900 to-sky-950 border-b border-teal-500/30 flex items-center justify-between">
+            <div className="p-5 bg-gradient-to-r from-mist via-white to-mist border-b border-teal-500/30 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-[#17BEBB]">
+                <div className="w-10 h-10 rounded-xl bg-mist border border-line flex items-center justify-center text-sea">
                   <span className="material-symbols-outlined text-xl">payments</span>
                 </div>
                 <div>
-                  <h3 className="text-lg font-serif-display font-bold text-white flex items-center gap-2">
+                  <h3 className="text-lg font-serif-display font-bold text-ink flex items-center gap-2">
                     <span>Official Visa Fee & Price Directory</span>
-                    <span className="text-xs px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-400/30">
+                    <span className="text-xs px-2.5 py-0.5 rounded-full bg-teal-500/20 text-sea border border-teal-400/30">
                       2026 Embassy Rates
                     </span>
                   </h3>
-                  <p className="text-xs text-teal-200/80">
+                  <p className="text-xs text-sea">
                     Standard Embassy Fees, Agency Processing Charges & Total Estimated Prices for Bangladeshi Applicants
                   </p>
                 </div>
@@ -1008,34 +1008,34 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
 
               <button
                 onClick={() => setShowAllPricesTable(false)}
-                className="p-2 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors"
+                className="p-2 rounded-full bg-mist hover:bg-teal-50 text-muted hover:text-ink transition-colors"
               >
                 <span className="material-symbols-outlined text-lg">close</span>
               </button>
             </div>
 
             {/* Search Filter Bar */}
-            <div className="p-4 bg-slate-950/60 border-b border-white/5 flex items-center justify-between gap-4">
+            <div className="p-4 bg-mist border-b border-line flex items-center justify-between gap-4">
               <div className="relative flex-1">
-                <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+                <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-muted text-sm">search</span>
                 <input
                   type="text"
                   placeholder="Search destination country or visa type..."
                   value={priceSearchQuery}
                   onChange={(e) => setPriceSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-800/80 border border-teal-300/20 text-white text-xs focus:outline-none focus:border-teal-400"
+                  className="w-full pl-9 pr-4 py-2 rounded-xl bg-mist border border-teal-300/20 text-ink text-xs focus:outline-none focus:border-teal-400"
                 />
               </div>
-              <span className="text-xs text-slate-400 font-medium whitespace-nowrap">
+              <span className="text-xs text-muted font-medium whitespace-nowrap">
                 Showing {OFFICIAL_VISA_REQUIREMENTS.filter(v => !priceSearchQuery || v.country.toLowerCase().includes(priceSearchQuery.toLowerCase()) || v.visaType.toLowerCase().includes(priceSearchQuery.toLowerCase())).length} Visas
               </span>
             </div>
 
             {/* Table Content */}
             <div className="p-4 overflow-y-auto flex-1 space-y-3">
-              <div className="overflow-x-auto rounded-2xl border border-white/10 bg-slate-950/40">
-                <table className="w-full text-left text-xs text-slate-300">
-                  <thead className="bg-slate-800/80 text-teal-200 text-[11px] font-bold uppercase tracking-wider border-b border-white/10">
+              <div className="overflow-x-auto rounded-2xl border border-line bg-mist">
+                <table className="w-full text-left text-xs text-muted">
+                  <thead className="bg-mist text-sea text-xs font-bold uppercase tracking-wider border-b border-line">
                     <tr>
                       <th className="p-3.5">Country & Visa Type</th>
                       <th className="p-3.5">Processing Time</th>
@@ -1046,30 +1046,30 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
                       <th className="p-3.5 text-center">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/5 font-sans">
+                  <tbody className="divide-y divide-line font-sans">
                     {OFFICIAL_VISA_REQUIREMENTS.filter((v) => {
                       const q = priceSearchQuery.toLowerCase().trim();
                       return !q || v.country.toLowerCase().includes(q) || v.visaType.toLowerCase().includes(q) || v.entryType.toLowerCase().includes(q);
                     }).map((req) => (
-                      <tr key={req.id} className="hover:bg-slate-800/50 transition-colors">
+                      <tr key={req.id} className="hover:bg-teal-50 transition-colors">
                         <td className="p-3.5">
-                          <div className="font-bold text-white text-sm">{req.country}</div>
-                          <div className="text-[11px] text-teal-300 font-medium">{req.entryType}</div>
+                          <div className="font-bold text-ink text-sm">{req.country}</div>
+                          <div className="text-xs text-sea font-medium">{req.entryType}</div>
                         </td>
-                        <td className="p-3.5 text-amber-300 font-medium">
+                        <td className="p-3.5 text-amber-700 font-medium">
                           {req.processingTime || '3–5 Working Days'}
                         </td>
-                        <td className="p-3.5 text-emerald-300 font-medium">
+                        <td className="p-3.5 text-emerald-700 font-medium">
                           {req.minBankBalance || 'Standard'}
                         </td>
-                        <td className="p-3.5 text-slate-300">
+                        <td className="p-3.5 text-muted">
                           {req.embassyFeeBDT || 'Included'}
                         </td>
-                        <td className="p-3.5 text-slate-300">
+                        <td className="p-3.5 text-muted">
                           {req.serviceChargeBDT || 'BDT 1,500'}
                         </td>
                         <td className="p-3.5 text-right">
-                          <span className="font-extrabold text-teal-300 text-sm px-2.5 py-1 rounded-xl bg-teal-500/10 border border-teal-400/20 inline-block">
+                          <span className="font-extrabold text-sea text-sm px-2.5 py-1 rounded-xl bg-teal-500/10 border border-teal-400/20 inline-block">
                             {req.totalEstimatedBDT || 'Quote Required'}
                           </span>
                         </td>
@@ -1093,8 +1093,8 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
               </div>
 
               {/* Note banner */}
-              <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-200 flex items-center gap-2">
-                <span className="material-symbols-outlined text-amber-400 text-base">info</span>
+              <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-700 flex items-center gap-2">
+                <span className="material-symbols-outlined text-amber-700 text-base">info</span>
                 <span>
                   All visa fees are estimated in Bangladeshi Taka (BDT) based on standard Embassy & Government exchange rates. Final price quotes are verified upon submitting document details.
                 </span>
@@ -1102,10 +1102,10 @@ export const VisaQuoteModal: React.FC<VisaQuoteModalProps> = ({
             </div>
 
             {/* Footer */}
-            <div className="p-4 bg-slate-950 border-t border-white/10 flex justify-end">
+            <div className="p-4 bg-mist border-t border-line flex justify-end">
               <button
                 onClick={() => setShowAllPricesTable(false)}
-                className="px-6 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs transition-all"
+                className="px-6 py-2 rounded-xl bg-mist hover:bg-teal-50 text-ink font-semibold text-xs transition-all"
               >
                 Close Directory
               </button>

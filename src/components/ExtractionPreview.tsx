@@ -69,28 +69,28 @@ export const ExtractionPreview: React.FC<ExtractionPreviewProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/85 backdrop-blur-md overflow-y-auto animate-fade-in">
-      <div className="relative w-full max-w-5xl bg-slate-900 border border-sky-400/40 rounded-3xl shadow-2xl overflow-hidden my-auto flex flex-col max-h-[90vh]">
+      <div className="relative w-full max-w-5xl bg-white border border-sky-400/40 rounded-3xl shadow-studio overflow-hidden my-auto flex flex-col max-h-[90vh]">
         {/* Header Bar */}
-        <div className="p-5 sm:p-6 bg-slate-800/90 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
+        <div className="p-5 sm:p-6 bg-mist border-b border-line flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
           <div>
-            <div className="flex items-center gap-2 text-xs font-bold text-sky-400 uppercase tracking-wider">
-              <Sparkles className="w-4 h-4 text-sky-400" />
+            <div className="flex items-center gap-2 text-xs font-bold text-sea uppercase tracking-wider">
+              <Sparkles className="w-4 h-4 text-sea" />
               <span>Gemini AI PDF Extraction Preview</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-extrabold text-white mt-1 flex items-center gap-2">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-ink mt-1 flex items-center gap-2">
               <span>{fileName}</span>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-amber-500/20 text-amber-700 border border-amber-400/30">
                 {packages.length} Package{packages.length > 1 ? 's' : ''} Detected
               </span>
             </h2>
-            <p className="text-xs text-slate-300 mt-0.5">
+            <p className="text-xs text-muted mt-0.5">
               Review and verify the structured JSON extracted from your PDF brochure before finalizing to the live database.
             </p>
           </div>
 
           <div className="flex items-center gap-2">
             {/* View Mode Switcher */}
-            <div className="flex p-1 bg-slate-950/60 rounded-xl border border-white/10 text-xs">
+            <div className="flex p-1 bg-mist rounded-xl border border-line text-xs">
               <button
                 onClick={() => setActiveTab('visual')}
                 className={`px-3 py-1.5 rounded-lg font-bold transition-all flex items-center gap-1.5 ${
@@ -113,7 +113,7 @@ export const ExtractionPreview: React.FC<ExtractionPreviewProps> = ({
 
             <button
               onClick={onCancel}
-              className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-all text-xs font-bold"
+              className="p-2 rounded-xl bg-mist hover:bg-teal-50 text-muted hover:text-ink transition-all text-xs font-bold"
             >
               Cancel
             </button>
@@ -121,40 +121,40 @@ export const ExtractionPreview: React.FC<ExtractionPreviewProps> = ({
         </div>
 
         {/* Quality Audit Checklist Banner */}
-        <div className="px-6 py-3 bg-sky-950/40 border-b border-sky-500/20 flex flex-wrap items-center justify-between gap-4 text-xs font-medium text-sky-200 shrink-0">
+        <div className="px-6 py-3 bg-mist border-b border-sky-500/20 flex flex-wrap items-center justify-between gap-4 text-xs font-medium text-sea shrink-0">
           <div className="flex items-center gap-4">
-            <div className="flex items-center gap-1.5 text-emerald-400 font-bold">
+            <div className="flex items-center gap-1.5 text-emerald-700 font-bold">
               <CheckCircle2 className="w-4 h-4" />
-              <span>PDF Packages Detected: <strong className="text-white font-mono">{packages.length}</strong></span>
+              <span>PDF Packages Detected: <strong className="text-ink font-mono">{packages.length}</strong></span>
             </div>
-            <div className="flex items-center gap-1.5 text-sky-300 font-bold">
-              <span>Packages Successfully Imported: <strong className="text-white font-mono">{packages.length}</strong></span>
+            <div className="flex items-center gap-1.5 text-sea font-bold">
+              <span>Packages Successfully Imported: <strong className="text-ink font-mono">{packages.length}</strong></span>
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <span className="text-slate-300">Expected: <strong className="text-white">37</strong></span>
-            <span className="text-slate-300">Detected: <strong className={packages.length === 37 ? 'text-emerald-400' : 'text-amber-400'}>{packages.length}</strong></span>
+            <span className="text-muted">Expected: <strong className="text-ink">37</strong></span>
+            <span className="text-muted">Detected: <strong className={packages.length === 37 ? 'text-emerald-700' : 'text-amber-700'}>{packages.length}</strong></span>
           </div>
         </div>
 
         {/* Warning if fewer than 37 packages detected */}
         {packages.length !== 37 && (
-          <div className="px-6 py-2.5 bg-amber-500/15 border-b border-amber-500/30 text-amber-300 text-xs font-bold flex items-center justify-between">
+          <div className="px-6 py-2.5 bg-amber-500/15 border-b border-amber-500/30 text-amber-700 text-xs font-bold flex items-center justify-between">
             <span>⚠ Only {packages.length} of 37 packages were detected. Please review the PDF extraction before publishing.</span>
-            <span className="text-[11px] font-mono opacity-80">Expected: 37 | Found: {packages.length}</span>
+            <span className="text-xs font-mono opacity-80">Expected: 37 | Found: {packages.length}</span>
           </div>
         )}
 
         {/* Content Body */}
-        <div className="p-6 overflow-y-auto space-y-6 flex-1 text-slate-200">
+        <div className="p-6 overflow-y-auto space-y-6 flex-1 text-muted">
           {/* Numbered List of Extracted Packages with Preview, Edit, Publish/Unpublish, Delete */}
-          <div className="p-4 bg-slate-950/60 rounded-2xl border border-slate-800 space-y-3">
+          <div className="p-4 bg-mist rounded-2xl border border-line space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-extrabold text-sky-300 uppercase tracking-wider flex items-center gap-2">
-                <FileText className="w-4 h-4 text-sky-400" />
+              <h3 className="text-xs font-extrabold text-sea uppercase tracking-wider flex items-center gap-2">
+                <FileText className="w-4 h-4 text-sea" />
                 <span>Import Verification Package List (1 to {packages.length})</span>
               </h3>
-              <span className="text-[11px] text-slate-400">Click any package to edit its fields below</span>
+              <span className="text-xs text-muted">Click any package to edit its fields below</span>
             </div>
 
             <div className="max-h-48 overflow-y-auto space-y-2 pr-1 custom-scrollbar">
@@ -166,17 +166,17 @@ export const ExtractionPreview: React.FC<ExtractionPreviewProps> = ({
                     key={pkg.id || idx}
                     className={`p-2.5 rounded-xl border transition-all flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 text-xs ${
                       isSelected
-                        ? 'bg-sky-950/80 border-sky-400/60 shadow-md'
-                        : 'bg-slate-900 border-slate-800 hover:border-slate-700'
+                        ? 'bg-mist border-sky-400/60 shadow-md'
+                        : 'bg-white border-line hover:border-line'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0 flex-1">
-                      <span className="w-6 h-6 rounded-lg bg-sky-500/20 text-sky-300 font-mono font-bold flex items-center justify-center shrink-0">
+                      <span className="w-6 h-6 rounded-lg bg-sky-500/20 text-sea font-mono font-bold flex items-center justify-center shrink-0">
                         {idx + 1}
                       </span>
                       <div className="min-w-0">
-                        <p className="font-bold text-white truncate">{pkg.package_name}</p>
-                        <p className="text-[11px] text-slate-400 truncate">
+                        <p className="font-bold text-ink truncate">{pkg.package_name}</p>
+                        <p className="text-xs text-muted truncate">
                           {pkg.destination_name || pkg.country} • {pkg.duration} • {pkg.currency} {pkg.price?.toLocaleString()}
                         </p>
                       </div>
@@ -189,10 +189,10 @@ export const ExtractionPreview: React.FC<ExtractionPreviewProps> = ({
                           setActivePackageIndex(idx);
                           setActiveTab('visual');
                         }}
-                        className={`px-2.5 py-1 rounded-lg font-bold text-[11px] flex items-center gap-1 transition-all ${
+                        className={`px-2.5 py-1 rounded-lg font-bold text-xs flex items-center gap-1 transition-all ${
                           isSelected
                             ? 'bg-sky-500 text-slate-950'
-                            : 'bg-slate-800 text-sky-300 hover:bg-slate-700'
+                            : 'bg-mist text-sea hover:bg-teal-50'
                         }`}
                         title="Preview details"
                       >
@@ -206,10 +206,10 @@ export const ExtractionPreview: React.FC<ExtractionPreviewProps> = ({
                           setActivePackageIndex(idx);
                           setActiveTab('visual');
                         }}
-                        className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-[11px] flex items-center gap-1 transition-all"
+                        className="px-2.5 py-1 rounded-lg bg-mist hover:bg-teal-50 text-muted font-bold text-xs flex items-center gap-1 transition-all"
                         title="Edit fields"
                       >
-                        <Edit3 className="w-3 h-3 text-amber-400" />
+                        <Edit3 className="w-3 h-3 text-amber-700" />
                         <span>Edit</span>
                       </button>
 
@@ -218,14 +218,14 @@ export const ExtractionPreview: React.FC<ExtractionPreviewProps> = ({
                         onClick={() => {
                           handleUpdatePackageField(idx, 'status', isPublished ? 'draft' : 'published');
                         }}
-                        className={`px-2.5 py-1 rounded-lg font-bold text-[11px] flex items-center gap-1 transition-all ${
+                        className={`px-2.5 py-1 rounded-lg font-bold text-xs flex items-center gap-1 transition-all ${
                           isPublished
-                            ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                            : 'bg-slate-800 text-slate-400 border border-slate-700'
+                            ? 'bg-emerald-500/20 text-emerald-700 border border-emerald-500/40'
+                            : 'bg-mist text-muted border border-line'
                         }`}
                         title="Toggle Published state"
                       >
-                        {isPublished ? <Check className="w-3 h-3 text-emerald-400" /> : <EyeOff className="w-3 h-3" />}
+                        {isPublished ? <Check className="w-3 h-3 text-emerald-700" /> : <EyeOff className="w-3 h-3" />}
                         <span>{isPublished ? 'Published' : 'Draft'}</span>
                       </button>
 
@@ -241,7 +241,7 @@ export const ExtractionPreview: React.FC<ExtractionPreviewProps> = ({
                             }
                           }
                         }}
-                        className="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 transition-all"
+                        className="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 transition-all"
                         title="Delete from list"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -257,109 +257,109 @@ export const ExtractionPreview: React.FC<ExtractionPreviewProps> = ({
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {/* Left Column: Form Fields */}
               <div className="lg:col-span-2 space-y-4">
-                <div className="p-4 bg-slate-800/80 rounded-2xl border border-white/10 space-y-4">
-                  <h3 className="text-sm font-extrabold text-sky-300 uppercase tracking-wider border-b border-slate-700 pb-2 flex items-center gap-2">
+                <div className="p-4 bg-mist rounded-2xl border border-line space-y-4">
+                  <h3 className="text-sm font-extrabold text-sea uppercase tracking-wider border-b border-line pb-2 flex items-center gap-2">
                     <FileText className="w-4 h-4" />
                     Package Details & Editable Fields
                   </h3>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 mb-1">Package Name</label>
+                      <label className="block text-xs font-bold text-muted mb-1">Package Name</label>
                       <input
                         type="text"
                         value={activePackage?.package_name || ''}
                         onChange={(e) => handleUpdatePackageField(activePackageIndex, 'package_name', e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs font-semibold focus:outline-none focus:border-sky-400"
+                        className="w-full px-3 py-2 rounded-xl bg-white border border-line text-ink text-xs font-semibold focus:outline-none focus:border-sky-400"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 mb-1">Destination Name</label>
+                      <label className="block text-xs font-bold text-muted mb-1">Destination Name</label>
                       <input
                         type="text"
                         value={activePackage?.destination_name || ''}
                         onChange={(e) => handleUpdatePackageField(activePackageIndex, 'destination_name', e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs font-semibold focus:outline-none focus:border-sky-400"
+                        className="w-full px-3 py-2 rounded-xl bg-white border border-line text-ink text-xs font-semibold focus:outline-none focus:border-sky-400"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 mb-1">Country</label>
+                      <label className="block text-xs font-bold text-muted mb-1">Country</label>
                       <input
                         type="text"
                         value={activePackage?.country || ''}
                         onChange={(e) => handleUpdatePackageField(activePackageIndex, 'country', e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs font-semibold focus:outline-none focus:border-sky-400"
+                        className="w-full px-3 py-2 rounded-xl bg-white border border-line text-ink text-xs font-semibold focus:outline-none focus:border-sky-400"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 mb-1">Duration</label>
+                      <label className="block text-xs font-bold text-muted mb-1">Duration</label>
                       <input
                         type="text"
                         value={activePackage?.duration || ''}
                         onChange={(e) => handleUpdatePackageField(activePackageIndex, 'duration', e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs font-semibold focus:outline-none focus:border-sky-400"
+                        className="w-full px-3 py-2 rounded-xl bg-white border border-line text-ink text-xs font-semibold focus:outline-none focus:border-sky-400"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 mb-1">Starting Price</label>
+                      <label className="block text-xs font-bold text-muted mb-1">Starting Price</label>
                       <input
                         type="number"
                         value={activePackage?.price || 0}
                         onChange={(e) => handleUpdatePackageField(activePackageIndex, 'price', parseFloat(e.target.value) || 0)}
-                        className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-emerald-400 text-xs font-mono font-bold focus:outline-none focus:border-sky-400"
+                        className="w-full px-3 py-2 rounded-xl bg-white border border-line text-emerald-700 text-xs font-mono font-bold focus:outline-none focus:border-sky-400"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 mb-1">Currency</label>
+                      <label className="block text-xs font-bold text-muted mb-1">Currency</label>
                       <input
                         type="text"
                         value={activePackage?.currency || 'BDT'}
                         onChange={(e) => handleUpdatePackageField(activePackageIndex, 'currency', e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs font-semibold focus:outline-none focus:border-sky-400"
+                        className="w-full px-3 py-2 rounded-xl bg-white border border-line text-ink text-xs font-semibold focus:outline-none focus:border-sky-400"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1">Hotel Accommodations</label>
+                    <label className="block text-xs font-bold text-muted mb-1">Hotel Accommodations</label>
                     <input
                       type="text"
                       value={activePackage?.hotel || ''}
                       onChange={(e) => handleUpdatePackageField(activePackageIndex, 'hotel', e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs font-semibold focus:outline-none focus:border-sky-400"
+                      className="w-full px-3 py-2 rounded-xl bg-white border border-line text-ink text-xs font-semibold focus:outline-none focus:border-sky-400"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1">Description</label>
+                    <label className="block text-xs font-bold text-muted mb-1">Description</label>
                     <textarea
                       rows={2}
                       value={activePackage?.description || ''}
                       onChange={(e) => handleUpdatePackageField(activePackageIndex, 'description', e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs focus:outline-none focus:border-sky-400"
+                      className="w-full px-3 py-2 rounded-xl bg-white border border-line text-muted text-xs focus:outline-none focus:border-sky-400"
                     />
                   </div>
                 </div>
 
                 {/* Day-by-Day Itinerary Preview */}
-                <div className="p-4 bg-slate-800/80 rounded-2xl border border-white/10 space-y-3">
-                  <h4 className="text-xs font-extrabold text-sky-300 uppercase tracking-wider flex items-center justify-between">
+                <div className="p-4 bg-mist rounded-2xl border border-line space-y-3">
+                  <h4 className="text-xs font-extrabold text-sea uppercase tracking-wider flex items-center justify-between">
                     <span>Parsed Day-by-Day Itinerary ({activePackage?.itinerary?.length || 0} Days)</span>
                   </h4>
 
                   <div className="space-y-2 max-h-52 overflow-y-auto pr-1">
                     {activePackage?.itinerary?.map((day, idx) => (
-                      <div key={idx} className="p-3 bg-slate-900/90 rounded-xl border border-slate-700/60 text-xs space-y-1">
-                        <div className="flex items-center justify-between font-bold text-sky-300">
+                      <div key={idx} className="p-3 bg-white rounded-xl border border-line text-xs space-y-1">
+                        <div className="flex items-center justify-between font-bold text-sea">
                           <span>Day {day.day}: {day.title}</span>
-                          <span className="text-[10px] text-slate-400 font-normal">Overnight: {day.overnight}</span>
+                          <span className="text-xs text-muted font-normal">Overnight: {day.overnight}</span>
                         </div>
-                        <ul className="list-disc list-inside text-slate-300 space-y-0.5 text-[11px]">
+                        <ul className="list-disc list-inside text-muted space-y-0.5 text-xs">
                           {day.activities?.map((act, aIdx) => (
                             <li key={aIdx}>{act}</li>
                           ))}
@@ -373,24 +373,24 @@ export const ExtractionPreview: React.FC<ExtractionPreviewProps> = ({
               {/* Right Column: Inclusions, Exclusions, & Pricing Tiers */}
               <div className="space-y-4">
                 {/* Pricing Tiers Table */}
-                <div className="p-4 bg-slate-800/80 rounded-2xl border border-white/10 space-y-2">
-                  <h4 className="text-xs font-extrabold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
+                <div className="p-4 bg-mist rounded-2xl border border-line space-y-2">
+                  <h4 className="text-xs font-extrabold text-emerald-700 uppercase tracking-wider flex items-center gap-1.5">
                     <DollarSign className="w-3.5 h-3.5" />
                     Pax Pricing Tiers
                   </h4>
-                  <div className="bg-slate-900 rounded-xl overflow-hidden border border-slate-700 text-xs">
+                  <div className="bg-white rounded-xl overflow-hidden border border-line text-xs">
                     <table className="w-full text-left">
                       <thead>
-                        <tr className="bg-slate-800 text-slate-300 border-b border-slate-700 text-[10px] uppercase font-bold">
+                        <tr className="bg-mist text-muted border-b border-line text-xs uppercase font-bold">
                           <th className="p-2">Travelers (Pax)</th>
                           <th className="p-2 text-right">Price / Person</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-800">
+                      <tbody className="divide-y divide-line">
                         {activePackage?.pricing_tiers?.map((pt, pIdx) => (
                           <tr key={pIdx}>
-                            <td className="p-2 font-semibold text-white">{pt.pax} Person(s)</td>
-                            <td className="p-2 text-right font-mono font-bold text-emerald-300">
+                            <td className="p-2 font-semibold text-ink">{pt.pax} Person(s)</td>
+                            <td className="p-2 text-right font-mono font-bold text-emerald-700">
                               {activePackage.currency === 'BDT' ? '৳' : activePackage.currency} {pt.price?.toLocaleString()}
                             </td>
                           </tr>
@@ -401,15 +401,15 @@ export const ExtractionPreview: React.FC<ExtractionPreviewProps> = ({
                 </div>
 
                 {/* Inclusions */}
-                <div className="p-4 bg-slate-800/80 rounded-2xl border border-white/10 space-y-2">
-                  <h4 className="text-xs font-extrabold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
+                <div className="p-4 bg-mist rounded-2xl border border-line space-y-2">
+                  <h4 className="text-xs font-extrabold text-emerald-700 uppercase tracking-wider flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     Package Inclusions
                   </h4>
-                  <ul className="space-y-1 text-xs text-slate-300 max-h-36 overflow-y-auto">
+                  <ul className="space-y-1 text-xs text-muted max-h-36 overflow-y-auto">
                     {activePackage?.inclusions?.map((inc, iIdx) => (
                       <li key={iIdx} className="flex items-start gap-1.5">
-                        <span className="text-emerald-400 font-bold">•</span>
+                        <span className="text-emerald-700 font-bold">•</span>
                         <span>{inc}</span>
                       </li>
                     ))}
@@ -417,15 +417,15 @@ export const ExtractionPreview: React.FC<ExtractionPreviewProps> = ({
                 </div>
 
                 {/* Exclusions */}
-                <div className="p-4 bg-slate-800/80 rounded-2xl border border-white/10 space-y-2">
-                  <h4 className="text-xs font-extrabold text-rose-400 uppercase tracking-wider flex items-center gap-1.5">
+                <div className="p-4 bg-mist rounded-2xl border border-line space-y-2">
+                  <h4 className="text-xs font-extrabold text-rose-700 uppercase tracking-wider flex items-center gap-1.5">
                     <Trash2 className="w-3.5 h-3.5" />
                     Package Exclusions
                   </h4>
-                  <ul className="space-y-1 text-xs text-slate-300 max-h-28 overflow-y-auto">
+                  <ul className="space-y-1 text-xs text-muted max-h-28 overflow-y-auto">
                     {activePackage?.exclusions?.map((exc, eIdx) => (
                       <li key={eIdx} className="flex items-start gap-1.5">
-                        <span className="text-rose-400 font-bold">•</span>
+                        <span className="text-rose-700 font-bold">•</span>
                         <span>{exc}</span>
                       </li>
                     ))}
@@ -437,18 +437,18 @@ export const ExtractionPreview: React.FC<ExtractionPreviewProps> = ({
             /* Raw JSON View */
             <div className="space-y-3">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-mono text-slate-400">JSON Schema Payload ({packages.length} Record(s))</span>
+                <span className="font-mono text-muted">JSON Schema Payload ({packages.length} Record(s))</span>
                 <button
                   onClick={handleCopyJson}
-                  className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition-all font-bold flex items-center gap-1.5"
+                  className="px-3 py-1.5 rounded-xl bg-mist hover:bg-teal-50 text-sea border border-line transition-all font-bold flex items-center gap-1.5"
                 >
-                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-700" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copied ? 'Copied JSON!' : 'Copy Raw JSON'}</span>
                 </button>
               </div>
 
               {jsonError && (
-                <div className="p-3 bg-rose-950/60 border border-rose-500/40 rounded-xl text-xs text-rose-300 font-bold">
+                <div className="p-3 bg-rose-950/60 border border-rose-500/40 rounded-xl text-xs text-rose-700 font-bold">
                   {jsonError}
                 </div>
               )}
@@ -457,18 +457,18 @@ export const ExtractionPreview: React.FC<ExtractionPreviewProps> = ({
                 rows={16}
                 value={jsonText}
                 onChange={(e) => handleJsonChange(e.target.value)}
-                className="w-full p-4 rounded-2xl bg-slate-950 border border-slate-800 font-mono text-xs text-sky-300 focus:outline-none focus:border-sky-400 leading-relaxed shadow-inner"
+                className="w-full p-4 rounded-2xl bg-mist border border-line font-mono text-xs text-sea focus:outline-none focus:border-sky-400 leading-relaxed shadow-inner"
               />
             </div>
           )}
         </div>
 
         {/* Footer Actions */}
-        <div className="p-5 sm:p-6 bg-slate-800/90 border-t border-white/10 flex items-center justify-between gap-4 shrink-0">
+        <div className="p-5 sm:p-6 bg-mist border-t border-line flex items-center justify-between gap-4 shrink-0">
           <button
             onClick={onCancel}
             disabled={isSaving}
-            className="px-5 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs border border-slate-700 transition-all cursor-pointer"
+            className="px-5 py-2.5 rounded-2xl bg-mist hover:bg-teal-50 text-muted font-bold text-xs border border-line transition-all cursor-pointer"
           >
             Discard & Cancel
           </button>
@@ -476,7 +476,7 @@ export const ExtractionPreview: React.FC<ExtractionPreviewProps> = ({
           <button
             onClick={handleApprove}
             disabled={isSaving || !!jsonError}
-            className="px-8 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-extrabold text-xs shadow-xl transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
+            className="px-8 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-extrabold text-xs shadow-studio transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
           >
             {isSaving ? (
               <>

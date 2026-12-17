@@ -281,16 +281,16 @@ export const ContactView: React.FC = () => {
             </address>
           </div>
 
-          <div className="p-6 rounded-2xl bg-[#071A33] border border-[#071A33]/15 text-white space-y-3">
-            <h3 className="text-sm font-semibold text-white">Direct WhatsApp Desk</h3>
-            <p className="text-xs text-slate-300 leading-relaxed">
+          <div className="p-6 rounded-2xl bg-white border border-line text-ink space-y-3">
+            <h3 className="text-sm font-semibold text-ink">Direct WhatsApp Desk</h3>
+            <p className="text-xs text-muted leading-relaxed">
               Prefer chatting on WhatsApp for package quotes, tourist visa documents, or student admission queries?
             </p>
             <a
               href="https://wa.me/8801851172032?text=Hello%20Azraq!%20I%20have%20an%20inquiry."
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl bg-[#086788] hover:bg-[#09789E] text-white text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-[#17BEBB] focus-visible:outline-none"
+              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl bg-sea hover:bg-teal-800 text-white text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-[#17BEBB] focus-visible:outline-none"
               aria-label="Open WhatsApp conversation with Azraq Trips team"
             >
               <span>Chat on WhatsApp</span>

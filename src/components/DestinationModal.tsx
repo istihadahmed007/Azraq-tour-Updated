@@ -34,7 +34,7 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
       <div className="fixed inset-0 z-50 flex items-center justify-center p-3 md:p-6 bg-black/80 backdrop-blur-md animate-fade-in overflow-y-auto">
         <div
           onClick={(e) => e.stopPropagation()}
-          className="bg-slate-900 rounded-3xl max-w-3xl w-full overflow-hidden border border-slate-700 shadow-2xl flex flex-col max-h-[92vh] relative my-auto text-white"
+          className="bg-white rounded-3xl max-w-3xl w-full overflow-hidden border border-line shadow-studio flex flex-col max-h-[92vh] relative my-auto text-ink"
         >
           {/* Top Image Hero Banner */}
           <div className="relative h-64 md:h-80 w-full shrink-0 overflow-hidden">
@@ -91,34 +91,34 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
           <div className="p-6 md:p-8 flex flex-col gap-6 overflow-y-auto hide-scrollbar text-on-surface">
             
             {/* Quick Specs Grid Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-white/5 rounded-2xl p-4 border border-white/10">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-mist rounded-2xl p-4 border border-line">
               <div className="flex flex-col">
-                <span className="text-[10px] text-outline uppercase font-semibold">Best Time</span>
-                <span className="text-xs text-sky-300 font-semibold mt-1 flex items-center gap-1">
+                <span className="text-xs text-outline uppercase font-semibold">Best Time</span>
+                <span className="text-xs text-sea font-semibold mt-1 flex items-center gap-1">
                   <span className="material-symbols-outlined text-sm">calendar_month</span>
                   {destination.bestTimeToVisit || 'Nov - Mar'}
                 </span>
               </div>
 
               <div className="flex flex-col">
-                <span className="text-[10px] text-outline uppercase font-semibold">Recommended</span>
-                <span className="text-xs text-emerald-300 font-semibold mt-1 flex items-center gap-1">
+                <span className="text-xs text-outline uppercase font-semibold">Recommended</span>
+                <span className="text-xs text-emerald-700 font-semibold mt-1 flex items-center gap-1">
                   <span className="material-symbols-outlined text-sm">schedule</span>
                   {destination.recommendedDays || '3-5 Days'}
                 </span>
               </div>
 
               <div className="flex flex-col">
-                <span className="text-[10px] text-outline uppercase font-semibold">Estimated Budget</span>
-                <span className="text-xs text-amber-300 font-semibold mt-1 flex items-center gap-1">
+                <span className="text-xs text-outline uppercase font-semibold">Estimated Budget</span>
+                <span className="text-xs text-amber-700 font-semibold mt-1 flex items-center gap-1">
                   <span className="material-symbols-outlined text-sm">payments</span>
                   {destination.estimatedBudget || '$200 - $500'}
                 </span>
               </div>
 
               <div className="flex flex-col">
-                <span className="text-[10px] text-outline uppercase font-semibold">Currency</span>
-                <span className="text-xs text-purple-300 font-semibold mt-1 flex items-center gap-1">
+                <span className="text-xs text-outline uppercase font-semibold">Currency</span>
+                <span className="text-xs text-purple-700 font-semibold mt-1 flex items-center gap-1">
                   <span className="material-symbols-outlined text-sm">currency_exchange</span>
                   {destination.currency || 'Local Currency'}
                 </span>
@@ -137,18 +137,18 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
             </div>
 
             {/* Visa Info Box */}
-            <div className="p-4 rounded-2xl bg-teal-950/40 border border-teal-500/30 space-y-2.5">
+            <div className="p-4 rounded-2xl bg-mist border border-teal-500/30 space-y-2.5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-teal-400 text-xl">verified_user</span>
-                  <span className="font-bold text-teal-300 uppercase tracking-wide text-xs">Visa Information & Fee</span>
+                  <span className="material-symbols-outlined text-sea text-xl">verified_user</span>
+                  <span className="font-bold text-sea uppercase tracking-wide text-xs">Visa Information & Fee</span>
                 </div>
-                <span className="px-3 py-1 rounded-xl bg-teal-500/20 text-teal-300 border border-teal-400/30 font-bold text-xs">
+                <span className="px-3 py-1 rounded-xl bg-teal-500/20 text-sea border border-teal-400/30 font-bold text-xs">
                   Visa Fee: {destination.visaFee || getVisaFeeForDestination(destination.country || destination.name)}
                 </span>
               </div>
               {destination.visaInfo && (
-                <p className="text-xs text-slate-200">{destination.visaInfo}</p>
+                <p className="text-xs text-muted">{destination.visaInfo}</p>
               )}
             </div>
 
@@ -157,14 +157,14 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
               {/* Popular Attractions */}
               {attractions.length > 0 && (
                 <div className="space-y-3">
-                  <h4 className="text-sm font-semibold text-white flex items-center gap-2">
-                    <span className="material-symbols-outlined text-amber-400 text-base">castle</span>
+                  <h4 className="text-sm font-semibold text-ink flex items-center gap-2">
+                    <span className="material-symbols-outlined text-amber-700 text-base">castle</span>
                     Popular Attractions
                   </h4>
                   <ul className="space-y-2">
                     {attractions.map((item, idx) => (
-                      <li key={idx} className="flex items-center gap-2 text-xs text-slate-300 bg-white/5 p-2.5 rounded-xl border border-white/5">
-                        <span className="text-amber-400 font-bold">•</span>
+                      <li key={idx} className="flex items-center gap-2 text-xs text-muted bg-mist p-2.5 rounded-xl border border-line">
+                        <span className="text-amber-700 font-bold">•</span>
                         <span>{item}</span>
                       </li>
                     ))}
@@ -175,14 +175,14 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
               {/* Things to Do */}
               {activities.length > 0 && (
                 <div className="space-y-3">
-                  <h4 className="text-sm font-semibold text-white flex items-center gap-2">
-                    <span className="material-symbols-outlined text-sky-400 text-base">surfing</span>
+                  <h4 className="text-sm font-semibold text-ink flex items-center gap-2">
+                    <span className="material-symbols-outlined text-sea text-base">surfing</span>
                     Things to Do & Activities
                   </h4>
                   <ul className="space-y-2">
                     {activities.map((item, idx) => (
-                      <li key={idx} className="flex items-center gap-2 text-xs text-slate-300 bg-white/5 p-2.5 rounded-xl border border-white/5">
-                        <span className="text-sky-400 font-bold">✓</span>
+                      <li key={idx} className="flex items-center gap-2 text-xs text-muted bg-mist p-2.5 rounded-xl border border-line">
+                        <span className="text-sea font-bold">✓</span>
                         <span>{item}</span>
                       </li>
                     ))}
@@ -196,13 +196,13 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
               {/* Local Food */}
               {foods.length > 0 && (
                 <div className="space-y-3">
-                  <h4 className="text-sm font-semibold text-white flex items-center gap-2">
-                    <span className="material-symbols-outlined text-emerald-400 text-base">restaurant</span>
+                  <h4 className="text-sm font-semibold text-ink flex items-center gap-2">
+                    <span className="material-symbols-outlined text-emerald-700 text-base">restaurant</span>
                     Local Food & Dishes to Try
                   </h4>
                   <div className="flex flex-wrap gap-2">
                     {foods.map((food, idx) => (
-                      <span key={idx} className="text-xs bg-emerald-500/10 text-emerald-300 border border-emerald-400/20 px-3 py-1.5 rounded-xl font-medium">
+                      <span key={idx} className="text-xs bg-emerald-500/10 text-emerald-700 border border-emerald-400/20 px-3 py-1.5 rounded-xl font-medium">
                         {food}
                       </span>
                     ))}
@@ -213,13 +213,13 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
               {/* Travel Tips */}
               {tips.length > 0 && (
                 <div className="space-y-3">
-                  <h4 className="text-sm font-semibold text-white flex items-center gap-2">
-                    <span className="material-symbols-outlined text-[#17BEBB] text-base">lightbulb</span>
+                  <h4 className="text-sm font-semibold text-ink flex items-center gap-2">
+                    <span className="material-symbols-outlined text-sea text-base">lightbulb</span>
                     Travel Tips
                   </h4>
                   <ul className="space-y-2">
                     {tips.map((tip, idx) => (
-                      <li key={idx} className="text-xs text-slate-300 bg-white/5 p-2.5 rounded-xl border border-white/10">
+                      <li key={idx} className="text-xs text-muted bg-mist p-2.5 rounded-xl border border-line">
                         {tip}
                       </li>
                     ))}
@@ -229,16 +229,16 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
             </div>
 
             {/* Map Location Bar */}
-            <div className="p-3 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between text-xs text-slate-300">
+            <div className="p-3 rounded-xl bg-mist border border-line flex items-center justify-between text-xs text-muted">
               <span className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-sky-400">pin_drop</span>
+                <span className="material-symbols-outlined text-sea">pin_drop</span>
                 <span>Coordinates: {destination.lat}, {destination.lng}</span>
               </span>
               <a
                 href={`https://www.google.com/maps/search/?api=1&query=${destination.lat},${destination.lng}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sky-400 hover:underline flex items-center gap-1 font-semibold"
+                className="text-sea hover:underline flex items-center gap-1 font-semibold"
               >
                 <span>Google Maps</span>
                 <span className="material-symbols-outlined text-xs">open_in_new</span>
@@ -246,7 +246,7 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
             </div>
 
             {/* Direct Travel Agency Action Bar */}
-            <div className="pt-2 border-t border-white/10 flex flex-col gap-3">
+            <div className="pt-2 border-t border-line flex flex-col gap-3">
               <div className="text-xs font-semibold text-outline text-center">
                 Get Direct Travel Agency Quotations for {destination.name}
               </div>
@@ -254,7 +254,7 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button
                   onClick={() => setIsVisaModalOpen(true)}
-                  className="py-3 px-4 rounded-xl bg-teal-400 hover:bg-teal-300 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 shadow-lg transition-all"
+                  className="py-3 px-4 rounded-xl bg-teal-400 hover:bg-teal-300 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 shadow-studio transition-all"
                 >
                   <span className="material-symbols-outlined text-base">assignment_turned_in</span>
                   <span>Get Visa Quote for {destination.country}</span>
@@ -262,7 +262,7 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
 
                 <button
                   onClick={() => setIsFlightModalOpen(true)}
-                  className="py-3 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 shadow-lg transition-all"
+                  className="py-3 px-4 rounded-xl bg-sky-500 hover:bg-teal-800 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 shadow-studio transition-all"
                 >
                   <span className="material-symbols-outlined text-base">connecting_airports</span>
                   <span>Get Flight Quote to {destination.name}</span>
@@ -280,8 +280,8 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
                   }}
                   className={`p-3.5 rounded-2xl border transition-all flex items-center justify-center ${
                     isSaved
-                      ? 'bg-amber-500/20 text-amber-300 border-amber-400/50'
-                      : 'bg-white/10 hover:bg-white/20 text-white border-white/20'
+                      ? 'bg-amber-500/20 text-amber-700 border-amber-400/50'
+                      : 'bg-mist hover:bg-teal-50 text-ink border-line'
                   }`}
                   title={isSaved ? 'Saved to Favorites' : 'Save Destination'}
                 >
@@ -300,7 +300,7 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
                       }
                     );
                   }}
-                  className="flex-1 bg-primary text-on-primary font-bold text-sm py-3.5 px-6 rounded-2xl hover:bg-primary-fixed transition-all shadow-xl shadow-primary/20 flex items-center justify-center gap-2"
+                  className="flex-1 bg-primary text-on-primary font-bold text-sm py-3.5 px-6 rounded-2xl hover:bg-primary-fixed transition-all shadow-studio shadow-primary/20 flex items-center justify-center gap-2"
                 >
                   <span className="material-symbols-outlined text-xl">auto_awesome</span>
                   <span>Generate Full AI Itinerary</span>

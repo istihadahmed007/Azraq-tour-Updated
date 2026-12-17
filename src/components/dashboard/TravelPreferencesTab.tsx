@@ -156,16 +156,16 @@ export const TravelPreferencesTab: React.FC = () => {
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Header Banner with Save Button */}
-      <div className="rounded-2xl p-6 sm:p-8 border border-white/12 bg-[#0F2339]/95 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+      <div className="rounded-2xl p-6 sm:p-8 border border-line bg-white shadow-studio flex flex-col sm:flex-row sm:items-center justify-between gap-5">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full text-xs font-semibold bg-[#2563EB]/20 text-sky-200 border border-[#2563EB]/40">
-            <Compass className="w-3.5 h-3.5 text-[#2DD4BF]" />
+          <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full text-xs font-semibold bg-sea/20 text-sea border border-[#2563EB]/40">
+            <Compass className="w-3.5 h-3.5 text-sea" />
             <span>AI Itinerary Customizer</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-white">
+          <h2 className="text-xl sm:text-2xl font-bold text-ink">
             Travel Styles & Trip Preferences
           </h2>
-          <p className="text-xs sm:text-sm text-[#CBD5E1] max-w-2xl leading-relaxed">
+          <p className="text-xs sm:text-sm text-muted max-w-2xl leading-relaxed">
             Select the trip styles, experiences, and destinations you love. Our AI trip generator and travel agents align recommendations with these settings.
           </p>
         </div>
@@ -174,7 +174,7 @@ export const TravelPreferencesTab: React.FC = () => {
           type="button"
           onClick={handleSave}
           disabled={isSaving}
-          className="px-6 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0 min-h-[44px] disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]"
+          className="px-6 py-2.5 rounded-xl bg-sea hover:bg-teal-800 text-white font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0 min-h-[44px] disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]"
         >
           <Save className={`w-4 h-4 ${isSaving ? 'animate-spin' : ''}`} />
           <span>{isSaving ? 'Saving...' : 'Save Preferences'}</span>
@@ -182,22 +182,22 @@ export const TravelPreferencesTab: React.FC = () => {
       </div>
 
       {/* Language & Currency Card */}
-      <div className="rounded-2xl p-6 border border-white/10 bg-[#0F2339]/90 shadow-md space-y-4">
-        <h3 className="text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2 border-b border-white/10 pb-3">
-          <Globe className="w-4 h-4 text-[#2DD4BF]" />
+      <div className="rounded-2xl p-6 border border-line bg-white shadow-md space-y-4">
+        <h3 className="text-sm font-bold uppercase tracking-wider text-ink flex items-center gap-2 border-b border-line pb-3">
+          <Globe className="w-4 h-4 text-sea" />
           <span>Language & Currency Selection</span>
         </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-[#CBD5E1]">Preferred Language</label>
+            <label className="text-xs font-semibold text-muted">Preferred Language</label>
             <select
               value={preferredLanguage}
               onChange={(e) => setPreferredLanguage(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl bg-[#071426] border border-white/15 text-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB] min-h-[44px]"
+              className="w-full px-4 py-2.5 rounded-xl bg-white border border-line text-ink text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB] min-h-[44px]"
             >
               {LANGUAGES.map((lang) => (
-                <option key={lang} value={lang} className="bg-[#0F2339] text-white">
+                <option key={lang} value={lang} className="bg-white text-ink">
                   {lang}
                 </option>
               ))}
@@ -205,14 +205,14 @@ export const TravelPreferencesTab: React.FC = () => {
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-[#CBD5E1]">Preferred Currency</label>
+            <label className="text-xs font-semibold text-muted">Preferred Currency</label>
             <select
               value={preferredCurrency}
               onChange={(e) => setPreferredCurrency(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl bg-[#071426] border border-white/15 text-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB] min-h-[44px]"
+              className="w-full px-4 py-2.5 rounded-xl bg-white border border-line text-ink text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB] min-h-[44px]"
             >
               {CURRENCIES.map((c) => (
-                <option key={c.code} value={c.code} className="bg-[#0F2339] text-white">
+                <option key={c.code} value={c.code} className="bg-white text-ink">
                   {c.label}
                 </option>
               ))}
@@ -222,13 +222,13 @@ export const TravelPreferencesTab: React.FC = () => {
       </div>
 
       {/* Travel Styles Section */}
-      <div className="rounded-2xl p-6 border border-white/10 bg-[#0F2339]/90 shadow-md space-y-4">
-        <div className="flex items-center justify-between border-b border-white/10 pb-3">
-          <h3 className="text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
-            <Compass className="w-4 h-4 text-[#2DD4BF]" />
+      <div className="rounded-2xl p-6 border border-line bg-white shadow-md space-y-4">
+        <div className="flex items-center justify-between border-b border-line pb-3">
+          <h3 className="text-sm font-bold uppercase tracking-wider text-ink flex items-center gap-2">
+            <Compass className="w-4 h-4 text-sea" />
             <span>Travel Styles ({travelStyles.length} selected)</span>
           </h3>
-          <span className="text-xs text-slate-400">Click to toggle</span>
+          <span className="text-xs text-muted">Click to toggle</span>
         </div>
 
         <div className="flex flex-wrap gap-2">
@@ -241,8 +241,8 @@ export const TravelPreferencesTab: React.FC = () => {
                 onClick={() => toggleTravelStyle(style)}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
                   selected
-                    ? 'bg-[#2563EB] text-white shadow-xs font-bold'
-                    : 'bg-[#071426] hover:bg-slate-800 text-[#CBD5E1] border border-white/10'
+                    ? 'bg-sea text-white shadow-xs font-bold'
+                    : 'bg-white hover:bg-teal-50 text-muted border border-line'
                 }`}
               >
                 {selected && <Check className="w-3.5 h-3.5" />}
@@ -254,13 +254,13 @@ export const TravelPreferencesTab: React.FC = () => {
       </div>
 
       {/* Travel Interests Section */}
-      <div className="rounded-2xl p-6 border border-white/10 bg-[#0F2339]/90 shadow-md space-y-4">
-        <div className="flex items-center justify-between border-b border-white/10 pb-3">
-          <h3 className="text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
-            <Heart className="w-4 h-4 text-[#2DD4BF]" />
+      <div className="rounded-2xl p-6 border border-line bg-white shadow-md space-y-4">
+        <div className="flex items-center justify-between border-b border-line pb-3">
+          <h3 className="text-sm font-bold uppercase tracking-wider text-ink flex items-center gap-2">
+            <Heart className="w-4 h-4 text-sea" />
             <span>Travel Interests & Activities ({travelInterests.length} selected)</span>
           </h3>
-          <span className="text-xs text-slate-400">Click to toggle</span>
+          <span className="text-xs text-muted">Click to toggle</span>
         </div>
 
         <div className="flex flex-wrap gap-2">
@@ -274,7 +274,7 @@ export const TravelPreferencesTab: React.FC = () => {
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
                   selected
                     ? 'bg-teal-600 text-white shadow-xs font-bold'
-                    : 'bg-[#071426] hover:bg-slate-800 text-[#CBD5E1] border border-white/10'
+                    : 'bg-white hover:bg-teal-50 text-muted border border-line'
                 }`}
               >
                 {selected && <Check className="w-3.5 h-3.5" />}
@@ -286,13 +286,13 @@ export const TravelPreferencesTab: React.FC = () => {
       </div>
 
       {/* Preferred Destinations Section */}
-      <div className="rounded-2xl p-6 border border-white/10 bg-[#0F2339]/90 shadow-md space-y-4">
-        <div className="flex items-center justify-between border-b border-white/10 pb-3">
-          <h3 className="text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
-            <MapPin className="w-4 h-4 text-[#2DD4BF]" />
+      <div className="rounded-2xl p-6 border border-line bg-white shadow-md space-y-4">
+        <div className="flex items-center justify-between border-b border-line pb-3">
+          <h3 className="text-sm font-bold uppercase tracking-wider text-ink flex items-center gap-2">
+            <MapPin className="w-4 h-4 text-sea" />
             <span>Preferred Destinations Wishlist ({preferredDestinations.length} chosen)</span>
           </h3>
-          <span className="text-xs text-slate-400">Click to toggle</span>
+          <span className="text-xs text-muted">Click to toggle</span>
         </div>
 
         <div className="flex flex-wrap gap-2">
@@ -306,7 +306,7 @@ export const TravelPreferencesTab: React.FC = () => {
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
                   selected
                     ? 'bg-indigo-600 text-white shadow-xs font-bold'
-                    : 'bg-[#071426] hover:bg-slate-800 text-[#CBD5E1] border border-white/10'
+                    : 'bg-white hover:bg-teal-50 text-muted border border-line'
                 }`}
               >
                 {selected && <Check className="w-3.5 h-3.5" />}
@@ -323,7 +323,7 @@ export const TravelPreferencesTab: React.FC = () => {
             value={customDestination}
             onChange={(e) => setCustomDestination(e.target.value)}
             placeholder="Add any other country, city, or island..."
-            className="flex-1 px-4 py-2 rounded-xl bg-[#071426] border border-white/15 text-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+            className="flex-1 px-4 py-2 rounded-xl bg-white border border-line text-ink text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
             onKeyDown={(e) => {
               if (e.key === 'Enter') {
                 e.preventDefault();
@@ -334,7 +334,7 @@ export const TravelPreferencesTab: React.FC = () => {
           <button
             type="button"
             onClick={addCustomDestination}
-            className="px-5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer border border-white/15"
+            className="px-5 py-2 rounded-xl bg-mist hover:bg-teal-50 text-ink font-semibold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer border border-line"
           >
             <Plus className="w-4 h-4" />
             <span>Add</span>

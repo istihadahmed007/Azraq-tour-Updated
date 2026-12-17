@@ -101,20 +101,20 @@ export const PackageDetailModal: React.FC<PackageDetailModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 md:p-6 animate-fadeIn">
-      <div className="relative w-full max-w-4xl bg-slate-900 border border-slate-700/80 rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden my-2 sm:my-6 max-h-[94vh] flex flex-col">
+      <div className="relative w-full max-w-4xl bg-white border border-line rounded-2xl sm:rounded-3xl shadow-studio overflow-hidden my-2 sm:my-6 max-h-[94vh] flex flex-col">
         {/* Top Control Bar */}
         <div className="absolute top-3 right-3 z-30 flex items-center gap-2">
           <button
             onClick={() => toggleSavePackage(pkg.id)}
             aria-label={isSaved ? 'Remove from saved' : 'Save to wishlist'}
-            className="w-11 h-11 rounded-full bg-slate-950/80 hover:bg-slate-900 text-white border border-slate-700/70 transition-all flex items-center justify-center shadow-lg cursor-pointer active:scale-95"
+            className="w-11 h-11 rounded-full bg-mist hover:bg-teal-50 text-ink border border-line transition-all flex items-center justify-center shadow-studio cursor-pointer active:scale-95"
           >
-            <Heart className={`w-5 h-5 ${isSaved ? 'fill-rose-500 text-rose-500' : 'text-white'}`} />
+            <Heart className={`w-5 h-5 ${isSaved ? 'fill-rose-500 text-rose-500' : 'text-ink'}`} />
           </button>
           <button
             onClick={onClose}
             aria-label="Close modal"
-            className="w-11 h-11 rounded-full bg-slate-950/80 hover:bg-slate-900 text-white border border-slate-700/70 transition-all flex items-center justify-center shadow-lg cursor-pointer active:scale-95"
+            className="w-11 h-11 rounded-full bg-mist hover:bg-teal-50 text-ink border border-line transition-all flex items-center justify-center shadow-studio cursor-pointer active:scale-95"
           >
             <X className="w-5 h-5" />
           </button>
@@ -167,7 +167,7 @@ export const PackageDetailModal: React.FC<PackageDetailModalProps> = ({
           </div>
 
           {/* Sticky Tab Navigation Bar (min 48px tap targets, horizontally scrollable) */}
-          <div className="sticky top-0 z-20 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 px-4 sm:px-6 overflow-x-auto no-scrollbar">
+          <div className="sticky top-0 z-20 bg-white backdrop-blur-md border-b border-line px-4 sm:px-6 overflow-x-auto no-scrollbar">
             <div className="flex items-center gap-2 min-w-max py-2">
               {tabs.map((tab) => {
                 const isActive = activeTab === tab.id;
@@ -179,7 +179,7 @@ export const PackageDetailModal: React.FC<PackageDetailModalProps> = ({
                     className={`min-h-[48px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap flex items-center justify-center ${
                       isActive
                         ? 'bg-sky-600 text-white shadow-md'
-                        : 'text-slate-300 hover:text-white hover:bg-slate-800'
+                        : 'text-muted hover:text-ink hover:bg-teal-50'
                     }`}
                   >
                     {tab.label}
@@ -195,12 +195,12 @@ export const PackageDetailModal: React.FC<PackageDetailModalProps> = ({
             {activeTab === 'overview' && (
               <div className="space-y-6 animate-fadeIn">
                 {/* Description */}
-                <div className="bg-slate-800/40 p-5 rounded-2xl border border-slate-700/50 space-y-3">
-                  <h3 className="text-sm font-bold uppercase tracking-wider text-sky-400 flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-sky-400" />
+                <div className="bg-mist p-5 rounded-2xl border border-line space-y-3">
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-sea flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-sea" />
                     Trip Highlights & Summary
                   </h3>
-                  <p className="text-sm sm:text-base text-slate-200 leading-relaxed">{pkg.description}</p>
+                  <p className="text-sm sm:text-base text-muted leading-relaxed">{pkg.description}</p>
                 </div>
 
                 <PartnerQuickLinks placement="package_overview" title="Optional extras for your trip" dark
@@ -210,27 +210,27 @@ export const PackageDetailModal: React.FC<PackageDetailModalProps> = ({
                 {/* Pricing Tiers Table */}
                 {pkg.pricing_tiers && pkg.pricing_tiers.length > 0 && (
                   <div className="space-y-3">
-                    <h3 className="text-sm font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-2">
-                      <DollarSign className="w-4 h-4 text-emerald-400" />
+                    <h3 className="text-sm font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-2">
+                      <DollarSign className="w-4 h-4 text-emerald-700" />
                       Transparent Group Pricing (Per Person)
                     </h3>
-                    <div className="overflow-x-auto rounded-2xl border border-slate-700/80 bg-slate-800/30">
+                    <div className="overflow-x-auto rounded-2xl border border-line bg-mist">
                       <table className="w-full text-left text-xs sm:text-sm">
-                        <thead className="bg-slate-800/80 text-sky-300 font-bold border-b border-slate-700/80">
+                        <thead className="bg-mist text-sea font-bold border-b border-line">
                           <tr>
                             <th className="py-3.5 px-4">Group Size</th>
                             <th className="py-3.5 px-4">Price Per Person</th>
                             <th className="py-3.5 px-4">Inclusions Included</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-800/60 text-slate-200">
+                        <tbody className="divide-y divide-line text-muted">
                           {pkg.pricing_tiers.map((tier, idx) => (
-                            <tr key={idx} className="hover:bg-slate-800/50 transition-colors">
+                            <tr key={idx} className="hover:bg-teal-50 transition-colors">
                               <td className="py-3.5 px-4 font-semibold">{tier.pax} Traveler(s)</td>
-                              <td className="py-3.5 px-4 font-mono font-extrabold text-emerald-400 text-sm sm:text-base">
+                              <td className="py-3.5 px-4 font-mono font-extrabold text-emerald-700 text-sm sm:text-base">
                                 {pkg.currency === 'BDT' ? '৳' : pkg.currency} {tier.price.toLocaleString()}
                               </td>
-                              <td className="py-3.5 px-4 font-medium text-slate-300">Hotels, Transfers & Tours</td>
+                              <td className="py-3.5 px-4 font-medium text-muted">Hotels, Transfers & Tours</td>
                             </tr>
                           ))}
                         </tbody>
@@ -241,52 +241,52 @@ export const PackageDetailModal: React.FC<PackageDetailModalProps> = ({
 
                 {/* Hotel, Meals, Transportation Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                  <div className="bg-slate-800/40 p-4 rounded-2xl border border-slate-700/50 space-y-1.5">
-                    <div className="flex items-center gap-2 text-sky-400 font-bold text-xs uppercase tracking-wider">
+                  <div className="bg-mist p-4 rounded-2xl border border-line space-y-1.5">
+                    <div className="flex items-center gap-2 text-sea font-bold text-xs uppercase tracking-wider">
                       <Building2 className="w-4 h-4" />
                       Hotel Stay
                     </div>
-                    <p className="text-xs sm:text-sm text-slate-200 font-medium">{pkg.hotel || '3-4 Star Handpicked City Hotels'}</p>
+                    <p className="text-xs sm:text-sm text-muted font-medium">{pkg.hotel || '3-4 Star Handpicked City Hotels'}</p>
                   </div>
 
-                  <div className="bg-slate-800/40 p-4 rounded-2xl border border-slate-700/50 space-y-1.5">
-                    <div className="flex items-center gap-2 text-emerald-400 font-bold text-xs uppercase tracking-wider">
+                  <div className="bg-mist p-4 rounded-2xl border border-line space-y-1.5">
+                    <div className="flex items-center gap-2 text-emerald-700 font-bold text-xs uppercase tracking-wider">
                       <Utensils className="w-4 h-4" />
                       Meal Inclusions
                     </div>
-                    <p className="text-xs sm:text-sm text-slate-200 font-medium">{pkg.meals || 'Daily Breakfast & Curated Lunches'}</p>
+                    <p className="text-xs sm:text-sm text-muted font-medium">{pkg.meals || 'Daily Breakfast & Curated Lunches'}</p>
                   </div>
 
-                  <div className="bg-slate-800/40 p-4 rounded-2xl border border-slate-700/50 space-y-1.5">
-                    <div className="flex items-center gap-2 text-amber-400 font-bold text-xs uppercase tracking-wider">
+                  <div className="bg-mist p-4 rounded-2xl border border-line space-y-1.5">
+                    <div className="flex items-center gap-2 text-amber-700 font-bold text-xs uppercase tracking-wider">
                       <Bus className="w-4 h-4" />
                       Airport & Sightseeing
                     </div>
-                    <p className="text-xs sm:text-sm text-slate-200 font-medium">{pkg.transportation || 'Private AC Vehicles & Transfers'}</p>
+                    <p className="text-xs sm:text-sm text-muted font-medium">{pkg.transportation || 'Private AC Vehicles & Transfers'}</p>
                   </div>
                 </div>
 
                 {/* Trust Badges */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-                  <div className="flex items-center gap-3 p-3.5 rounded-xl bg-slate-800/30 border border-slate-700/40 text-xs">
-                    <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0" />
+                  <div className="flex items-center gap-3 p-3.5 rounded-xl bg-mist border border-line text-xs">
+                    <ShieldCheck className="w-5 h-5 text-emerald-700 shrink-0" />
                     <div>
-                      <p className="font-bold text-white">100% Genuine Rates</p>
-                      <p className="text-slate-400 text-[11px]">No hidden booking markups</p>
+                      <p className="font-bold text-ink">100% Genuine Rates</p>
+                      <p className="text-muted text-xs">No hidden booking markups</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3 p-3.5 rounded-xl bg-slate-800/30 border border-slate-700/40 text-xs">
-                    <HeartHandshake className="w-5 h-5 text-sky-400 shrink-0" />
+                  <div className="flex items-center gap-3 p-3.5 rounded-xl bg-mist border border-line text-xs">
+                    <HeartHandshake className="w-5 h-5 text-sea shrink-0" />
                     <div>
-                      <p className="font-bold text-white">Free Consultation</p>
-                      <p className="text-slate-400 text-[11px]">Direct itinerary customizing</p>
+                      <p className="font-bold text-ink">Free Consultation</p>
+                      <p className="text-muted text-xs">Direct itinerary customizing</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3 p-3.5 rounded-xl bg-slate-800/30 border border-slate-700/40 text-xs">
-                    <Headphones className="w-5 h-5 text-amber-400 shrink-0" />
+                  <div className="flex items-center gap-3 p-3.5 rounded-xl bg-mist border border-line text-xs">
+                    <Headphones className="w-5 h-5 text-amber-700 shrink-0" />
                     <div>
-                      <p className="font-bold text-white">24/7 Dhaka Support</p>
-                      <p className="text-slate-400 text-[11px]">Assistance while traveling</p>
+                      <p className="font-bold text-ink">24/7 Dhaka Support</p>
+                      <p className="text-muted text-xs">Assistance while traveling</p>
                     </div>
                   </div>
                 </div>
@@ -297,11 +297,11 @@ export const PackageDetailModal: React.FC<PackageDetailModalProps> = ({
             {activeTab === 'itinerary' && (
               <div className="space-y-4 animate-fadeIn">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-bold uppercase tracking-wider text-sky-400 flex items-center gap-2">
-                    <Calendar className="w-4 h-4 text-sky-400" />
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-sea flex items-center gap-2">
+                    <Calendar className="w-4 h-4 text-sea" />
                     Day-by-Day Detailed Schedule
                   </h3>
-                  <span className="text-xs text-slate-400 font-semibold">{pkg.duration}</span>
+                  <span className="text-xs text-muted font-semibold">{pkg.duration}</span>
                 </div>
 
                 <div className="space-y-3">
@@ -311,29 +311,29 @@ export const PackageDetailModal: React.FC<PackageDetailModalProps> = ({
                       return (
                         <div
                           key={dayItem.day}
-                          className="bg-slate-800/40 rounded-2xl border border-slate-700/60 overflow-hidden transition-all"
+                          className="bg-mist rounded-2xl border border-line overflow-hidden transition-all"
                         >
                           <button
                             onClick={() => toggleDay(dayItem.day)}
                             type="button"
-                            className="w-full min-h-[48px] p-4 text-left flex items-center justify-between bg-slate-800/60 hover:bg-slate-800 transition-colors cursor-pointer"
+                            className="w-full min-h-[48px] p-4 text-left flex items-center justify-between bg-mist hover:bg-teal-50 transition-colors cursor-pointer"
                           >
                             <div className="flex items-center gap-3">
-                              <span className="px-3 py-1 rounded-xl bg-sky-600/90 text-white font-extrabold text-xs shadow-sm shrink-0">
+                              <span className="px-3 py-1 rounded-xl bg-sky-600/90 text-ink font-extrabold text-xs shadow-sm shrink-0">
                                 Day {dayItem.day}
                               </span>
-                              <span className="font-bold text-sm sm:text-base text-white">{dayItem.title}</span>
+                              <span className="font-bold text-sm sm:text-base text-ink">{dayItem.title}</span>
                             </div>
                             {isExpanded ? (
-                              <ChevronUp className="w-4 h-4 text-sky-400 shrink-0" />
+                              <ChevronUp className="w-4 h-4 text-sea shrink-0" />
                             ) : (
-                              <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
+                              <ChevronDown className="w-4 h-4 text-muted shrink-0" />
                             )}
                           </button>
 
                           {isExpanded && (
-                            <div className="p-4 sm:p-5 space-y-3 bg-slate-900/40 border-t border-slate-800">
-                              <ul className="space-y-2 text-xs sm:text-sm text-slate-200">
+                            <div className="p-4 sm:p-5 space-y-3 bg-white border-t border-line">
+                              <ul className="space-y-2 text-xs sm:text-sm text-muted">
                                 {dayItem.activities &&
                                   dayItem.activities.map((act, actIdx) => (
                                     <li key={actIdx} className="flex items-start gap-2.5">
@@ -343,7 +343,7 @@ export const PackageDetailModal: React.FC<PackageDetailModalProps> = ({
                                   ))}
                               </ul>
                               {(dayItem.meals || dayItem.overnight) && (
-                                <div className="pt-3 border-t border-slate-800 flex flex-wrap gap-4 text-xs font-semibold text-sky-200">
+                                <div className="pt-3 border-t border-line flex flex-wrap gap-4 text-xs font-semibold text-sea">
                                   {dayItem.meals && <span>Meals: {dayItem.meals}</span>}
                                   {dayItem.overnight && <span>Overnight: {dayItem.overnight}</span>}
                                 </div>
@@ -354,7 +354,7 @@ export const PackageDetailModal: React.FC<PackageDetailModalProps> = ({
                       );
                     })
                   ) : (
-                    <p className="text-xs text-slate-400 p-4">Detailed day schedule provided upon inquiry.</p>
+                    <p className="text-xs text-muted p-4">Detailed day schedule provided upon inquiry.</p>
                   )}
                 </div>
               </div>
@@ -364,41 +364,41 @@ export const PackageDetailModal: React.FC<PackageDetailModalProps> = ({
             {activeTab === 'inclusions' && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-fadeIn">
                 {/* Inclusions */}
-                <div className="bg-emerald-950/20 border border-emerald-500/30 p-5 rounded-2xl space-y-4">
-                  <h4 className="text-sm font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-2">
+                <div className="bg-mist border border-emerald-500/30 p-5 rounded-2xl space-y-4">
+                  <h4 className="text-sm font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4" />
                     Package Inclusions
                   </h4>
-                  <ul className="space-y-3 text-xs sm:text-sm text-slate-200">
+                  <ul className="space-y-3 text-xs sm:text-sm text-muted">
                     {pkg.inclusions && pkg.inclusions.length > 0 ? (
                       pkg.inclusions.map((inc, i) => (
                         <li key={i} className="flex items-start gap-2.5">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
                           <span className="leading-relaxed">{inc}</span>
                         </li>
                       ))
                     ) : (
-                      <p className="text-xs text-slate-400">Information provided on booking confirmation.</p>
+                      <p className="text-xs text-muted">Information provided on booking confirmation.</p>
                     )}
                   </ul>
                 </div>
 
                 {/* Exclusions */}
                 <div className="bg-rose-950/20 border border-rose-500/30 p-5 rounded-2xl space-y-4">
-                  <h4 className="text-sm font-bold uppercase tracking-wider text-rose-400 flex items-center gap-2">
+                  <h4 className="text-sm font-bold uppercase tracking-wider text-rose-700 flex items-center gap-2">
                     <XCircle className="w-4 h-4" />
                     Package Exclusions
                   </h4>
-                  <ul className="space-y-3 text-xs sm:text-sm text-slate-200">
+                  <ul className="space-y-3 text-xs sm:text-sm text-muted">
                     {pkg.exclusions && pkg.exclusions.length > 0 ? (
                       pkg.exclusions.map((exc, i) => (
                         <li key={i} className="flex items-start gap-2.5">
-                          <XCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                          <XCircle className="w-4 h-4 text-rose-700 shrink-0 mt-0.5" />
                           <span className="leading-relaxed">{exc}</span>
                         </li>
                       ))
                     ) : (
-                      <p className="text-xs text-slate-400">Personal expenses, optional entrance tickets.</p>
+                      <p className="text-xs text-muted">Personal expenses, optional entrance tickets.</p>
                     )}
                   </ul>
                 </div>
@@ -409,35 +409,35 @@ export const PackageDetailModal: React.FC<PackageDetailModalProps> = ({
             {activeTab === 'reviews' && (
               <div className="space-y-6 animate-fadeIn">
                 {/* Rating Summary */}
-                <div className="bg-slate-800/40 p-5 rounded-2xl border border-slate-700/50 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="bg-mist p-5 rounded-2xl border border-line flex flex-col sm:flex-row items-center justify-between gap-4">
                   <div className="flex items-center gap-4">
-                    <div className="w-16 h-16 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex flex-col items-center justify-center text-amber-300">
-                      <span className="text-2xl font-black">4.9</span>
-                      <span className="text-[10px] uppercase font-bold text-amber-400">Rating</span>
+                    <div className="w-16 h-16 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex flex-col items-center justify-center text-amber-700">
+                      <span className="text-2xl font-bold">4.9</span>
+                      <span className="text-xs uppercase font-bold text-amber-700">Rating</span>
                     </div>
                     <div>
-                      <div className="flex items-center gap-1 text-amber-400">
+                      <div className="flex items-center gap-1 text-amber-700">
                         {[...Array(5)].map((_, i) => (
                           <Star key={i} className="w-4 h-4 fill-amber-400" />
                         ))}
                       </div>
-                      <p className="text-xs text-slate-300 font-medium mt-1">Based on 140+ verified Bangladeshi travelers</p>
+                      <p className="text-xs text-muted font-medium mt-1">Based on 140+ verified Bangladeshi travelers</p>
                     </div>
                   </div>
-                  <span className="text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
+                  <span className="text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-500/10 text-emerald-700 border border-emerald-500/30">
                     100% Verified Guest Reviews
                   </span>
                 </div>
 
                 {/* Traveler Photos Gallery */}
                 <div className="space-y-3">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-sea flex items-center gap-1.5">
                     <Camera className="w-4 h-4" />
                     Trip Photo Gallery
                   </h4>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                     {galleryImages.map((imgUrl, i) => (
-                      <div key={i} className="h-28 sm:h-32 rounded-xl overflow-hidden border border-slate-700/60 bg-slate-950">
+                      <div key={i} className="h-28 sm:h-32 rounded-xl overflow-hidden border border-line bg-mist">
                         <img
                           src={getOptimizedUnsplashUrl(imgUrl, 400, 75)}
                           alt={`Trip photo ${i + 1}`}
@@ -450,20 +450,20 @@ export const PackageDetailModal: React.FC<PackageDetailModalProps> = ({
 
                 {/* Review Cards */}
                 <div className="space-y-3">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-sky-400">Recent Guest Feedback</h4>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-sea">Recent Guest Feedback</h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     {guestReviews.map((rev, idx) => (
-                      <div key={idx} className="bg-slate-800/30 p-4 rounded-xl border border-slate-700/40 space-y-2">
+                      <div key={idx} className="bg-mist p-4 rounded-xl border border-line space-y-2">
                         <div className="flex items-center justify-between">
-                          <span className="font-bold text-white text-xs sm:text-sm">{rev.name} ({rev.city})</span>
-                          <div className="flex items-center gap-0.5 text-amber-400">
+                          <span className="font-bold text-ink text-xs sm:text-sm">{rev.name} ({rev.city})</span>
+                          <div className="flex items-center gap-0.5 text-amber-700">
                             {[...Array(rev.rating)].map((_, i) => (
                               <Star key={i} className="w-3 h-3 fill-amber-400" />
                             ))}
                           </div>
                         </div>
-                        <p className="text-xs text-slate-300 leading-relaxed italic">"{rev.comment}"</p>
-                        <p className="text-[11px] text-slate-500">{rev.date}</p>
+                        <p className="text-xs text-muted leading-relaxed italic">"{rev.comment}"</p>
+                        <p className="text-xs text-slate-500">{rev.date}</p>
                       </div>
                     ))}
                   </div>
@@ -475,26 +475,26 @@ export const PackageDetailModal: React.FC<PackageDetailModalProps> = ({
             {activeTab === 'policies' && (
               <div className="space-y-6 animate-fadeIn">
                 {/* Visa Details */}
-                <div className="bg-slate-800/40 p-5 rounded-2xl border border-slate-700/50 space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/60 pb-3">
-                    <h4 className="text-sm font-bold uppercase tracking-wider text-sky-400 flex items-center gap-2">
+                <div className="bg-mist p-5 rounded-2xl border border-line space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
+                    <h4 className="text-sm font-bold uppercase tracking-wider text-sea flex items-center gap-2">
                       <FileCheck className="w-4 h-4" />
                       Visa Requirements ({pkg.country})
                     </h4>
-                    <div className="px-3 py-1 rounded-xl bg-teal-500/10 border border-teal-500/30 text-teal-300 text-xs font-bold flex items-center gap-1.5">
+                    <div className="px-3 py-1 rounded-xl bg-teal-500/10 border border-teal-500/30 text-sea text-xs font-bold flex items-center gap-1.5">
                       <span>Visa Fee:</span>
-                      <span className="text-white font-extrabold">{pkg.visa_fee || getVisaFeeForDestination(pkg.country || pkg.destination_name)}</span>
+                      <span className="text-ink font-extrabold">{pkg.visa_fee || getVisaFeeForDestination(pkg.country || pkg.destination_name)}</span>
                     </div>
                   </div>
 
-                  <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-muted leading-relaxed">
                     {pkg.visa_information || 'Azraq provides complete document verification and embassy submission support.'}
                   </p>
 
                   {pkg.required_documents && pkg.required_documents.length > 0 && (
                     <div className="pt-2">
-                      <p className="font-bold text-slate-300 text-xs uppercase tracking-wider mb-2">Required Documents Checklist:</p>
-                      <ul className="space-y-1.5 pl-4 list-disc text-xs sm:text-sm text-slate-300">
+                      <p className="font-bold text-muted text-xs uppercase tracking-wider mb-2">Required Documents Checklist:</p>
+                      <ul className="space-y-1.5 pl-4 list-disc text-xs sm:text-sm text-muted">
                         {pkg.required_documents.map((doc, i) => (
                           <li key={i}>{doc}</li>
                         ))}
@@ -505,18 +505,18 @@ export const PackageDetailModal: React.FC<PackageDetailModalProps> = ({
 
                 {/* Important Notes & Policies */}
                 <div className="bg-amber-950/20 p-5 rounded-2xl border border-amber-500/30 space-y-3 text-xs sm:text-sm">
-                  <h4 className="font-bold uppercase tracking-wider text-amber-400 flex items-center gap-2">
+                  <h4 className="font-bold uppercase tracking-wider text-amber-700 flex items-center gap-2">
                     <ShieldAlert className="w-4 h-4" />
                     Booking & Cancellation Policies
                   </h4>
-                  <p className="text-amber-200/90 leading-relaxed">
+                  <p className="text-amber-700 leading-relaxed">
                     • Free date adjustment consultation prior to flight ticket issuance and hotel vouchers.
                   </p>
-                  <p className="text-amber-200/90 leading-relaxed">
+                  <p className="text-amber-700 leading-relaxed">
                     • 100% transparent fee disclosure with direct payment receipt documentation.
                   </p>
                   {pkg.important_notes?.map((note, i) => (
-                    <p key={i} className="text-amber-200/90 leading-relaxed">• {note}</p>
+                    <p key={i} className="text-amber-700 leading-relaxed">• {note}</p>
                   ))}
                 </div>
               </div>
@@ -525,12 +525,12 @@ export const PackageDetailModal: React.FC<PackageDetailModalProps> = ({
         </div>
 
         {/* Sticky Mobile & Desktop Booking CTA Bar (Always visible at bottom, min 48px tap targets) */}
-        <div className="p-3 sm:p-5 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 flex items-center justify-between gap-3 shadow-2xl shrink-0">
+        <div className="p-3 sm:p-5 bg-mist backdrop-blur-md border-t border-line flex items-center justify-between gap-3 shadow-studio shrink-0">
           <div className="hidden sm:block">
-            <p className="text-[11px] uppercase font-bold text-emerald-400">Total Starting Price</p>
-            <p className="text-lg font-mono font-extrabold text-white">
+            <p className="text-xs uppercase font-bold text-emerald-700">Total Starting Price</p>
+            <p className="text-lg font-mono font-extrabold text-ink">
               {pkg.currency === 'BDT' ? '৳' : pkg.currency} {pkg.price.toLocaleString()}
-              <span className="text-xs font-normal text-slate-400"> / pax</span>
+              <span className="text-xs font-normal text-muted"> / pax</span>
             </p>
           </div>
 
@@ -550,7 +550,7 @@ export const PackageDetailModal: React.FC<PackageDetailModalProps> = ({
                 onRequestQuote(pkg);
               }}
               type="button"
-              className="flex-1 sm:flex-none min-h-[48px] px-6 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 hover:from-sky-400 hover:to-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+              className="flex-1 sm:flex-none min-h-[48px] px-6 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 hover:from-sky-400 hover:to-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-studio transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
             >
               <Send className="w-4 h-4" />
               <span>Book / Request Quote</span>

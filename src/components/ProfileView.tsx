@@ -153,7 +153,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#071426] text-[#F8FAFC] pb-32 pt-20">
+    <div className="min-h-screen text-ink pb-32 pt-8">
       <SEOHead
         title="User Dashboard & Travel Profile | Azraq Trips"
         description="Access your personalized Azraq Trips travel account. Manage saved itineraries, track live flight & visa quotes, and update traveler preferences."
@@ -166,10 +166,10 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         {/* ========================================================================= */}
         <nav
           aria-label="Platform exploration"
-          className="rounded-2xl p-2.5 sm:p-3 border border-white/10 bg-[#0F2339]/95 shadow-md flex items-center justify-between overflow-x-auto hide-scrollbar gap-2"
+          className="rounded-2xl p-2.5 sm:p-3 border border-line bg-white shadow-md flex items-center justify-between overflow-x-auto hide-scrollbar gap-2"
         >
           <div className="flex items-center gap-1.5 min-w-max">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#2DD4BF] px-2 flex items-center gap-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-sea px-2 flex items-center gap-1">
               <Globe className="w-3.5 h-3.5" />
               <span>Explore:</span>
             </span>
@@ -179,63 +179,63 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('destinations')}
-                  className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-[#CBD5E1] hover:text-white transition-colors flex items-center gap-1.5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                  className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-mist hover:bg-teal-50 text-muted hover:text-ink transition-colors flex items-center gap-1.5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
                 >
-                  <Globe className="w-3.5 h-3.5 text-sky-400" />
+                  <Globe className="w-3.5 h-3.5 text-sea" />
                   <span>Destinations</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => onNavigate('packages')}
-                  className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-[#CBD5E1] hover:text-white transition-colors flex items-center gap-1.5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                  className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-mist hover:bg-teal-50 text-muted hover:text-ink transition-colors flex items-center gap-1.5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
                 >
-                  <Package className="w-3.5 h-3.5 text-indigo-400" />
+                  <Package className="w-3.5 h-3.5 text-indigo-700" />
                   <span>Packages</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => onNavigate('visa')}
-                  className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-[#CBD5E1] hover:text-white transition-colors flex items-center gap-1.5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                  className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-mist hover:bg-teal-50 text-muted hover:text-ink transition-colors flex items-center gap-1.5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
                 >
-                  <Stamp className="w-3.5 h-3.5 text-[#2DD4BF]" />
+                  <Stamp className="w-3.5 h-3.5 text-sea" />
                   <span>Visa</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => onNavigate('guides')}
-                  className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-[#CBD5E1] hover:text-white transition-colors flex items-center gap-1.5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                  className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-mist hover:bg-teal-50 text-muted hover:text-ink transition-colors flex items-center gap-1.5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
                 >
-                  <BookOpen className="w-3.5 h-3.5 text-amber-400" />
+                  <BookOpen className="w-3.5 h-3.5 text-amber-700" />
                   <span>Guides</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => onNavigate('flights')}
-                  className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-[#CBD5E1] hover:text-white transition-colors flex items-center gap-1.5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                  className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-mist hover:bg-teal-50 text-muted hover:text-ink transition-colors flex items-center gap-1.5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
                 >
-                  <Plane className="w-3.5 h-3.5 text-sky-400" />
+                  <Plane className="w-3.5 h-3.5 text-sea" />
                   <span>Flights</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => onNavigate('feed')}
-                  className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-[#CBD5E1] hover:text-white transition-colors flex items-center gap-1.5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                  className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-mist hover:bg-teal-50 text-muted hover:text-ink transition-colors flex items-center gap-1.5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
                 >
-                  <Users className="w-3.5 h-3.5 text-teal-400" />
+                  <Users className="w-3.5 h-3.5 text-sea" />
                   <span>Community</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => onNavigate('planner')}
-                  className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-[#CBD5E1] hover:text-white transition-colors flex items-center gap-1.5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                  className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-mist hover:bg-teal-50 text-muted hover:text-ink transition-colors flex items-center gap-1.5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
                 >
-                  <Compass className="w-3.5 h-3.5 text-[#2DD4BF]" />
+                  <Compass className="w-3.5 h-3.5 text-sea" />
                   <span>Planner</span>
                 </button>
               </>
@@ -243,7 +243,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <span className="px-3 py-1 rounded-xl text-xs font-bold bg-[#2563EB]/15 text-[#2DD4BF] border border-[#2DD4BF]/30 flex items-center gap-1">
+            <span className="px-3 py-1 rounded-xl text-xs font-bold bg-sea/15 text-sea border border-[#2DD4BF]/30 flex items-center gap-1">
               <UserIcon className="w-3.5 h-3.5" />
               <span>Travel Profile</span>
             </span>
@@ -256,16 +256,16 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         {!user ? (
           <div className="space-y-6 animate-fade-in">
             {/* Welcome Card */}
-            <div className="rounded-2xl p-6 sm:p-10 border border-white/15 bg-[#0F2339]/95 shadow-xl text-center space-y-5 max-w-2xl mx-auto">
+            <div className="rounded-2xl p-6 sm:p-10 border border-line bg-white shadow-studio text-center space-y-5 max-w-2xl mx-auto">
               <div className="flex justify-center">
                 <AzraqLogo size={42} surface="pill" className="px-4 py-2 rounded-2xl shadow-md" />
               </div>
 
               <div className="space-y-2">
-                <h1 className="text-xl sm:text-3xl font-bold text-white tracking-tight">
+                <h1 className="text-xl sm:text-3xl font-bold text-ink tracking-tight">
                   Welcome to Your Azraq Trips Account
                 </h1>
-                <p className="text-sm sm:text-base text-[#CBD5E1] max-w-lg mx-auto leading-relaxed">
+                <p className="text-sm sm:text-base text-muted max-w-lg mx-auto leading-relaxed">
                   Sign in to view real-time flight quotes, track visa applications, save custom multi-day itineraries, and manage travel preferences.
                 </p>
               </div>
@@ -275,18 +275,18 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 <button
                   type="button"
                   onClick={() => openAuthModal('otp_entry', '/profile')}
-                  className="px-6 py-3 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer min-h-[44px] focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]"
+                  className="px-6 py-3 rounded-xl bg-sea hover:bg-teal-800 text-white font-bold text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer min-h-[44px] focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]"
                 >
-                  <Sparkles className="w-4 h-4 text-[#2DD4BF]" />
+                  <Sparkles className="w-4 h-4 text-sea" />
                   <span>Sign In with OTP / Email</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => openAuthModal('register', '/profile')}
-                  className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-[#F8FAFC] font-semibold text-sm border border-white/20 transition-all flex items-center gap-2 cursor-pointer min-h-[44px] focus:outline-none focus:ring-2 focus:ring-white/40"
+                  className="px-6 py-3 rounded-xl bg-mist hover:bg-teal-50 text-ink font-semibold text-sm border border-line transition-all flex items-center gap-2 cursor-pointer min-h-[44px] focus:outline-none focus:ring-2 focus:ring-line"
                 >
-                  <UserIcon className="w-4 h-4 text-[#CBD5E1]" />
+                  <UserIcon className="w-4 h-4 text-muted" />
                   <span>Create Free Account</span>
                 </button>
               </div>
@@ -294,32 +294,32 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
             {/* Platform Feature Highlights (Working Features Only) */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 max-w-5xl mx-auto">
-              <div className="rounded-2xl p-5 sm:p-6 border border-white/10 bg-[#0F2339]/80 space-y-2.5">
-                <div className="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center">
+              <div className="rounded-2xl p-5 sm:p-6 border border-line bg-white space-y-2.5">
+                <div className="w-10 h-10 rounded-xl bg-sky-500/15 text-sea flex items-center justify-center">
                   <Plane className="w-5 h-5" />
                 </div>
-                <h3 className="text-sm sm:text-base font-bold text-white">Live Fare & Quote Tracking</h3>
-                <p className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed">
+                <h3 className="text-sm sm:text-base font-bold text-ink">Live Fare & Quote Tracking</h3>
+                <p className="text-xs sm:text-sm text-muted leading-relaxed">
                   Monitor flight holds and visa assessment statuses with verified pricing in Bangladeshi Taka (BDT ৳).
                 </p>
               </div>
 
-              <div className="rounded-2xl p-5 sm:p-6 border border-white/10 bg-[#0F2339]/80 space-y-2.5">
-                <div className="w-10 h-10 rounded-xl bg-teal-500/15 text-[#2DD4BF] flex items-center justify-center">
+              <div className="rounded-2xl p-5 sm:p-6 border border-line bg-white space-y-2.5">
+                <div className="w-10 h-10 rounded-xl bg-teal-500/15 text-sea flex items-center justify-center">
                   <Compass className="w-5 h-5" />
                 </div>
-                <h3 className="text-sm sm:text-base font-bold text-white">Saved AI Itineraries</h3>
-                <p className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed">
+                <h3 className="text-sm sm:text-base font-bold text-ink">Saved AI Itineraries</h3>
+                <p className="text-xs sm:text-sm text-muted leading-relaxed">
                   Save multi-day travel schedules for Bali, Thailand, Kashmir, Dubai, and more with day-by-day activity plans.
                 </p>
               </div>
 
-              <div className="rounded-2xl p-5 sm:p-6 border border-white/10 bg-[#0F2339]/80 space-y-2.5">
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+              <div className="rounded-2xl p-5 sm:p-6 border border-line bg-white space-y-2.5">
+                <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-700 flex items-center justify-center">
                   <MessageCircle className="w-5 h-5" />
                 </div>
-                <h3 className="text-sm sm:text-base font-bold text-white">24/7 Operations Desk</h3>
-                <p className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed">
+                <h3 className="text-sm sm:text-base font-bold text-ink">24/7 Operations Desk</h3>
+                <p className="text-xs sm:text-sm text-muted leading-relaxed">
                   Direct WhatsApp access to our Dhaka operations desk (+880 1851-172032) for booking verification and itinerary amendments.
                 </p>
               </div>
@@ -331,7 +331,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           /* ========================================================================= */
           <div className="space-y-6 animate-fade-in">
             {/* Authenticated Top Profile Header Bar */}
-            <div className="rounded-2xl p-6 sm:p-8 border border-white/12 bg-[#0F2339]/95 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
+            <div className="rounded-2xl p-6 sm:p-8 border border-line bg-white shadow-studio flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left z-10">
                 {/* Avatar with Initials Fallback & Obvious Change Photo Button */}
                 <div className="relative group shrink-0">
@@ -347,18 +347,18 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                       name={user.fullName}
                       email={user.email}
                       size="xl"
-                      className="border-3 border-white/20 group-hover:brightness-90 transition-all"
+                      className="border-3 border-line group-hover:brightness-90 transition-all"
                     />
                     <div className="absolute inset-0 bg-black/60 backdrop-blur-xs flex flex-col items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity rounded-full">
-                      <Camera className="w-5 h-5 text-[#2DD4BF] mb-0.5" />
-                      <span className="text-[10px] font-bold text-white uppercase tracking-wider">Change</span>
+                      <Camera className="w-5 h-5 text-sea mb-0.5" />
+                      <span className="text-xs font-bold text-ink uppercase tracking-wider">Change</span>
                     </div>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => setIsProfilePictureModalOpen(true)}
-                    className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white flex items-center justify-center text-xs shadow-md border-2 border-[#0F2339] cursor-pointer"
+                    className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-sea hover:bg-teal-800 text-white flex items-center justify-center text-xs shadow-md border-2 border-[#0F2339] cursor-pointer"
                     title="Change photo"
                     aria-label="Change profile picture"
                   >
@@ -369,22 +369,22 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
                     <AzraqLogo size={26} surface="pill" className="px-2.5 py-1 rounded-lg" />
-                    <span className="px-3 py-0.5 rounded-full text-xs font-bold bg-[#2563EB]/20 text-sky-200 border border-[#2563EB]/40">
+                    <span className="px-3 py-0.5 rounded-full text-xs font-bold bg-sea/20 text-sea border border-[#2563EB]/40">
                       Traveler Account
                     </span>
                     {user.emailVerified && (
-                      <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 flex items-center gap-1">
+                      <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-700 border border-emerald-400/30 flex items-center gap-1">
                         <CheckCircle2 className="w-3 h-3" />
                         <span>Verified Email</span>
                       </span>
                     )}
                   </div>
 
-                  <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white">
+                  <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-ink">
                     {user.fullName || 'Valued Traveler'}
                   </h1>
 
-                  <div className="text-xs sm:text-sm text-[#CBD5E1] flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+                  <div className="text-xs sm:text-sm text-muted flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
                     <span>{user.email}</span>
                     {user.phone && (
                       <>
@@ -407,16 +407,16 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsProfilePictureModalOpen(true)}
-                  className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-[#F8FAFC] font-semibold text-xs transition-colors flex items-center gap-2 cursor-pointer border border-white/15 min-h-[44px] focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                  className="px-4 py-2.5 rounded-xl bg-mist hover:bg-teal-50 text-ink font-semibold text-xs transition-colors flex items-center gap-2 cursor-pointer border border-line min-h-[44px] focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
                 >
-                  <Camera className="w-4 h-4 text-[#2DD4BF]" />
+                  <Camera className="w-4 h-4 text-sea" />
                   <span>Change Photo</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setActiveTab('profile')}
-                  className="px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-xs shadow-md transition-colors flex items-center gap-2 cursor-pointer min-h-[44px] focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]"
+                  className="px-4 py-2.5 rounded-xl bg-sea hover:bg-teal-800 text-white font-bold text-xs shadow-md transition-colors flex items-center gap-2 cursor-pointer min-h-[44px] focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]"
                 >
                   <UserIcon className="w-4 h-4" />
                   <span>Edit Profile</span>
@@ -430,7 +430,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             <div
               role="tablist"
               aria-label="Dashboard views"
-              className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-white/10 hide-scrollbar"
+              className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-line hide-scrollbar"
             >
               {/* Tab 1: Overview */}
               <button
@@ -440,8 +440,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 onClick={() => setActiveTab('overview')}
                 className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer min-h-[44px] shrink-0 focus:outline-none focus:ring-2 focus:ring-[#2DD4BF] ${
                   activeTab === 'overview'
-                    ? 'bg-[#2563EB] text-white font-bold shadow-md'
-                    : 'bg-[#0F2339]/80 hover:bg-[#0F2339] text-[#CBD5E1] border border-white/10'
+                    ? 'bg-sea text-white font-bold shadow-md'
+                    : 'bg-white hover:bg-teal-50 text-muted border border-line'
                 }`}
               >
                 <Compass className="w-4 h-4" />
@@ -456,8 +456,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 onClick={() => setActiveTab('profile')}
                 className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer min-h-[44px] shrink-0 focus:outline-none focus:ring-2 focus:ring-[#2DD4BF] ${
                   activeTab === 'profile'
-                    ? 'bg-[#2563EB] text-white font-bold shadow-md'
-                    : 'bg-[#0F2339]/80 hover:bg-[#0F2339] text-[#CBD5E1] border border-white/10'
+                    ? 'bg-sea text-white font-bold shadow-md'
+                    : 'bg-white hover:bg-teal-50 text-muted border border-line'
                 }`}
               >
                 <UserIcon className="w-4 h-4" />
@@ -472,8 +472,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 onClick={() => setActiveTab('itineraries')}
                 className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer min-h-[44px] shrink-0 focus:outline-none focus:ring-2 focus:ring-[#2DD4BF] ${
                   activeTab === 'itineraries'
-                    ? 'bg-[#2563EB] text-white font-bold shadow-md'
-                    : 'bg-[#0F2339]/80 hover:bg-[#0F2339] text-[#CBD5E1] border border-white/10'
+                    ? 'bg-sea text-white font-bold shadow-md'
+                    : 'bg-white hover:bg-teal-50 text-muted border border-line'
                 }`}
               >
                 <Calendar className="w-4 h-4" />
@@ -488,8 +488,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 onClick={() => setActiveTab('travel_activity')}
                 className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer min-h-[44px] shrink-0 focus:outline-none focus:ring-2 focus:ring-[#2DD4BF] ${
                   activeTab === 'travel_activity'
-                    ? 'bg-[#2563EB] text-white font-bold shadow-md'
-                    : 'bg-[#0F2339]/80 hover:bg-[#0F2339] text-[#CBD5E1] border border-white/10'
+                    ? 'bg-sea text-white font-bold shadow-md'
+                    : 'bg-white hover:bg-teal-50 text-muted border border-line'
                 }`}
               >
                 <Activity className="w-4 h-4" />
@@ -504,8 +504,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 onClick={() => setActiveTab('community_activity')}
                 className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer min-h-[44px] shrink-0 focus:outline-none focus:ring-2 focus:ring-[#2DD4BF] ${
                   activeTab === 'community_activity'
-                    ? 'bg-[#2563EB] text-white font-bold shadow-md'
-                    : 'bg-[#0F2339]/80 hover:bg-[#0F2339] text-[#CBD5E1] border border-white/10'
+                    ? 'bg-sea text-white font-bold shadow-md'
+                    : 'bg-white hover:bg-teal-50 text-muted border border-line'
                 }`}
               >
                 <Users className="w-4 h-4" />
@@ -520,8 +520,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 onClick={() => setActiveTab('preferences')}
                 className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer min-h-[44px] shrink-0 focus:outline-none focus:ring-2 focus:ring-[#2DD4BF] ${
                   activeTab === 'preferences'
-                    ? 'bg-[#2563EB] text-white font-bold shadow-md'
-                    : 'bg-[#0F2339]/80 hover:bg-[#0F2339] text-[#CBD5E1] border border-white/10'
+                    ? 'bg-sea text-white font-bold shadow-md'
+                    : 'bg-white hover:bg-teal-50 text-muted border border-line'
                 }`}
               >
                 <Sliders className="w-4 h-4" />
@@ -536,8 +536,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 onClick={() => setActiveTab('saved_destinations')}
                 className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer min-h-[44px] shrink-0 focus:outline-none focus:ring-2 focus:ring-[#2DD4BF] ${
                   activeTab === 'saved_destinations'
-                    ? 'bg-[#2563EB] text-white font-bold shadow-md'
-                    : 'bg-[#0F2339]/80 hover:bg-[#0F2339] text-[#CBD5E1] border border-white/10'
+                    ? 'bg-sea text-white font-bold shadow-md'
+                    : 'bg-white hover:bg-teal-50 text-muted border border-line'
                 }`}
               >
                 <Heart className="w-4 h-4" />
@@ -552,8 +552,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 onClick={() => setActiveTab('settings')}
                 className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer min-h-[44px] shrink-0 focus:outline-none focus:ring-2 focus:ring-[#2DD4BF] ${
                   activeTab === 'settings'
-                    ? 'bg-[#2563EB] text-white font-bold shadow-md'
-                    : 'bg-[#0F2339]/80 hover:bg-[#0F2339] text-[#CBD5E1] border border-white/10'
+                    ? 'bg-sea text-white font-bold shadow-md'
+                    : 'bg-white hover:bg-teal-50 text-muted border border-line'
                 }`}
               >
                 <Settings className="w-4 h-4" />

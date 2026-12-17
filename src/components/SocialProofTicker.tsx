@@ -53,16 +53,16 @@ export const SocialProofTicker: React.FC<SocialProofTickerProps> = ({
     switch (type) {
       case 'plane':
       case 'flight_quote':
-        return <Plane className="w-3.5 h-3.5 text-sky-400" />;
+        return <Plane className="w-3.5 h-3.5 text-sea" />;
       case 'visa':
       case 'visa_quote':
-        return <Stamp className="w-3.5 h-3.5 text-amber-400" />;
+        return <Stamp className="w-3.5 h-3.5 text-amber-700" />;
       case 'hotel':
       case 'package_booking':
-        return <Building2 className="w-3.5 h-3.5 text-emerald-400" />;
+        return <Building2 className="w-3.5 h-3.5 text-emerald-700" />;
       case 'check':
       case 'visa_approval':
-        return <CheckCircle2 className="w-3.5 h-3.5 text-teal-400" />;
+        return <CheckCircle2 className="w-3.5 h-3.5 text-sea" />;
       default:
         return <Sparkles className="w-3.5 h-3.5 text-primary" />;
     }
@@ -72,14 +72,14 @@ export const SocialProofTicker: React.FC<SocialProofTickerProps> = ({
   if (variant === 'ticker') {
     return (
       <div
-        className={`w-full overflow-hidden bg-slate-950/70 border-y border-white/10 backdrop-blur-md py-2.5 px-4 flex items-center gap-4 select-none ${className}`}
+        className={`w-full overflow-hidden bg-mist border-y border-line backdrop-blur-md py-2.5 px-4 flex items-center gap-4 select-none ${className}`}
       >
         {/* Live Indicator Pill */}
-        <div className="shrink-0 flex items-center gap-2 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-1 rounded-full text-[11px] font-semibold text-emerald-300">
+        <div className="shrink-0 flex items-center gap-2 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-1 rounded-full text-xs font-semibold text-emerald-700">
           <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
           <span>AZRAQ VERIFIED</span>
-          <span className="text-white/40">•</span>
-          <span className="text-white/80 font-normal">Direct Booking & Visa Desk</span>
+          <span className="text-muted">•</span>
+          <span className="text-ink font-normal">Direct Booking & Visa Desk</span>
         </div>
 
         {/* Scrolling Items */}
@@ -89,12 +89,12 @@ export const SocialProofTicker: React.FC<SocialProofTickerProps> = ({
               <div
                 key={`${act.id}-${idx}`}
                 onClick={() => onSelectActivity && onSelectActivity(act)}
-                className="inline-flex items-center gap-2 text-xs text-white/90 bg-white/5 hover:bg-white/10 border border-white/10 px-3 py-1 rounded-full transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 text-xs text-ink bg-mist hover:bg-teal-50 border border-line px-3 py-1 rounded-full transition-all cursor-pointer"
               >
-                <span className="p-1 rounded-full bg-white/10">{getIcon(act.iconType || act.type)}</span>
-                <span className="font-semibold text-sky-200">{act.actorAnonymized}</span>
-                <span className="text-slate-300">{act.actionText}</span>
-                <span className="text-[10px] text-white/40 font-mono ml-1">({act.timeAgo})</span>
+                <span className="p-1 rounded-full bg-mist">{getIcon(act.iconType || act.type)}</span>
+                <span className="font-semibold text-sea">{act.actorAnonymized}</span>
+                <span className="text-muted">{act.actionText}</span>
+                <span className="text-xs text-muted font-mono ml-1">({act.timeAgo})</span>
               </div>
             ))}
           </div>
@@ -106,27 +106,27 @@ export const SocialProofTicker: React.FC<SocialProofTickerProps> = ({
   // --- Variant 2: Embedded Modal / Form Social Proof Card ---
   if (variant === 'embedded') {
     return (
-      <div className={`p-3.5 rounded-2xl bg-sky-950/40 border border-sky-400/20 backdrop-blur-md ${className}`}>
-        <div className="flex items-center justify-between gap-2 mb-2 pb-2 border-b border-white/10">
+      <div className={`p-3.5 rounded-2xl bg-mist border border-sky-400/20 backdrop-blur-md ${className}`}>
+        <div className="flex items-center justify-between gap-2 mb-2 pb-2 border-b border-line">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span className="text-xs font-semibold text-white">Live Requests in Queue</span>
+            <span className="text-xs font-semibold text-ink">Live Requests in Queue</span>
           </div>
-          <span className="text-[10px] text-sky-200/70 font-mono">Real-Time Azraq GDS</span>
+          <span className="text-xs text-sea font-mono">Real-Time Azraq GDS</span>
         </div>
 
         <div className="flex flex-col gap-2">
           {activities.slice(0, 3).map((act) => (
             <div
               key={act.id}
-              className="flex items-center justify-between text-xs py-1 px-2 rounded-lg bg-white/5 border border-white/5"
+              className="flex items-center justify-between text-xs py-1 px-2 rounded-lg bg-mist border border-line"
             >
               <div className="flex items-center gap-2 truncate">
                 {getIcon(act.iconType || act.type)}
-                <span className="font-medium text-sky-200">{act.actorAnonymized}</span>
-                <span className="text-slate-300 truncate">{act.destination || act.actionText}</span>
+                <span className="font-medium text-sea">{act.actorAnonymized}</span>
+                <span className="text-muted truncate">{act.destination || act.actionText}</span>
               </div>
-              <span className="text-[10px] text-white/50 shrink-0 ml-2 font-mono">{act.timeAgo}</span>
+              <span className="text-xs text-muted shrink-0 ml-2 font-mono">{act.timeAgo}</span>
             </div>
           ))}
         </div>
@@ -144,10 +144,10 @@ export const SocialProofTicker: React.FC<SocialProofTickerProps> = ({
         aria-label="Recent client activity notice"
         className={`fixed bottom-6 right-6 z-40 max-w-sm w-full transition-all duration-500 ease-out transform translate-y-0 opacity-100 ${className}`}
       >
-        <div className="glass-card p-3.5 rounded-2xl border border-sky-400/30 shadow-2xl backdrop-blur-xl bg-slate-900/90 flex items-start gap-3 relative group">
+        <div className="glass-card p-3.5 rounded-2xl border border-sky-400/30 shadow-studio backdrop-blur-xl bg-white flex items-start gap-3 relative group">
           <button
             onClick={() => setIsToastDismissed(true)}
-            className="absolute top-2 right-2 text-white/40 hover:text-white p-1 rounded-full transition-colors"
+            className="absolute top-2 right-2 text-muted hover:text-ink p-1 rounded-full transition-colors"
             title="Dismiss"
           >
             <X className="w-3.5 h-3.5" />
@@ -159,14 +159,14 @@ export const SocialProofTicker: React.FC<SocialProofTickerProps> = ({
 
           <div className="flex-1 pr-4">
             <div className="flex items-center gap-2 mb-0.5">
-              <span className="font-bold text-xs text-white">{current.actorAnonymized}</span>
-              <span className="text-[10px] text-emerald-400 font-medium flex items-center gap-1">
+              <span className="font-bold text-xs text-ink">{current.actorAnonymized}</span>
+              <span className="text-xs text-emerald-700 font-medium flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                 Verified Request
               </span>
             </div>
-            <p className="text-xs text-slate-200 leading-snug">{current.actionText}</p>
-            <div className="flex items-center gap-2 mt-1.5 text-[10px] text-sky-300/70 font-mono">
+            <p className="text-xs text-muted leading-snug">{current.actionText}</p>
+            <div className="flex items-center gap-2 mt-1.5 text-xs text-sea font-mono">
               <span>{current.timeAgo}</span>
               <span>•</span>
               <span>Azraq 24/7 Desk</span>

@@ -152,7 +152,7 @@ export function AiPlannerLandingView({
       />
 
       <div className="trip-studio">
-        <header>
+        <header className="studio-title">
           <div>
             <div className="studio-label">
               <Sparkles size={16} /> AZRAQ TRIPS

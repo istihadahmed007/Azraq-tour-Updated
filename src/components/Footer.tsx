@@ -36,10 +36,10 @@ export const Footer: React.FC<FooterProps> = ({
 
   return (
     <>
-      <footer className="relative z-10 w-full bg-[#071A33]/92 backdrop-blur-xl border-t border-white/18 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] text-slate-300 pt-16 pb-28 md:pb-16 px-4 sm:px-6 lg:px-8 font-inter">
+      <footer className="relative z-10 w-full bg-white backdrop-blur-xl border-t border-line shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] text-muted pt-16 pb-28 md:pb-16 px-4 sm:px-6 lg:px-8 font-inter">
         <div className="max-w-7xl mx-auto space-y-12">
           {/* Top Section: Brand + 4 Clean Columns */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-white/10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-line">
             {/* Brand and Direct Desk Info (Span 4) */}
             <div className="lg:col-span-4 space-y-4">
               <div className="space-y-2.5">
@@ -48,36 +48,36 @@ export const Footer: React.FC<FooterProps> = ({
                   surface="pill"
                   className="px-3.5 py-2 rounded-2xl shadow-[0_6px_20px_rgba(0,0,0,0.22)]"
                 />
-                <p className="text-xs text-[#17BEBB] font-medium">
+                <p className="text-xs text-sea font-medium">
                   {AZRAQ_AGENCY_CONFIG.tagline}
                 </p>
               </div>
 
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-sm">
+              <p className="text-xs sm:text-sm text-muted leading-relaxed max-w-sm">
                 A modern travel platform engineered for Bangladeshi travelers. Transparent flight searches, verified embassy visa guidance, and bespoke Asian holiday packages.
               </p>
 
-              <div className="pt-2 space-y-2 text-xs text-slate-300">
+              <div className="pt-2 space-y-2 text-xs text-muted">
                 <div className="flex items-center gap-2.5">
-                  <MapPin className="w-4 h-4 text-[#17BEBB] shrink-0" />
+                  <MapPin className="w-4 h-4 text-sea shrink-0" />
                   <span>Banani, Dhaka 1213, Bangladesh</span>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <Phone className="w-4 h-4 text-[#17BEBB] shrink-0" />
+                  <Phone className="w-4 h-4 text-sea shrink-0" />
                   <a
                     href={`https://wa.me/${AZRAQ_AGENCY_CONFIG.whatsappNumber}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="hover:text-white font-mono"
+                    className="hover:text-ink font-mono"
                   >
                     {AZRAQ_AGENCY_CONFIG.phoneDisplay}
                   </a>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <Mail className="w-4 h-4 text-[#17BEBB] shrink-0" />
+                  <Mail className="w-4 h-4 text-sea shrink-0" />
                   <a
                     href={`mailto:${AZRAQ_AGENCY_CONFIG.email}`}
-                    className="hover:text-white transition-colors"
+                    className="hover:text-ink transition-colors"
                   >
                     {AZRAQ_AGENCY_CONFIG.email}
                   </a>
@@ -87,14 +87,14 @@ export const Footer: React.FC<FooterProps> = ({
 
             {/* Column 1: Explore */}
             <div className="lg:col-span-2 space-y-3">
-              <h4 className="text-xs font-semibold text-white/90">
+              <h4 className="text-xs font-semibold text-ink">
                 Explore
               </h4>
               <ul className="space-y-2 text-xs">
                 <li>
                   <button
                     onClick={() => handleNav('destinations')}
-                    className="hover:text-[#17BEBB] transition-colors cursor-pointer"
+                    className="hover:text-sea transition-colors cursor-pointer"
                   >
                     Featured Destinations
                   </button>
@@ -102,7 +102,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <li>
                   <button
                     onClick={() => handleNav('guides')}
-                    className="hover:text-[#17BEBB] transition-colors cursor-pointer"
+                    className="hover:text-sea transition-colors cursor-pointer"
                   >
                     Editorial Travel Guides
                   </button>
@@ -110,7 +110,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <li>
                   <button
                     onClick={() => handleNav('itineraries')}
-                    className="hover:text-[#17BEBB] transition-colors cursor-pointer"
+                    className="hover:text-sea transition-colors cursor-pointer"
                   >
                     Curated Itineraries
                   </button>
@@ -118,7 +118,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <li>
                   <button
                     onClick={() => handleNav('feed')}
-                    className="hover:text-[#17BEBB] transition-colors cursor-pointer"
+                    className="hover:text-sea transition-colors cursor-pointer"
                   >
                     Travel Buddies
                   </button>
@@ -128,7 +128,7 @@ export const Footer: React.FC<FooterProps> = ({
 
             {/* Column 2: Services */}
             <div className="lg:col-span-2 space-y-3">
-              <h4 className="text-xs font-semibold text-white/90">
+              <h4 className="text-xs font-semibold text-ink">
                 Services
               </h4>
               <ul className="space-y-2 text-xs">
@@ -137,7 +137,7 @@ export const Footer: React.FC<FooterProps> = ({
                     onClick={() => {
                       window.location.replace('https://flights.azraqtrips.com/?marker=765415&trs=565363&currency=bdt');
                     }}
-                    className="hover:text-[#17BEBB] transition-colors cursor-pointer text-left"
+                    className="hover:text-sea transition-colors cursor-pointer text-left"
                   >
                     Flight Discovery from DAC
                   </button>
@@ -145,7 +145,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <li>
                   <button
                     onClick={() => handleNav('packages')}
-                    className="hover:text-[#17BEBB] transition-colors cursor-pointer"
+                    className="hover:text-sea transition-colors cursor-pointer"
                   >
                     Holiday Packages
                   </button>
@@ -153,7 +153,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <li>
                   <button
                     onClick={() => handleNav('visa')}
-                    className="hover:text-[#17BEBB] transition-colors cursor-pointer"
+                    className="hover:text-sea transition-colors cursor-pointer"
                   >
                     Visa Assistance Desk
                   </button>
@@ -161,7 +161,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <li>
                   <button
                     onClick={() => handleNav('student-visa')}
-                    className="hover:text-[#17BEBB] transition-colors cursor-pointer"
+                    className="hover:text-sea transition-colors cursor-pointer"
                   >
                     Student Visa Center
                   </button>
@@ -169,7 +169,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <li>
                   <button
                     onClick={() => handleNavToSection('discover', 'travel-essentials')}
-                    className="hover:text-[#17BEBB] transition-colors cursor-pointer text-left"
+                    className="hover:text-sea transition-colors cursor-pointer text-left"
                   >
                     Travel Essentials
                   </button>
@@ -177,7 +177,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <li>
                   <button
                     onClick={() => handleNav('planner')}
-                    className="hover:text-[#17BEBB] transition-colors cursor-pointer"
+                    className="hover:text-sea transition-colors cursor-pointer"
                   >
                     AI Itinerary Planner
                   </button>
@@ -187,7 +187,7 @@ export const Footer: React.FC<FooterProps> = ({
 
             {/* Column 3: Support */}
             <div className="lg:col-span-2 space-y-3">
-              <h4 className="text-xs font-semibold text-white/90">
+              <h4 className="text-xs font-semibold text-ink">
                 Support
               </h4>
               <ul className="space-y-2 text-xs">
@@ -196,7 +196,7 @@ export const Footer: React.FC<FooterProps> = ({
                     href={`https://wa.me/${AZRAQ_AGENCY_CONFIG.whatsappNumber}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-[#17BEBB] hover:text-white font-semibold transition-colors inline-flex items-center gap-1.5"
+                    className="text-sea hover:text-ink font-semibold transition-colors inline-flex items-center gap-1.5"
                   >
                     <MessageSquare className="w-3.5 h-3.5" />
                     <span>WhatsApp Concierge</span>
@@ -205,7 +205,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <li>
                   <button
                     onClick={() => handleNav('contact')}
-                    className="hover:text-[#17BEBB] transition-colors cursor-pointer"
+                    className="hover:text-sea transition-colors cursor-pointer"
                   >
                     Contact Travel Desk
                   </button>
@@ -213,7 +213,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <li>
                   <button
                     onClick={() => setActiveLegalModal('faq')}
-                    className="hover:text-[#17BEBB] transition-colors cursor-pointer"
+                    className="hover:text-sea transition-colors cursor-pointer"
                   >
                     Frequently Asked Questions
                   </button>
@@ -223,14 +223,14 @@ export const Footer: React.FC<FooterProps> = ({
 
             {/* Column 4: Company & Legal */}
             <div className="lg:col-span-2 space-y-3">
-              <h4 className="text-xs font-semibold text-white/90">
+              <h4 className="text-xs font-semibold text-ink">
                 Company
               </h4>
               <ul className="space-y-2 text-xs">
                 <li>
                   <button
                     onClick={() => handleNav('about')}
-                    className="hover:text-[#17BEBB] transition-colors cursor-pointer"
+                    className="hover:text-sea transition-colors cursor-pointer"
                   >
                     About Azraq
                   </button>
@@ -238,7 +238,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <li>
                   <button
                     onClick={() => setActiveLegalModal('privacy')}
-                    className="hover:text-[#17BEBB] transition-colors cursor-pointer"
+                    className="hover:text-sea transition-colors cursor-pointer"
                   >
                     Privacy Policy
                   </button>
@@ -246,7 +246,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <li>
                   <button
                     onClick={() => setActiveLegalModal('terms')}
-                    className="hover:text-[#17BEBB] transition-colors cursor-pointer"
+                    className="hover:text-sea transition-colors cursor-pointer"
                   >
                     Terms & Conditions
                   </button>
@@ -254,7 +254,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <li>
                   <button
                     onClick={() => setActiveLegalModal('affiliate')}
-                    className="hover:text-[#17BEBB] transition-colors cursor-pointer"
+                    className="hover:text-sea transition-colors cursor-pointer"
                   >
                     Affiliate Disclosure
                   </button>
@@ -266,9 +266,9 @@ export const Footer: React.FC<FooterProps> = ({
           <PartnerQuickLinks placement="footer" title="Travel partner links" dark showFlightAlternative />
 
           {/* Compliance & Partner Transparency */}
-          <div className="text-[11px] text-slate-400 leading-relaxed space-y-2 border-b border-white/10 pb-8">
+          <div className="text-xs text-muted leading-relaxed space-y-2 border-b border-line pb-8">
             <p>
-              <strong className="text-slate-300">Transparency Notice:</strong> {AZRAQ_AGENCY_CONFIG.partnerDisclaimer}
+              <strong className="text-muted">Transparency Notice:</strong> {AZRAQ_AGENCY_CONFIG.partnerDisclaimer}
             </p>
             <p className="text-slate-500">
               {AZRAQ_AGENCY_CONFIG.affiliateDisclosureText}
@@ -276,16 +276,16 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           {/* Bottom Bar: Copyright & Verified Status */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
             <p>© {currentYear} Azraq Tours & Travels. All rights reserved.</p>
-            <div className="flex items-center gap-4 text-[11px] text-slate-400">
+            <div className="flex items-center gap-4 text-xs text-muted">
               <span>Licensed Travel Agency Desk</span>
               <span>•</span>
               <span>Dhaka, Bangladesh</span>
               <span>•</span>
               <button
                 onClick={() => setActiveLegalModal('affiliate')}
-                className="hover:text-white underline cursor-pointer"
+                className="hover:text-ink underline cursor-pointer"
               >
                 Affiliate Policy
               </button>

@@ -9,33 +9,33 @@ export const Toast: React.FC = () => {
   if (!toast) return null;
 
   return (
-    <div className="fixed bottom-20 md:bottom-6 right-4 z-50 max-w-sm w-full pointer-events-auto">
+    <div className="fixed bottom-20 md:bottom-6 right-4 z-50 max-w-sm w-[calc(100%-2rem)] pointer-events-auto">
       <AnimatePresence>
         <motion.div
           initial={{ opacity: 0, y: 20, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.95 }}
-          className={`flex items-start gap-3 p-4 rounded-2xl shadow-2xl border backdrop-blur-xl ${
+          className={`flex items-start gap-3 p-4 rounded-2xl shadow-studio border backdrop-blur-xl ${
             toast.type === 'error'
-              ? 'bg-rose-950/90 border-rose-400/40 text-rose-100'
+              ? 'bg-rose-50 border-rose-400/40 text-rose-700'
               : toast.type === 'info'
-              ? 'bg-sky-950/90 border-sky-400/40 text-sky-100'
-              : 'bg-slate-900/90 border-emerald-400/40 text-emerald-100'
+              ? 'bg-white border-sky-400/40 text-sea'
+              : 'bg-white border-emerald-400/40 text-emerald-700'
           }`}
         >
           <div className="shrink-0 mt-0.5">
-            {toast.type === 'error' && <AlertCircle className="w-5 h-5 text-rose-400" />}
-            {toast.type === 'info' && <Info className="w-5 h-5 text-sky-400" />}
+            {toast.type === 'error' && <AlertCircle className="w-5 h-5 text-rose-700" />}
+            {toast.type === 'info' && <Info className="w-5 h-5 text-sea" />}
             {(!toast.type || toast.type === 'success') && (
-              <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+              <CheckCircle2 className="w-5 h-5 text-emerald-700" />
             )}
           </div>
 
           <div className="flex-1 text-xs font-medium leading-relaxed">{toast.message}</div>
 
           <button
-            onClick={clearToast}
-            className="shrink-0 text-slate-400 hover:text-white transition-colors"
+            aria-label="Dismiss" onClick={clearToast}
+            className="shrink-0 text-muted hover:text-ink transition-colors"
           >
             <X className="w-4 h-4" />
           </button>

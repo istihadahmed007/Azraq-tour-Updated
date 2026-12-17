@@ -84,19 +84,19 @@ export const SocialNotificationsView: React.FC<SocialNotificationsViewProps> = (
   const getIconForType = (type: string) => {
     switch (type) {
       case 'buddy_request':
-        return <UserPlus className="w-4 h-4 text-sky-400" />;
+        return <UserPlus className="w-4 h-4 text-sea" />;
       case 'buddy_accepted':
-        return <Check className="w-4 h-4 text-emerald-400" />;
+        return <Check className="w-4 h-4 text-emerald-700" />;
       case 'like':
-        return <Heart className="w-4 h-4 text-rose-400 fill-rose-400" />;
+        return <Heart className="w-4 h-4 text-rose-700 fill-rose-400" />;
       case 'comment':
-        return <MessageSquare className="w-4 h-4 text-indigo-400" />;
+        return <MessageSquare className="w-4 h-4 text-indigo-700" />;
       case 'trip_join':
-        return <Compass className="w-4 h-4 text-amber-400" />;
+        return <Compass className="w-4 h-4 text-amber-700" />;
       case 'community_invite':
-        return <Users className="w-4 h-4 text-teal-400" />;
+        return <Users className="w-4 h-4 text-sea" />;
       default:
-        return <Bell className="w-4 h-4 text-sky-400" />;
+        return <Bell className="w-4 h-4 text-sea" />;
     }
   };
 
@@ -117,19 +117,19 @@ export const SocialNotificationsView: React.FC<SocialNotificationsViewProps> = (
 
   if (isGuest || !user) {
     return (
-      <div className="text-center py-16 px-4 rounded-3xl bg-slate-900/40 border border-dashed border-white/10">
-        <div className="w-14 h-14 rounded-2xl bg-sky-500/10 border border-sky-500/20 text-sky-400 flex items-center justify-center mx-auto mb-3">
+      <div className="text-center py-16 px-4 rounded-3xl bg-white border border-dashed border-line">
+        <div className="w-14 h-14 rounded-2xl bg-sky-500/10 border border-sky-500/20 text-sea flex items-center justify-center mx-auto mb-3">
           <Bell className="w-7 h-7" />
         </div>
-        <h3 className="text-base font-bold text-white mb-1">
+        <h3 className="text-base font-bold text-ink mb-1">
           Sign In to View Notifications
         </h3>
-        <p className="text-xs text-slate-400 max-w-sm mx-auto mb-5">
+        <p className="text-xs text-muted max-w-sm mx-auto mb-5">
           Get real-time updates when fellow travelers connect with you, react to your stories, or join your trips.
         </p>
         <button
           onClick={() => openAuthModal('login')}
-          className="px-5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs transition-colors cursor-pointer"
+          className="px-5 py-2 rounded-xl bg-sky-500 hover:bg-teal-800 text-slate-950 font-bold text-xs transition-colors cursor-pointer"
         >
           Sign In / Register
         </button>
@@ -140,12 +140,12 @@ export const SocialNotificationsView: React.FC<SocialNotificationsViewProps> = (
   return (
     <div className="space-y-4 max-w-3xl mx-auto">
       {/* Header */}
-      <div className="flex items-center justify-between bg-slate-900/60 backdrop-blur-md p-4 rounded-2xl border border-white/10">
+      <div className="flex items-center justify-between bg-white backdrop-blur-md p-4 rounded-2xl border border-line">
         <div className="flex items-center gap-2">
-          <Bell className="w-5 h-5 text-sky-400" />
-          <h2 className="text-base font-bold text-white">Social Notifications</h2>
+          <Bell className="w-5 h-5 text-sea" />
+          <h2 className="text-base font-bold text-ink">Social Notifications</h2>
           {unreadCount > 0 && (
-            <span className="px-2 py-0.5 rounded-full bg-sky-500 text-slate-950 text-[11px] font-bold">
+            <span className="px-2 py-0.5 rounded-full bg-sky-500 text-slate-950 text-xs font-bold">
               {unreadCount} new
             </span>
           )}
@@ -154,7 +154,7 @@ export const SocialNotificationsView: React.FC<SocialNotificationsViewProps> = (
         {unreadCount > 0 && (
           <button
             onClick={handleMarkAllAsRead}
-            className="text-xs font-semibold text-sky-400 hover:text-sky-300 flex items-center gap-1 transition-colors cursor-pointer"
+            className="text-xs font-semibold text-sea hover:text-sea flex items-center gap-1 transition-colors cursor-pointer"
           >
             <CheckCheck className="w-3.5 h-3.5" />
             Mark all read
@@ -168,19 +168,19 @@ export const SocialNotificationsView: React.FC<SocialNotificationsViewProps> = (
           {[1, 2, 3, 4].map((n) => (
             <div
               key={n}
-              className="h-16 rounded-2xl bg-slate-900/40 border border-white/5 animate-pulse"
+              className="h-16 rounded-2xl bg-white border border-line animate-pulse"
             />
           ))}
         </div>
       ) : notifications.length === 0 ? (
-        <div className="text-center py-16 px-4 rounded-3xl bg-slate-900/40 border border-dashed border-white/10">
-          <div className="w-14 h-14 rounded-2xl bg-slate-800/80 border border-white/10 text-slate-400 flex items-center justify-center mx-auto mb-3">
+        <div className="text-center py-16 px-4 rounded-3xl bg-white border border-dashed border-line">
+          <div className="w-14 h-14 rounded-2xl bg-mist border border-line text-muted flex items-center justify-center mx-auto mb-3">
             <CheckCheck className="w-7 h-7" />
           </div>
-          <h3 className="text-base font-bold text-white mb-1">
+          <h3 className="text-base font-bold text-ink mb-1">
             You're all caught up!
           </h3>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-muted">
             No unread notifications at the moment.
           </p>
         </div>
@@ -197,8 +197,8 @@ export const SocialNotificationsView: React.FC<SocialNotificationsViewProps> = (
               }}
               className={`p-4 rounded-2xl border transition-all flex items-start gap-3 cursor-pointer ${
                 notif.is_read
-                  ? 'bg-slate-900/40 border-white/5 hover:bg-slate-900/70'
-                  : 'bg-slate-900/90 border-sky-500/30 hover:border-sky-500/60 shadow-md'
+                  ? 'bg-white border-line hover:bg-white'
+                  : 'bg-white border-sky-500/30 hover:border-sky-500/60 shadow-md'
               }`}
             >
               {/* Actor Avatar / Icon */}
@@ -211,9 +211,9 @@ export const SocialNotificationsView: React.FC<SocialNotificationsViewProps> = (
                     )}`
                   }
                   alt={notif.actor_name || 'User'}
-                  className="w-10 h-10 rounded-full object-cover border border-white/10 bg-slate-950"
+                  className="w-10 h-10 rounded-full object-cover border border-line bg-mist"
                 />
-                <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-slate-950 border border-white/20 flex items-center justify-center">
+                <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-mist border border-line flex items-center justify-center">
                   {getIconForType(notif.type)}
                 </div>
               </div>
@@ -221,14 +221,14 @@ export const SocialNotificationsView: React.FC<SocialNotificationsViewProps> = (
               {/* Message */}
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-2">
-                  <h4 className="text-xs font-bold text-white truncate">
+                  <h4 className="text-xs font-bold text-ink truncate">
                     {notif.title}
                   </h4>
-                  <span className="text-[10px] text-slate-400 whitespace-nowrap">
+                  <span className="text-xs text-muted whitespace-nowrap">
                     {formatTime(notif.created_at)}
                   </span>
                 </div>
-                <p className="text-xs text-slate-300 mt-0.5 line-clamp-2">
+                <p className="text-xs text-muted mt-0.5 line-clamp-2">
                   {notif.message}
                 </p>
               </div>

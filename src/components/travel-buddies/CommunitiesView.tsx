@@ -153,13 +153,13 @@ export const CommunitiesView: React.FC<CommunitiesViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Header & Actions */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-900/60 backdrop-blur-md p-5 rounded-2xl border border-white/10">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white backdrop-blur-md p-5 rounded-2xl border border-line">
         <div>
-          <h2 className="text-xl font-bold text-white flex items-center gap-2">
-            <Users className="w-5 h-5 text-emerald-400" />
+          <h2 className="text-xl font-bold text-ink flex items-center gap-2">
+            <Users className="w-5 h-5 text-emerald-700" />
             Travel Communities
           </h2>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-muted mt-1">
             Connect with verified groups, share local advice, and plan trips together
           </p>
         </div>
@@ -181,13 +181,13 @@ export const CommunitiesView: React.FC<CommunitiesViewProps> = ({
       {/* Filters & Search */}
       <div className="flex flex-col md:flex-row gap-3">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search communities by name, destination, or topic..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/70 border border-white/10 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition-colors"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-line text-ink text-xs placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition-colors"
           />
         </div>
         <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
@@ -198,7 +198,7 @@ export const CommunitiesView: React.FC<CommunitiesViewProps> = ({
               className={`px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                 selectedDestination === dest
                   ? 'bg-emerald-500 text-slate-950 shadow-sm'
-                  : 'bg-slate-900/60 hover:bg-slate-800 text-slate-300 border border-white/10'
+                  : 'bg-white hover:bg-teal-50 text-muted border border-line'
               }`}
             >
               {dest}
@@ -213,19 +213,19 @@ export const CommunitiesView: React.FC<CommunitiesViewProps> = ({
           {[1, 2, 3, 4, 5, 6].map((n) => (
             <div
               key={n}
-              className="h-72 rounded-2xl bg-slate-900/40 border border-white/5 animate-pulse"
+              className="h-72 rounded-2xl bg-white border border-line animate-pulse"
             />
           ))}
         </div>
       ) : filteredCommunities.length === 0 ? (
-        <div className="text-center py-16 px-4 rounded-3xl bg-slate-900/40 border border-dashed border-white/10">
-          <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto mb-3">
+        <div className="text-center py-16 px-4 rounded-3xl bg-white border border-dashed border-line">
+          <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 flex items-center justify-center mx-auto mb-3">
             <Users className="w-7 h-7" />
           </div>
-          <h3 className="text-base font-bold text-white mb-1">
+          <h3 className="text-base font-bold text-ink mb-1">
             No travel communities found
           </h3>
-          <p className="text-xs text-slate-400 max-w-md mx-auto mb-5">
+          <p className="text-xs text-muted max-w-md mx-auto mb-5">
             {searchQuery
               ? 'Try adjusting your search terms or destination filters.'
               : 'Be the first to start a travel community for your favorite destination!'}
@@ -242,19 +242,19 @@ export const CommunitiesView: React.FC<CommunitiesViewProps> = ({
           {filteredCommunities.map((comm) => (
             <div
               key={comm.id}
-              className="flex flex-col bg-slate-900/70 border border-white/10 hover:border-emerald-500/40 rounded-2xl overflow-hidden shadow-lg transition-all duration-200 group"
+              className="flex flex-col bg-white border border-line hover:border-emerald-500/40 rounded-2xl overflow-hidden shadow-studio transition-all duration-200 group"
             >
               {/* Cover Image */}
-              <div className="relative h-40 w-full overflow-hidden bg-slate-950">
+              <div className="relative h-40 w-full overflow-hidden bg-mist">
                 <img
                   src={comm.image_url}
                   alt={comm.name}
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
-                <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-emerald-300 flex items-center gap-1">
-                  <MapPin className="w-3 h-3 text-emerald-400" />
+                <div className="absolute inset-0 bg-gradient-to-t from-mist via-mist to-transparent" />
+                <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-mist backdrop-blur-md border border-line text-xs font-semibold text-emerald-700 flex items-center gap-1">
+                  <MapPin className="w-3 h-3 text-emerald-700" />
                   {comm.destination}
                 </div>
               </div>
@@ -262,22 +262,22 @@ export const CommunitiesView: React.FC<CommunitiesViewProps> = ({
               {/* Body */}
               <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
                 <div>
-                  <h3 className="text-sm font-bold text-white group-hover:text-emerald-300 transition-colors">
+                  <h3 className="text-sm font-bold text-ink group-hover:text-emerald-700 transition-colors">
                     {comm.name}
                   </h3>
-                  <p className="text-xs text-slate-300 line-clamp-2 mt-1">
+                  <p className="text-xs text-muted line-clamp-2 mt-1">
                     {comm.description}
                   </p>
                 </div>
 
-                <div className="pt-2 border-t border-white/10 flex items-center justify-between">
-                  <div className="flex items-center gap-3 text-[11px] text-slate-400">
+                <div className="pt-2 border-t border-line flex items-center justify-between">
+                  <div className="flex items-center gap-3 text-xs text-muted">
                     <span className="flex items-center gap-1">
-                      <Users className="w-3.5 h-3.5 text-slate-400" />
+                      <Users className="w-3.5 h-3.5 text-muted" />
                       {comm.member_count} {comm.member_count === 1 ? 'member' : 'members'}
                     </span>
                     <span className="flex items-center gap-1">
-                      <MessageSquare className="w-3.5 h-3.5 text-slate-400" />
+                      <MessageSquare className="w-3.5 h-3.5 text-muted" />
                       {comm.post_count || 0} posts
                     </span>
                   </div>
@@ -286,13 +286,13 @@ export const CommunitiesView: React.FC<CommunitiesViewProps> = ({
                     onClick={() => handleJoinLeave(comm)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer ${
                       comm.is_member
-                        ? 'bg-white/10 hover:bg-rose-500/20 text-slate-200 hover:text-rose-300 border border-white/15 hover:border-rose-500/30'
+                        ? 'bg-mist hover:bg-rose-500/20 text-muted hover:text-rose-700 border border-line hover:border-rose-500/30'
                         : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-sm'
                     }`}
                   >
                     {comm.is_member ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                        <Check className="w-3.5 h-3.5 text-emerald-700" />
                         Joined
                       </>
                     ) : (
@@ -312,15 +312,15 @@ export const CommunitiesView: React.FC<CommunitiesViewProps> = ({
       {/* Create Community Modal */}
       {isCreateOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in">
-          <div className="relative w-full max-w-lg bg-slate-900 border border-white/20 rounded-3xl p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <h3 className="text-base font-bold text-white flex items-center gap-2">
-                <Users className="w-5 h-5 text-emerald-400" />
+          <div className="relative w-full max-w-lg bg-white border border-line rounded-3xl p-6 shadow-studio space-y-4">
+            <div className="flex items-center justify-between border-b border-line pb-3">
+              <h3 className="text-base font-bold text-ink flex items-center gap-2">
+                <Users className="w-5 h-5 text-emerald-700" />
                 Create New Community
               </h3>
               <button
                 onClick={() => setIsCreateOpen(false)}
-                className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-300 hover:text-white cursor-pointer"
+                className="w-8 h-8 rounded-full bg-mist hover:bg-teal-50 flex items-center justify-center text-muted hover:text-ink cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -328,7 +328,7 @@ export const CommunitiesView: React.FC<CommunitiesViewProps> = ({
 
             <form onSubmit={handleCreate} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-muted mb-1">
                   Community Name *
                 </label>
                 <input
@@ -337,12 +337,12 @@ export const CommunitiesView: React.FC<CommunitiesViewProps> = ({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Sajek Valley Trekkers"
-                  className="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-white/15 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+                  className="w-full px-3.5 py-2 rounded-xl bg-mist border border-line text-ink text-xs placeholder-slate-500 focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-muted mb-1">
                   Destination / Region *
                 </label>
                 <input
@@ -351,12 +351,12 @@ export const CommunitiesView: React.FC<CommunitiesViewProps> = ({
                   value={destination}
                   onChange={(e) => setDestination(e.target.value)}
                   placeholder="e.g. Sajek Valley, Bangladesh or Maldives"
-                  className="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-white/15 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+                  className="w-full px-3.5 py-2 rounded-xl bg-mist border border-line text-ink text-xs placeholder-slate-500 focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-muted mb-1">
                   Description *
                 </label>
                 <textarea
@@ -365,12 +365,12 @@ export const CommunitiesView: React.FC<CommunitiesViewProps> = ({
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="What is this community about? Who should join?"
-                  className="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-white/15 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-emerald-500 resize-none"
+                  className="w-full px-3.5 py-2 rounded-xl bg-mist border border-line text-ink text-xs placeholder-slate-500 focus:outline-none focus:border-emerald-500 resize-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-muted mb-1">
                   Cover Image URL (optional)
                 </label>
                 <input
@@ -378,15 +378,15 @@ export const CommunitiesView: React.FC<CommunitiesViewProps> = ({
                   value={imageUrl}
                   onChange={(e) => setImageUrl(e.target.value)}
                   placeholder="https://images.unsplash.com/..."
-                  className="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-white/15 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+                  className="w-full px-3.5 py-2 rounded-xl bg-mist border border-line text-ink text-xs placeholder-slate-500 focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
-              <div className="pt-3 border-t border-white/10 flex items-center justify-end gap-2">
+              <div className="pt-3 border-t border-line flex items-center justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setIsCreateOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-semibold transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-mist hover:bg-teal-50 text-muted text-xs font-semibold transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>

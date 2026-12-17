@@ -43,25 +43,25 @@ export const ItinerariesView: React.FC<ItinerariesViewProps> = ({
       />
 
       {/* Header Banner */}
-      <section className="bg-gradient-to-b from-[#002B66] to-[#0759B8] text-white pt-10 pb-16 px-4 sm:px-6 lg:px-8">
+      <section className="bg-transparent text-ink pt-10 pb-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <Breadcrumbs
             items={[
               { name: 'Home', onClick: () => onNavigateToView('discover') },
               { name: 'Itineraries' },
             ]}
-            className="text-white/80 mb-6"
+            className="text-ink mb-6"
           />
 
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-emerald-300 text-xs font-semibold uppercase tracking-wider mb-4 border border-white/10">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-mist backdrop-blur-md text-emerald-700 text-xs font-semibold uppercase tracking-wider mb-4 border border-line">
               <Compass className="w-3.5 h-3.5" />
               <span>Curated Travel Blueprints</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ink">
               Curated Itineraries for Bangladeshi Travelers
             </h1>
-            <p className="mt-3 text-sm sm:text-base text-blue-100 leading-relaxed max-w-2xl">
+            <p className="mt-3 text-sm sm:text-base text-sea leading-relaxed max-w-2xl">
               Complete day-by-day holiday schedules with exact BDT budget estimates, recommended flight times from Dhaka, visa checklists, and customizable AI travel plans.
             </p>
           </div>

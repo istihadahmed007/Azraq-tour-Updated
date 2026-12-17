@@ -57,25 +57,25 @@ export const TravelGuidesView: React.FC<TravelGuidesViewProps> = ({
       />
 
       {/* Header Banner */}
-      <section className="bg-gradient-to-b from-[#002B66] to-[#0759B8] text-white pt-10 pb-16 px-4 sm:px-6 lg:px-8">
+      <section className="bg-transparent text-ink pt-10 pb-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <Breadcrumbs
             items={[
               { name: 'Home', onClick: () => onNavigateToView('discover') },
               { name: 'Travel Guides' },
             ]}
-            className="text-white/80 mb-6"
+            className="text-ink mb-6"
           />
 
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 text-[#17BEBB] text-xs font-medium mb-3">
+            <div className="inline-flex items-center gap-2 text-sea text-xs font-medium mb-3">
               <BookOpen className="w-3.5 h-3.5" />
               <span>AzraqTrips Editorial Hub</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.02em] text-white">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.02em] text-ink">
               Travel Guides for Bangladeshi Travelers
             </h1>
-            <p className="mt-3 text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
+            <p className="mt-3 text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
               Destination guides written for trips originating in Dhaka with embassy visa criteria, flight connections, BDT budgets, and local food tips.
             </p>
           </div>
@@ -83,7 +83,7 @@ export const TravelGuidesView: React.FC<TravelGuidesViewProps> = ({
           {/* Search & Country Filter Bar */}
           <div className="mt-8 flex flex-col sm:flex-row gap-3 max-w-2xl">
             <div className="relative flex-1">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
@@ -102,7 +102,7 @@ export const TravelGuidesView: React.FC<TravelGuidesViewProps> = ({
                   className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                     selectedCountry === c
                       ? 'bg-white text-[#071A33]'
-                      : 'bg-white/10 text-white hover:bg-white/20'
+                      : 'bg-mist text-ink hover:bg-teal-50'
                   }`}
                 >
                   {c}

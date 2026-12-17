@@ -471,25 +471,25 @@ export const ProfilePictureModal: React.FC<ProfilePictureModalProps> = ({
     >
       <div className="absolute inset-0" onClick={handleAttemptClose} />
 
-      <div className="relative w-full max-w-md bg-[#0F2339] border border-white/15 rounded-2xl shadow-2xl z-10 overflow-hidden flex flex-col text-[#F8FAFC] max-h-[92vh] sm:max-h-[88vh]">
+      <div className="relative w-full max-w-md bg-white border border-line rounded-2xl shadow-studio z-10 overflow-hidden flex flex-col text-ink max-h-[92vh] sm:max-h-[88vh]">
         {/* Modal Header */}
-        <div className="px-4 py-3 sm:px-5 sm:py-3.5 border-b border-white/10 flex items-center justify-between bg-[#071426] shrink-0">
+        <div className="px-4 py-3 sm:px-5 sm:py-3.5 border-b border-line flex items-center justify-between bg-white shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#2563EB]/20 border border-[#2563EB]/30 flex items-center justify-center text-[#2DD4BF] shadow-xs shrink-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-sea/20 border border-[#2563EB]/30 flex items-center justify-center text-sea shadow-xs shrink-0">
               <Camera className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div>
-              <h3 id="modal-title" className="text-sm sm:text-base font-bold text-white leading-tight">
+              <h3 id="modal-title" className="text-sm sm:text-base font-bold text-ink leading-tight">
                 Update Profile Photo
               </h3>
-              <p className="text-xs text-[#CBD5E1]">Supported: JPEG, PNG, WebP • Max 5 MB</p>
+              <p className="text-xs text-muted">Supported: JPEG, PNG, WebP • Max 5 MB</p>
             </div>
           </div>
           <button
             type="button"
             onClick={handleAttemptClose}
             aria-label="Close dialog"
-            className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-[#CBD5E1] hover:text-white transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]"
+            className="w-8 h-8 rounded-lg bg-mist hover:bg-teal-50 flex items-center justify-center text-muted hover:text-ink transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]"
           >
             <X className="w-4 h-4" />
           </button>
@@ -499,15 +499,15 @@ export const ProfilePictureModal: React.FC<ProfilePictureModalProps> = ({
         <div className="p-4 sm:p-5 flex flex-col items-center gap-3.5 overflow-y-auto hide-scrollbar flex-1">
           {/* Error Banner with Retry */}
           {uploadError && (
-            <div className="w-full p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-200 text-xs flex items-start gap-2.5 shrink-0">
-              <AlertCircle className="w-4 h-4 shrink-0 text-rose-400 mt-0.5" />
+            <div className="w-full p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-700 text-xs flex items-start gap-2.5 shrink-0">
+              <AlertCircle className="w-4 h-4 shrink-0 text-rose-700 mt-0.5" />
               <div className="flex-1 space-y-1">
                 <p>{uploadError}</p>
                 {selectedFile && (
                   <button
                     type="button"
                     onClick={handleSavePhoto}
-                    className="underline text-white font-semibold hover:text-rose-100 cursor-pointer block text-xs"
+                    className="underline text-ink font-semibold hover:text-rose-700 cursor-pointer block text-xs"
                   >
                     Retry Upload
                   </button>
@@ -526,11 +526,11 @@ export const ProfilePictureModal: React.FC<ProfilePictureModalProps> = ({
                   name={user?.fullName}
                   email={user?.email}
                   size="2xl"
-                  className="border-4 border-white/20 shadow-xl"
+                  className="border-4 border-line shadow-studio"
                 />
               </div>
 
-              <p className="text-xs text-[#CBD5E1] text-center max-w-sm leading-relaxed">
+              <p className="text-xs text-muted text-center max-w-sm leading-relaxed">
                 {user?.photoURL
                   ? 'Click below or drag in a new image to replace your current profile photo.'
                   : 'No custom photo uploaded yet. Your initials are currently displayed across Azraq Trips.'}
@@ -555,7 +555,7 @@ export const ProfilePictureModal: React.FC<ProfilePictureModalProps> = ({
                 className={`w-full border-2 border-dashed rounded-xl p-5 sm:p-6 text-center cursor-pointer transition-all focus:outline-none focus:ring-2 focus:ring-[#2563EB] ${
                   dragActive
                     ? 'border-[#2DD4BF] bg-[#2DD4BF]/10'
-                    : 'border-white/20 hover:border-[#2563EB] bg-[#071426]/60'
+                    : 'border-line hover:border-[#2563EB] bg-white'
                 }`}
               >
                 <input
@@ -567,11 +567,11 @@ export const ProfilePictureModal: React.FC<ProfilePictureModalProps> = ({
                   onChange={(e) => handleFileSelect(e.target.files)}
                 />
                 <div className="flex flex-col items-center gap-2">
-                  <div className="w-11 h-11 rounded-xl bg-[#2563EB]/15 text-[#2DD4BF] flex items-center justify-center">
+                  <div className="w-11 h-11 rounded-xl bg-sea/15 text-sea flex items-center justify-center">
                     <UploadCloud className="w-5 h-5" />
                   </div>
-                  <p className="text-sm font-bold text-white">Choose a photo or drag & drop here</p>
-                  <p className="text-xs text-[#CBD5E1]">JPEG, PNG, or WebP up to 5 MB</p>
+                  <p className="text-sm font-bold text-ink">Choose a photo or drag & drop here</p>
+                  <p className="text-xs text-muted">JPEG, PNG, or WebP up to 5 MB</p>
                 </div>
               </div>
             </div>
@@ -579,11 +579,11 @@ export const ProfilePictureModal: React.FC<ProfilePictureModalProps> = ({
             /* VIEW B: Image Selected -> Interactive Square Crop & Reposition Preview */
             <div className="w-full flex flex-col items-center gap-3">
               <div className="text-center space-y-0.5">
-                <span className="text-xs font-bold text-[#2DD4BF] uppercase tracking-wider flex items-center justify-center gap-1.5">
+                <span className="text-xs font-bold text-sea uppercase tracking-wider flex items-center justify-center gap-1.5">
                   <Move className="w-3.5 h-3.5" />
                   <span>Reposition & Zoom</span>
                 </span>
-                <p className="text-xs text-[#CBD5E1]">Drag photo to center face, or use slider to adjust zoom</p>
+                <p className="text-xs text-muted">Drag photo to center face, or use slider to adjust zoom</p>
               </div>
 
               {/* Square Crop Viewport with Pro Circular Cutout Mask */}
@@ -602,7 +602,7 @@ export const ProfilePictureModal: React.FC<ProfilePictureModalProps> = ({
                 }}
                 onTouchEnd={handlePointerUp}
                 style={{ width: `${CONTAINER_SIZE}px`, height: `${CONTAINER_SIZE}px` }}
-                className="relative rounded-2xl overflow-hidden bg-[#071426] cursor-grab active:cursor-grabbing select-none flex items-center justify-center touch-none border border-white/20 shadow-2xl"
+                className="relative rounded-2xl overflow-hidden bg-white cursor-grab active:cursor-grabbing select-none flex items-center justify-center touch-none border border-line shadow-studio"
                 title="Drag to reposition photo (Scroll to zoom)"
               >
                 {/* Scaled & Pinned Image */}
@@ -634,12 +634,12 @@ export const ProfilePictureModal: React.FC<ProfilePictureModalProps> = ({
 
               {/* Zoom & Reset Controls */}
               <div className="w-full max-w-xs space-y-1.5 pt-0.5">
-                <div className="flex items-center justify-between text-xs text-[#CBD5E1]">
+                <div className="flex items-center justify-between text-xs text-muted">
                   <span className="flex items-center gap-1">
                     <ZoomOut className="w-3.5 h-3.5" />
                     <span>Zoom</span>
                   </span>
-                  <span className="font-mono font-bold text-white text-xs">{zoom.toFixed(1)}x</span>
+                  <span className="font-mono font-bold text-ink text-xs">{zoom.toFixed(1)}x</span>
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -647,7 +647,7 @@ export const ProfilePictureModal: React.FC<ProfilePictureModalProps> = ({
                     type="button"
                     onClick={() => updateZoom(+(zoom - 0.2).toFixed(1))}
                     disabled={zoom <= 1}
-                    className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white disabled:opacity-30 cursor-pointer transition-colors"
+                    className="p-1.5 rounded-lg bg-mist hover:bg-teal-50 text-ink disabled:opacity-30 cursor-pointer transition-colors"
                     title="Zoom Out"
                     aria-label="Zoom Out"
                   >
@@ -661,7 +661,7 @@ export const ProfilePictureModal: React.FC<ProfilePictureModalProps> = ({
                     step="0.05"
                     value={zoom}
                     onChange={(e) => updateZoom(parseFloat(e.target.value))}
-                    className="flex-1 accent-[#2563EB] cursor-pointer h-1.5 bg-slate-700 rounded-lg"
+                    className="flex-1 accent-[#2563EB] cursor-pointer h-1.5 bg-mist rounded-lg"
                     aria-label="Zoom level"
                   >
                   </input>
@@ -670,7 +670,7 @@ export const ProfilePictureModal: React.FC<ProfilePictureModalProps> = ({
                     type="button"
                     onClick={() => updateZoom(+(zoom + 0.2).toFixed(1))}
                     disabled={zoom >= 3}
-                    className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white disabled:opacity-30 cursor-pointer transition-colors"
+                    className="p-1.5 rounded-lg bg-mist hover:bg-teal-50 text-ink disabled:opacity-30 cursor-pointer transition-colors"
                     title="Zoom In"
                     aria-label="Zoom In"
                   >
@@ -683,7 +683,7 @@ export const ProfilePictureModal: React.FC<ProfilePictureModalProps> = ({
                       setZoom(1);
                       setOffset({ x: 0, y: 0 });
                     }}
-                    className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-[#CBD5E1] hover:text-white cursor-pointer ml-1 transition-colors"
+                    className="p-1.5 rounded-lg bg-mist hover:bg-teal-50 text-muted hover:text-ink cursor-pointer ml-1 transition-colors"
                     title="Reset Crop Position"
                     aria-label="Reset crop"
                   >
@@ -696,7 +696,7 @@ export const ProfilePictureModal: React.FC<ProfilePictureModalProps> = ({
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="text-xs text-[#2DD4BF] hover:underline cursor-pointer flex items-center gap-1.5 pt-0.5"
+                className="text-xs text-sea hover:underline cursor-pointer flex items-center gap-1.5 pt-0.5"
               >
                 <Camera className="w-3.5 h-3.5" />
                 <span>Choose a different photo</span>
@@ -705,7 +705,7 @@ export const ProfilePictureModal: React.FC<ProfilePictureModalProps> = ({
           )}
 
           {/* Action Buttons */}
-          <div className="w-full flex flex-col gap-2 pt-2 border-t border-white/10 shrink-0">
+          <div className="w-full flex flex-col gap-2 pt-2 border-t border-line shrink-0">
             {rawImageSrc ? (
               <div className="flex items-center gap-3">
                 <button
@@ -715,7 +715,7 @@ export const ProfilePictureModal: React.FC<ProfilePictureModalProps> = ({
                     setRawImageSrc(null);
                   }}
                   disabled={isUploading}
-                  className="flex-1 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-[#CBD5E1] text-xs font-semibold transition-colors cursor-pointer min-h-[42px]"
+                  className="flex-1 py-2.5 rounded-xl bg-mist hover:bg-teal-50 text-muted text-xs font-semibold transition-colors cursor-pointer min-h-[42px]"
                 >
                   Cancel
                 </button>
@@ -724,7 +724,7 @@ export const ProfilePictureModal: React.FC<ProfilePictureModalProps> = ({
                   type="button"
                   onClick={handleSavePhoto}
                   disabled={isUploading}
-                  className="flex-[2] py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 min-h-[42px]"
+                  className="flex-[2] py-2.5 rounded-xl bg-sea hover:bg-teal-800 text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 min-h-[42px]"
                 >
                   {isUploading ? (
                     <>
@@ -745,7 +745,7 @@ export const ProfilePictureModal: React.FC<ProfilePictureModalProps> = ({
                   type="button"
                   onClick={handleRemovePhoto}
                   disabled={isRemoving}
-                  className="w-full py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/20 text-xs font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40 min-h-[42px]"
+                  className="w-full py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 border border-rose-500/20 text-xs font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40 min-h-[42px]"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   <span>{isRemoving ? 'Removing Photo...' : 'Remove Photo & Use Initials'}</span>

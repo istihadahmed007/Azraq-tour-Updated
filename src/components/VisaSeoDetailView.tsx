@@ -62,7 +62,7 @@ export const VisaSeoDetailView: React.FC<VisaSeoDetailViewProps> = ({
       />
 
       {/* Header Banner */}
-      <header className="bg-gradient-to-b from-[#002B66] to-[#0759B8] text-white pt-10 pb-16 px-4 sm:px-6 lg:px-8">
+      <header className="bg-transparent text-ink pt-10 pb-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
           <Breadcrumbs
             items={[
@@ -70,29 +70,29 @@ export const VisaSeoDetailView: React.FC<VisaSeoDetailViewProps> = ({
               { name: 'Visa Guide', onClick: () => onNavigateToView('visa') },
               { name: `${visa.country} Visa` },
             ]}
-            className="text-white/80 mb-4"
+            className="text-ink mb-4"
           />
 
-          <div className="inline-flex items-center gap-2 text-xs font-medium text-[#17BEBB] mb-3">
+          <div className="inline-flex items-center gap-2 text-xs font-medium text-sea mb-3">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Official Visa Information for Bangladeshi Citizens</span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[-0.02em] text-white">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[-0.02em] text-ink">
             {visa.title || `${visa.country} Visa Requirements`}
           </h1>
 
-          <p className="mt-3 text-sm sm:text-base text-slate-200 leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-muted leading-relaxed">
             {visa.metaDescription}
           </p>
 
-          <div className="mt-6 flex flex-wrap gap-3 text-xs font-medium text-white/95">
-            <span className="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-lg border border-white/15">
-              <Calendar className="w-3.5 h-3.5 text-[#17BEBB]" />
+          <div className="mt-6 flex flex-wrap gap-3 text-xs font-medium text-ink">
+            <span className="flex items-center gap-1.5 bg-mist px-3 py-1.5 rounded-lg border border-line">
+              <Calendar className="w-3.5 h-3.5 text-sea" />
               <span>Last Verified: {visa.lastUpdated || 'August 2026'}</span>
             </span>
-            <span className="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-lg border border-white/15">
-              <Clock className="w-3.5 h-3.5 text-[#17BEBB]" />
+            <span className="flex items-center gap-1.5 bg-mist px-3 py-1.5 rounded-lg border border-line">
+              <Clock className="w-3.5 h-3.5 text-sea" />
               <span>Processing Time: {visa.processingTime || '3–5 Working Days'}</span>
             </span>
           </div>
@@ -192,21 +192,21 @@ export const VisaSeoDetailView: React.FC<VisaSeoDetailViewProps> = ({
         </div>
 
         {/* Professional Visa Support CTA Card */}
-        <div className="p-6 sm:p-8 rounded-2xl bg-[#071A33] text-white border border-[#071A33]/15 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="p-6 sm:p-8 rounded-2xl bg-white text-ink border border-line flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="space-y-2 text-center sm:text-left">
-            <div className="inline-flex items-center gap-2 text-[#17BEBB] text-xs font-medium">
+            <div className="inline-flex items-center gap-2 text-sea text-xs font-medium">
               <Sparkles className="w-3.5 h-3.5" />
               <span>AzraqTrips Visa Assistance</span>
             </div>
             <h3 className="text-xl font-semibold">Need Help with Your {visa.country} Visa?</h3>
-            <p className="text-xs sm:text-sm text-slate-300 max-w-md">
+            <p className="text-xs sm:text-sm text-muted max-w-md">
               Our Dhaka-based visa specialists provide document vetting, appointment booking, hotel/flight itineraries, and file preparation.
             </p>
           </div>
           <button
             type="button"
             onClick={() => onOpenVisaQuote(visa.country)}
-            className="min-h-[44px] px-6 py-3 rounded-xl bg-white text-[#071A33] font-semibold text-xs sm:text-sm hover:bg-[#FAF8F5] transition-colors shrink-0 cursor-pointer flex items-center gap-2"
+            className="min-h-[44px] px-6 py-3 rounded-xl bg-sea text-white font-semibold text-xs sm:text-sm hover:bg-teal-800 transition-colors shrink-0 cursor-pointer flex items-center gap-2"
           >
             <span>Request Visa Support</span>
             <ArrowRight className="w-4 h-4" />

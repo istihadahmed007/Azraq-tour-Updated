@@ -33,11 +33,11 @@ export const ReactionBar: React.FC<ReactionBarProps> = ({
       case 'fire':
         return <Flame className="w-5 h-5 fill-amber-500 text-amber-500 animate-bounce-subtle" />;
       case 'wow':
-        return <Sparkles className="w-5 h-5 text-purple-400 animate-bounce-subtle" />;
+        return <Sparkles className="w-5 h-5 text-purple-700 animate-bounce-subtle" />;
       case 'like':
         return <ThumbsUp className="w-5 h-5 fill-sky-500 text-sky-500 animate-bounce-subtle" />;
       default:
-        return <Heart className="w-5 h-5 text-slate-300 group-hover:text-rose-400 transition-colors" />;
+        return <Heart className="w-5 h-5 text-muted group-hover:text-rose-700 transition-colors" />;
     }
   };
 
@@ -65,7 +65,7 @@ export const ReactionBar: React.FC<ReactionBarProps> = ({
   };
 
   return (
-    <div className="relative w-full px-4 py-3 flex items-center justify-between border-t border-white/5 select-none">
+    <div className="relative w-full px-4 py-3 flex items-center justify-between border-t border-line select-none">
       {/* Left Action Buttons */}
       <div className="flex items-center gap-5">
         {/* Reaction Trigger with Long-Press / Hover Picker */}
@@ -76,7 +76,7 @@ export const ReactionBar: React.FC<ReactionBarProps> = ({
         >
           {/* Reaction Picker Popover */}
           {showPicker && (
-            <div className="absolute -top-12 left-0 bg-slate-900/95 backdrop-blur-xl border border-white/20 px-3 py-1.5 rounded-full shadow-2xl flex items-center gap-3 z-30 animate-in fade-in zoom-in-90 duration-150">
+            <div className="absolute -top-12 left-0 bg-white backdrop-blur-xl border border-line px-3 py-1.5 rounded-full shadow-studio flex items-center gap-3 z-30 animate-in fade-in zoom-in-90 duration-150">
               <button
                 onClick={() => handleSelectReaction('love')}
                 className="hover:scale-125 transition-transform text-lg"
@@ -110,12 +110,12 @@ export const ReactionBar: React.FC<ReactionBarProps> = ({
 
           <button
             onClick={handleQuickReact}
-            className="flex items-center gap-1.5 text-slate-300 group cursor-pointer"
+            className="flex items-center gap-1.5 text-muted group cursor-pointer"
           >
             {getReactionIcon(currentReaction)}
             <span
               className={`text-xs font-bold ${
-                currentReaction ? 'text-white' : 'text-slate-400 group-hover:text-slate-200'
+                currentReaction ? 'text-ink' : 'text-muted group-hover:text-muted'
               }`}
             >
               {likesCount}
@@ -126,12 +126,12 @@ export const ReactionBar: React.FC<ReactionBarProps> = ({
         {/* Comments Button */}
         <button
           onClick={onOpenComments}
-          className="flex items-center gap-1.5 text-slate-400 hover:text-sky-300 transition-colors group cursor-pointer"
+          className="flex items-center gap-1.5 text-muted hover:text-sea transition-colors group cursor-pointer"
         >
           <span className="material-symbols-outlined text-[22px] group-hover:scale-110 transition-transform">
             chat_bubble
           </span>
-          <span className="text-xs font-bold text-slate-400 group-hover:text-slate-200">
+          <span className="text-xs font-bold text-muted group-hover:text-muted">
             {commentsCount}
           </span>
         </button>
@@ -139,7 +139,7 @@ export const ReactionBar: React.FC<ReactionBarProps> = ({
         {/* Share Button */}
         <button
           onClick={onShare}
-          className="flex items-center gap-1.5 text-slate-400 hover:text-emerald-400 transition-colors group cursor-pointer"
+          className="flex items-center gap-1.5 text-muted hover:text-emerald-700 transition-colors group cursor-pointer"
           title="Share on WhatsApp or copy link"
         >
           <span className="material-symbols-outlined text-[22px] group-hover:scale-110 transition-transform">
@@ -151,12 +151,12 @@ export const ReactionBar: React.FC<ReactionBarProps> = ({
       {/* Right Bookmark / Save Button */}
       <button
         onClick={onToggleSave}
-        className="text-slate-400 hover:text-amber-400 transition-colors cursor-pointer"
+        className="text-muted hover:text-amber-700 transition-colors cursor-pointer"
         title={isSaved ? 'Remove from saved' : 'Save post to collection'}
       >
         <span
           className={`material-symbols-outlined text-[22px] ${
-            isSaved ? 'text-amber-400 fill-current' : ''
+            isSaved ? 'text-amber-700 fill-current' : ''
           }`}
         >
           {isSaved ? 'bookmark_added' : 'bookmark'}

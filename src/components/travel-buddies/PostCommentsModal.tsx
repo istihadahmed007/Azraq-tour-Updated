@@ -286,7 +286,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
 
       {/* Main Dialog Container */}
       <div
-        className={`relative z-10 w-full bg-[#0A1628] border border-white/15 rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden max-h-[92vh] sm:max-h-[85vh] ${
+        className={`relative z-10 w-full bg-white border border-line rounded-t-3xl sm:rounded-3xl shadow-studio flex flex-col overflow-hidden max-h-[92vh] sm:max-h-[85vh] ${
           hasPhotos ? 'max-w-4xl h-[650px] md:flex-row' : 'max-w-xl h-[580px]'
         }`}
       >
@@ -344,28 +344,28 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
         {/* =================================================================== */}
         <div className={`flex flex-col flex-1 h-full min-w-0 ${hasPhotos ? 'md:w-1/2' : 'w-full'}`}>
           {/* Header */}
-          <div className="px-4 py-3.5 border-b border-white/10 bg-[#071322] flex items-center justify-between shrink-0">
+          <div className="px-4 py-3.5 border-b border-line bg-white flex items-center justify-between shrink-0">
             <div className="flex items-center gap-3 min-w-0">
               <img
                 src={postAuthorAvatar}
                 alt={postAuthorHandle}
-                className="w-9 h-9 rounded-full object-cover border border-white/15 shrink-0"
+                className="w-9 h-9 rounded-full object-cover border border-line shrink-0"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src = `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(postAuthorHandle)}`;
                 }}
               />
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <h3 id="post-comments-dialog-title" className="text-xs font-bold text-white truncate">
+                  <h3 id="post-comments-dialog-title" className="text-xs font-bold text-ink truncate">
                     @{postAuthorHandle}
                   </h3>
                   {post.profile?.is_verified && (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#17BEBB] shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-sea shrink-0" />
                   )}
                 </div>
                 {post.location && (
-                  <p className="text-[10px] text-white/50 flex items-center gap-1 truncate">
-                    <MapPin className="w-2.5 h-2.5 text-rose-400 shrink-0" />
+                  <p className="text-xs text-muted flex items-center gap-1 truncate">
+                    <MapPin className="w-2.5 h-2.5 text-rose-700 shrink-0" />
                     {post.location}
                   </p>
                 )}
@@ -373,12 +373,12 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="px-2 py-0.5 rounded-full bg-white/5 text-[11px] font-semibold text-white/70 border border-white/10">
+              <span className="px-2 py-0.5 rounded-full bg-mist text-xs font-semibold text-muted border border-line">
                 {comments.length} {comments.length === 1 ? 'comment' : 'comments'}
               </span>
               <button
                 onClick={onClose}
-                className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-white/70 hover:text-white transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-full bg-mist hover:bg-teal-50 flex items-center justify-center text-muted hover:text-ink transition-colors cursor-pointer"
                 aria-label="Close comments dialog"
               >
                 <X className="w-4 h-4" />
@@ -388,8 +388,8 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
 
           {/* Original Post Caption Box (Context) */}
           {post.caption && (
-            <div className="px-4 py-3 border-b border-white/5 bg-white/[0.02] text-xs text-white/80 leading-relaxed max-h-24 overflow-y-auto scrollbar-thin scrollbar-thumb-white/10 shrink-0">
-              <span className="font-bold text-sky-300 mr-1.5">@{postAuthorHandle}</span>
+            <div className="px-4 py-3 border-b border-line bg-white/[0.02] text-xs text-ink leading-relaxed max-h-24 overflow-y-auto scrollbar-thin scrollbar-thumb-white/10 shrink-0">
+              <span className="font-bold text-sea mr-1.5">@{postAuthorHandle}</span>
               <span>{post.caption}</span>
             </div>
           )}
@@ -404,11 +404,11 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
               <div className="space-y-4">
                 {[1, 2, 3].map((n) => (
                   <div key={n} className="flex gap-3 items-start animate-pulse">
-                    <div className="w-8 h-8 rounded-full bg-white/10 shrink-0" />
+                    <div className="w-8 h-8 rounded-full bg-mist shrink-0" />
                     <div className="flex-1 space-y-1.5">
-                      <div className="h-3 bg-white/10 rounded w-24" />
-                      <div className="h-3.5 bg-white/10 rounded w-full" />
-                      <div className="h-3.5 bg-white/10 rounded w-3/4" />
+                      <div className="h-3 bg-mist rounded w-24" />
+                      <div className="h-3.5 bg-mist rounded w-full" />
+                      <div className="h-3.5 bg-mist rounded w-3/4" />
                     </div>
                   </div>
                 ))}
@@ -416,8 +416,8 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
             ) : error ? (
               // Error State
               <div className="py-10 text-center space-y-3">
-                <AlertCircle className="w-8 h-8 text-rose-400 mx-auto" />
-                <p className="text-xs text-rose-300">{error}</p>
+                <AlertCircle className="w-8 h-8 text-rose-700 mx-auto" />
+                <p className="text-xs text-rose-700">{error}</p>
                 <button
                   onClick={() => {
                     setLoading(true);
@@ -432,7 +432,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                         setLoading(false);
                       });
                   }}
-                  className="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-xl bg-mist hover:bg-teal-50 text-ink text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   Retry
@@ -440,12 +440,12 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
               </div>
             ) : topLevelComments.length === 0 ? (
               // Empty State
-              <div className="h-full flex flex-col items-center justify-center text-center p-6 text-white/50">
-                <div className="w-12 h-12 rounded-2xl bg-[#0047BA]/20 border border-[#0047BA]/40 flex items-center justify-center text-[#17BEBB] mb-3">
+              <div className="h-full flex flex-col items-center justify-center text-center p-6 text-muted">
+                <div className="w-12 h-12 rounded-2xl bg-sea/20 border border-[#0047BA]/40 flex items-center justify-center text-sea mb-3">
                   <MessageSquare className="w-6 h-6" />
                 </div>
-                <p className="text-sm font-bold text-white">No comments yet</p>
-                <p className="text-xs text-white/50 mt-1 max-w-xs">
+                <p className="text-sm font-bold text-ink">No comments yet</p>
+                <p className="text-xs text-muted mt-1 max-w-xs">
                   Start the conversation! Share advice, ask about this destination, or say hello.
                 </p>
               </div>
@@ -470,7 +470,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                       <img
                         src={avatar}
                         alt={authorUsername}
-                        className="w-8 h-8 rounded-full object-cover border border-white/10 shrink-0"
+                        className="w-8 h-8 rounded-full object-cover border border-line shrink-0"
                         onError={(e) => {
                           (e.target as HTMLImageElement).src = `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(authorUsername)}`;
                         }}
@@ -479,7 +479,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                       <div className="flex-1 min-w-0">
                         {editingCommentId === comment.id ? (
                           // Inline Edit Box
-                          <div className="bg-white/10 rounded-2xl p-2.5 border border-[#17BEBB]/40 space-y-2">
+                          <div className="bg-mist rounded-2xl p-2.5 border border-[#17BEBB]/40 space-y-2">
                             <textarea
                               value={editingText}
                               onChange={(e) => setEditingText(e.target.value)}
@@ -490,14 +490,14 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                             <div className="flex items-center justify-end gap-2">
                               <button
                                 onClick={() => setEditingCommentId(null)}
-                                className="px-2.5 py-1 text-[11px] text-white/60 hover:text-white"
+                                className="px-2.5 py-1 text-xs text-muted hover:text-ink"
                               >
                                 Cancel
                               </button>
                               <button
                                 onClick={() => handleSaveEdit(comment.id)}
                                 disabled={!editingText.trim() || isUpdating}
-                                className="px-3 py-1 bg-[#0047BA] hover:bg-[#0759B8] text-white text-[11px] font-bold rounded-lg disabled:opacity-50"
+                                className="px-3 py-1 bg-sea hover:bg-teal-800 text-white text-xs font-bold rounded-lg disabled:opacity-50"
                               >
                                 Save
                               </button>
@@ -505,29 +505,29 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                           </div>
                         ) : (
                           // Comment Bubble
-                          <div className="bg-white/5 hover:bg-white/[0.08] transition-colors rounded-2xl p-3 border border-white/5">
+                          <div className="bg-mist hover:bg-white/[0.08] transition-colors rounded-2xl p-3 border border-line">
                             <div className="flex items-center justify-between mb-1">
                               <div className="flex items-center gap-1.5 min-w-0">
-                                <span className="text-xs font-bold text-sky-300 truncate">
+                                <span className="text-xs font-bold text-sea truncate">
                                   @{authorUsername}
                                 </span>
                                 {comment.author?.isVerified && (
-                                  <CheckCircle2 className="w-3 h-3 text-[#17BEBB] shrink-0" />
+                                  <CheckCircle2 className="w-3 h-3 text-sea shrink-0" />
                                 )}
                               </div>
-                              <span className="text-[10px] text-white/40 shrink-0">
+                              <span className="text-xs text-muted shrink-0">
                                 {formatTimeAgo(comment.createdAt)}
                               </span>
                             </div>
 
-                            <p className="text-xs text-white/90 leading-relaxed break-words">
+                            <p className="text-xs text-ink leading-relaxed break-words">
                               {comment.text}
                             </p>
                           </div>
                         )}
 
                         {/* Action Buttons under Comment Bubble */}
-                        <div className="flex items-center gap-3 mt-1 px-2 text-[10px] text-white/50">
+                        <div className="flex items-center gap-3 mt-1 px-2 text-xs text-muted">
                           <button
                             onClick={() => {
                               if (isGuest || !user) {
@@ -537,7 +537,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                               setReplyingTo({ id: comment.id, username: authorUsername });
                               if (inputRef.current) inputRef.current.focus();
                             }}
-                            className="hover:text-[#17BEBB] flex items-center gap-1 font-semibold cursor-pointer"
+                            className="hover:text-sea flex items-center gap-1 font-semibold cursor-pointer"
                           >
                             <CornerDownRight className="w-3 h-3" />
                             Reply
@@ -549,7 +549,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                                 setEditingCommentId(comment.id);
                                 setEditingText(comment.text);
                               }}
-                              className="hover:text-amber-300 flex items-center gap-1 cursor-pointer"
+                              className="hover:text-amber-700 flex items-center gap-1 cursor-pointer"
                             >
                               <Edit2 className="w-2.5 h-2.5" />
                               Edit
@@ -559,7 +559,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                           {canDelete && (
                             <button
                               onClick={() => handleDeleteComment(comment.id)}
-                              className="hover:text-rose-400 flex items-center gap-1 cursor-pointer"
+                              className="hover:text-rose-700 flex items-center gap-1 cursor-pointer"
                             >
                               <Trash2 className="w-2.5 h-2.5" />
                               Delete
@@ -569,7 +569,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                           {!isAuthor && (
                             <button
                               onClick={() => handleReportComment(comment.id)}
-                              className="hover:text-amber-400 flex items-center gap-1 cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity"
+                              className="hover:text-amber-700 flex items-center gap-1 cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity"
                               title="Report comment"
                             >
                               <Flag className="w-2.5 h-2.5" />
@@ -581,7 +581,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
 
                     {/* Replies (Nested 1 Level) */}
                     {replies.length > 0 && (
-                      <div className="border-l-2 border-white/10 pl-3.5 ml-4 space-y-2.5 pt-1">
+                      <div className="border-l-2 border-line pl-3.5 ml-4 space-y-2.5 pt-1">
                         {replies.map((reply) => {
                           const isReplyAuthor = Boolean(user && user.uid === reply.authorId);
                           const canDeleteReply = isReplyAuthor || isPostAuthor || user?.role === 'admin';
@@ -595,7 +595,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                               <img
                                 src={replyAvatar}
                                 alt={replyAuthorUsername}
-                                className="w-6 h-6 rounded-full object-cover border border-white/10 shrink-0 mt-0.5"
+                                className="w-6 h-6 rounded-full object-cover border border-line shrink-0 mt-0.5"
                                 onError={(e) => {
                                   (e.target as HTMLImageElement).src = `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(replyAuthorUsername)}`;
                                 }}
@@ -603,7 +603,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
 
                               <div className="flex-1 min-w-0">
                                 {editingCommentId === reply.id ? (
-                                  <div className="bg-white/10 rounded-2xl p-2 border border-[#17BEBB]/40 space-y-1.5">
+                                  <div className="bg-mist rounded-2xl p-2 border border-[#17BEBB]/40 space-y-1.5">
                                     <textarea
                                       value={editingText}
                                       onChange={(e) => setEditingText(e.target.value)}
@@ -614,43 +614,43 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                                     <div className="flex items-center justify-end gap-2">
                                       <button
                                         onClick={() => setEditingCommentId(null)}
-                                        className="px-2 py-0.5 text-[10px] text-white/60 hover:text-white"
+                                        className="px-2 py-0.5 text-xs text-muted hover:text-ink"
                                       >
                                         Cancel
                                       </button>
                                       <button
                                         onClick={() => handleSaveEdit(reply.id)}
                                         disabled={!editingText.trim() || isUpdating}
-                                        className="px-2.5 py-0.5 bg-[#0047BA] hover:bg-[#0759B8] text-white text-[10px] font-bold rounded-lg disabled:opacity-50"
+                                        className="px-2.5 py-0.5 bg-sea hover:bg-teal-800 text-white text-xs font-bold rounded-lg disabled:opacity-50"
                                       >
                                         Save
                                       </button>
                                     </div>
                                   </div>
                                 ) : (
-                                  <div className="bg-white/[0.04] hover:bg-white/[0.07] transition-colors rounded-2xl p-2.5 border border-white/5">
+                                  <div className="bg-white/[0.04] hover:bg-white/[0.07] transition-colors rounded-2xl p-2.5 border border-line">
                                     <div className="flex items-center justify-between mb-0.5">
-                                      <span className="text-[11px] font-bold text-sky-300 truncate">
+                                      <span className="text-xs font-bold text-sea truncate">
                                         @{replyAuthorUsername}
                                       </span>
-                                      <span className="text-[9px] text-white/40">
+                                      <span className="text-[9px] text-muted">
                                         {formatTimeAgo(reply.createdAt)}
                                       </span>
                                     </div>
-                                    <p className="text-xs text-white/90 leading-relaxed break-words">
+                                    <p className="text-xs text-ink leading-relaxed break-words">
                                       {reply.text}
                                     </p>
                                   </div>
                                 )}
 
-                                <div className="flex items-center gap-3 mt-0.5 px-2 text-[10px] text-white/50">
+                                <div className="flex items-center gap-3 mt-0.5 px-2 text-xs text-muted">
                                   {isReplyAuthor && editingCommentId !== reply.id && (
                                     <button
                                       onClick={() => {
                                         setEditingCommentId(reply.id);
                                         setEditingText(reply.text);
                                       }}
-                                      className="hover:text-amber-300 flex items-center gap-1 cursor-pointer"
+                                      className="hover:text-amber-700 flex items-center gap-1 cursor-pointer"
                                     >
                                       <Edit2 className="w-2.5 h-2.5" />
                                       Edit
@@ -660,7 +660,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                                   {canDeleteReply && (
                                     <button
                                       onClick={() => handleDeleteComment(reply.id)}
-                                      className="hover:text-rose-400 flex items-center gap-1 cursor-pointer"
+                                      className="hover:text-rose-700 flex items-center gap-1 cursor-pointer"
                                     >
                                       <Trash2 className="w-2.5 h-2.5" />
                                       Delete
@@ -670,7 +670,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                                   {!isReplyAuthor && (
                                     <button
                                       onClick={() => handleReportComment(reply.id)}
-                                      className="hover:text-amber-400 flex items-center gap-1 cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity"
+                                      className="hover:text-amber-700 flex items-center gap-1 cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity"
                                       title="Report reply"
                                     >
                                       <Flag className="w-2.5 h-2.5" />
@@ -692,17 +692,17 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
           {/* =================================================================== */}
           {/* PINNED COMPOSER AT BOTTOM (Visible always while list scrolls)        */}
           {/* =================================================================== */}
-          <div className="p-3 bg-[#071322] border-t border-white/10 shrink-0">
+          <div className="p-3 bg-white border-t border-line shrink-0">
             {/* Replying banner */}
             {replyingTo && (
-              <div className="mb-2 px-3 py-1.5 rounded-xl bg-[#0047BA]/20 border border-[#0047BA]/40 flex items-center justify-between text-xs text-white">
-                <span className="flex items-center gap-1.5 text-[#17BEBB]">
+              <div className="mb-2 px-3 py-1.5 rounded-xl bg-sea/20 border border-[#0047BA]/40 flex items-center justify-between text-xs text-ink">
+                <span className="flex items-center gap-1.5 text-sea">
                   <CornerDownRight className="w-3.5 h-3.5" />
-                  Replying to <strong className="text-white">@{replyingTo.username}</strong>
+                  Replying to <strong className="text-ink">@{replyingTo.username}</strong>
                 </span>
                 <button
                   onClick={() => setReplyingTo(null)}
-                  className="text-white/60 hover:text-white font-bold text-sm px-1 cursor-pointer"
+                  className="text-muted hover:text-ink font-bold text-sm px-1 cursor-pointer"
                 >
                   ×
                 </button>
@@ -711,11 +711,11 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
 
             {isGuest || !user ? (
               // Logged out prompt
-              <div className="flex items-center justify-between gap-3 p-2 rounded-2xl bg-white/5 border border-white/10 text-xs">
-                <span className="text-white/70">Sign in to join the travel conversation</span>
+              <div className="flex items-center justify-between gap-3 p-2 rounded-2xl bg-mist border border-line text-xs">
+                <span className="text-muted">Sign in to join the travel conversation</span>
                 <button
                   onClick={() => openAuthModal('login')}
-                  className="px-4 py-2 bg-[#0047BA] hover:bg-[#0759B8] text-white font-bold rounded-xl shadow-md transition-transform active:scale-95 cursor-pointer shrink-0"
+                  className="px-4 py-2 bg-sea hover:bg-teal-800 text-white font-bold rounded-xl shadow-md transition-transform active:scale-95 cursor-pointer shrink-0"
                 >
                   Sign In
                 </button>
@@ -729,7 +729,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                     `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(user.fullName || 'User')}`
                   }
                   alt={user.fullName || 'User'}
-                  className="w-8 h-8 rounded-full object-cover border border-white/20 shrink-0 hidden sm:block"
+                  className="w-8 h-8 rounded-full object-cover border border-line shrink-0 hidden sm:block"
                 />
                 <input
                   ref={inputRef}
@@ -741,13 +741,13 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                       ? `Reply to @${replyingTo.username}...`
                       : 'Add a helpful comment or travel tip...'
                   }
-                  className="flex-1 bg-white/10 text-white placeholder-white/40 text-xs px-4 py-2.5 rounded-full border border-white/10 focus:outline-none focus:border-[#17BEBB] transition-colors"
+                  className="flex-1 bg-mist text-ink placeholder-slate-500 text-xs px-4 py-2.5 rounded-full border border-line focus:outline-none focus:border-[#17BEBB] transition-colors"
                   maxLength={500}
                 />
                 <button
                   type="submit"
                   disabled={!newCommentText.trim() || isSubmitting}
-                  className="w-9 h-9 rounded-full bg-gradient-to-r from-[#0047BA] to-[#17BEBB] hover:from-[#0759B8] hover:to-[#17BEBB] text-white flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-md shrink-0 cursor-pointer"
+                  className="w-9 h-9 rounded-full bg-gradient-to-r from-sea to-teal-600 hover:from-sea hover:to-teal-600 text-white flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-md shrink-0 cursor-pointer"
                   title="Send comment"
                 >
                   {isSubmitting ? (

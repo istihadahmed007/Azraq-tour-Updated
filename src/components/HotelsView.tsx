@@ -484,27 +484,27 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView }) => {
       />
 
       {/* Hero Search Section */}
-      <section className="bg-[#071A33] text-white pt-8 pb-12 px-4 sm:px-6 lg:px-8 border-b border-white/10">
+      <section className="bg-transparent text-ink pt-8 pb-12 px-4 sm:px-6 lg:px-8 border-b border-line">
         <div className="max-w-7xl mx-auto space-y-6">
           <Breadcrumbs
             items={[
               { name: 'Home', onClick: () => onNavigateToView && onNavigateToView('discover') },
               { name: 'Hotels & Resorts' },
             ]}
-            className="text-slate-300"
+            className="text-muted"
           />
 
           <div className="max-w-3xl space-y-3">
-            <div className="inline-flex items-center gap-2 text-xs font-medium text-[#17BEBB]">
-              <Building2 className="w-3.5 h-3.5 text-[#17BEBB]" />
+            <div className="inline-flex items-center gap-2 text-xs font-medium text-sea">
+              <Building2 className="w-3.5 h-3.5 text-sea" />
               <span>Hotel Directory &amp; Offline Desk Hold</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.02em] text-white font-manrope">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.02em] text-ink font-manrope">
               Hotels &amp; Resorts Curated for You
             </h1>
 
-            <p className="text-sm sm:text-base text-slate-200 max-w-2xl leading-relaxed">
+            <p className="text-sm sm:text-base text-muted max-w-2xl leading-relaxed">
               Compare centrally located properties across Asian hubs with halal dining filters, breakfast options, and room hold quotes in BDT.
             </p>
           </div>

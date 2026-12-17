@@ -323,10 +323,10 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
       aria-labelledby="quotation-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 md:p-6 bg-slate-950/85 backdrop-blur-md overflow-y-auto animate-fade-in"
     >
-      <div className="relative w-full max-w-2xl bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 border border-sky-400/30 rounded-3xl shadow-2xl overflow-hidden my-auto text-slate-100 flex flex-col max-h-[92vh]">
+      <div className="relative w-full max-w-2xl bg-gradient-to-b from-white via-white to-mist border border-sky-400/30 rounded-3xl shadow-studio overflow-hidden my-auto text-muted flex flex-col max-h-[92vh]">
         
         {/* Top Header with Brand Badge */}
-        <div className="relative px-6 py-4 bg-gradient-to-r from-sky-950 via-slate-900 to-sky-950 border-b border-sky-500/20 flex items-center justify-between shrink-0">
+        <div className="relative px-6 py-4 bg-gradient-to-r from-mist via-white to-mist border-b border-sky-500/20 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-sky-500 to-cyan-400 flex items-center justify-center text-slate-950 shadow-md">
               <span className="material-symbols-outlined text-2xl font-bold">
@@ -335,14 +335,14 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 id="quotation-modal-title" className="text-lg sm:text-xl font-serif-display font-bold text-white tracking-tight">
+                <h2 id="quotation-modal-title" className="text-lg sm:text-xl font-serif-display font-bold text-ink tracking-tight">
                   {step === 4 ? 'Quotation Request Received' : 'Request Official Travel Quotation'}
                 </h2>
-                <span className="hidden sm:inline-flex px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold border border-emerald-400/30">
+                <span className="hidden sm:inline-flex px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-700 text-xs font-extrabold border border-emerald-400/30">
                   Dhaka Desk
                 </span>
               </div>
-              <p className="text-xs text-sky-200/80">
+              <p className="text-xs text-sea">
                 {step === 4 ? 'Reference ID generated • 2-Hour response guarantee' : 'Personalized BDT pricing from certified travel specialists'}
               </p>
             </div>
@@ -351,7 +351,7 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
           <button
             onClick={handleClose}
             aria-label="Close quotation modal"
-            className="p-2 rounded-full bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white transition-colors cursor-pointer"
+            className="p-2 rounded-full bg-mist hover:bg-teal-50 text-muted hover:text-ink transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined text-lg">close</span>
           </button>
@@ -359,8 +359,8 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
 
         {/* Service Type Switcher (Steps 1 to 3 only) */}
         {step !== 4 && (
-          <div className="px-6 pt-4 pb-2 border-b border-white/5 bg-slate-950/50 shrink-0">
-            <div className="flex items-center justify-between gap-1 p-1 bg-slate-800/80 rounded-2xl border border-sky-400/20">
+          <div className="px-6 pt-4 pb-2 border-b border-line bg-mist shrink-0">
+            <div className="flex items-center justify-between gap-1 p-1 bg-mist rounded-2xl border border-sky-400/20">
               {[
                 { type: 'flight' as QuoteServiceType, label: 'Flight Ticket', icon: 'flight' },
                 { type: 'visa' as QuoteServiceType, label: 'Visa Guidance', icon: 'assignment' },
@@ -377,7 +377,7 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
                   className={`flex-1 py-2 px-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                     serviceType === tab.type
                       ? 'bg-gradient-to-r from-sky-500 to-cyan-400 text-slate-950 shadow-md'
-                      : 'text-slate-300 hover:text-white hover:bg-white/5'
+                      : 'text-muted hover:text-ink hover:bg-teal-50'
                   }`}
                 >
                   <span className="material-symbols-outlined text-sm">{tab.icon}</span>
@@ -387,19 +387,19 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
             </div>
 
             {/* Step Progress Indicators */}
-            <div className="flex items-center justify-between gap-2 mt-3 px-1 text-[11px] font-semibold text-slate-400">
-              <div className={`flex items-center gap-1.5 ${step >= 1 ? 'text-sky-300 font-bold' : ''}`}>
-                <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${step >= 1 ? 'bg-sky-500 text-slate-950 font-black' : 'bg-slate-800'}`}>1</span>
+            <div className="flex items-center justify-between gap-2 mt-3 px-1 text-xs font-semibold text-muted">
+              <div className={`flex items-center gap-1.5 ${step >= 1 ? 'text-sea font-bold' : ''}`}>
+                <span className={`w-5 h-5 rounded-full flex items-center justify-center text-xs ${step >= 1 ? 'bg-sky-500 text-slate-950 font-bold' : 'bg-mist'}`}>1</span>
                 <span>Trip Details</span>
               </div>
-              <div className="h-[1px] flex-1 bg-white/10"></div>
-              <div className={`flex items-center gap-1.5 ${step >= 2 ? 'text-sky-300 font-bold' : ''}`}>
-                <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${step >= 2 ? 'bg-sky-500 text-slate-950 font-black' : 'bg-slate-800'}`}>2</span>
+              <div className="h-[1px] flex-1 bg-mist"></div>
+              <div className={`flex items-center gap-1.5 ${step >= 2 ? 'text-sea font-bold' : ''}`}>
+                <span className={`w-5 h-5 rounded-full flex items-center justify-center text-xs ${step >= 2 ? 'bg-sky-500 text-slate-950 font-bold' : 'bg-mist'}`}>2</span>
                 <span>Preferences</span>
               </div>
-              <div className="h-[1px] flex-1 bg-white/10"></div>
-              <div className={`flex items-center gap-1.5 ${step >= 3 ? 'text-sky-300 font-bold' : ''}`}>
-                <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${step >= 3 ? 'bg-sky-500 text-slate-950 font-black' : 'bg-slate-800'}`}>3</span>
+              <div className="h-[1px] flex-1 bg-mist"></div>
+              <div className={`flex items-center gap-1.5 ${step >= 3 ? 'text-sea font-bold' : ''}`}>
+                <span className={`w-5 h-5 rounded-full flex items-center justify-center text-xs ${step >= 3 ? 'bg-sky-500 text-slate-950 font-bold' : 'bg-mist'}`}>3</span>
                 <span>Contact & Submit</span>
               </div>
             </div>
@@ -409,8 +409,8 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
         {/* Scrollable Form Body */}
         <div className="p-6 overflow-y-auto space-y-5 flex-1">
           {errorMessage && (
-            <div role="alert" className="p-3.5 rounded-2xl bg-rose-500/15 border border-rose-400/40 text-rose-200 text-xs font-semibold flex items-center gap-2">
-              <span className="material-symbols-outlined text-base text-rose-400">error</span>
+            <div role="alert" className="p-3.5 rounded-2xl bg-rose-500/15 border border-rose-400/40 text-rose-700 text-xs font-semibold flex items-center gap-2">
+              <span className="material-symbols-outlined text-base text-rose-700">error</span>
               <span>{errorMessage}</span>
             </div>
           )}
@@ -428,8 +428,8 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
                         onClick={() => setFlightTripType(t)}
                         className={`px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer border ${
                           flightTripType === t
-                            ? 'bg-sky-500/20 text-sky-300 border-sky-400/50'
-                            : 'bg-white/5 text-slate-300 border-white/10 hover:bg-white/10'
+                            ? 'bg-sky-500/20 text-sea border-sky-400/50'
+                            : 'bg-mist text-muted border-line hover:bg-teal-50'
                         }`}
                       >
                         {t}
@@ -439,7 +439,7 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="flight-from" className="block text-xs font-bold text-slate-300 mb-1.5">
+                      <label htmlFor="flight-from" className="block text-xs font-bold text-muted mb-1.5">
                         Departure City / Airport (From) *
                       </label>
                       <input
@@ -448,12 +448,12 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
                         value={flightFrom}
                         onChange={(e) => setFlightFrom(e.target.value)}
                         placeholder="e.g. Dhaka (DAC)"
-                        className="w-full bg-slate-800/90 text-white rounded-xl px-3.5 py-2.5 border border-white/20 focus:border-sky-400 text-xs outline-none"
+                        className="w-full bg-mist text-ink rounded-xl px-3.5 py-2.5 border border-line focus:border-sky-400 text-xs outline-none"
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="flight-to" className="block text-xs font-bold text-slate-300 mb-1.5">
+                      <label htmlFor="flight-to" className="block text-xs font-bold text-muted mb-1.5">
                         Destination Airport / City (To) *
                       </label>
                       <input
@@ -462,14 +462,14 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
                         value={flightTo}
                         onChange={(e) => setFlightTo(e.target.value)}
                         placeholder="e.g. Bangkok (BKK), Maldives (MLE), Dubai (DXB)"
-                        className="w-full bg-slate-800/90 text-white rounded-xl px-3.5 py-2.5 border border-white/20 focus:border-sky-400 text-xs outline-none"
+                        className="w-full bg-mist text-ink rounded-xl px-3.5 py-2.5 border border-line focus:border-sky-400 text-xs outline-none"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="flight-departure-date" className="block text-xs font-bold text-slate-300 mb-1.5">
+                      <label htmlFor="flight-departure-date" className="block text-xs font-bold text-muted mb-1.5">
                         Departure Date *
                       </label>
                       <input
@@ -477,13 +477,13 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
                         type="date"
                         value={flightDepartureDate}
                         onChange={(e) => setFlightDepartureDate(e.target.value)}
-                        className="w-full bg-slate-800/90 text-white rounded-xl px-3.5 py-2.5 border border-white/20 focus:border-sky-400 text-xs outline-none"
+                        className="w-full bg-mist text-ink rounded-xl px-3.5 py-2.5 border border-line focus:border-sky-400 text-xs outline-none"
                       />
                     </div>
 
                     {flightTripType === 'Round Trip' && (
                       <div>
-                        <label htmlFor="flight-return-date" className="block text-xs font-bold text-slate-300 mb-1.5">
+                        <label htmlFor="flight-return-date" className="block text-xs font-bold text-muted mb-1.5">
                           Return Date *
                         </label>
                         <input
@@ -491,23 +491,23 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
                           type="date"
                           value={flightReturnDate}
                           onChange={(e) => setFlightReturnDate(e.target.value)}
-                          className="w-full bg-slate-800/90 text-white rounded-xl px-3.5 py-2.5 border border-white/20 focus:border-sky-400 text-xs outline-none"
+                          className="w-full bg-mist text-ink rounded-xl px-3.5 py-2.5 border border-line focus:border-sky-400 text-xs outline-none"
                         />
                       </div>
                     )}
                   </div>
 
                   {/* Passengers Counter */}
-                  <div className="bg-slate-800/60 p-4 rounded-2xl border border-white/10 space-y-3">
-                    <span className="block text-xs font-bold text-slate-200">Passengers (Adults, Children, Infants)</span>
+                  <div className="bg-mist p-4 rounded-2xl border border-line space-y-3">
+                    <span className="block text-xs font-bold text-muted">Passengers (Adults, Children, Infants)</span>
                     <div className="grid grid-cols-3 gap-3">
                       <div>
-                        <label htmlFor="adults-count" className="text-[11px] text-slate-400 block mb-1">Adults (12y+)</label>
+                        <label htmlFor="adults-count" className="text-xs text-muted block mb-1">Adults (12y+)</label>
                         <select
                           id="adults-count"
                           value={flightAdults}
                           onChange={(e) => setFlightAdults(Number(e.target.value))}
-                          className="w-full bg-slate-900 text-white rounded-xl px-2 py-2 text-xs border border-white/15 focus:border-sky-400"
+                          className="w-full bg-white text-ink rounded-xl px-2 py-2 text-xs border border-line focus:border-sky-400"
                         >
                           {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => (
                             <option key={num} value={num}>{num} Adult{num > 1 ? 's' : ''}</option>
@@ -516,12 +516,12 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
                       </div>
 
                       <div>
-                        <label htmlFor="children-count" className="text-[11px] text-slate-400 block mb-1">Child (2-11y)</label>
+                        <label htmlFor="children-count" className="text-xs text-muted block mb-1">Child (2-11y)</label>
                         <select
                           id="children-count"
                           value={flightChildren}
                           onChange={(e) => setFlightChildren(Number(e.target.value))}
-                          className="w-full bg-slate-900 text-white rounded-xl px-2 py-2 text-xs border border-white/15 focus:border-sky-400"
+                          className="w-full bg-white text-ink rounded-xl px-2 py-2 text-xs border border-line focus:border-sky-400"
                         >
                           {[0, 1, 2, 3, 4, 5].map((num) => (
                             <option key={num} value={num}>{num} Child{num > 1 ? 'ren' : ''}</option>
@@ -530,12 +530,12 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
                       </div>
 
                       <div>
-                        <label htmlFor="infants-count" className="text-[11px] text-slate-400 block mb-1">Infants (&lt;2y)</label>
+                        <label htmlFor="infants-count" className="text-xs text-muted block mb-1">Infants (&lt;2y)</label>
                         <select
                           id="infants-count"
                           value={flightInfants}
                           onChange={(e) => setFlightInfants(Number(e.target.value))}
-                          className="w-full bg-slate-900 text-white rounded-xl px-2 py-2 text-xs border border-white/15 focus:border-sky-400"
+                          className="w-full bg-white text-ink rounded-xl px-2 py-2 text-xs border border-line focus:border-sky-400"
                         >
                           {[0, 1, 2, 3].map((num) => (
                             <option key={num} value={num}>{num} Infant{num > 1 ? 's' : ''}</option>
@@ -551,14 +551,14 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
                 <>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="visa-country" className="block text-xs font-bold text-slate-300 mb-1.5">
+                      <label htmlFor="visa-country" className="block text-xs font-bold text-muted mb-1.5">
                         Destination Country *
                       </label>
                       <select
                         id="visa-country"
                         value={visaCountry}
                         onChange={(e) => setVisaCountry(e.target.value)}
-                        className="w-full bg-slate-800/90 text-white rounded-xl px-3.5 py-2.5 border border-white/20 focus:border-sky-400 text-xs outline-none"
+                        className="w-full bg-mist text-ink rounded-xl px-3.5 py-2.5 border border-line focus:border-sky-400 text-xs outline-none"
                       >
                         {['Malaysia', 'Thailand', 'Singapore', 'Maldives', 'United Arab Emirates', 'Saudi Arabia (Umrah/Tourist)', 'Indonesia (Bali)', 'Vietnam', 'Turkey', 'Sri Lanka', 'Qatar', 'Egypt', 'United Kingdom', 'Schengen / Europe', 'United States', 'Canada', 'Japan'].map((c) => (
                           <option key={c} value={c}>{c}</option>
@@ -567,14 +567,14 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
                     </div>
 
                     <div>
-                      <label htmlFor="visa-category" className="block text-xs font-bold text-slate-300 mb-1.5">
+                      <label htmlFor="visa-category" className="block text-xs font-bold text-muted mb-1.5">
                         Visa Category *
                       </label>
                       <select
                         id="visa-category"
                         value={visaType}
                         onChange={(e) => setVisaType(e.target.value as any)}
-                        className="w-full bg-slate-800/90 text-white rounded-xl px-3.5 py-2.5 border border-white/20 focus:border-sky-400 text-xs outline-none"
+                        className="w-full bg-mist text-ink rounded-xl px-3.5 py-2.5 border border-line focus:border-sky-400 text-xs outline-none"
                       >
                         <option value="Tourist">Tourist / Visit Visa</option>
                         <option value="Business">Business Visa</option>
@@ -587,7 +587,7 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="visa-travel-date" className="block text-xs font-bold text-slate-300 mb-1.5">
+                      <label htmlFor="visa-travel-date" className="block text-xs font-bold text-muted mb-1.5">
                         Intended Travel Date *
                       </label>
                       <input
@@ -595,19 +595,19 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
                         type="date"
                         value={visaTravelDate}
                         onChange={(e) => setVisaTravelDate(e.target.value)}
-                        className="w-full bg-slate-800/90 text-white rounded-xl px-3.5 py-2.5 border border-white/20 focus:border-sky-400 text-xs outline-none"
+                        className="w-full bg-mist text-ink rounded-xl px-3.5 py-2.5 border border-line focus:border-sky-400 text-xs outline-none"
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="visa-applicants-count" className="block text-xs font-bold text-slate-300 mb-1.5">
+                      <label htmlFor="visa-applicants-count" className="block text-xs font-bold text-muted mb-1.5">
                         Number of Applicants *
                       </label>
                       <select
                         id="visa-applicants-count"
                         value={visaApplicantsCount}
                         onChange={(e) => setVisaApplicantsCount(Number(e.target.value))}
-                        className="w-full bg-slate-800/90 text-white rounded-xl px-3.5 py-2.5 border border-white/20 focus:border-sky-400 text-xs outline-none"
+                        className="w-full bg-mist text-ink rounded-xl px-3.5 py-2.5 border border-line focus:border-sky-400 text-xs outline-none"
                       >
                         {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((num) => (
                           <option key={num} value={num}>{num} Applicant{num > 1 ? 's' : ''}</option>
@@ -618,11 +618,11 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
 
                   {/* Visa Fee Context Badge */}
                   <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-400/30 flex items-center justify-between text-xs">
-                    <div className="flex items-center gap-2 text-emerald-300">
-                      <span className="material-symbols-outlined text-base text-emerald-400">verified</span>
+                    <div className="flex items-center gap-2 text-emerald-700">
+                      <span className="material-symbols-outlined text-base text-emerald-700">verified</span>
                       <span>Estimated Official Embassy Fee:</span>
                     </div>
-                    <span className="font-bold text-white">
+                    <span className="font-bold text-ink">
                       {getVisaFeeForDestination(visaCountry)}
                     </span>
                   </div>
@@ -632,7 +632,7 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
               {(serviceType === 'package' || serviceType === 'custom') && (
                 <>
                   <div>
-                    <label htmlFor="package-dest" className="block text-xs font-bold text-slate-300 mb-1.5">
+                    <label htmlFor="package-dest" className="block text-xs font-bold text-muted mb-1.5">
                       Destination or Tour Focus *
                     </label>
                     <input
@@ -641,20 +641,20 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
                       value={packageDestination}
                       onChange={(e) => setPackageDestination(e.target.value)}
                       placeholder="e.g. Thailand (Bangkok & Phuket), Maldives Overwater, Cox's Bazar Weekend"
-                      className="w-full bg-slate-800/90 text-white rounded-xl px-3.5 py-2.5 border border-white/20 focus:border-sky-400 text-xs outline-none"
+                      className="w-full bg-mist text-ink rounded-xl px-3.5 py-2.5 border border-line focus:border-sky-400 text-xs outline-none"
                     />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="package-duration" className="block text-xs font-bold text-slate-300 mb-1.5">
+                      <label htmlFor="package-duration" className="block text-xs font-bold text-muted mb-1.5">
                         Trip Duration (Days)
                       </label>
                       <select
                         id="package-duration"
                         value={tripDurationDays}
                         onChange={(e) => setTripDurationDays(Number(e.target.value))}
-                        className="w-full bg-slate-800/90 text-white rounded-xl px-3.5 py-2.5 border border-white/20 focus:border-sky-400 text-xs outline-none"
+                        className="w-full bg-mist text-ink rounded-xl px-3.5 py-2.5 border border-line focus:border-sky-400 text-xs outline-none"
                       >
                         {[3, 4, 5, 6, 7, 8, 10, 14].map((d) => (
                           <option key={d} value={d}>{d} Days / {d - 1} Nights</option>
@@ -663,14 +663,14 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
                     </div>
 
                     <div>
-                      <label htmlFor="package-travelers" className="block text-xs font-bold text-slate-300 mb-1.5">
+                      <label htmlFor="package-travelers" className="block text-xs font-bold text-muted mb-1.5">
                         Number of Travelers
                       </label>
                       <select
                         id="package-travelers"
                         value={travelersCount}
                         onChange={(e) => setTravelersCount(Number(e.target.value))}
-                        className="w-full bg-slate-800/90 text-white rounded-xl px-3.5 py-2.5 border border-white/20 focus:border-sky-400 text-xs outline-none"
+                        className="w-full bg-mist text-ink rounded-xl px-3.5 py-2.5 border border-line focus:border-sky-400 text-xs outline-none"
                       >
                         {[1, 2, 3, 4, 5, 6, 7, 8, 10, 15, 20].map((t) => (
                           <option key={t} value={t}>{t} Traveler{t > 1 ? 's' : ''}</option>
@@ -690,14 +690,14 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
                 <>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="cabin-class" className="block text-xs font-bold text-slate-300 mb-1.5">
+                      <label htmlFor="cabin-class" className="block text-xs font-bold text-muted mb-1.5">
                         Preferred Cabin Class
                       </label>
                       <select
                         id="cabin-class"
                         value={flightCabinClass}
                         onChange={(e) => setFlightCabinClass(e.target.value as any)}
-                        className="w-full bg-slate-800/90 text-white rounded-xl px-3.5 py-2.5 border border-white/20 focus:border-sky-400 text-xs outline-none"
+                        className="w-full bg-mist text-ink rounded-xl px-3.5 py-2.5 border border-line focus:border-sky-400 text-xs outline-none"
                       >
                         <option value="Economy">Economy Class (Best Fare)</option>
                         <option value="Premium Economy">Premium Economy</option>
@@ -706,14 +706,14 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
                     </div>
 
                     <div>
-                      <label htmlFor="flexible-dates" className="block text-xs font-bold text-slate-300 mb-1.5">
+                      <label htmlFor="flexible-dates" className="block text-xs font-bold text-muted mb-1.5">
                         Date Flexibility (±2-3 Days)
                       </label>
                       <select
                         id="flexible-dates"
                         value={flexibleDates}
                         onChange={(e) => setFlexibleDates(e.target.value as any)}
-                        className="w-full bg-slate-800/90 text-white rounded-xl px-3.5 py-2.5 border border-white/20 focus:border-sky-400 text-xs outline-none"
+                        className="w-full bg-mist text-ink rounded-xl px-3.5 py-2.5 border border-line focus:border-sky-400 text-xs outline-none"
                       >
                         <option value="Yes">Yes, flexible for better fares</option>
                         <option value="No">No, exact dates required</option>
@@ -722,7 +722,7 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
                   </div>
 
                   <div>
-                    <label htmlFor="preferred-airline" className="block text-xs font-bold text-slate-300 mb-1.5">
+                    <label htmlFor="preferred-airline" className="block text-xs font-bold text-muted mb-1.5">
                       Preferred Airline (Optional)
                     </label>
                     <input
@@ -731,7 +731,7 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
                       value={preferredAirline}
                       onChange={(e) => setPreferredAirline(e.target.value)}
                       placeholder="e.g. Biman Bangladesh, Emirates, Singapore Airlines, US-Bangla, Thai Airways"
-                      className="w-full bg-slate-800/90 text-white rounded-xl px-3.5 py-2.5 border border-white/20 focus:border-sky-400 text-xs outline-none"
+                      className="w-full bg-mist text-ink rounded-xl px-3.5 py-2.5 border border-line focus:border-sky-400 text-xs outline-none"
                     />
                   </div>
                 </>
@@ -741,14 +741,14 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
                 <>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="passport-validity" className="block text-xs font-bold text-slate-300 mb-1.5">
+                      <label htmlFor="passport-validity" className="block text-xs font-bold text-muted mb-1.5">
                         Passport Validity Status
                       </label>
                       <select
                         id="passport-validity"
                         value={passportValidity}
                         onChange={(e) => setPassportValidity(e.target.value)}
-                        className="w-full bg-slate-800/90 text-white rounded-xl px-3.5 py-2.5 border border-white/20 focus:border-sky-400 text-xs outline-none"
+                        className="w-full bg-mist text-ink rounded-xl px-3.5 py-2.5 border border-line focus:border-sky-400 text-xs outline-none"
                       >
                         <option value="More than 6 months">More than 6 months (Compliant)</option>
                         <option value="Less than 6 months">Less than 6 months (Needs renewal)</option>
@@ -756,14 +756,14 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
                     </div>
 
                     <div>
-                      <label htmlFor="previous-visa" className="block text-xs font-bold text-slate-300 mb-1.5">
+                      <label htmlFor="previous-visa" className="block text-xs font-bold text-muted mb-1.5">
                         Visited this country before?
                       </label>
                       <select
                         id="previous-visa"
                         value={previousVisa}
                         onChange={(e) => setPreviousVisa(e.target.value as any)}
-                        className="w-full bg-slate-800/90 text-white rounded-xl px-3.5 py-2.5 border border-white/20 focus:border-sky-400 text-xs outline-none"
+                        className="w-full bg-mist text-ink rounded-xl px-3.5 py-2.5 border border-line focus:border-sky-400 text-xs outline-none"
                       >
                         <option value="No">No, First time applying</option>
                         <option value="Yes">Yes, previously held visa</option>
@@ -772,14 +772,14 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
                   </div>
 
                   <div>
-                    <label htmlFor="visa-service-tier" className="block text-xs font-bold text-slate-300 mb-1.5">
+                    <label htmlFor="visa-service-tier" className="block text-xs font-bold text-muted mb-1.5">
                       Service Requirement
                     </label>
                     <select
                       id="visa-service-tier"
                       value={visaServiceType}
                       onChange={(e) => setVisaServiceType(e.target.value as any)}
-                      className="w-full bg-slate-800/90 text-white rounded-xl px-3.5 py-2.5 border border-white/20 focus:border-sky-400 text-xs outline-none"
+                      className="w-full bg-mist text-ink rounded-xl px-3.5 py-2.5 border border-line focus:border-sky-400 text-xs outline-none"
                     >
                       <option value="Full Processing">Full End-to-End Processing (Submission & Verification)</option>
                       <option value="Document Assistance">Document Audit & Cover Letter Support</option>
@@ -793,14 +793,14 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
                 <>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="budget-bracket" className="block text-xs font-bold text-slate-300 mb-1.5">
+                      <label htmlFor="budget-bracket" className="block text-xs font-bold text-muted mb-1.5">
                         Budget Range per Person (BDT)
                       </label>
                       <select
                         id="budget-bracket"
                         value={budgetPerPerson}
                         onChange={(e) => setBudgetPerPerson(e.target.value)}
-                        className="w-full bg-slate-800/90 text-white rounded-xl px-3.5 py-2.5 border border-white/20 focus:border-sky-400 text-xs outline-none"
+                        className="w-full bg-mist text-ink rounded-xl px-3.5 py-2.5 border border-line focus:border-sky-400 text-xs outline-none"
                       >
                         <option value="BDT 55,000 - 80,000">BDT 55,000 - 80,000 (Saver / Value Flight & Stay)</option>
                         <option value="BDT 80,000 - 125,000">BDT 80,000 - 125,000 (Popular Standard 3★ Package)</option>
@@ -810,14 +810,14 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
                     </div>
 
                     <div>
-                      <label htmlFor="hotel-pref" className="block text-xs font-bold text-slate-300 mb-1.5">
+                      <label htmlFor="hotel-pref" className="block text-xs font-bold text-muted mb-1.5">
                         Hotel Accommodation Standard
                       </label>
                       <select
                         id="hotel-pref"
                         value={hotelStandard}
                         onChange={(e) => setHotelStandard(e.target.value as any)}
-                        className="w-full bg-slate-800/90 text-white rounded-xl px-3.5 py-2.5 border border-white/20 focus:border-sky-400 text-xs outline-none"
+                        className="w-full bg-mist text-ink rounded-xl px-3.5 py-2.5 border border-line focus:border-sky-400 text-xs outline-none"
                       >
                         <option value="3 Star">3-Star Clean City Hotel</option>
                         <option value="4 Star">4-Star Premium Hotel with Breakfast</option>
@@ -830,7 +830,7 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
               )}
 
               <div>
-                <label htmlFor="additional-requirements" className="block text-xs font-bold text-slate-300 mb-1.5">
+                <label htmlFor="additional-requirements" className="block text-xs font-bold text-muted mb-1.5">
                   Special Notes or Specific Requests (Optional)
                 </label>
                 <textarea
@@ -839,7 +839,7 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
                   value={additionalNotes}
                   onChange={(e) => setAdditionalNotes(e.target.value)}
                   placeholder="e.g. Halal food preferred, honeymoon cake & bed decoration, extra baggage allowance, specific hotel name..."
-                  className="w-full bg-slate-800/90 text-white rounded-xl p-3 border border-white/20 focus:border-sky-400 text-xs outline-none resize-none"
+                  className="w-full bg-mist text-ink rounded-xl p-3 border border-line focus:border-sky-400 text-xs outline-none resize-none"
                 ></textarea>
               </div>
             </div>
@@ -849,17 +849,17 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
           {step === 3 && (
             <div className="space-y-4">
               <div className="p-4 rounded-2xl bg-sky-500/10 border border-sky-400/30 space-y-1">
-                <div className="text-xs font-bold text-sky-300 flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-base text-sky-400">headset_mic</span>
+                <div className="text-xs font-bold text-sea flex items-center gap-1.5">
+                  <span className="material-symbols-outlined text-base text-sea">headset_mic</span>
                   <span>Where should our Dhaka Travel Desk send your quotation?</span>
                 </div>
-                <p className="text-[11px] text-slate-300">
+                <p className="text-xs text-muted">
                   We guarantee zero spam and transparent quotations within 2 business hours.
                 </p>
               </div>
 
               <div>
-                <label htmlFor="customer-fullname" className="block text-xs font-bold text-slate-300 mb-1.5">
+                <label htmlFor="customer-fullname" className="block text-xs font-bold text-muted mb-1.5">
                   Your Full Name *
                 </label>
                 <input
@@ -868,13 +868,13 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   placeholder="e.g. Istihad Ahmed"
-                  className="w-full bg-slate-800/90 text-white rounded-xl px-3.5 py-2.5 border border-white/20 focus:border-sky-400 text-xs outline-none"
+                  className="w-full bg-mist text-ink rounded-xl px-3.5 py-2.5 border border-line focus:border-sky-400 text-xs outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="customer-phone" className="block text-xs font-bold text-slate-300 mb-1.5">
+                  <label htmlFor="customer-phone" className="block text-xs font-bold text-muted mb-1.5">
                     WhatsApp / Mobile Number *
                   </label>
                   <input
@@ -883,12 +883,12 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="e.g. +880 1851-172032"
-                    className="w-full bg-slate-800/90 text-white rounded-xl px-3.5 py-2.5 border border-white/20 focus:border-sky-400 text-xs outline-none"
+                    className="w-full bg-mist text-ink rounded-xl px-3.5 py-2.5 border border-line focus:border-sky-400 text-xs outline-none"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="customer-email" className="block text-xs font-bold text-slate-300 mb-1.5">
+                  <label htmlFor="customer-email" className="block text-xs font-bold text-muted mb-1.5">
                     Email Address (Optional)
                   </label>
                   <input
@@ -897,13 +897,13 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="e.g. traveler@example.com"
-                    className="w-full bg-slate-800/90 text-white rounded-xl px-3.5 py-2.5 border border-white/20 focus:border-sky-400 text-xs outline-none"
+                    className="w-full bg-mist text-ink rounded-xl px-3.5 py-2.5 border border-line focus:border-sky-400 text-xs outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-300 mb-1.5">
+                <label className="block text-xs font-bold text-muted mb-1.5">
                   Preferred Contact Channel
                 </label>
                 <div className="flex gap-2">
@@ -918,8 +918,8 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
                       onClick={() => setPreferredContact(chan.id as any)}
                       className={`flex-1 py-2 px-2 rounded-xl text-xs font-bold border transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                         preferredContact === chan.id
-                          ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/60 shadow-sm'
-                          : 'bg-white/5 text-slate-300 border-white/10 hover:bg-white/10'
+                          ? 'bg-emerald-500/20 text-emerald-700 border-emerald-400/60 shadow-sm'
+                          : 'bg-mist text-muted border-line hover:bg-teal-50'
                       }`}
                     >
                       <span className="material-symbols-outlined text-sm">{chan.icon}</span>
@@ -930,13 +930,13 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
               </div>
 
               {/* Trust Evidence Reminder */}
-              <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-400 pt-1">
+              <div className="grid grid-cols-2 gap-2 text-xs text-muted pt-1">
                 <div className="flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-sm text-emerald-400">check_circle</span>
+                  <span className="material-symbols-outlined text-sm text-emerald-700">check_circle</span>
                   <span>Direct Dhaka Desk Hotline</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-sm text-sky-400">check_circle</span>
+                  <span className="material-symbols-outlined text-sm text-sea">check_circle</span>
                   <span>bKash / Nagad / Card Ready</span>
                 </div>
               </div>
@@ -946,32 +946,32 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
           {/* STEP 4: Success & Confirmation State */}
           {step === 4 && (
             <div className="py-4 space-y-6 text-center animate-fade-in">
-              <div className="w-16 h-16 rounded-3xl bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center mx-auto text-emerald-400 shadow-xl shadow-emerald-500/20">
+              <div className="w-16 h-16 rounded-3xl bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center mx-auto text-emerald-700 shadow-studio shadow-emerald-500/20">
                 <span className="material-symbols-outlined text-3xl font-bold">check_circle</span>
               </div>
 
               <div className="space-y-2">
-                <h3 className="text-2xl font-serif-display font-bold text-white">
+                <h3 className="text-2xl font-serif-display font-bold text-ink">
                   Quotation Request Submitted!
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
+                <p className="text-xs sm:text-sm text-muted max-w-md mx-auto leading-relaxed">
                   Our certified travel team at the Dhaka Travel Desk has received your requirements and is preparing your personalized quotation.
                 </p>
               </div>
 
               {/* Reference ID Banner */}
-              <div className="p-4 rounded-2xl bg-slate-800/80 border border-sky-400/40 max-w-md mx-auto space-y-2">
-                <span className="text-[11px] font-bold text-sky-300 uppercase tracking-wider block">
+              <div className="p-4 rounded-2xl bg-mist border border-sky-400/40 max-w-md mx-auto space-y-2">
+                <span className="text-xs font-bold text-sea uppercase tracking-wider block">
                   Your Official Reference ID
                 </span>
                 <div className="flex items-center justify-center gap-3">
-                  <span className="font-mono text-lg font-black text-white tracking-widest bg-slate-900 px-3 py-1 rounded-xl border border-sky-400/30">
+                  <span className="font-mono text-lg font-bold text-ink tracking-widest bg-white px-3 py-1 rounded-xl border border-sky-400/30">
                     {submittedQuoteId}
                   </span>
                   <button
                     type="button"
                     onClick={handleCopyQuoteId}
-                    className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-sky-300 transition-colors cursor-pointer"
+                    className="p-2 rounded-xl bg-mist hover:bg-teal-50 text-sea transition-colors cursor-pointer"
                     title="Copy Reference ID"
                   >
                     <span className="material-symbols-outlined text-base">
@@ -979,7 +979,7 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
                     </span>
                   </button>
                 </div>
-                <p className="text-[10px] text-slate-400">
+                <p className="text-xs text-muted">
                   Save this ID to track your status or fast-track on WhatsApp.
                 </p>
               </div>
@@ -990,7 +990,7 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
                   href={getWhatsAppChatUrl()}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex-1 py-3 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer"
+                  className="flex-1 py-3 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition-all shadow-studio flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span className="material-symbols-outlined text-lg">chat</span>
                   <span>Fast-Track on WhatsApp ↗</span>
@@ -1004,7 +1004,7 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
                       handleClose();
                       onOpenTrackModal(qId);
                     }}
-                    className="py-3 px-4 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm border border-white/20 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="py-3 px-4 rounded-2xl bg-mist hover:bg-teal-50 text-ink font-bold text-xs sm:text-sm border border-line transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <span className="material-symbols-outlined text-base">find_in_page</span>
                     <span>Track Status</span>
@@ -1012,9 +1012,9 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
                 )}
               </div>
 
-              <div className="text-[11px] text-slate-400">
+              <div className="text-xs text-muted">
                 <span>Expected response time: </span>
-                <strong className="text-emerald-300">Within 2 Business Hours</strong> (Dhaka Time, 09:00 AM - 10:00 PM)
+                <strong className="text-emerald-700">Within 2 Business Hours</strong> (Dhaka Time, 09:00 AM - 10:00 PM)
               </div>
             </div>
           )}
@@ -1022,12 +1022,12 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
 
         {/* Footer Actions (Steps 1 to 3) */}
         {step !== 4 && (
-          <div className="px-6 py-4 bg-slate-950/80 border-t border-white/10 flex items-center justify-between shrink-0">
+          <div className="px-6 py-4 bg-mist border-t border-line flex items-center justify-between shrink-0">
             {step > 1 ? (
               <button
                 type="button"
                 onClick={() => setStep((s) => (s - 1) as any)}
-                className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-bold transition-all cursor-pointer flex items-center gap-1"
+                className="px-4 py-2.5 rounded-xl bg-mist hover:bg-teal-50 text-muted text-xs font-bold transition-all cursor-pointer flex items-center gap-1"
               >
                 <span className="material-symbols-outlined text-base">arrow_back</span>
                 <span>Back</span>
@@ -1036,7 +1036,7 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
               <button
                 type="button"
                 onClick={handleClose}
-                className="px-4 py-2.5 rounded-xl text-slate-400 hover:text-white text-xs font-bold transition-all cursor-pointer"
+                className="px-4 py-2.5 rounded-xl text-muted hover:text-ink text-xs font-bold transition-all cursor-pointer"
               >
                 Cancel
               </button>
@@ -1056,7 +1056,7 @@ export const UnifiedQuotationModal: React.FC<UnifiedQuotationModalProps> = ({
                 type="button"
                 onClick={handleSubmit}
                 disabled={isSubmitting}
-                className="px-7 py-3 rounded-xl bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 font-black text-xs sm:text-sm transition-all shadow-lg active:scale-95 cursor-pointer flex items-center gap-2 disabled:opacity-50"
+                className="px-7 py-3 rounded-xl bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 font-bold text-xs sm:text-sm transition-all shadow-studio active:scale-95 cursor-pointer flex items-center gap-2 disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <>

@@ -193,7 +193,7 @@ export const TravelBuddiesFeed: React.FC<TravelBuddiesFeedProps> = ({
   return (
     <div className="space-y-5">
       {/* Feed Filter Bar: Explore vs Following vs Saved */}
-      <div className="sticky top-20 z-20 flex flex-wrap items-center justify-between gap-2 p-2 rounded-2xl bg-[#0A1628]/95 backdrop-blur-xl border border-white/10 shadow-lg">
+      <div className="sticky top-20 z-20 flex flex-wrap items-center justify-between gap-2 p-2 rounded-2xl bg-white backdrop-blur-xl border border-line shadow-studio">
         <div className="flex items-center gap-1.5">
           <button
             onClick={() => {
@@ -202,8 +202,8 @@ export const TravelBuddiesFeed: React.FC<TravelBuddiesFeedProps> = ({
             }}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
               feedType === 'explore' && !activeHashtag
-                ? 'bg-[#0047BA] text-white shadow-md'
-                : 'text-white/60 hover:text-white hover:bg-white/5'
+                ? 'bg-sea text-white shadow-md'
+                : 'text-muted hover:text-ink hover:bg-teal-50'
             }`}
           >
             <Compass className="w-3.5 h-3.5" />
@@ -221,8 +221,8 @@ export const TravelBuddiesFeed: React.FC<TravelBuddiesFeedProps> = ({
             }}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
               feedType === 'following' && !activeHashtag
-                ? 'bg-[#0047BA] text-white shadow-md'
-                : 'text-white/60 hover:text-white hover:bg-white/5'
+                ? 'bg-sea text-white shadow-md'
+                : 'text-muted hover:text-ink hover:bg-teal-50'
             }`}
           >
             <Users className="w-3.5 h-3.5" />
@@ -240,8 +240,8 @@ export const TravelBuddiesFeed: React.FC<TravelBuddiesFeedProps> = ({
             }}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
               feedType === 'saved' && !activeHashtag
-                ? 'bg-[#0047BA] text-white shadow-md'
-                : 'text-white/60 hover:text-white hover:bg-white/5'
+                ? 'bg-sea text-white shadow-md'
+                : 'text-muted hover:text-ink hover:bg-teal-50'
             }`}
           >
             <Bookmark className="w-3.5 h-3.5" />
@@ -250,11 +250,11 @@ export const TravelBuddiesFeed: React.FC<TravelBuddiesFeedProps> = ({
         </div>
 
         {activeHashtag && (
-          <div className="flex items-center gap-1.5 bg-[#17BEBB]/20 text-[#17BEBB] px-2.5 py-1 rounded-full text-xs font-semibold">
+          <div className="flex items-center gap-1.5 bg-[#17BEBB]/20 text-sea px-2.5 py-1 rounded-full text-xs font-semibold">
             <span>{activeHashtag}</span>
             <button
               onClick={() => setActiveHashtag(null)}
-              className="text-[#17BEBB] hover:text-white ml-1 font-bold cursor-pointer"
+              className="text-sea hover:text-ink ml-1 font-bold cursor-pointer"
             >
               ×
             </button>
@@ -264,15 +264,15 @@ export const TravelBuddiesFeed: React.FC<TravelBuddiesFeedProps> = ({
 
       {/* Popular Community Hashtag Chips */}
       <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
-        <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+        <Sparkles className="w-3.5 h-3.5 text-amber-700 shrink-0" />
         {POPULAR_HASHTAGS.map((tag) => (
           <button
             key={tag}
             onClick={() => setActiveHashtag(tag === activeHashtag ? null : tag)}
-            className={`px-3 py-1 rounded-full text-[11px] font-medium border transition-colors shrink-0 cursor-pointer ${
+            className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors shrink-0 cursor-pointer ${
               activeHashtag === tag
-                ? 'bg-[#0047BA] text-white border-[#17BEBB]'
-                : 'bg-white/5 hover:bg-white/10 text-white/70 border-white/10'
+                ? 'bg-sea text-white border-[#17BEBB]'
+                : 'bg-mist hover:bg-teal-50 text-muted border-line'
             }`}
           >
             {tag}
@@ -284,11 +284,11 @@ export const TravelBuddiesFeed: React.FC<TravelBuddiesFeedProps> = ({
       {isLoading ? (
         <FeedSkeleton />
       ) : error ? (
-        <div className="p-8 text-center bg-[#0A1628]/90 border border-rose-500/30 rounded-3xl space-y-3">
-          <p className="text-xs text-rose-300">{error}</p>
+        <div className="p-8 text-center bg-white border border-rose-500/30 rounded-3xl space-y-3">
+          <p className="text-xs text-rose-700">{error}</p>
           <button
             onClick={loadInitialPosts}
-            className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-2 mx-auto cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-mist hover:bg-teal-50 text-ink text-xs font-semibold flex items-center gap-2 mx-auto cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             Retry
@@ -311,8 +311,8 @@ export const TravelBuddiesFeed: React.FC<TravelBuddiesFeedProps> = ({
           {/* Infinite Scroll Trigger */}
           <div ref={observerTarget} className="py-4 text-center">
             {isLoadingMore && (
-              <div className="flex items-center justify-center gap-2 text-xs text-slate-400">
-                <RefreshCw className="w-4 h-4 animate-spin text-[#17BEBB]" />
+              <div className="flex items-center justify-center gap-2 text-xs text-muted">
+                <RefreshCw className="w-4 h-4 animate-spin text-sea" />
                 <span>Loading more travel memories...</span>
               </div>
             )}

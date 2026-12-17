@@ -122,16 +122,16 @@ export const GuidedVisaAssistant: React.FC<GuidedVisaAssistantProps> = ({
   return (
     <div className="w-full flex flex-col gap-6" id="guided-visa-assistant">
       {/* Top Banner with Trust Metrics */}
-      <div className="glass-card rounded-3xl p-6 sm:p-8 border border-sky-400/30 shadow-2xl bg-gradient-to-r from-slate-900 via-sky-950/80 to-slate-900 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div className="glass-card rounded-3xl p-6 sm:p-8 border border-sky-400/30 shadow-studio bg-gradient-to-r from-white via-mist to-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="space-y-2 max-w-2xl">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-400/40 text-xs font-bold uppercase tracking-wider">
-            <ShieldCheck className="w-4 h-4 text-teal-400" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-500/20 text-sea border border-teal-400/40 text-xs font-bold uppercase tracking-wider">
+            <ShieldCheck className="w-4 h-4 text-sea" />
             <span>Bangladeshi Passport Visa Intelligence</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-serif-display font-extrabold text-white tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-serif-display font-extrabold text-ink tracking-tight">
             Guided Visa Checklist Assistant
           </h2>
-          <p className="text-xs sm:text-sm text-sky-100/80 leading-relaxed">
+          <p className="text-xs sm:text-sm text-sea leading-relaxed">
             Generate customized, profession-specific Embassy & E-Visa document checklists tailored for Bangladeshi passport holders. Eliminate rejection risks with official pre-check vetting.
           </p>
         </div>
@@ -139,7 +139,7 @@ export const GuidedVisaAssistant: React.FC<GuidedVisaAssistantProps> = ({
         <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
           <button
             onClick={handlePrintChecklist}
-            className="px-4 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-sky-200 border border-sky-400/30 text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md"
+            className="px-4 py-3 rounded-2xl bg-mist hover:bg-teal-50 text-sea border border-sky-400/30 text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md"
           >
             <Printer className="w-4 h-4" />
             <span>Print Checklist</span>
@@ -147,7 +147,7 @@ export const GuidedVisaAssistant: React.FC<GuidedVisaAssistantProps> = ({
 
           <button
             onClick={() => onOpenVisaQuoteModal?.(selectedCountry, selectedProfession)}
-            className="px-5 py-3 rounded-2xl bg-gradient-to-r from-teal-400 to-emerald-400 hover:from-teal-300 hover:to-emerald-300 text-slate-950 font-extrabold text-xs sm:text-sm transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+            className="px-5 py-3 rounded-2xl bg-gradient-to-r from-teal-400 to-emerald-400 hover:from-teal-300 hover:to-emerald-300 text-slate-950 font-extrabold text-xs sm:text-sm transition-all shadow-studio flex items-center justify-center gap-2 cursor-pointer active:scale-98"
           >
             <Sparkles className="w-4 h-4" />
             <span>Get Official Visa Quote</span>
@@ -158,15 +158,15 @@ export const GuidedVisaAssistant: React.FC<GuidedVisaAssistantProps> = ({
       {/* Selectors: Country & Profession Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Country Selector */}
-        <div className="p-5 rounded-2xl bg-slate-900/90 border border-sky-400/25 space-y-2.5 shadow-lg">
-          <label className="text-xs font-bold uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
-            <ShieldCheck className="w-4 h-4 text-teal-400" />
+        <div className="p-5 rounded-2xl bg-white border border-sky-400/25 space-y-2.5 shadow-studio">
+          <label className="text-xs font-bold uppercase tracking-wider text-sea flex items-center gap-1.5">
+            <ShieldCheck className="w-4 h-4 text-sea" />
             <span>1. Select Visa Destination / Category</span>
           </label>
           <select
             value={selectedReqId}
             onChange={(e) => setSelectedReqId(e.target.value)}
-            className="w-full px-4 py-3 rounded-xl bg-slate-800 text-white font-bold text-sm border border-slate-700 focus:outline-none focus:border-sky-400 cursor-pointer"
+            className="w-full px-4 py-3 rounded-xl bg-mist text-ink font-bold text-sm border border-line focus:outline-none focus:border-sky-400 cursor-pointer"
           >
             {OFFICIAL_VISA_REQUIREMENTS.map((item) => (
               <option key={item.id} value={item.id}>
@@ -175,22 +175,22 @@ export const GuidedVisaAssistant: React.FC<GuidedVisaAssistantProps> = ({
             ))}
           </select>
 
-          <div className="pt-2 flex flex-wrap items-center justify-between text-xs text-slate-300">
-            <span>Processing Time: <strong className="text-white">{activeVisaReq?.processingTime || '3-7 Working Days'}</strong></span>
-            <span>Fee: <strong className="text-emerald-400 font-mono">{activeVisaReq?.totalEstimatedBDT || 'Consult Desk'}</strong></span>
+          <div className="pt-2 flex flex-wrap items-center justify-between text-xs text-muted">
+            <span>Processing Time: <strong className="text-ink">{activeVisaReq?.processingTime || '3-7 Working Days'}</strong></span>
+            <span>Fee: <strong className="text-emerald-700 font-mono">{activeVisaReq?.totalEstimatedBDT || 'Consult Desk'}</strong></span>
           </div>
         </div>
 
         {/* Profession Selector */}
-        <div className="p-5 rounded-2xl bg-slate-900/90 border border-sky-400/25 space-y-2.5 shadow-lg">
-          <label className="text-xs font-bold uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
-            <Briefcase className="w-4 h-4 text-amber-400" />
+        <div className="p-5 rounded-2xl bg-white border border-sky-400/25 space-y-2.5 shadow-studio">
+          <label className="text-xs font-bold uppercase tracking-wider text-sea flex items-center gap-1.5">
+            <Briefcase className="w-4 h-4 text-amber-700" />
             <span>2. Select Your Profession / Profile</span>
           </label>
           <select
             value={selectedProfession}
             onChange={(e) => setSelectedProfession(e.target.value as ProfessionType)}
-            className="w-full px-4 py-3 rounded-xl bg-slate-800 text-white font-bold text-sm border border-slate-700 focus:outline-none focus:border-sky-400 cursor-pointer"
+            className="w-full px-4 py-3 rounded-xl bg-mist text-ink font-bold text-sm border border-line focus:outline-none focus:border-sky-400 cursor-pointer"
           >
             <option value="Private Job Holder">Private Company Employee (NOC / Salary)</option>
             <option value="Govt Employee / GO Holder">Government Employee (GO / Ministry Clearance)</option>
@@ -202,28 +202,28 @@ export const GuidedVisaAssistant: React.FC<GuidedVisaAssistantProps> = ({
             <option value="Retired Person">Retired Person (Pension Book)</option>
           </select>
 
-          <div className="pt-2 flex items-center justify-between text-xs text-sky-200 font-medium">
+          <div className="pt-2 flex items-center justify-between text-xs text-sea font-medium">
             <span>Customized Checklist: <strong>{selectedProfession}</strong></span>
-            <span className="text-emerald-400">✓ 100% Embassy Compliant</span>
+            <span className="text-emerald-700">✓ 100% Embassy Compliant</span>
           </div>
         </div>
       </div>
 
       {/* Progress & Checklist Completeness Tracker */}
-      <div className="p-4 rounded-2xl bg-slate-900 border border-emerald-500/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="p-4 rounded-2xl bg-white border border-emerald-500/30 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-sm">
+          <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-700 flex items-center justify-center font-bold text-sm">
             {completionPercentage}%
           </div>
           <div>
-            <div className="text-xs font-bold text-white">Checklist Readiness Progress</div>
-            <div className="text-[11px] text-slate-400">
+            <div className="text-xs font-bold text-ink">Checklist Readiness Progress</div>
+            <div className="text-xs text-muted">
               {completedCount} of {totalRequiredCount} documents marked as prepared
             </div>
           </div>
         </div>
 
-        <div className="w-full sm:w-64 h-2.5 rounded-full bg-slate-800 overflow-hidden border border-slate-700">
+        <div className="w-full sm:w-64 h-2.5 rounded-full bg-mist overflow-hidden border border-line">
           <div
             className="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-500"
             style={{ width: `${completionPercentage}%` }}
@@ -234,13 +234,13 @@ export const GuidedVisaAssistant: React.FC<GuidedVisaAssistantProps> = ({
       {/* Document Sections */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* General Mandatory Documents */}
-        <div className="glass-card rounded-3xl p-6 border border-white/10 bg-slate-900/90 space-y-4 shadow-xl">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-            <h3 className="text-base font-bold text-white flex items-center gap-2">
-              <FileText className="w-4 h-4 text-sky-400" />
+        <div className="glass-card rounded-3xl p-6 border border-line bg-white space-y-4 shadow-studio">
+          <div className="flex items-center justify-between border-b border-line pb-3">
+            <h3 className="text-base font-bold text-ink flex items-center gap-2">
+              <FileText className="w-4 h-4 text-sea" />
               <span>General Embassy Requirements</span>
             </h3>
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-400/30">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/20 text-sea border border-sky-400/30">
               Universal
             </span>
           </div>
@@ -254,8 +254,8 @@ export const GuidedVisaAssistant: React.FC<GuidedVisaAssistantProps> = ({
                   onClick={() => toggleDocCheck(doc.id)}
                   className={`p-3.5 rounded-2xl border transition-all cursor-pointer flex items-start gap-3 ${
                     isChecked
-                      ? 'bg-emerald-950/40 border-emerald-500/50 text-emerald-100 shadow-md'
-                      : 'bg-slate-950/70 border-slate-800 hover:border-sky-400/40 text-slate-200'
+                      ? 'bg-mist border-emerald-500/50 text-emerald-700 shadow-md'
+                      : 'bg-mist border-line hover:border-sky-400/40 text-muted'
                   }`}
                 >
                   <div className="mt-0.5 shrink-0">
@@ -267,11 +267,11 @@ export const GuidedVisaAssistant: React.FC<GuidedVisaAssistantProps> = ({
                     />
                   </div>
                   <div className="space-y-1 flex-1">
-                    <div className="text-xs font-bold text-white flex items-center gap-1.5">
+                    <div className="text-xs font-bold text-ink flex items-center gap-1.5">
                       <span>{doc.title}</span>
-                      <span className="text-[10px] text-rose-400 font-bold">*Required</span>
+                      <span className="text-xs text-rose-700 font-bold">*Required</span>
                     </div>
-                    <p className="text-[11px] text-slate-400 leading-relaxed">{doc.desc}</p>
+                    <p className="text-xs text-muted leading-relaxed">{doc.desc}</p>
                   </div>
                 </div>
               );
@@ -280,13 +280,13 @@ export const GuidedVisaAssistant: React.FC<GuidedVisaAssistantProps> = ({
         </div>
 
         {/* Profession-Specific Requirements */}
-        <div className="glass-card rounded-3xl p-6 border border-white/10 bg-slate-900/90 space-y-4 shadow-xl">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-            <h3 className="text-base font-bold text-white flex items-center gap-2">
-              <Briefcase className="w-4 h-4 text-amber-400" />
+        <div className="glass-card rounded-3xl p-6 border border-line bg-white space-y-4 shadow-studio">
+          <div className="flex items-center justify-between border-b border-line pb-3">
+            <h3 className="text-base font-bold text-ink flex items-center gap-2">
+              <Briefcase className="w-4 h-4 text-amber-700" />
               <span>Profession-Specific: {selectedProfession}</span>
             </h3>
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-700 border border-amber-400/30">
               Vetting Key
             </span>
           </div>
@@ -300,8 +300,8 @@ export const GuidedVisaAssistant: React.FC<GuidedVisaAssistantProps> = ({
                   onClick={() => toggleDocCheck(doc.id)}
                   className={`p-3.5 rounded-2xl border transition-all cursor-pointer flex items-start gap-3 ${
                     isChecked
-                      ? 'bg-emerald-950/40 border-emerald-500/50 text-emerald-100 shadow-md'
-                      : 'bg-slate-950/70 border-slate-800 hover:border-amber-400/40 text-slate-200'
+                      ? 'bg-mist border-emerald-500/50 text-emerald-700 shadow-md'
+                      : 'bg-mist border-line hover:border-amber-400/40 text-muted'
                   }`}
                 >
                   <div className="mt-0.5 shrink-0">
@@ -313,15 +313,15 @@ export const GuidedVisaAssistant: React.FC<GuidedVisaAssistantProps> = ({
                     />
                   </div>
                   <div className="space-y-1 flex-1">
-                    <div className="text-xs font-bold text-white flex items-center gap-1.5">
+                    <div className="text-xs font-bold text-ink flex items-center gap-1.5">
                       <span>{doc.title}</span>
                       {doc.mandatory ? (
-                        <span className="text-[10px] text-amber-400 font-bold">*Mandatory</span>
+                        <span className="text-xs text-amber-700 font-bold">*Mandatory</span>
                       ) : (
-                        <span className="text-[10px] text-sky-300 font-medium">Recommended</span>
+                        <span className="text-xs text-sea font-medium">Recommended</span>
                       )}
                     </div>
-                    <p className="text-[11px] text-slate-400 leading-relaxed">{doc.desc}</p>
+                    <p className="text-xs text-muted leading-relaxed">{doc.desc}</p>
                   </div>
                 </div>
               );
@@ -329,9 +329,9 @@ export const GuidedVisaAssistant: React.FC<GuidedVisaAssistantProps> = ({
           </div>
 
           {/* Quick Notice Banner */}
-          <div className="p-3.5 rounded-2xl bg-sky-950/60 border border-sky-400/30 text-xs text-sky-200 flex items-start gap-2.5">
-            <AlertCircle className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
-            <p className="text-[11px] leading-relaxed">
+          <div className="p-3.5 rounded-2xl bg-mist border border-sky-400/30 text-xs text-sea flex items-start gap-2.5">
+            <AlertCircle className="w-4 h-4 text-sea shrink-0 mt-0.5" />
+            <p className="text-xs leading-relaxed">
               Azraq Trips & Travels provides full document vetting, English translation notarization, embassy-verifiable flight & hotel itinerary reservations, and Embassy/VFS appointment booking directly from our Dhaka Operations Desk.
             </p>
           </div>

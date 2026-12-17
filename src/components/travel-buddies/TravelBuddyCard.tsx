@@ -200,7 +200,7 @@ export const TravelBuddyCard: React.FC<TravelBuddyCardProps> = ({
             id={`btn-connect-${buddy.id}`}
             type="button"
             onClick={() => onConnectClick(buddy)}
-            className="w-full flex items-center justify-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-sky-500 active:scale-[0.99] dark:bg-sky-500 dark:hover:bg-sky-400 min-h-[44px]"
+            className="w-full flex items-center justify-center gap-2 rounded-xl bg-sea px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-teal-800 active:scale-[0.99] dark:bg-sky-500 dark:hover:bg-sky-400 min-h-[44px]"
           >
             <Send className="h-3.5 w-3.5" />
             <span>View Profile & Connect</span>
