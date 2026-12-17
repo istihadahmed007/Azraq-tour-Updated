@@ -1,3 +1,6 @@
+import { usePackages } from '../context/PackageContext';
+import { validStay } from '../utils/hotelSearch';
+import { tripDate } from '../utils/tripDates';
 import React, { useState, useRef, useEffect } from 'react';
 import {
   Plane,
@@ -65,9 +68,9 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
   const [activeTab, setActiveTab] = useState<TripFinderMode>(initialMode);
 
   // Default dates: departure in 14 days, return in 21 days
-  const todayStr = new Date().toISOString().split('T')[0];
-  const defaultDepDate = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
-  const defaultRetDate = new Date(Date.now() + 21 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+  const todayStr = tripDate(0);
+  const defaultDepDate = tripDate(14);
+  const defaultRetDate = tripDate(21);
 
   // Flight search states
   const [tripType, setTripType] = useState<'round' | 'oneway' | 'multi'>('round');
@@ -99,11 +102,14 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
   const [hotelCity, setHotelCity] = useState('Bangkok, Thailand');
   const [hotelCheckIn, setHotelCheckIn] = useState(defaultDepDate);
   const [hotelCheckOut, setHotelCheckOut] = useState(defaultRetDate);
-  const [hotelGuests, setHotelGuests] = useState('2 adults · 1 room');
+  const [hotelGuests, setHotelGuests] = useState(2);
+  const [hotelRooms, setHotelRooms] = useState(1);
+  const stayValid = validStay(hotelCheckIn, hotelCheckOut, todayStr);
+  const packages = usePackages();
 
   // Tour Package states
-  const [packageCountry, setPackageCountry] = useState('Thailand');
-  const [packageStyle, setPackageStyle] = useState('Family Holiday');
+  const [packageCountry, setPackageCountry] = useState('All');
+  const [packageDuration, setPackageDuration] = useState('All');
 
   // Visa states
   const [visaCountry, setVisaCountry] = useState('Thailand');
@@ -165,8 +171,8 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
     }
   };
 
-  const handleReturnDateChange = (val: string) => {
-    if (departureDate && val < departureDate) {
+  const handleReturnDateChange = (val: string, departure = departureDate) => {
+    if (departure && val < departure) {
       setValidationError('Return date cannot be earlier than departure date.');
       return;
     }
@@ -188,20 +194,6 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
     }
   };
 
-  // Format date for Booking.com display (e.g., "Wed 9/2")
-  const formatBookingDate = (dateStr: string) => {
-    if (!dateStr) return '';
-    try {
-      const d = new Date(dateStr + 'T00:00:00');
-      const dayName = d.toLocaleDateString('en-US', { weekday: 'short' });
-      const month = d.getMonth() + 1;
-      const day = d.getDate();
-      return `${dayName} ${month}/${day}`;
-    } catch {
-      return dateStr;
-    }
-  };
-
   const adjustDateByDays = (dateStr: string, days: number): string => {
     try {
       const d = new Date(dateStr + 'T00:00:00');
@@ -209,7 +201,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
       const today = new Date();
       today.setHours(0, 0, 0, 0);
       if (d < today) return todayStr;
-      return d.toISOString().split('T')[0];
+      return tripDate(days, dateStr);
     } catch {
       return dateStr;
     }
@@ -837,7 +829,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
           <div className="space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2 sm:gap-2.5 items-center">
               {/* Destination Input */}
-              <div className="sm:col-span-2 lg:col-span-5 relative">
+              <div className="sm:col-span-2 lg:col-span-4 relative">
                 <div className="w-full h-[54px] px-3 py-1.5 bg-[#FAF8F5] hover:bg-white rounded-xl border border-[#071A33]/12 focus-within:border-[#086788] flex items-center gap-2 transition-colors">
                   <MapPin className="w-4 h-4 text-[#086788] shrink-0" />
                   <div className="flex-1 min-w-0">
@@ -855,44 +847,42 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                 </div>
               </div>
 
-              {/* Check-in / Check-out Dates */}
-              <div className="sm:col-span-1 lg:col-span-3 relative">
-                <div className="w-full h-[54px] px-3 py-1.5 bg-[#FAF8F5] hover:bg-white rounded-xl border border-[#071A33]/12 focus-within:border-[#086788] flex items-center gap-2 transition-colors">
-                  <Calendar className="w-4 h-4 text-[#086788] shrink-0" />
-                  <div className="flex-1 min-w-0">
-                    <label className="text-[11px] font-medium text-slate-500 block">
-                      Check-in — Check-out
-                    </label>
-                    <div className="text-xs font-semibold text-slate-900 truncate tabular-nums">
-                      {formatBookingDate(hotelCheckIn)} — {formatBookingDate(hotelCheckOut)}
-                    </div>
-                  </div>
-                </div>
+              <div className="grid grid-cols-2 gap-2 sm:col-span-2 lg:col-span-4">
+                <label className="min-w-0 rounded-xl bg-white px-2 py-1.5 text-xs text-slate-600">
+                  Check-in
+                  <input type="date" min={todayStr} value={hotelCheckIn}
+                    className="block w-full min-w-0 text-xs font-semibold text-slate-900"
+                    onChange={e => {
+                      const date = e.target.value;
+                      setHotelCheckIn(date);
+                      if (date && date >= hotelCheckOut) setHotelCheckOut(tripDate(1, date));
+                    }} />
+                </label>
+                <label className="min-w-0 rounded-xl bg-white px-2 py-1.5 text-xs text-slate-600">
+                  Check-out
+                  <input type="date" min={tripDate(1, hotelCheckIn || todayStr)} value={hotelCheckOut}
+                    className="block w-full min-w-0 text-xs font-semibold text-slate-900"
+                    onChange={e => setHotelCheckOut(e.target.value)} />
+                </label>
               </div>
-
-              {/* Guests */}
-              <div className="sm:col-span-1 lg:col-span-2 relative">
-                <div className="w-full h-[54px] px-3 py-1.5 bg-[#FAF8F5] hover:bg-white rounded-xl border border-[#071A33]/12 focus-within:border-[#086788] flex items-center gap-2 transition-colors">
-                  <Users className="w-4 h-4 text-[#086788] shrink-0" />
-                  <div className="flex-1 min-w-0">
-                    <label className="text-[11px] font-medium text-slate-500 block">
-                      Rooms &amp; Guests
-                    </label>
-                    <input
-                      type="text"
-                      value={hotelGuests}
-                      onChange={(e) => setHotelGuests(e.target.value)}
-                      className="w-full text-xs font-semibold text-slate-900 bg-transparent border-none p-0 focus:outline-none truncate"
-                    />
-                  </div>
-                </div>
+              <div className="flex gap-1 lg:col-span-2 bg-white h-[54px] rounded-xl px-1 text-xs text-slate-900">
+                <select aria-label="Guests" className="min-w-0 flex-1" value={hotelGuests} onChange={e => setHotelGuests(Number(e.target.value))}>
+                  {[1,2,3,4,5,6].map(n => <option key={n} value={n}>{n} Guest{n > 1 && 's'}</option>)}
+                </select>
+                <select aria-label="Rooms" className="min-w-0 flex-1" value={hotelRooms} onChange={e => setHotelRooms(Number(e.target.value))}>
+                  {[1,2,3,4].map(n => <option key={n} value={n}>{n} Room{n > 1 && 's'}</option>)}
+                </select>
               </div>
 
               {/* Search Stays Button */}
-              <div className="sm:col-span-2 lg:col-span-2">
+              <div className="sm:col-span-1 lg:col-span-2">
                 <button
                   type="button"
-                  onClick={() => onNavigateToView('hotels')}
+                  disabled={!stayValid}
+                  onClick={() => onNavigateToView('hotels', { hotel: {
+                    city: hotelCity.split(',')[0].trim(), checkIn: hotelCheckIn, checkOut: hotelCheckOut,
+                    guests: hotelGuests, rooms: hotelRooms,
+                  } })}
                   className="w-full h-[54px] px-4 rounded-xl bg-[#086788] hover:bg-[#075672] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-1.5 cursor-pointer min-h-[44px]"
                 >
                   <Search className="w-4 h-4" />
@@ -901,7 +891,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
               </div>
             </div>
             <div className="pt-2 border-t border-[#071A33]/8 text-xs text-slate-600">
-              Curated hotels across Asian and Middle East hubs with transparent booking options.
+              {stayValid ? 'Curated hotels across Asian and Middle East hubs with transparent booking options.' : 'Choose a check-in from today and a later check-out.'}
             </div>
           </div>
         )}
@@ -923,11 +913,8 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                       onChange={(e) => setPackageCountry(e.target.value)}
                       className="w-full text-xs font-semibold text-slate-900 bg-transparent border-none p-0 focus:outline-none cursor-pointer"
                     >
-                      <option value="Thailand">Thailand (Bangkok, Pattaya, Phuket)</option>
-                      <option value="UAE">United Arab Emirates (Dubai &amp; Abu Dhabi)</option>
-                      <option value="Malaysia">Malaysia (Kuala Lumpur &amp; Langkawi)</option>
-                      <option value="Maldives">Maldives (Island &amp; Resort)</option>
-                      <option value="Nepal">Nepal (Kathmandu &amp; Pokhara)</option>
+                      <option value="All">All countries</option>
+                      {packages.allCountries.map(country => <option key={country}>{country}</option>)}
                     </select>
                   </div>
                 </div>
@@ -939,17 +926,15 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                   <ShieldCheck className="w-4 h-4 text-[#086788] shrink-0" />
                   <div className="flex-1 min-w-0">
                     <label className="text-[11px] font-medium text-slate-500 block">
-                      Travel Style
+                      Duration
                     </label>
                     <select
-                      value={packageStyle}
-                      onChange={(e) => setPackageStyle(e.target.value)}
+                      value={packageDuration}
+                      onChange={(e) => setPackageDuration(e.target.value)}
                       className="w-full text-xs font-semibold text-slate-900 bg-transparent border-none p-0 focus:outline-none cursor-pointer"
                     >
-                      <option value="Family Holiday">Family Holiday Package</option>
-                      <option value="Honeymoon Escape">Honeymoon &amp; Couple Escape</option>
-                      <option value="Group & Corporate">Group &amp; Corporate Tour</option>
-                      <option value="Budget Getaway">Budget-Friendly Getaway</option>
+                      <option value="All">All durations</option>
+                      {['Short (1-3 Days)', 'Medium (4-6 Days)', 'Long (7+ Days)'].map(d => <option key={d}>{d}</option>)}
                     </select>
                   </div>
                 </div>
@@ -959,7 +944,14 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
               <div className="sm:col-span-1 lg:col-span-3">
                 <button
                   type="button"
-                  onClick={() => onNavigateToView('packages')}
+                  onClick={() => {
+                    packages.setSearchQuery('');
+                    packages.setSelectedDestinationId('All');
+                    packages.setMaxPriceFilter(100000);
+                    packages.setSelectedCountry(packageCountry);
+                    packages.setSelectedDuration(packageDuration);
+                    onNavigateToView('packages');
+                  }}
                   className="w-full h-[54px] px-4 rounded-xl bg-[#086788] hover:bg-[#075672] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-1.5 cursor-pointer min-h-[44px]"
                 >
                   <span>Explore Packages</span>
@@ -1070,7 +1062,8 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
               <div className="sm:col-span-2 lg:col-span-3">
                 <button
                   type="button"
-                  onClick={() => onNavigateToView('planner', { destination: plannerPrompt })}
+                  disabled={!plannerPrompt.trim()}
+                  onClick={() => onNavigateToView('planner', { prompt: plannerPrompt.trim() })}
                   className="w-full h-[54px] px-4 rounded-xl bg-[#071A33] hover:bg-[#086788] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-1.5 cursor-pointer min-h-[44px]"
                 >
                   <Sparkles className="w-4 h-4 text-[#17BEBB]" />

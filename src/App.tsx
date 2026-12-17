@@ -1,3 +1,4 @@
+import type { HotelSearch } from './utils/hotelSearch';
 import { tripDate } from './utils/tripDates';
 import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
@@ -69,6 +70,7 @@ const RouteLoadingFallback = () => (
 );
 
 interface RouteState {
+  hotel?: HotelSearch;
   view: NavView;
   slug?: string;
 }
@@ -477,7 +479,7 @@ function AppContent() {
       return;
     }
 
-    setRouteState({ view: targetView, slug: targetSlug });
+    setRouteState({ view: targetView, slug: targetSlug, hotel: extra?.hotel });
 
     // Update browser URL without full page reload
     if (typeof window !== 'undefined' && window.history) {
@@ -844,7 +846,7 @@ function AppContent() {
         {currentView === 'packages' && <PackagesView />}
 
         {currentView === 'hotels' && (
-          <HotelsView onNavigateToView={handleNavigate} />
+          <HotelsView initialSearch={routeState.hotel} onNavigateToView={handleNavigate} />
         )}
 
         {currentView === 'activities' && (

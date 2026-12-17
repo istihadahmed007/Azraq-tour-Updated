@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { tripDate, flightPreset } from '../utils/tripDates';
+import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import {
   Calendar as CalendarIcon,
@@ -19,7 +20,7 @@ interface FlightDatepickerModalProps {
   returnDate: string;
   tripType: 'round' | 'oneway' | 'multi';
   onDepartureDateChange: (date: string) => void;
-  onReturnDateChange: (date: string) => void;
+  onReturnDateChange: (date: string, departure?: string) => void;
   onTripTypeChange?: (tripType: 'round' | 'oneway' | 'multi') => void;
 }
 
@@ -77,14 +78,7 @@ export const FlightDatepickerModal: React.FC<FlightDatepickerModalProps> = ({
     };
   }, [isOpen, onClose]);
 
-  // Today in YYYY-MM-DD
-  const todayStr = useMemo(() => {
-    const d = new Date();
-    const yyyy = d.getFullYear();
-    const mm = String(d.getMonth() + 1).padStart(2, '0');
-    const dd = String(d.getDate()).padStart(2, '0');
-    return `${yyyy}-${mm}-${dd}`;
-  }, []);
+  const todayStr = tripDate(0);
 
   // Format date readable: "Wed, 16 Sep 2026"
   const formatReadableDate = (dateStr: string) => {
@@ -117,39 +111,10 @@ export const FlightDatepickerModal: React.FC<FlightDatepickerModalProps> = ({
 
   // Quick Presets
   const applyPreset = (preset: 'today' | 'tomorrow' | 'weekend' | '1week' | '2weeks') => {
-    const now = new Date();
-    now.setHours(0, 0, 0, 0);
-
-    let dep = new Date(now);
-    let ret = new Date(now);
-
-    if (preset === 'today') {
-      dep = new Date(now);
-      ret = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
-    } else if (preset === 'tomorrow') {
-      dep = new Date(now.getTime() + 1 * 24 * 60 * 60 * 1000);
-      ret = new Date(now.getTime() + 8 * 24 * 60 * 60 * 1000);
-    } else if (preset === 'weekend') {
-      // Find upcoming Friday
-      const day = now.getDay();
-      const daysUntilFriday = (5 - day + 7) % 7 || 7;
-      dep = new Date(now.getTime() + daysUntilFriday * 24 * 60 * 60 * 1000);
-      ret = new Date(dep.getTime() + 2 * 24 * 60 * 60 * 1000); // Sunday
-    } else if (preset === '1week') {
-      dep = departureDate ? new Date(departureDate + 'T00:00:00') : new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
-      ret = new Date(dep.getTime() + 7 * 24 * 60 * 60 * 1000);
-    } else if (preset === '2weeks') {
-      dep = departureDate ? new Date(departureDate + 'T00:00:00') : new Date(now.getTime() + 14 * 24 * 60 * 60 * 1000);
-      ret = new Date(dep.getTime() + 14 * 24 * 60 * 60 * 1000);
-    }
-
-    const depStr = dep.toISOString().split('T')[0];
-    const retStr = ret.toISOString().split('T')[0];
-
-    onDepartureDateChange(depStr);
-    if (tripType === 'round') {
-      onReturnDateChange(retStr);
-    }
+    const { departure, returnDate: nextReturn } = flightPreset(preset, departureDate);
+    onDepartureDateChange(departure);
+    if (tripType === 'round') onReturnDateChange(nextReturn, departure);
+    const dep = new Date(departure + 'T00:00:00');
     setViewDate(new Date(dep.getFullYear(), dep.getMonth(), 1));
   };
 
@@ -234,9 +199,7 @@ export const FlightDatepickerModal: React.FC<FlightDatepickerModalProps> = ({
                     if (tripType === 'round') {
                       // If return date is before new departure, push return date out
                       if (returnDate && returnDate <= dateStr) {
-                        const newD = new Date(dateStr + 'T00:00:00');
-                        newD.setDate(newD.getDate() + 7);
-                        onReturnDateChange(newD.toISOString().split('T')[0]);
+                        onReturnDateChange(tripDate(7, dateStr), dateStr);
                       }
                       onSelectActiveField('return');
                     } else {

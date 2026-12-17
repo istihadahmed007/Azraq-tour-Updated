@@ -1,3 +1,5 @@
+import { validStay, type HotelSearch } from '../utils/hotelSearch';
+import { tripDate } from '../utils/tripDates';
 import { reportEnquiry } from '../services/nexus';
 import React, { useState, useMemo } from 'react';
 import { SEOHead } from './SEOHead';
@@ -326,23 +328,23 @@ export const CURATED_HOTELS: HotelItem[] = [
 ];
 
 interface HotelsViewProps {
+  initialSearch?: HotelSearch;
   onNavigateToView?: (view: string) => void;
 }
 
-export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView }) => {
+export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView, initialSearch }) => {
   const { user, showToast } = useAuth();
 
   // Search & Filter State
-  const [searchDestination, setSearchDestination] = useState<string>('All');
-  const [searchKeyword, setSearchKeyword] = useState<string>('');
-  const [checkInDate, setCheckInDate] = useState<string>(
-    new Date(Date.now() + 86400000 * 7).toISOString().split('T')[0]
-  );
-  const [checkOutDate, setCheckOutDate] = useState<string>(
-    new Date(Date.now() + 86400000 * 11).toISOString().split('T')[0]
-  );
-  const [guestCount, setGuestCount] = useState<number>(2);
-  const [roomCount, setRoomCount] = useState<number>(1);
+  const city = initialSearch?.city || '';
+  const destination = CURATED_HOTELS.find(h => h.destination.toLowerCase() === city.toLowerCase())?.destination;
+  const [searchDestination, setSearchDestination] = useState(destination || 'All');
+  const [searchKeyword, setSearchKeyword] = useState(destination ? '' : city);
+  const [checkInDate, setCheckInDate] = useState(initialSearch?.checkIn || tripDate(7));
+  const [checkOutDate, setCheckOutDate] = useState(initialSearch?.checkOut || tripDate(11));
+  const [guestCount, setGuestCount] = useState(initialSearch?.guests || 2);
+  const [roomCount, setRoomCount] = useState(initialSearch?.rooms || 1);
+  const stayValid = validStay(checkInDate, checkOutDate, tripDate(0));
   const [selectedStar, setSelectedStar] = useState<number | 'All'>('All');
   const [selectedPropertyType, setSelectedPropertyType] = useState<string>('All');
   const [halalOnly, setHalalOnly] = useState<boolean>(false);
@@ -405,6 +407,7 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView }) => {
   ]);
 
   const handleOpenHotelQuote = (hotel: HotelItem) => {
+    if (!stayValid) return showToast('Choose a valid check-in and later check-out.', 'error');
     setActiveHotelQuote(hotel);
     setQuoteForm({
       name: user?.fullName || '',
@@ -540,19 +543,20 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView }) => {
                 <div className="grid grid-cols-2 gap-2">
                   <input
                     type="date"
-                    value={checkInDate}
+                    min={tripDate(0)} value={checkInDate}
                     onChange={(e) => setCheckInDate(e.target.value)}
                     className="w-full px-2.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#071A33]/12 text-xs font-semibold text-slate-900 focus:bg-white focus:outline-none focus:border-[#086788]"
                   />
                   <input
                     type="date"
-                    value={checkOutDate}
+                    min={tripDate(1, checkInDate)} value={checkOutDate}
                     onChange={(e) => setCheckOutDate(e.target.value)}
                     className="w-full px-2.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#071A33]/12 text-xs font-semibold text-slate-900 focus:bg-white focus:outline-none focus:border-[#086788]"
                   />
                 </div>
               </div>
 
+              {!stayValid && <p role="alert">Choose a check-in from today and a later check-out.</p>}
               {/* Guests & Rooms */}
               <div className="space-y-1.5">
                 <label className="text-xs font-semibold text-[#071A33] flex items-center gap-1.5">
@@ -873,7 +877,7 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView }) => {
                       </button>
 
                       <a
-                        href={hotelService.buildHotelPartnerUrl(hotel.name, checkInDate, checkOutDate)}
+                        href={stayValid ? hotelService.buildHotelPartnerUrl(hotel.name, checkInDate, checkOutDate) : undefined}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 rounded-xl bg-[#FAF8F5] hover:bg-slate-100 border border-[#071A33]/12 text-[#071A33] transition-colors"

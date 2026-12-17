@@ -1,3 +1,4 @@
+import { tripDate } from '../utils/tripDates';
 import { Airport, POPULAR_AIRPORTS, BANGLADESH_AIRPORTS, buildAviasalesSearchUrl, getAviasalesSearchKey, FlightOffer, trackFlightSearchEvent } from '../data/flightsData';
 import { FullFlightItinerary, ItinerarySegment, LayoverInfo } from '../data/flightItinerariesData';
 import { AZRAQ_AGENCY_CONFIG } from '../data/agencyConfig';
@@ -690,7 +691,7 @@ export function validateFlightSearchParams(
   }
 
   // Current reference date (defaults to system today)
-  const todayStr = options.todayStr || new Date().toISOString().split('T')[0];
+  const todayStr = options.todayStr || tripDate(0);
 
   // 4. Past departure date validation
   if (params.departureDate) {
@@ -714,8 +715,8 @@ export function validateFlightSearchParams(
  * Normalizes partial or raw flight search params into a complete, safe search object.
  */
 export function normalizeFlightSearch(raw?: Partial<NormalizedFlightSearch> | null): NormalizedFlightSearch {
-  const defaultDepDate = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
-  const defaultRetDate = new Date(Date.now() + 21 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+  const defaultDepDate = tripDate(14);
+  const defaultRetDate = tripDate(21);
 
   const defaultOrigin = BANGLADESH_AIRPORTS[0]; // DAC (Dhaka)
   const defaultDest = POPULAR_AIRPORTS.find((a) => a.code === 'BKK') || POPULAR_AIRPORTS[1];
@@ -1420,8 +1421,8 @@ export function generateFlexibleDateFares(search: NormalizedFlightSearch, baseFa
     const targetTime = depTime + offset * 24 * 60 * 60 * 1000;
     const targetDate = new Date(targetTime);
     const dateStr = targetDate.toISOString().split('T')[0];
-    const dayOfWeek = dayNames[targetDate.getDay()];
-    const factorIndex = Math.abs((targetDate.getDay() + offset) % 7);
+    const dayOfWeek = dayNames[targetDate.getUTCDay()];
+    const factorIndex = Math.abs((targetDate.getUTCDay() + offset) % 7);
     const dayFactor = varianceFactors[factorIndex] || 1.0;
     const offsetFactor = offset === 0 ? 1.0 : offset < 0 ? 0.97 + (offset * 0.02) : 1.02 + (offset * 0.03);
     const calculatedPrice = Math.round((baseFare * dayFactor * offsetFactor) / 100) * 100;

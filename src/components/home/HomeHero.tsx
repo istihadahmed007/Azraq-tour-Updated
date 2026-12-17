@@ -77,8 +77,11 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
             initialMode="flights"
             onSearchFlights={onSearchFlights}
             onNavigateToView={(view, extra) => {
-              if (extra?.prompt) onPlanTripPrompt(extra.prompt);
-              else if (onNavigateToView) onNavigateToView(view);
+              if (extra?.prompt) {
+                const days = extra.prompt.match(/\b(\d{1,2})[- ]days?\b/i);
+                onPlanTripPrompt({ destination: extra.prompt, durationDays: days ? Math.min(30, Number(days[1])) : 7 });
+              }
+              else if (onNavigateToView) onNavigateToView(view, extra);
             }}
             onOpenVisaModal={onOpenVisaModal}
             onOpenQuoteModal={onOpenQuote ? () => onOpenQuote() : undefined}
