@@ -1,16 +1,16 @@
-const CACHE_NAME = 'azraq-pwa-cache-v2';
+const CACHE_NAME = 'azraq-pwa-cache-v3';
 const PRECACHE_ASSETS = [
   '/',
   '/index.html',
-  '/manifest.json',
-  '/favicon.png',
-  '/apple-touch-icon.png',
-  '/images/brand/azraq-trips-logo.webp',
-  '/images/brand/azraq-trips-logo.png',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png',
-  '/icons/icon-maskable-192.png',
-  '/icons/icon-maskable-512.png'
+  '/manifest.json?v=08c',
+  '/favicon.png?v=08c',
+  '/apple-touch-icon.png?v=08c',
+  '/images/brand/azraq-trips-logo.webp?v=08c',
+  '/images/brand/azraq-trips-logo.png?v=08c',
+  '/icons/icon-192.png?v=08c',
+  '/icons/icon-512.png?v=08c',
+  '/icons/icon-maskable-192.png?v=08c',
+  '/icons/icon-maskable-512.png?v=08c'
 ];
 
 // Install Event: Precache app shell

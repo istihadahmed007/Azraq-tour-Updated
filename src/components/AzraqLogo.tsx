@@ -19,7 +19,7 @@ const SIZE_HEIGHT_MAP: Record<Exclude<NonNullable<AzraqLogoProps['size']>, numbe
 
 /**
  * Official Azraq Trips Brand Logo Component.
- * Uses the authentic horizontal Azraq Trips wordmark + airplane flight trail asset
+ * Uses the authentic horizontal Azraq Trips 08C ribbon monogram and wordmark
  * with strict aspect-ratio preservation (`object-fit: contain`), zero cropping,
  * and optional crisp light surface backing for clear visibility across dark or glass headers.
  */
@@ -39,18 +39,18 @@ export const AzraqLogo: React.FC<AzraqLogoProps> = ({
 
   const logoElement = (
     <picture className="inline-flex items-center justify-center shrink-0 w-auto max-w-full">
-      <source srcSet="/images/brand/azraq-trips-logo.webp" type="image/webp" />
+      <source srcSet="/images/brand/azraq-trips-logo.webp?v=08c" type="image/webp" />
       <img
-        src="/images/brand/azraq-trips-logo.png"
+        src="/images/brand/azraq-trips-logo.png?v=08c"
         alt="Azraq Trips — Official Travel Brand Logo"
-        width={877}
-        height={238}
+        width={1032}
+        height={210}
         loading={priority ? 'eager' : 'lazy'}
         decoding={priority ? 'sync' : 'async'}
         draggable={false}
         style={heightPx ? { height: `${heightPx}px`, width: 'auto' } : undefined}
         className={`max-w-full object-contain select-none block ${
-          isResponsiveNav ? 'h-[30px] sm:h-[38px] w-auto' : ''
+          isResponsiveNav ? 'w-[120px] sm:w-[146px] h-auto' : ''
         }`}
       />
     </picture>
