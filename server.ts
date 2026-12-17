@@ -1487,7 +1487,7 @@ app.post("/api/admin/settings", requireAdmin, (req, res) => {
 
 // 1. Health check
 app.get(["/api/health", "/healthz"], (req, res) => {
-  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.8", time: new Date().toISOString() });
+  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.9", time: new Date().toISOString() });
 });
 
 // Helper function to build dynamic, tailored, high-detail itineraries when external API tiers are exhausted
@@ -9354,6 +9354,17 @@ app.use("/images/brand", (_req, res, next) => {
 });
 
 // Serve static files from public directory
+// Travelpayouts expands the template tags only on the white-label host.
+app.get("/flight-template.txt", (_req, res) => {
+  res.type("text/plain").sendFile(path.resolve("public/white-label.html"));
+});
+app.get("/flight-preview", (_req, res) => {
+  const template = fs.readFileSync(path.resolve("public/white-label.html"), "utf8");
+  res.type("html").send(template.replace(/\[:\w+:\]/g, "")
+    .replace("Opening flight search…", "Loading preview · DAC → DXB")
+    .replace('id="az-flight"', 'id="az-flight" data-preview'));
+});
+
 app.use(express.static(path.join(process.cwd(), "public")));
 
 

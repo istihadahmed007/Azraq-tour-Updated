@@ -18,7 +18,6 @@ import {
   AlertCircle,
   ShieldCheck,
   Mic,
-  Loader2,
   Check,
 } from 'lucide-react';
 import {
@@ -752,12 +751,15 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="flex-1 h-[56px] sm:h-[76px] min-h-[56px] px-5 sm:px-6 rounded-2xl bg-[#071A33] hover:bg-[#086788] text-white font-semibold text-sm sm:text-base transition-colors flex items-center justify-center gap-2 cursor-pointer group disabled:opacity-75"
+                  className="flex-1 h-[56px] sm:h-[76px] min-h-[56px] px-5 sm:px-6 rounded-2xl bg-[#071A33] hover:bg-[#086788] text-white font-semibold text-sm sm:text-base transition-colors flex items-center justify-center gap-2 cursor-pointer group disabled:px-1"
                 >
                   {isSubmitting ? (
                     <>
-                      <Loader2 className="w-5 h-5 animate-spin text-[#17BEBB]" />
-                      <span>Finding flights...</span>
+                      <span role="status" className="flex items-center gap-2 rounded-xl bg-white px-3 text-[#071A33]">
+                        {origin.code}
+                        <img src="/images/flight-journey.svg" width="96" height="32" alt="Finding flights to" />
+                        {destination.code}
+                      </span>
                     </>
                   ) : (
                     <>

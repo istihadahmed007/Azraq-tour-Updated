@@ -20,11 +20,11 @@
   <meta name="travelpayouts-verification" content="765415" />
   <meta name="travelpayouts-verification" content="565349" />
 
-  <!-- Preconnect & Fonts: Exact Main Domain Typography (Manrope & Cinzel) -->
+  <!-- Preconnect & Fonts: Exact Main Domain Typography (Inter) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Manrope:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
 
@@ -43,7 +43,7 @@
       --glass-surface: rgba(255, 255, 255, 0.82);
       --glass-surface-high: rgba(255, 255, 255, 0.92);
       --glass-border: rgba(255, 255, 255, 0.75);
-      --font-main: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-main: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     *, *::before, *::after {
@@ -222,7 +222,7 @@
       position: relative;
       padding: 3.5rem 0 4.75rem;
       background: linear-gradient(180deg, rgba(7, 26, 51, 0.6) 0%, rgba(7, 26, 51, 0.45) 50%, rgba(7, 26, 51, 0.75) 100%),
-                  url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=2560&q=85") center/cover no-repeat;
+                  url("https://www.azraqtrips.com/images/hero/coast.webp") center/cover no-repeat;
       color: #ffffff;
     }
 
@@ -425,7 +425,7 @@
     }
 
     #tpwl-tickets {
-      min-height: 90px;
+      min-height: 0;
       padding: 1.35rem;
     }
 
@@ -795,6 +795,36 @@
       .az-nav-links a { font-size: 15px; padding: 12px 10px; }
       .az-search-card { border-radius: 24px; box-shadow: 0 12px 36px #123a5712; }
     }
+
+    .az-topbar {
+      position:absolute; top:16px; left:50%; transform:translateX(-50%);
+      width:min(96%,1280px); border:1px solid #ffffff99; border-radius:24px;
+      background:#f6fcffcf; backdrop-filter:blur(22px) saturate(155%);
+    }
+    .az-brand-emblem {width:auto;height:auto;background:none;border:none;box-shadow:none;padding:0}
+    .az-brand-emblem img {width:clamp(118px,14vw,176px);height:auto}
+    .az-nav-links a,.az-main-link {display:flex;align-items:center;min-height:44px;white-space:nowrap}
+    .az-main-link {background:#006e71;color:white;border:none}
+    .az-search-hero {padding:156px 0 64px;background-color:#071a33}
+    .az-search-card {border-radius:24px;background:#ffffffeb;color:#071a33}
+    #tpwl-search {min-height:0;padding:0;scroll-margin-top:24px}
+    #tpwl-search:not(:empty) {padding-top:18px}
+    #az-flight {text-align:center;color:#071a33;font-size:16px;font-weight:700;padding:14px 0}
+    .az-results.is-empty {visibility:hidden;height:0;border:0}
+    .az-results.is-empty + .az-routes,.az-results[hidden] + .az-routes {margin-top:0}
+    #az-flight img {display:block;width:min(320px,100%);height:auto;margin:auto}
+    #az-flight a {display:inline-flex;align-items:center;min-height:44px;color:#006e71;text-decoration:underline}
+    #az-flight [hidden],#az-flight[hidden],.az-results[hidden] {display:none}
+    @media(max-width:980px){
+      .az-nav {flex-wrap:wrap;gap:4px;padding:10px 0}
+      .az-nav-links {display:flex;order:3;overflow-x:auto;width:100%;margin:0;gap:2px}
+      .az-main-link {padding:0 12px;letter-spacing:0}
+      .az-search-hero {padding:164px 0 36px;background-image:linear-gradient(#071a3399,#071a3377),url("https://www.azraqtrips.com/images/hero/coast-mobile.webp")}
+      .az-search-intro {display:block}
+      .az-form-heading,.az-form-footnote {flex-wrap:wrap;gap:8px}
+      .az-route-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+      .az-route {overflow-wrap:anywhere}
+    }
   </style>
 
   <!-- Travelpayouts Injected Template Tags -->
@@ -819,7 +849,7 @@
         <a href="https://www.azraqtrips.com/hotels">Hotels</a>
         <a href="https://www.azraqtrips.com/packages">Packages</a>
         <a href="https://www.azraqtrips.com/visa">Visa</a>
-        <a href="https://www.azraqtrips.com/buddies">Travel Buddies</a>
+        <a href="https://www.azraqtrips.com/feed">Travel Buddies</a>
       </div>
       <a class="az-main-link" href="https://www.azraqtrips.com/">Azraq Home</a>
     </nav>
@@ -832,21 +862,26 @@
         <div class="az-search-intro">
           <div>
             <p class="az-kicker">Flight search · Dhaka and beyond</p>
-            <h1>Search and compare flights from Bangladesh.</h1>
+            <h1>Where will you fly next?</h1>
           </div>
-          <p>Set your route, dates, travellers, and cabin class in the live search form below.</p>
+          <p>Compare fares, flight times and stops in one search.</p>
         </div>
 
         <!-- Glassy Frosted Search Card -->
         <section class="az-search-card" aria-label="Live flight search">
           <div class="az-form-heading">
-            <strong>Find flights that fit your journey</strong>
-            <span>Live provider availability</span>
+            <strong>Search flights</strong>
+            <span>Azraq Trips</span>
           </div>
           <!-- Travelpayouts Search Container -->
           <div id="tpwl-search"></div>
+          <div id="az-flight" role="status">
+            <img src="https://www.azraqtrips.com/images/flight-journey.svg" width="320" height="96" alt="" />
+            <span>Opening flight search…</span>
+            <a hidden href="">Try again</a>
+          </div>
           <div class="az-form-footnote">
-            <span>Compare available provider options</span>
+            <span>Prices may change before checkout</span>
             <span>Review fare rules and baggage before booking</span>
           </div>
         </section>
@@ -857,24 +892,8 @@
     <section class="az-content">
       <div class="az-shell">
         <!-- Live Results Target -->
-        <section aria-labelledby="results-title">
-          <div class="az-section-head">
-            <div>
-              <p class="az-section-label">Flight results</p>
-              <h2 id="results-title">Compare, filter, and choose.</h2>
-            </div>
-            <p>
-              Use the live results controls to compare stops, schedule, baggage details, fare terms, and provider offers.
-            </p>
-          </div>
-          <div class="az-results">
-            <div class="az-results-top">
-              <strong>Live flight results from selected providers</strong>
-              <span class="az-provider-note">Checkout is completed with the provider you select.</span>
-            </div>
-            <!-- Travelpayouts Tickets Container -->
-            <div id="tpwl-tickets"></div>
-          </div>
+        <section class="az-results" aria-label="Flight results">
+          <div id="tpwl-tickets"></div>
         </section>
 
         <!-- Popular Routes from Dhaka (Glassy Cards) -->
@@ -884,38 +903,38 @@
               <p class="az-section-label">Popular routes from Dhaka</p>
               <h2 id="routes-title">Start with a destination.</h2>
             </div>
-            <p>Select a route cue, then complete the live search form with your own dates and traveller details.</p>
+            <p>Choose a destination below, then enter your route and dates in the search form.</p>
           </div>
           <div class="az-route-grid">
             <a class="az-route" href="#tpwl-search">
               <small>From DAC</small>
               <b>Bangkok</b>
-              <span>Search route</span>
+              <span>Go to search</span>
             </a>
             <a class="az-route" href="#tpwl-search">
               <small>From DAC</small>
               <b>Dubai</b>
-              <span>Search route</span>
+              <span>Go to search</span>
             </a>
             <a class="az-route" href="#tpwl-search">
               <small>From DAC</small>
               <b>Kuala Lumpur</b>
-              <span>Search route</span>
+              <span>Go to search</span>
             </a>
             <a class="az-route" href="#tpwl-search">
               <small>From DAC</small>
               <b>Singapore</b>
-              <span>Search route</span>
+              <span>Go to search</span>
             </a>
             <a class="az-route" href="#tpwl-search">
               <small>From DAC</small>
               <b>Kathmandu</b>
-              <span>Search route</span>
+              <span>Go to search</span>
             </a>
             <a class="az-route" href="#tpwl-search">
               <small>From DAC</small>
               <b>Malé</b>
-              <span>Search route</span>
+              <span>Go to search</span>
             </a>
           </div>
         </section>
@@ -996,5 +1015,48 @@
       <a href="mailto:info@azraqtrips.com">info@azraqtrips.com</a>
     </div>
   </footer>
+  <script>
+    (() => {
+      const loader = document.getElementById('az-flight');
+      const form = document.getElementById('tpwl-search');
+      const tickets = document.getElementById('tpwl-tickets');
+      const panel = tickets.parentElement;
+      const label = loader.querySelector('span');
+      const retry = loader.querySelector('a');
+      if (loader.hasAttribute('data-preview')) {
+        panel.hidden = true;
+        return;
+      }
+      let timer;
+      let pending = false;
+      function update() {
+        const ready = form.scrollHeight > 32;
+        const results = tickets.scrollHeight > 48;
+        panel.classList.toggle("is-empty", !results);
+        loader.hidden = ready && (!pending || results);
+        if (loader.hidden) clearTimeout(timer);
+      }
+      function start(searching) {
+        clearTimeout(timer);
+        pending = searching;
+        retry.hidden = true;
+        loader.querySelector('img').hidden = false;
+        label.textContent = searching ? 'Looking for flights…' : 'Opening flight search…';
+        timer = setTimeout(() => {
+          label.textContent = 'This is taking longer than usual. ';
+          loader.querySelector('img').hidden = true;
+          retry.hidden = false;
+        }, 30000);
+        update();
+      }
+      const observer = new ResizeObserver(update);
+      observer.observe(form);
+      observer.observe(tickets);
+      const hasRoute = () => new URLSearchParams(location.search).has('flightSearch');
+      form.addEventListener('submit', () => start(true), true);
+      window.addEventListener('popstate', () => start(hasRoute()));
+      start(hasRoute());
+    })();
+  </script>
 </body>
 </html>
