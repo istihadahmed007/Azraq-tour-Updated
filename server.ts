@@ -1460,8 +1460,8 @@ app.post("/api/admin/settings", requireAdmin, (req, res) => {
 // --- API Endpoints ---
 
 // 1. Health check
-app.get("/api/health", (req, res) => {
-  res.json({ status: "ok", time: new Date().toISOString() });
+app.get(["/api/health", "/healthz"], (req, res) => {
+  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.6.1", time: new Date().toISOString() });
 });
 
 // Helper function to build dynamic, tailored, high-detail itineraries when external API tiers are exhausted
@@ -9221,9 +9221,6 @@ app.post("/api/flights/revalidate-price", async (req, res) => {
 });
 
 // Health check endpoints for deployment rollouts & container probes
-app.get(["/healthz", "/api/health"], (req, res) => {
-  res.status(200).json({ status: "ok", time: new Date().toISOString() });
-});
 
 // 301 Permanent Redirect for /flights and /flight to https://flights.azraqtrips.com/
 app.get(["/flights", "/flight", "/flights/", "/flight/", "/flights/*", "/flight/*"], (req, res) => {
@@ -9319,6 +9316,7 @@ app.all("/api/*", (req, res) => {
 // --- Vite Middleware / Static Server with Server-Side SEO Injection ---
 async function startServer() {
   const distPath = path.join(process.cwd(), "dist");
+  app.use(["/server.cjs", "/server.cjs.map"], (_req, res) => { res.sendStatus(404); });
   const rootIndexHtmlPath = path.join(process.cwd(), "index.html");
 
   if (process.env.NODE_ENV !== "production") {
