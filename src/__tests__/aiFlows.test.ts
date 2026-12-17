@@ -46,3 +46,18 @@ it('sends prior turns in one Gemini request and returns the generated reply', as
   expect(JSON.parse(upstream.mock.calls[0][1].body).contents.map((c: any) => c.role))
     .toEqual(['user', 'model', 'user']);
 });
+it('validates group size and budget before making a model request', async () => {
+  for (const invalid of [{travelerCount: 0}, {travelerCount: 2.5}, {targetBudget: -100}]) {
+    expect((await post('itinerary', {destination: 'Dubai', ...invalid})).status).toBe(400);
+  }
+});
+it('preserves a group limit and gives each estimate an independent tracker ID', async () => {
+  vi.stubEnv('GEMINI_API_KEY', '').stubEnv('GOOGLE_API_KEY', '');
+  const result = await (await post('itinerary', {
+    destination: 'Bali', startDate: '2027-01-11', endDate: '2027-01-15',
+    travelerCount: 3, targetBudget: 180000,
+  })).json();
+  expect(result.days).toHaveLength(5);
+  expect(result.budget.totalBudget).toBe(180000);
+  expect(new Set(result.budget.items.map((item: any) => item.id)).size).toBe(result.budget.items.length);
+});

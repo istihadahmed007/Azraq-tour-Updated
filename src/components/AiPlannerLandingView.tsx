@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { Breadcrumbs } from './Breadcrumbs';
 import { SEOHead } from './SEOHead';
 import {
   getSoftwareApplicationSchema,
@@ -9,51 +8,114 @@ import {
 } from '../lib/seo';
 import {
   Sparkles,
-  Zap,
-  DollarSign,
-  Compass,
   ArrowRight,
-  ShieldCheck,
-  CheckCircle2,
-  HelpCircle,
-  Plane,
-  Heart,
   Mic,
+  Users,
+  CalendarDays,
+  MapPin,
+  Plus,
+  Minus,
+  Check,
+  Trees,
+  Landmark,
+  Utensils,
+  ShoppingBag,
+  Waves,
+  Wallet,
+  LoaderCircle,
+  HelpCircle,
+  Compass,
 } from 'lucide-react';
+import { tripDate } from '../utils/tripDates';
+import './planner-dashboard.css';
+
+const places = [
+  ['Bali', 'Indonesia'],
+  ['Bangkok', 'Thailand'],
+  ['Kyoto', 'Japan'],
+  ['Dubai', 'UAE'],
+];
+const interests = [
+  ['Nature', Trees],
+  ['Culture', Landmark],
+  ['Food', Utensils],
+  ['Beach', Waves],
+  ['Shopping', ShoppingBag],
+] as const;
+const taka = (n: number) => '৳' + Math.round(n).toLocaleString('en-IN');
 
 interface AiPlannerLandingViewProps {
-  onPlanTripPrompt: (prompt: string) => void;
+  onPlanTripPrompt: (trip: {
+    destination: string;
+    startDate: string;
+    endDate: string;
+    travelerCount: number;
+    targetBudget: number;
+    vibes: string[];
+    notes: string;
+    origin: string;
+  }) => Promise<void>;
   onNavigateToView: (view: string) => void;
   onOpenVoiceModal?: (initialTranscript?: string) => void;
 }
 
-export const AiPlannerLandingView: React.FC<AiPlannerLandingViewProps> = ({
+export function AiPlannerLandingView({
   onPlanTripPrompt,
-  onNavigateToView,
   onOpenVoiceModal,
-}) => {
-  const [customPrompt, setCustomPrompt] = useState('');
-
-  const samplePrompts = [
-    '5-day family trip to Kuala Lumpur and Genting Highlands under ৳70,000 per person with Halal food focus',
-    '7-day romantic honeymoon in Bali with private pool villas in Ubud and beach sunsets in Seminyak',
-    '4-day weekend trip to Bangkok from Dhaka for shopping at Pratunam and river dinner cruise',
-    '7-day cultural holiday in Japan exploring Tokyo, Kyoto bullet train, and Mount Fuji views',
-    '4-day luxury holiday in Dubai with Burj Khalifa, Desert Safari BBQ, and Dubai Mall',
-  ];
-
+}: AiPlannerLandingViewProps) {
+  const [destination, setDestination] = useState('Bali, Indonesia');
+  const [origin, setOrigin] = useState('Dhaka');
+  const [start, setStart] = useState(tripDate(14));
+  const [end, setEnd] = useState(tripDate(18));
+  const [people, setPeople] = useState(2);
+  const [amount, setAmount] = useState('180000');
+  const [vibes, setVibes] = useState<string[]>(['Nature', 'Culture']);
+  const [notes, setNotes] = useState('');
+  const [busy, setBusy] = useState(false);
+  const days = (Date.parse(end) - Date.parse(start)) / 86400000 + 1;
+  const valid = days >= 1 && days <= 30;
+  const place = places.find(([city, country]) =>
+    [city, city + ', ' + country].some(
+      (x) => x.toLowerCase() === destination.trim().toLowerCase(),
+    ),
+  );
+  const city = place?.[0] || destination.trim() || 'Your trip';
+  const budget = Number(amount);
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    if (busy || !valid || !destination.trim() || !origin.trim()) return;
+    setBusy(true);
+    try {
+      await onPlanTripPrompt({
+        destination: destination.trim(),
+        origin: origin.trim(),
+        startDate: start,
+        endDate: end,
+        travelerCount: people,
+        targetBudget: budget,
+        vibes,
+        notes: notes.trim(),
+      });
+    } finally {
+      setBusy(false);
+    }
+  }
   const faqs = [
     {
       question: 'How does the AzraqTrips AI Travel Planner work?',
-      answer: 'Our AI Planner uses advanced intelligence to generate complete, personalized day-by-day itineraries based on your starting city (Dhaka/Chittagong), destination, traveler type, budget in BDT, and preferences (such as Halal dining and kid-friendly attractions).',
+      answer:
+        'Our AI Planner uses advanced intelligence to generate complete, personalized day-by-day itineraries based on your starting city (Dhaka/Chittagong), destination, traveler type, budget in BDT, and preferences (such as Halal dining and kid-friendly attractions).',
     },
     {
       question: 'Is the AI Travel Planner free to use?',
-      answer: 'Yes, generating, customizing, and saving your AI travel itineraries on AzraqTrips is completely free for all travelers.',
+      answer:
+        'Yes, generating, customizing, and saving your AI travel itineraries on AzraqTrips is completely free for all travelers.',
     },
     {
-      question: 'Can the AI account for flights from Dhaka and visa requirements?',
-      answer: 'Yes! Every generated itinerary automatically provides flight scheduling guidance from Dhaka (DAC), visa checklist timelines, and local currency / BDT budget conversions.',
+      question:
+        'Can the AI account for flights from Dhaka and visa requirements?',
+      answer:
+        'Your plan is a starting point. Check live fares with the airline and confirm entry rules with the relevant embassy before booking.',
     },
   ];
 
@@ -62,7 +124,8 @@ export const AiPlannerLandingView: React.FC<AiPlannerLandingViewProps> = ({
   const structuredData = [
     getSoftwareApplicationSchema({
       name: 'AzraqTrips AI Travel Itinerary Planner',
-      description: 'Generate customized day-by-day travel itineraries with Halal food spots, BDT budgeting, and flight options from Dhaka.',
+      description:
+        'Generate customized day-by-day travel itineraries with Halal food spots, BDT budgeting, and flight options from Dhaka.',
       url: '/ai-travel-planner',
     }),
     getBreadcrumbSchema([
@@ -72,20 +135,11 @@ export const AiPlannerLandingView: React.FC<AiPlannerLandingViewProps> = ({
     getFAQSchema(faqs),
   ];
 
-  const handleStart = (promptToUse?: string) => {
-    const prompt = promptToUse || customPrompt.trim();
-    if (prompt) {
-      onPlanTripPrompt(prompt);
-    } else {
-      onPlanTripPrompt('5-day trip to Malaysia with family from Dhaka');
-    }
-  };
-
   return (
     <div className="w-full bg-transparent min-h-screen pb-20">
       <SEOHead
         title="AI Travel Planner for Bangladeshi Travelers – AzraqTrips"
-        description="Free AI-powered travel planner for Bangladeshi travelers. Create personalized day-by-day itineraries with Dhaka flight schedules, BDT budget calculators, halal dining spots, and visa checklists in seconds."
+        description="Free AI-powered travel planner for Bangladeshi travelers. Create personalized day-by-day itineraries with a BDT budget, trip dates and your preferred activities."
         canonical={canonicalUrl}
         keywords={[
           'AI travel planner Bangladesh',
@@ -97,135 +151,267 @@ export const AiPlannerLandingView: React.FC<AiPlannerLandingViewProps> = ({
         structuredData={structuredData}
       />
 
-      {/* Hero Section */}
-      <section className="bg-gradient-to-b from-[#002B66] via-[#054394] to-[#0759B8] text-white pt-10 pb-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          <Breadcrumbs
-            items={[
-              { name: 'Home', onClick: () => onNavigateToView('discover') },
-              { name: 'AI Travel Planner' },
-            ]}
-            className="text-white/80 justify-center mb-6"
-          />
-
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-amber-300 text-xs font-bold uppercase tracking-wider mb-4 border border-white/10">
-            <Sparkles className="w-4 h-4 text-amber-300" />
-            <span>AI-Powered Itinerary Generator</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight">
-            Plan Your Dream Vacation in Seconds with AI
-          </h1>
-
-          <p className="mt-4 text-base sm:text-lg text-blue-100 max-w-2xl mx-auto leading-relaxed">
-            Tailored specifically for Bangladeshi travelers. Get complete day-by-day itineraries with exact BDT budget estimates, Dhaka flight routes, and Halal dining spots.
-          </p>
-
-          {/* Interactive AI Prompt Box */}
-          <div className="mt-8 bg-white rounded-2xl p-3 sm:p-4 shadow-[0_12px_36px_rgba(7,26,51,0.16)] max-w-2xl mx-auto text-left border border-[#071A33]/12">
-            <div className="relative">
-              <textarea
-                value={customPrompt}
-                onChange={(e) => setCustomPrompt(e.target.value)}
-                placeholder="Where do you want to go? E.g., 5-day holiday in Bali for a couple under ৳90,000..."
-                className="w-full p-3.5 text-xs sm:text-sm text-[#071A33] placeholder-slate-400 rounded-xl bg-[#FAF8F5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#086788] resize-none h-24 border border-[#071A33]/12"
-              />
+      <div className="trip-studio">
+        <header>
+          <div>
+            <div className="studio-label">
+              <Sparkles size={16} /> AZRAQ TRIPS
             </div>
-
-            <div className="mt-3 flex flex-col sm:flex-row items-center justify-between gap-3">
-              <span className="text-xs text-slate-600 font-medium hidden sm:inline">
-                AzraqTrips Itinerary Planner
-              </span>
-              <div className="flex items-center gap-2 w-full sm:w-auto">
-                {onOpenVoiceModal && (
-                  <button
-                    type="button"
-                    onClick={() => onOpenVoiceModal()}
-                    className="min-h-[44px] min-w-[44px] p-3 rounded-xl bg-[#FAF8F5] hover:bg-slate-100 border border-[#071A33]/12 text-[#086788] transition-colors cursor-pointer flex items-center justify-center"
-                    title="Speak your travel idea"
-                  >
-                    <Mic className="w-4 h-4" />
-                  </button>
+            <h1>AI Travel Planner</h1>
+          </div>
+          {onOpenVoiceModal && (
+            <button
+              className="voice-trip"
+              onClick={() => onOpenVoiceModal(notes)}
+            >
+              <Mic size={18} /> Plan by voice
+            </button>
+          )}
+        </header>
+        <div className="studio-grid">
+          <form onSubmit={submit} className="studio-card">
+            <fieldset disabled={busy}>
+              <div className="studio-heading">
+                <h2>Trip details</h2>
+                <span>
+                  {valid
+                    ? days + ' days · ' + (days - 1) + ' nights'
+                    : 'Check dates'}
+                </span>
+              </div>
+              <div className="studio-row">
+                <label>
+                  Leaving from
+                  <input
+                    required
+                    maxLength={80}
+                    value={origin}
+                    onChange={(e) => setOrigin(e.target.value)}
+                  />
+                </label>
+                <label>
+                  Destination
+                  <input
+                    required
+                    maxLength={100}
+                    placeholder="City or country"
+                    value={destination}
+                    onChange={(e) => setDestination(e.target.value)}
+                  />
+                </label>
+              </div>
+              <div className="studio-row">
+                <label>
+                  Departure
+                  <input
+                    type="date"
+                    required
+                    min={tripDate(0)}
+                    value={start}
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      if (value && valid) setEnd(tripDate(days - 1, value));
+                      setStart(value);
+                    }}
+                  />
+                </label>
+                <label>
+                  Return
+                  <input
+                    type="date"
+                    required
+                    min={start}
+                    max={start ? tripDate(29, start) : undefined}
+                    value={end}
+                    onChange={(e) => setEnd(e.target.value)}
+                  />
+                </label>
+              </div>
+              {!valid && (
+                <p role="alert">
+                  Choose a trip of 1 to 30 days, including your return date.
+                </p>
+              )}
+              <div className="studio-row">
+                <div>
+                  Travelers
+                  <div className="studio-step">
+                    <button
+                      type="button"
+                      aria-label="Remove traveler"
+                      disabled={people <= 1}
+                      onClick={() => setPeople(people - 1)}
+                    >
+                      <Minus size={16} />
+                    </button>
+                    <span>{people}</span>
+                    <button
+                      type="button"
+                      aria-label="Add traveler"
+                      disabled={people >= 20}
+                      onClick={() => setPeople(people + 1)}
+                    >
+                      <Plus size={16} />
+                    </button>
+                  </div>
+                </div>
+                <label>
+                  Total budget (BDT)
+                  <input
+                    type="number"
+                    required
+                    min="1"
+                    max="999999999"
+                    value={amount}
+                    onChange={(e) => setAmount(e.target.value)}
+                  />
+                </label>
+              </div>
+              <div>
+                Interests
+                <div className="studio-interests">
+                  {interests.map(([name, Icon]) => (
+                    <button
+                      key={name}
+                      type="button"
+                      aria-pressed={vibes.includes(name)}
+                      onClick={() =>
+                        setVibes(
+                          vibes.includes(name)
+                            ? vibes.filter((x) => x !== name)
+                            : [...vibes, name],
+                        )
+                      }
+                    >
+                      <Icon size={16} />
+                      {name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <label>
+                Special requests <small>Optional</small>
+                <textarea
+                  rows={2}
+                  maxLength={600}
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  placeholder="Halal meals, quiet hotels, a slower pace…"
+                />
+              </label>
+              <button
+                className="studio-submit"
+                disabled={
+                  busy || !valid || !destination.trim() || !origin.trim()
+                }
+              >
+                {busy ? (
+                  <>
+                    <LoaderCircle className="animate-spin" />
+                    Planning your trip…
+                  </>
+                ) : (
+                  <>
+                    <Sparkles size={19} />
+                    Generate itinerary
+                    <ArrowRight size={19} />
+                  </>
                 )}
-                <button
-                  type="button"
-                  onClick={() => handleStart()}
-                  className="flex-1 sm:flex-none min-h-[44px] px-6 py-3 rounded-xl bg-[#071A33] hover:bg-[#086788] text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer flex items-center justify-center gap-2"
-                >
-                  <Sparkles className="w-4 h-4 text-[#17BEBB]" />
-                  <span>Generate AI Itinerary</span>
-                </button>
+              </button>
+            </fieldset>
+          </form>
+          <aside>
+            <div className="studio-photo">
+              <img
+                src={
+                  place
+                    ? '/images/planner/' + place[0].toLowerCase() + '.webp'
+                    : '/images/hero/azraq-hero-skyline.webp'
+                }
+                alt=""
+              />
+              <div>
+                <span>
+                  <MapPin size={16} />
+                  {place?.[1] || 'Trip preview'}
+                </span>
+                <h2>{city}</h2>
+                <span>
+                  <CalendarDays size={16} />
+                  {valid ? days + ' days' : '—'} <Users size={16} />
+                  {people} {people === 1 ? 'traveler' : 'travelers'}
+                </span>
               </div>
             </div>
-          </div>
-
-          {/* Quick Clickable Suggestions */}
-          <div className="mt-6 flex flex-wrap justify-center gap-2 max-w-3xl mx-auto">
-            <span className="text-xs text-slate-300 py-1 font-medium">Examples:</span>
-            {samplePrompts.slice(0, 3).map((prompt, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => handleStart(prompt)}
-                className="text-xs bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded-lg border border-white/15 transition-colors text-left truncate max-w-[280px] sm:max-w-none cursor-pointer"
-              >
-                "{prompt.slice(0, 45)}..."
-              </button>
-            ))}
-          </div>
+            <div className="studio-card studio-cost" aria-live="polite">
+              <div className="studio-heading">
+                <h2>
+                  <Wallet size={19} /> Budget overview
+                </h2>
+                <span>BDT</span>
+              </div>
+              <strong>{taka(Math.max(0, budget))}</strong>
+              <div className="studio-split">
+                <div>
+                  Per traveler<b>{budget > 0 ? taka(budget / people) : '—'}</b>
+                </div>
+                <div>
+                  Per person / day
+                  <b>
+                    {valid && budget > 0 ? taka(budget / people / days) : '—'}
+                  </b>
+                </div>
+              </div>
+              <p>Based on your spending limit. Actual prices may vary.</p>
+            </div>
+            <div className="studio-card studio-picks">
+              <h2>
+                <Compass size={19} /> Quick picks
+              </h2>
+              <div>
+                {places.map(([name, country]) => (
+                  <button
+                    type="button"
+                    key={name}
+                    disabled={busy}
+                    aria-pressed={place?.[0] === name}
+                    onClick={() => setDestination(name + ', ' + country)}
+                  >
+                    <img
+                      src={'/images/planner/' + name.toLowerCase() + '.webp'}
+                      alt=""
+                    />
+                    {name}
+                    {place?.[0] === name && <Check size={17} />}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </aside>
         </div>
-      </section>
-
-      {/* Feature Value Props */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 space-y-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white rounded-2xl p-6 shadow-xs border border-[#071A33]/10">
-            <div className="w-11 h-11 rounded-xl bg-[#FAF8F5] border border-[#071A33]/10 flex items-center justify-center text-[#086788] mb-4">
-              <DollarSign className="w-5 h-5" strokeWidth={1.5} />
-            </div>
-            <h3 className="font-semibold text-[#071A33] text-base">BDT Budget Estimates</h3>
-            <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-              Day-by-day activities, transport, stays, and meals outlined in Bangladeshi Taka (BDT).
-            </p>
-          </div>
-
-          <div className="bg-white rounded-2xl p-6 shadow-xs border border-[#071A33]/10">
-            <div className="w-11 h-11 rounded-xl bg-[#FAF8F5] border border-[#071A33]/10 flex items-center justify-center text-[#086788] mb-4">
-              <Zap className="w-5 h-5" strokeWidth={1.5} />
-            </div>
-            <h3 className="font-semibold text-[#071A33] text-base">Halal Dining &amp; Transit Tips</h3>
-            <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-              Includes local transit directions, area food options, and mosque access notes where relevant.
-            </p>
-          </div>
-
-          <div className="bg-white rounded-2xl p-6 shadow-xs border border-[#071A33]/10">
-            <div className="w-11 h-11 rounded-xl bg-[#FAF8F5] border border-[#071A33]/10 flex items-center justify-center text-[#086788] mb-4">
-              <ShieldCheck className="w-5 h-5" strokeWidth={1.5} />
-            </div>
-            <h3 className="font-semibold text-[#071A33] text-base">Dhaka Visa &amp; Flight Alignment</h3>
-            <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-              Connect itineraries directly to flights from Dhaka (DAC) and embassy visa checklists.
-            </p>
-          </div>
-        </div>
-
         {/* FAQs */}
-        <section className="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-[#071A33]/10 max-w-4xl mx-auto">
+        <section className="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-[#071A33]/10 mt-7">
           <h2 className="text-xl sm:text-2xl font-semibold text-[#071A33] mb-6 flex items-center gap-2">
             <HelpCircle className="w-5 h-5 text-[#086788]" />
             <span>Frequently Asked Questions</span>
           </h2>
           <div className="space-y-4">
             {faqs.map((faq, idx) => (
-              <div key={idx} className="p-4 rounded-xl bg-slate-50 border border-slate-100">
-                <h3 className="font-bold text-slate-900 text-sm sm:text-base">{faq.question}</h3>
-                <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">{faq.answer}</p>
+              <div
+                key={idx}
+                className="p-4 rounded-xl bg-slate-50 border border-slate-100"
+              >
+                <h3 className="font-bold text-slate-900 text-sm sm:text-base">
+                  {faq.question}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                  {faq.answer}
+                </p>
               </div>
             ))}
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
-};
+}

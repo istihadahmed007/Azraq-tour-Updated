@@ -501,6 +501,16 @@ export interface ItineraryBudget {
 }
 
 export interface Itinerary {
+  request?: {
+    startDate: string;
+    endDate: string;
+    travelerCount: number;
+    targetBudget?: number;
+    origin?: string;
+    notes?: string;
+    vibes: string[];
+    fallback: boolean;
+  };
   id: string;
   title: string;
   destination: string;

@@ -85,10 +85,13 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
   const [isChatLoading, setIsChatLoading] = useState(false);
 
   // Parameters state
+  const request = currentItinerary.request;
+  const [travelers, setTravelers] = useState(String(request?.travelerCount ?? 2));
+  const [limit, setLimit] = useState(String(request?.targetBudget ?? ''));
   const [destinationInput, setDestinationInput] = useState(currentItinerary.destination || 'Kyoto, Japan');
-  const [startDate, setStartDate] = useState(() => tripDate(7));
-  const [endDate, setEndDate] = useState(() => tripDate(13));
-  const [selectedVibes, setSelectedVibes] = useState<string[]>(['Culture', 'Food', 'Nature']);
+  const [startDate, setStartDate] = useState(() => request?.startDate || tripDate(7));
+  const [endDate, setEndDate] = useState(() => request?.endDate || tripDate(13));
+  const [selectedVibes, setSelectedVibes] = useState<string[]>(request?.vibes || ['Culture', 'Food', 'Nature']);
   const [selectedBudgetTier, setSelectedBudgetTier] = useState<BudgetTier>('economy');
   const [customVibeInput, setCustomVibeInput] = useState('');
   const [showAddVibe, setShowAddVibe] = useState(false);
@@ -106,7 +109,15 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
     if (currentItinerary.destination) {
       setDestinationInput(currentItinerary.destination);
     }
-  }, [currentItinerary.destination]);
+    setCheckedItems({});
+    if (request) {
+      setStartDate(request.startDate);
+      setEndDate(request.endDate);
+      setTravelers(String(request.travelerCount));
+      setLimit(String(request.targetBudget ?? ''));
+      setSelectedVibes(request.vibes);
+    }
+  }, [currentItinerary.id]);
 
   const toggleVibe = (vibe: string) => {
     if (selectedVibes.includes(vibe)) {
@@ -187,6 +198,14 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
       showToast('Choose dates for a trip of 1 to 30 days.', 'error');
       return;
     }
+    const travelerCount = Number(travelers);
+    const targetBudget = limit ? Number(limit) : undefined;
+    if (!Number.isInteger(travelerCount) || travelerCount < 1 || travelerCount > 20 ||
+        (targetBudget !== undefined && (!Number.isInteger(targetBudget) || targetBudget < 1 || targetBudget > 999999999))) {
+      showToast('Enter 1–20 travelers and a positive whole budget in BDT.', 'error');
+      return;
+    }
+    const settings = { startDate, endDate, travelerCount, targetBudget, vibes: selectedVibes, origin: request?.origin, notes: request?.notes };
     setIsGenerating(true);
 
     try {
@@ -195,9 +214,7 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           destination: dest,
-          startDate,
-          endDate,
-          vibes: selectedVibes,
+          ...settings,
           budgetTier: selectedBudgetTier,
         }),
       });
@@ -208,6 +225,7 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
       {
         const newItinerary: Itinerary = {
           id: Date.now().toString(),
+          request: { ...settings, fallback: !!data.fallback },
           title: data.title,
           destination: data.destination || dest,
           durationDays: data.durationDays || 5,
@@ -271,7 +289,7 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
     <div className="w-full max-w-7xl mx-auto px-4 md:px-8 pt-4 pb-24 flex flex-col md:flex-row gap-8 h-full min-h-screen">
       <SEOHead title="Interactive Trip Planner & Asia Map" noindex={true} />
       {/* Left Panel: Planner Controls & AI Chat */}
-      <section className="w-full md:w-5/12 lg:w-4/12 flex flex-col gap-6">
+      <section className="w-full min-w-0 order-2 md:order-1 md:w-5/12 lg:w-4/12 flex flex-col gap-6">
         {/* Title */}
         <div>
           <h2 className="text-2xl md:text-3xl text-[#071A33] font-semibold tracking-[-0.02em] flex items-center gap-2.5">
@@ -419,10 +437,14 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
             </div>
           </div>
 
+          <div className="grid grid-cols-2 gap-2 text-xs text-slate-200">
+            <label>Travelers<input type="number" min={1} max={20} value={travelers} onChange={e=>setTravelers(e.target.value)} className="mt-2 w-full p-3 bg-slate-800 rounded-xl"/></label>
+            <label>Total budget (BDT)<input type="number" min={1} placeholder="Auto" value={limit} onChange={e=>setLimit(e.target.value)} className="mt-2 w-full p-3 bg-slate-800 rounded-xl"/></label>
+          </div>
           <div className="flex flex-col gap-2">
             <label className="text-xs text-slate-300 font-medium">Vibe / Interests</label>
             <div className="flex flex-wrap gap-1.5">
-              {['Culture', 'Food', 'Nature', 'Luxury', 'Adventure', 'Shopping'].map((vibe) => {
+              {['Culture', 'Food', 'Nature', 'Beach', 'Luxury', 'Adventure', 'Shopping'].map((vibe) => {
                 const active = selectedVibes.includes(vibe);
                 return (
                   <button
@@ -611,7 +633,7 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
           </div>
 
           <p className="text-xs text-slate-400">
-            Auto-generated for {currentItinerary.destination} ({currentItinerary.weatherSummary}).
+            Auto-generated for {currentItinerary.destination} ({request?.fallback ? 'Sample plan' : currentItinerary.weatherSummary}).
           </p>
 
           {isPackingOpen && (
@@ -651,8 +673,8 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
       </section>
 
       {/* Right Panel: Immersive Itinerary, Interactive Map, & Budget Views */}
-      <section className="w-full md:w-7/12 lg:w-8/12 flex flex-col gap-6 relative">
-        <div className="bg-[#071A33] rounded-2xl p-6 md:p-8 min-h-full border border-[#071A33]/15 relative flex flex-col">
+      <section className="w-full min-w-0 order-1 md:order-2 md:w-7/12 lg:w-8/12 flex flex-col gap-6 relative">
+        <div className="bg-[#071A33] rounded-2xl p-4 md:p-7 min-h-full border border-[#071A33]/15 relative flex flex-col">
           {/* Header */}
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 border-b border-white/10 pb-6">
             <div>
@@ -663,15 +685,15 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
               <h2 className="text-2xl md:text-3xl text-white font-semibold mt-1 tracking-tight font-sans">
                 {currentItinerary.title}
               </h2>
-              <p className="text-xs md:text-sm text-slate-300 flex items-center gap-3 mt-2">
+              <p className="text-xs md:text-sm text-slate-300 flex flex-wrap items-center gap-3 mt-2">
                 <span className="flex items-center gap-1">
                   <Calendar className="w-3.5 h-3.5 text-slate-400" />
-                  <span>{startDate} - {endDate}</span>
+                  <span>{request ? request.startDate + ' – ' + request.endDate : currentItinerary.days.length + ' days'}</span>
                 </span>
                 <span>•</span>
                 <span className="flex items-center gap-1 text-amber-300">
                   <Sun className="w-3.5 h-3.5" />
-                  <span>{currentItinerary.weatherSummary}</span>
+                  <span>{request?.fallback ? 'Sample plan' : currentItinerary.weatherSummary}</span>
                 </span>
               </p>
             </div>
@@ -710,76 +732,28 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
             </div>
           </div>
 
-          {/* 3-Tab Switcher: Itinerary Timeline vs Interactive Asia Map vs Budget */}
-          <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-slate-950/80 border border-slate-800 mb-6 w-full">
-            {/* Tab 1: Itinerary Timeline */}
-            <button
-              onClick={() => setActiveTab('itinerary')}
-              className={`flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer ${
-                activeTab === 'itinerary'
-                  ? 'bg-[#086788] text-white'
-                  : 'text-slate-300 hover:text-white hover:bg-slate-800'
-              }`}
-            >
-              <Calendar className="w-4 h-4 text-[#17BEBB]" />
-              <span>Itinerary Timeline</span>
-              <span
-                className={`px-1.5 py-0.5 rounded-full text-[10px] ${
-                  activeTab === 'itinerary'
-                    ? 'bg-black/20 text-white'
-                    : 'bg-slate-800 text-slate-400'
-                }`}
-              >
-                {currentItinerary.days?.length || 0} Days
-              </span>
-            </button>
-
-            {/* Tab 2: Interactive Asia & Route Map */}
-            <button
-              onClick={() => setActiveTab('map')}
-              className={`flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer ${
-                activeTab === 'map'
-                  ? 'bg-[#086788] text-white'
-                  : 'text-slate-300 hover:text-white hover:bg-slate-800'
-              }`}
-            >
-              <Compass className="w-4 h-4 text-[#17BEBB]" />
-              <span>Interactive Map</span>
-              <span
-                className={`px-1.5 py-0.5 rounded-full text-[10px] font-medium ${
-                  activeTab === 'map'
-                    ? 'bg-black/20 text-white'
-                    : 'bg-white/10 text-[#17BEBB]'
-                }`}
-              >
-                Live Map
-              </span>
-            </button>
-
-            {/* Tab 3: Budget & Expenses */}
-            <button
-              onClick={() => setActiveTab('budget')}
-              className={`flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer ${
-                activeTab === 'budget'
-                  ? 'bg-[#086788] text-white'
-                  : 'text-slate-300 hover:text-white hover:bg-slate-800'
-              }`}
-            >
-              <DollarSign className="w-4 h-4 text-[#17BEBB]" />
-              <span>Budget &amp; Expenses</span>
-              <span
-                className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono ${
-                  activeTab === 'budget'
-                    ? 'bg-black/20 text-white'
-                    : 'bg-white/10 text-[#17BEBB]'
-                }`}
-              >
-                Tracker
-              </span>
-            </button>
+          {request && <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-5 text-slate-300 text-xs">
+            {[
+              ['Duration', currentItinerary.days.length + ' days'],
+              ['Travelers', request.travelerCount],
+              ['Stops', currentItinerary.days.reduce((n,d)=>n+d.spots.length,0)],
+              ['Budget', '৳' + (currentItinerary.budget?.totalBudget ?? request.targetBudget ?? 0).toLocaleString('en-IN')]
+            ].map(([name,value])=><div key={name} className="rounded-xl bg-white/5 p-3">{name}<strong className="block text-white mt-1 text-base">{value}</strong></div>)}
+          </div>}
+          <div className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-slate-950/70 mb-5">
+            {([
+              ['itinerary', 'Itinerary', Calendar],
+              ['map', 'Map', NavigationIcon],
+              ['budget', 'Budget', DollarSign],
+            ] as const).map(([id, label, Icon]) => (
+              <button key={id} aria-pressed={activeTab === id} onClick={() => setActiveTab(id)}
+                className={`flex items-center justify-center gap-1.5 min-h-11 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer ${activeTab === id ? 'bg-teal-700 text-white' : 'text-slate-300 hover:bg-slate-800'}`}>
+                <Icon className="hidden sm:block" size={16}/>{label}
+              </button>
+            ))}
           </div>
 
-          <PartnerQuickLinks placement="planner_quick_links" title="Find services for your trip" dark className="mb-6" />
+
 
           {/* Conditional Content Rendering */}
           {activeTab === 'map' ? (
@@ -845,7 +819,7 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
             </div>
           ) : activeTab === 'budget' ? (
             /* TAB 3: BUDGET TRACKER VIEW */
-            <BudgetTracker
+            <BudgetTracker key={currentItinerary.id}
               itinerary={currentItinerary}
               onUpdateItinerary={onUpdateItinerary}
             />
@@ -1066,13 +1040,14 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
               {/* Floating Map Button to switch to Map tab */}
               <button
                 onClick={() => setActiveTab('map')}
-                className="fixed md:absolute bottom-6 right-6 md:bottom-8 md:right-8 bg-[#086788] text-white hover:bg-[#09789E] font-semibold text-xs md:text-sm px-5 py-3 rounded-full flex items-center gap-2 shadow-lg border border-white/20 z-30 cursor-pointer transition-colors"
+                className="mx-auto mt-6 bg-[#086788] text-white hover:bg-[#09789E] font-semibold text-xs md:text-sm px-5 py-3 rounded-full flex items-center gap-2 shadow-lg border border-white/20 z-30 cursor-pointer transition-colors"
               >
                 <Compass className="w-4 h-4 text-[#17BEBB]" />
                 <span>View on Map</span>
               </button>
             </>
           )}
+          <PartnerQuickLinks placement="planner_quick_links" title="Find services for your trip" dark className="mt-6" />
         </div>
       </section>
     </div>

@@ -520,10 +520,13 @@ function AppContent() {
           prompt?: string;
           durationDays?: number;
           budgetLevel?: string;
+          origin?: string;
+          targetBudget?: number;
+          notes?: string;
         }
   ) => {
-    handleNavigate('planner');
-
+    const details = typeof input === 'object' ? input : {};
+    const { origin, targetBudget, notes } = details;
     let destination =
       typeof input === 'string'
         ? input
@@ -542,7 +545,7 @@ function AppContent() {
           startDate,
           endDate,
           vibes,
-          travelerCount,
+          travelerCount, origin, targetBudget, notes,
           budgetTier: typeof input === 'object' && input.budgetLevel
             ? /luxury/i.test(input.budgetLevel) ? 'luxury' : /budget/i.test(input.budgetLevel) ? 'backpacker' : 'moderate'
             : 'economy',
@@ -554,6 +557,7 @@ function AppContent() {
       {
         const generatedItinerary: Itinerary = {
           id: Date.now().toString(),
+          request: { startDate, endDate, travelerCount, origin, targetBudget, notes, vibes, fallback: !!data.fallback },
           title: data.title,
           destination: data.destination || destination,
           durationDays:
@@ -566,6 +570,7 @@ function AppContent() {
           savedAt: new Date().toISOString(),
         };
         setCurrentItinerary(generatedItinerary);
+        handleNavigate('planner');
       }
     } catch (err) {
       showToast('Could not generate your trip. Check your dates and try again.', 'error');
@@ -682,7 +687,7 @@ function AppContent() {
           onViewChange={handleNavigate}
           brandTheme={brandTheme}
           onToggleBrand={handleToggleBrand}
-          onNewTripClick={() => handleNavigate('planner')}
+          onNewTripClick={() => handleNavigate('ai-planner')}
           savedTripsCount={savedItineraries.length}
           onOpenQuote={() => handleOpenVisaQuote()}
           onOpenLocationFinder={() => {

@@ -122,6 +122,7 @@ interface GenerateGeminiOptions {
   responseMimeType?: string;
   responseSchema?: any;
   temperature?: number;
+  timeoutMs?: number;
 }
 
 // Helper to safely strip Markdown JSON wraps (```json ... ```)
@@ -140,14 +141,14 @@ function extractCleanJson(rawText: string): any {
 
 async function generateGeminiContentWithRetry(options: GenerateGeminiOptions): Promise<string> {
   const ai = getGenAI();
-  const { prompt, contents, ...config } = options;
+  const { prompt, contents, timeoutMs = 25000, ...config } = options;
   let lastError: unknown;
   for (const model of geminiModels()) {
     try {
       const result = await ai.models.generateContent({
         model,
         contents: contents || prompt,
-        config: { ...config, abortSignal: AbortSignal.timeout(25000) },
+        config: { ...config, abortSignal: AbortSignal.timeout(timeoutMs) },
       });
       if (result.text?.trim()) return result.text;
       lastError = new Error("Empty model response");
@@ -1461,7 +1462,7 @@ app.post("/api/admin/settings", requireAdmin, (req, res) => {
 
 // 1. Health check
 app.get(["/api/health", "/healthz"], (req, res) => {
-  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.6.1", time: new Date().toISOString() });
+  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.0", time: new Date().toISOString() });
 });
 
 // Helper function to build dynamic, tailored, high-detail itineraries when external API tiers are exhausted
@@ -1492,6 +1493,32 @@ function buildContextualFallbackItinerary(
 
   // Pre-curated authentic spots for top traveler hubs
   const destinationSpotPools: Record<string, { spots: any[]; weather: string; currency: string }> = {
+    bali: {
+      currency: "BDT", weather: "Forecast unavailable",
+      spots: [
+        ["Ubud Palace", "Explore the public courtyards in central Ubud."],
+        ["Saraswati Temple", "Walk to the lotus pond near Ubud Palace."],
+        ["Tegallalang Rice Terrace", "Visit the rice terraces north of Ubud before the midday heat."],
+        ["Tirta Empul", "Allow time for temple etiquette and appropriate clothing."],
+        ["Sanur Beach", "Take a morning walk on the seafront path."],
+        ["Bajra Sandhi Monument", "Explore Balinese history in nearby Denpasar."],
+        ["Garuda Wisnu Kencana", "Explore the cultural park on the Bukit Peninsula."],
+        ["Uluwatu Temple", "Visit the clifftop temple before sunset and secure loose belongings."],
+      ].map(([name, description], i) => ({name, description, timeSlot: i % 2 ? "15:00 – 17:00" : "09:00 – 11:00", category: "Sightseeing"})),
+    },
+    kyoto: {
+      currency: "BDT", weather: "Forecast unavailable",
+      spots: [
+        ["Kiyomizu-dera", "Begin at the hillside temple in eastern Kyoto."],
+        ["Ninenzaka", "Walk down the historic shopping lane near the temple."],
+        ["Arashiyama Bamboo Grove", "Explore the bamboo paths in western Kyoto."],
+        ["Tenryu-ji", "Visit the nearby Zen garden."],
+        ["Fushimi Inari Taisha", "Allow time for the uphill walk through the torii gates."],
+        ["Tofuku-ji", "Explore the temple grounds north of Fushimi Inari."],
+        ["Nijo Castle", "Check palace admission and closing days before visiting."],
+        ["Nishiki Market", "Browse central Kyoto food stalls before they close."],
+      ].map(([name, description], i) => ({name, description, timeSlot: i % 2 ? "14:00 – 16:00" : "09:00 – 11:00", category: "Culture"})),
+    },
     bangkok: {
       weather: "29°C Tropical Warmth & Gentle Evening Breeze",
       currency: "BDT",
@@ -1545,17 +1572,20 @@ function buildContextualFallbackItinerary(
     let daySummary = `Immerse yourself in authentic ${destClean} highlights, local culinary treasures, and historic landmarks.`;
     let spots: any[] = [];
 
-    if (pool && pool.spots.length > 0) {
-      const s1 = pool.spots[(d * 2 - 2) % pool.spots.length];
-      const s2 = pool.spots[(d * 2 - 1) % pool.spots.length];
-      spots = [s1, s2].filter(Boolean);
+    if (pool && (d-1)*2 < pool.spots.length && (d === 1 || d !== durationDays)) {
+      spots = pool.spots.slice((d-1)*2, d*2);
+    } else if (d > 1 && d < durationDays) {
+      const interest = vibesList[(d-2) % vibesList.length];
+      dayTitle = `Day ${d}: Flexible day in ${destClean}`;
+      daySummary = "Leave room for a locally confirmed activity or a rest day.";
+      spots = [{name: `Free time · ${interest}`, description: "Choose an activity near your hotel and confirm opening hours with the venue.", timeSlot: "Flexible", category: "Leisure"}];
     } else {
       if (d === 1) {
         dayTitle = `Day 1: Arrival & Historic Heart of ${destClean}`;
         daySummary = `Check into your accommodations, relax, and take an atmospheric evening walk through the central landmark quarter.`;
         spots = [
           {
-            name: `${destClean} Central Heritage Plaza`,
+            name: "Self-guided neighborhood walk",
             description: `Explore the vibrant heart of the city, notable architecture, and scenic pedestrian boulevards.`,
             timeSlot: "14:00 - 17:00",
             category: "Sightseeing",
@@ -1575,38 +1605,18 @@ function buildContextualFallbackItinerary(
         daySummary = `Savor a relaxing brunch, pick up memorable artisanal souvenirs, and prepare for comfortable airport transfer.`;
         spots = [
           {
-            name: `${destClean} Artisan Market & Boutique Arcade`,
+            name: "Local souvenir shopping",
             description: `Browse local handcrafted keepsakes, gourmet spices, and specialty regional gifts.`,
             timeSlot: "09:30 - 12:00",
             category: "Shopping",
             aiTip: "Remember to carry passport details if tax-free tourist VAT refunds apply.",
           },
           {
-            name: `Panoramic Viewpoint & Departure Lounge`,
-            description: `Take in final sweeping views over ${destClean} before departure transfer.`,
+            name: "Transfer to your departure point",
+            description: `Confirm departure times and allow for traffic in ${destClean}.`,
             timeSlot: "13:00 - 15:30",
             category: "Sightseeing",
             aiTip: "Allow at least 3 hours before international flight departures for airport formalities.",
-          },
-        ];
-      } else {
-        dayTitle = `Day ${d}: Cultural Heritage & Scenic Vistas`;
-        daySummary = `A curated journey through famous cultural sanctuaries, scenic viewpoints, and local hidden gems.`;
-        spots = [
-          {
-            name: `${destClean} Historic Sanctuary & Museum`,
-            description: `Delve into centuries of history, architectural marvels, and authentic artifacts.`,
-            timeSlot: "09:30 - 12:30",
-            category: "Culture",
-            imageUrl: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80",
-            aiTip: "Engage an official licensed guide at the entrance for rich historical context.",
-          },
-          {
-            name: `Scenic Botanical Gardens & Promenade`,
-            description: `Unwind along scenic nature trails with panoramic mountain and waterfront views.`,
-            timeSlot: "15:00 - 18:00",
-            category: "Nature",
-            aiTip: "Wear comfortable walking shoes with proper grip.",
           },
         ];
       }
@@ -1920,10 +1930,13 @@ app.post("/api/ai/maps-grounding", async (req, res) => {
 app.post("/api/ai/itinerary", async (req, res) => {
   try {
     const { destination, startDate, endDate, vibes, travelerCount, budgetTier, targetBudget, currency } = req.body;
-    if (!destination) {
-      return res.status(400).json({ error: "Destination is required" });
+    const {origin, notes} = req.body;
+    if (typeof destination !== "string" || !destination.trim() ||
+        (travelerCount != null && (!Number.isInteger(travelerCount) || travelerCount < 1 || travelerCount > 20)) ||
+        (targetBudget != null && (!Number.isInteger(targetBudget) || targetBudget < 1 || targetBudget > 999999999)) ||
+        (vibes != null && (!Array.isArray(vibes) || vibes.some(v => typeof v !== 'string')))) {
+      return res.status(400).json({ error: "Invalid trip details" });
     }
-
     const start = startDate || tripDate(7);
     if (!Number.isFinite(Date.parse(start))) return res.status(400).json({ error: "Invalid start date" });
     const end = endDate || tripDate(4, start);
@@ -1947,11 +1960,13 @@ app.post("/api/ai/itinerary", async (req, res) => {
       budgetGuidance = `This is a LUXURY & VIP trip (${curr} 220,000 - 450,000+ / ~$1,850-$3,800+ USD per person total including premium airline tickets, 5★ luxury suites/resorts, fine dining, private chauffeur/transfers, and VIP experiences). Recommend 5-star luxury resorts, fine dining, private chauffeur/transfers, and VIP experiences.`;
     }
     if (targetBudget && targetBudget > 0) {
-      budgetGuidance += ` The user explicitly targeted a total budget of approx ${curr} ${targetBudget} for ${pax} traveler(s).`;
+      budgetGuidance = `Group spending limit: ${curr} ${targetBudget} TOTAL for all ${pax} travelers including return transport, lodging and meals. Estimate costs for the whole party, not per person. If unrealistic, explain the shortfall in aiSummary. Never invent live fares or availability.`;
     }
 
     try {
       const prompt = `Create a detailed, high-quality, authentic travel itinerary for "${destination}".
+Departure city: ${origin || 'Dhaka'}. Traveler preferences: ${notes || 'No extra requests'}.
+Group nearby activities together, allow transit time and avoid repeated sights. Label weather as seasonal guidance, not a live forecast.
 Dates/Duration: ${start} to ${end}, exactly ${daysRequested} days inclusive.
 Vibes / Interests: ${vibesList.join(", ")}.
 Travelers: ${pax} traveler(s).
@@ -1959,11 +1974,11 @@ Budget Tier: ${tier.toUpperCase()}.
 Preferred Currency: ${curr}.
 Budget Instructions: ${budgetGuidance}
 
-Provide a realistic, atmospheric day-by-day breakdown with authentic place names, estimated activity times, descriptions, and AI Insights (pro-tips for avoiding crowds, best photography spots, money-saving local hacks).
-Also include weather summary, smart packing list categories, and realistic budget breakdown matching the specified budget level.`;
+Keep output compact. Give two realistic stops per day with local times and one short sentence per description. Omit image URLs. Use up to six group expense items and a short packing list. No invented ticket prices or claims of confirmed bookings.`;
 
       const responseText = await generateGeminiContentWithRetry({
         prompt,
+        timeoutMs: 45000,
         responseMimeType: "application/json",
         responseSchema: {
           type: Type.OBJECT,
@@ -2039,12 +2054,16 @@ Also include weather summary, smart packing list categories, and realistic budge
               required: ["currency", "totalBudget", "items"],
             },
           },
-          required: ["title", "destination", "days", "weatherSummary", "packingList"],
+          required: ["title", "destination", "days", "weatherSummary", "packingList", "budget", "aiSummary"],
         },
       });
 
       const itineraryData = extractCleanJson(responseText);
-      if (itineraryData && itineraryData.title && Array.isArray(itineraryData.days) && itineraryData.days.length > 0) {
+      if (itineraryData && itineraryData.title && Array.isArray(itineraryData.days) && itineraryData.days.length === daysRequested &&
+          itineraryData.days.every((day:any) => Array.isArray(day?.spots) && day.spots.length) &&
+          itineraryData.budget?.currency === curr && Array.isArray(itineraryData.budget.items) &&
+          itineraryData.budget.items.length && itineraryData.budget.items.every((item:any) =>
+            Number.isFinite(item.estimatedCost) && item.estimatedCost >= 0)) {
         // Enrich each spot with real Google Maps search URL and place metadata
         const destQuery = itineraryData.destination || destination;
         const enrichedDays = itineraryData.days.map((day: any) => ({
@@ -2063,7 +2082,13 @@ Also include weather summary, smart packing list categories, and realistic budge
 
         return res.json({
           ...itineraryData,
-          days: enrichedDays,
+          durationDays: daysRequested,
+          days: enrichedDays.map((day:any, i:number) => ({ ...day, dayNumber:i+1 })),
+          budget: {
+            ...itineraryData.budget,
+            totalBudget: targetBudget ?? itineraryData.budget.items.reduce((sum:number,item:any)=>sum+item.estimatedCost,0),
+            items: itineraryData.budget.items.map((item:any,i:number)=>({...item,id:'estimate-'+i})),
+          },
           isMapsGrounded: false,
         });
       }
@@ -2071,7 +2096,9 @@ Also include weather summary, smart packing list categories, and realistic budge
     } catch (geminiErr: any) {
       console.warn("Gemini Itinerary resilient fallback activated:", geminiErr?.message || geminiErr);
       const contextualItinerary = buildContextualFallbackItinerary(destination, start, end, vibesList, pax, tier, targetBudget, curr);
-      return res.json({ ...contextualItinerary, fallback: true, aiSummary: "Sample itinerary (AI unavailable). Verify prices and opening hours before booking." });
+      return res.json({ ...contextualItinerary,
+        budget: { ...contextualItinerary.budget, items: contextualItinerary.budget.items.map((item,i)=>({...item,id:'sample-'+i})) },
+        weatherSummary: "Forecast unavailable", fallback: true, aiSummary: "Sample itinerary (AI unavailable). Verify prices and opening hours before booking." });
     }
   } catch (err: any) {
     console.error("Error in /api/ai/itinerary:", err);

@@ -233,7 +233,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
         id: 'planner',
         label: 'Trip Planner',
         icon: <Sparkles className="w-4 h-4" />,
-        view: 'planner' as NavView,
+        view: 'ai-planner' as NavView,
         isActive: currentView === 'planner' || currentView === 'ai-planner',
       },
       {
@@ -281,7 +281,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
         id: 'ai',
         label: 'AI',
         icon: <Sparkles className="w-5 h-5" />,
-        view: 'planner' as NavView,
+        view: 'ai-planner' as NavView,
         isActive: currentView === 'planner' || currentView === 'ai-planner',
         isProminent: true,
       },
@@ -539,7 +539,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
                 {/* Primary CTA: Plan a Trip (shown on tablet hamburger view & 1420px+ where inline nav has headroom) */}
                 <button
                   type="button"
-                  onClick={() => handleNavigate('planner')}
+                  onClick={() => handleNavigate('ai-planner')}
                   className="hidden lg:inline-flex xl:hidden min-[1420px]:inline-flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-xl text-xs font-semibold text-white bg-[#071A33] hover:bg-[#086788] transition-colors cursor-pointer shrink-0 whitespace-nowrap"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-[#17BEBB]" />
@@ -611,7 +611,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
                           </button>
                           <button
                             type="button"
-                            onClick={() => handleNavigate('planner')}
+                            onClick={() => handleNavigate('ai-planner')}
                             className="w-full px-4 py-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-[#071A33] flex items-center gap-2.5 cursor-pointer text-left transition-colors"
                           >
                             <Sparkles className="w-4 h-4 text-teal-600" />
@@ -707,7 +707,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
               <button
                 type="button"
                 onClick={() => {
-                  handleNavigate('planner');
+                  handleNavigate('ai-planner');
                   setMobileMenuOpen(false);
                 }}
                 className="w-full flex items-center justify-center gap-2 p-3 rounded-xl bg-[#071A33] text-white text-sm font-semibold min-h-[44px] cursor-pointer"
