@@ -809,10 +809,9 @@
     .az-search-card {border-radius:24px;background:#ffffffeb;color:#071a33}
     #tpwl-search {min-height:0;padding:0;scroll-margin-top:24px}
     #tpwl-search:not(:empty) {padding-top:18px}
-    #az-flight {text-align:center;color:#071a33;font-size:16px;font-weight:700;padding:14px 0}
+    #az-flight {text-align:center;color:#071a33;font-size:16px;font-weight:700;padding:48px 0}
     .az-results.is-empty {visibility:hidden;height:0;border:0}
     .az-results.is-empty + .az-routes,.az-results[hidden] + .az-routes {margin-top:0}
-    #az-flight img {display:block;width:min(320px,100%);height:auto;margin:auto}
     #az-flight a {display:inline-flex;align-items:center;min-height:44px;color:#006e71;text-decoration:underline}
     #az-flight [hidden],#az-flight[hidden],.az-results[hidden] {display:none}
     @media(max-width:980px){
@@ -825,6 +824,38 @@
       .az-route-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
       .az-route {overflow-wrap:anywhere}
     }
+
+    /* Keep the flight above the page and outside the frosted card's containing block. */
+    #az-sky {
+      position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:1000;
+    }
+    #az-sky[hidden] {display:none}
+    .az-flyby {
+      position:absolute; top:min(31%,280px); left:0; width:clamp(110px,15vw,240px);
+      animation:az-cross 4.8s linear infinite;
+    }
+    .az-flyby svg {
+      display:block; width:100%; filter:drop-shadow(0 7px 8px #07274b40);
+      animation:az-float 2.4s ease-in-out infinite;
+    }
+    .az-flyby::before {
+      content:"";position:absolute;right:96%;top:56%;width:22vw;height:3px;
+      background:linear-gradient(90deg,transparent,#91dcff,#fff);
+      border-radius:100%;box-shadow:0 5px 4px #a9eaff66;
+    }
+    @keyframes az-cross {
+      from {transform:translate3d(-100%,6vh,0)}
+      to {transform:translate3d(123vw,-6vh,0)}
+    }
+    @keyframes az-float {
+      0%,100% {transform:translateY(5%) rotate(-8deg)}
+      50% {transform:translateY(-5%) rotate(1deg)}
+    }
+    @media(max-width:600px){.az-flyby {animation-duration:3.5s}}
+    @media(prefers-reduced-motion:reduce){
+      #az-sky {display:none}
+      .az-flyby,.az-flyby svg {animation:none}
+    }
   </style>
 
   <!-- Travelpayouts Injected Template Tags -->
@@ -833,6 +864,35 @@
 </head>
 
 <body>
+  <div id="az-sky" aria-hidden="true" hidden>
+    <div class="az-flyby">
+      <svg viewBox="0 0 240 100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="az-hull" x2="0" y2="1">
+            <stop stop-color="#fff"/><stop offset=".48" stop-color="#f5fbff"/>
+            <stop offset="1" stop-color="#99c9e5"/>
+          </linearGradient>
+          <linearGradient id="az-blue">
+            <stop stop-color="#073879"/><stop offset="1" stop-color="#028ad6"/>
+          </linearGradient>
+        </defs>
+        <g stroke="#125182" stroke-width="1.3" stroke-linejoin="round">
+          <path fill="#8bbce1" d="M115 42L72 12H89L164 43Z"/>
+          <path fill="url(#az-blue)" d="M26 49L9 7H25L63 45Z"/>
+          <path fill="url(#az-hull)" d="M9 46Q45 38 190 38Q209 38 219 48Q247 60 218 65Q199 69 96 68Q46 67 9 46Z"/>
+          <path fill="url(#az-blue)" d="M35 56Q136 68 231 59Q231 70 96 68Q55 66 35 56Z"/>
+          <path fill="#17bebb" d="M12 44Q55 56 143 58Q52 60 12 44Z" stroke="none"/>
+          <path fill="#072750" d="M201 43L210 44L217 49H202Z"/>
+          <path stroke="#153f6b" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 7" d="M58 49H193"/>
+          <path fill="#c0e2fa" d="M8 49L2 37H13L36 49Z"/>
+          <path fill="url(#az-hull)" d="M158 57L92 90L70 91L117 57Z"/>
+          <path fill="url(#az-blue)" d="M116 74Q112 66 119 65H146V79H123Z"/>
+          <ellipse cx="146" cy="72" rx="4" ry="7" fill="#092749"/>
+        </g>
+        <path fill="#fff" d="M23 34L23 17L40 34H34L27 26L28 34Z"/>
+      </svg>
+    </div>
+  </div>
   <!-- Glassy Header with Official Azraq Logo (Matching Main Domain) -->
   <header class="az-topbar">
     <nav class="az-shell az-nav" aria-label="Azraq Navigation">
@@ -876,7 +936,7 @@
           <!-- Travelpayouts Search Container -->
           <div id="tpwl-search"></div>
           <div id="az-flight" role="status">
-            <img src="https://www.azraqtrips.com/images/flight-journey.svg" width="320" height="96" alt="" />
+
             <span>Opening flight search…</span>
             <a hidden href="">Try again</a>
           </div>
@@ -1018,12 +1078,14 @@
   <script>
     (() => {
       const loader = document.getElementById('az-flight');
+      const sky = document.getElementById('az-sky');
       const form = document.getElementById('tpwl-search');
       const tickets = document.getElementById('tpwl-tickets');
       const panel = tickets.parentElement;
       const label = loader.querySelector('span');
       const retry = loader.querySelector('a');
       if (loader.hasAttribute('data-preview')) {
+        sky.hidden = false;
         panel.hidden = true;
         return;
       }
@@ -1034,17 +1096,19 @@
         const results = tickets.scrollHeight > 48;
         panel.classList.toggle("is-empty", !results);
         loader.hidden = ready && (!pending || results);
+        sky.hidden = loader.hidden || !retry.hidden;
         if (loader.hidden) clearTimeout(timer);
       }
       function start(searching) {
         clearTimeout(timer);
         pending = searching;
         retry.hidden = true;
-        loader.querySelector('img').hidden = false;
+
         label.textContent = searching ? 'Looking for flights…' : 'Opening flight search…';
         timer = setTimeout(() => {
           label.textContent = 'This is taking longer than usual. ';
-          loader.querySelector('img').hidden = true;
+
+          sky.hidden = true;
           retry.hidden = false;
         }, 30000);
         update();
@@ -1052,6 +1116,10 @@
       const observer = new ResizeObserver(update);
       observer.observe(form);
       observer.observe(tickets);
+      // Watch in-page provider navigation as well as standard form submissions.
+      window.navigation?.addEventListener('currententrychange', () => {
+        if (hasRoute()) start(true);
+      });
       const hasRoute = () => new URLSearchParams(location.search).has('flightSearch');
       form.addEventListener('submit', () => start(true), true);
       window.addEventListener('popstate', () => start(hasRoute()));
