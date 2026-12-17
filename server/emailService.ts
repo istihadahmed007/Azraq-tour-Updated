@@ -41,7 +41,7 @@ export class EmailService {
   private adminEmail: string;
   private emailFrom: string;
   private apiKey: string;
-  private smtpTransporter: nodemailer.Transporter | null = null;
+  private smtpTransporter: ReturnType<typeof nodemailer.createTransport> | null = null;
 
   constructor() {
     this.adminEmail = process.env.ADMIN_NOTIFICATION_EMAIL || 'info@azraqtrips.com';
@@ -53,6 +53,9 @@ export class EmailService {
       try {
         this.smtpTransporter = nodemailer.createTransport({
           host: process.env.SMTP_HOST,
+          disableFileAccess: true,
+          disableUrlAccess: true,
+          requireTLS: true,
           port: Number(process.env.SMTP_PORT) || 587,
           secure: Number(process.env.SMTP_PORT) === 465,
           auth: {

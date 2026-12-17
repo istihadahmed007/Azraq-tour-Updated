@@ -1,3 +1,5 @@
+import { writeFile, unlink } from 'node:fs/promises';
+import { randomUUID } from 'node:crypto';
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { createServer, Server } from 'http';
 import { AddressInfo } from 'net';
@@ -13,6 +15,35 @@ describe('Security & Business Flow Regression Suite', () => {
   let ownerToken: string;
   let dynamicOwnerEmail: string;
   const originalFetch = globalThis.fetch;
+
+  it('sets browser protections before API handlers', async () => {
+    const { headers } = await fetch(baseUrl + '/api/health');
+    expect(headers.has('x-powered-by')).toBe(false);
+    expect(headers.get('x-content-type-options')).toBe('nosniff');
+    expect(headers.get('content-security-policy')).toContain("frame-ancestors 'self'");
+    expect(headers.get('referrer-policy')).toBe('strict-origin-when-cross-origin');
+  });
+
+  it('returns private, generic JSON for malformed requests', async () => {
+    const response = await fetch(baseUrl + '/api/health', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"unfinished":',
+    });
+    expect(response.status).toBe(400);
+    expect(response.headers.get('cache-control')).toBe('private, no-store');
+    expect(await response.json()).toEqual({ error: 'Invalid request body' });
+  });
+
+  it('serves uploaded documents in a restricted sandbox', async () => {
+    const path = '/uploads/' + randomUUID() + '.txt';
+    await writeFile('public' + path, 'fixture', { flag: 'wx' });
+    try {
+      const response = await fetch(baseUrl + path);
+      expect(await response.text()).toBe('fixture');
+      expect(response.headers.get('content-security-policy')).toContain("sandbox; default-src 'none'");
+    } finally {
+      await unlink('public' + path);
+    }
+  });
 
   beforeAll(async () => {
     // Mock Google tokeninfo verification in Vitest to run completely offline without network latency

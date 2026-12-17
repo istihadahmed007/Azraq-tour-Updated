@@ -69,9 +69,34 @@ try {
   console.warn("Could not create uploads folders:", e);
 }
 
+app.disable("x-powered-by");
+app.use((_req, res, next) => {
+  res.set({
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "X-Frame-Options": "SAMEORIGIN",
+    "Content-Security-Policy": "frame-ancestors 'self'; object-src 'none'; base-uri 'self'",
+  });
+  next();
+});
+app.use("/api", (_req, res, next) => {
+  res.set("Cache-Control", "private, no-store");
+  next();
+});
+
 app.use(express.json({ limit: "50mb" }));
 app.use(express.urlencoded({ extended: true, limit: "50mb" }));
-app.use("/uploads", express.static(uploadsDir));
+// Keep parser errors free of submitted data and internal stack traces.
+const handleBodyError: express.ErrorRequestHandler = (err, _req, res, next) => {
+  if (![400, 413, 415].includes(err.status)) return next(err);
+  res.status(err.status).json({ error: err.status === 413 ? "Request too large" : "Invalid request body" });
+};
+app.use(handleBodyError);
+app.use("/uploads", express.static(uploadsDir, {
+  setHeaders(res) {
+    res.setHeader("Content-Security-Policy", "sandbox; default-src 'none'; frame-ancestors 'self'");
+  },
+}));
 
 // --- Cloudinary Server Configuration & Client Helper ---
 function getCloudinary() {
@@ -1462,7 +1487,7 @@ app.post("/api/admin/settings", requireAdmin, (req, res) => {
 
 // 1. Health check
 app.get(["/api/health", "/healthz"], (req, res) => {
-  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.3", time: new Date().toISOString() });
+  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.4", time: new Date().toISOString() });
 });
 
 // Helper function to build dynamic, tailored, high-detail itineraries when external API tiers are exhausted
