@@ -381,7 +381,7 @@
       color: var(--navy);
     }
 
-    .az-section-head p {
+    .az-section-head > p {
       max-width: 440px;
       margin: 0;
       color: var(--text-muted);
@@ -856,6 +856,51 @@
       #az-sky {display:none}
       .az-flyby,.az-flyby svg {animation:none}
     }
+
+    /* Flight search and results share the same palette, including widget hosts. */
+    #tpwl-search, #tpwl-tickets {
+      --font-main: Inter, system-ui, sans-serif !important;
+      --font-family: var(--font-main) !important;
+      --font-color: #102741 !important;
+      --ticket-cards-background: rgba(255,255,255,.84) !important;
+      --border-color: #c4d7e4 !important;
+      --search-form-link-color: #005d68 !important;
+      --link-color: #065795 !important;
+      --main-accent: #006e71 !important;
+      --main-accent-contrast-color: white !important;
+    }
+    .az-search-card,.az-results,.az-route,.az-why article,.az-secondary article {
+      background:rgba(255,255,255,.74);
+      border:1px solid rgba(255,255,255,.88);
+      box-shadow:0 10px 32px #0b304912;
+      backdrop-filter:blur(18px) saturate(125%);
+      -webkit-backdrop-filter:blur(18px) saturate(125%);
+    }
+    .az-search-card {background:rgba(251,254,255,.81)}
+    .az-content {background:radial-gradient(ellipse at top left,#cce9f1,transparent 65%),linear-gradient(140deg,#f5f9ff,#dceafa)}
+    .az-results {background:#ffffff66;overflow:visible}
+    .az-search-intro h1,.az-search-intro p {text-shadow:0 1px 4px #071a3377;color:white}
+    .az-search-intro > p {font-size:1rem;font-weight:500}
+    .az-search-intro .az-kicker {max-width:none;letter-spacing:.08em;margin-bottom:8px;color:#cbfff7}
+    .az-form-footnote,.az-route span,.az-route small,.az-section-label {font-size:.84rem;letter-spacing:.025em;color:#103d57}
+    .az-why p,.az-secondary p,.az-section-head > p {font-size:.96rem;line-height:1.65;color:#29445b}
+    .az-form-heading span {color:#05535b;background:#e2f8f6;border-color:#aedfda}
+    #az-flight {padding:18px 0}
+    @media(max-width:760px){
+      .az-section-head {display:block}
+      .az-section-head > p {margin-top:8px;text-align:left}
+      .az-route {padding:14px}
+      .az-route b {font-size:1.06rem;letter-spacing:-.015em}
+      .az-why {grid-template-columns:1fr}
+      .az-results {margin-inline:-8px}
+      #tpwl-tickets {padding:8px}
+      .az-nav-links {scrollbar-width:none;justify-content:space-between}
+      .az-nav-links a {padding:0 5px;font-size:clamp(12px,3.35vw,15px);min-width:44px;justify-content:center}
+      .az-nav-links .az-wide {display:none}
+      .az-flyby {top:35%;}
+      .az-section-head .az-section-label {text-align:left}
+      .az-nav-links::-webkit-scrollbar {display:none}
+    }
   </style>
 
   <!-- Travelpayouts Injected Template Tags -->
@@ -909,7 +954,7 @@
         <a href="https://www.azraqtrips.com/hotels">Hotels</a>
         <a href="https://www.azraqtrips.com/packages">Packages</a>
         <a href="https://www.azraqtrips.com/visa">Visa</a>
-        <a href="https://www.azraqtrips.com/feed">Travel Buddies</a>
+        <a href="https://www.azraqtrips.com/feed"><span class="az-wide">Travel&nbsp;</span>Buddies</a>
       </div>
       <a class="az-main-link" href="https://www.azraqtrips.com/">Azraq Home</a>
     </nav>
@@ -1089,41 +1134,99 @@
         panel.hidden = true;
         return;
       }
-      let timer;
-      let pending = false;
-      function update() {
-        const ready = form.scrollHeight > 32;
-        const results = tickets.scrollHeight > 48;
-        panel.classList.toggle("is-empty", !results);
-        loader.hidden = ready && (!pending || results);
-        sky.hidden = loader.hidden || !retry.hidden;
-        if (loader.hidden) clearTimeout(timer);
-      }
-      function start(searching) {
-        clearTimeout(timer);
-        pending = searching;
-        retry.hidden = true;
-
-        label.textContent = searching ? 'Looking for flights…' : 'Opening flight search…';
-        timer = setTimeout(() => {
-          label.textContent = 'This is taking longer than usual. ';
-
-          sky.hidden = true;
-          retry.hidden = false;
-        }, 30000);
-        update();
-      }
-      const observer = new ResizeObserver(update);
-      observer.observe(form);
-      observer.observe(tickets);
-      // Watch in-page provider navigation as well as standard form submissions.
-      window.navigation?.addEventListener('currententrychange', () => {
-        if (hasRoute()) start(true);
-      });
+      // Travelpayouts streams cards while its progress bar is still mounted.
+      // Observe the open widget roots, since page observers cannot see into them.
+      const busySelector = [
+        '[class*="SearchProgressbar-module__searchProgressbar"]',
+        '[class*="TicketsWidget-module__progressBar"]',
+        '[class*="TicketsWidgetSkeleton-module__"]',
+        '[aria-busy="true"]', '[role="progressbar"]'
+      ].join(',');
+      const failureSelector = ['NoFlightsModal','NoConnectionModal','BadSearchModal','NoTicketModal']
+        .map(name => '[class*="' + name + '-module__"]').join(',');
       const hasRoute = () => new URLSearchParams(location.search).has('flightSearch');
-      form.addEventListener('submit', () => start(true), true);
-      window.addEventListener('popstate', () => start(hasRoute()));
-      start(hasRoute());
+      let pending = hasRoute();
+      let sawProgress = false;
+      let slowTimer, settleTimer, frame;
+      const root = host => host?.shadowRoot || host;
+
+      function render(active) {
+        loader.hidden = !active;
+        sky.hidden = !active;
+        if (!active) {
+          clearTimeout(slowTimer);
+          slowTimer = null;
+          retry.hidden = true;
+        } else if (!slowTimer) {
+          slowTimer = setTimeout(() => {
+            label.textContent = 'Still waiting for the flight provider. ';
+            retry.hidden = false;
+          }, 30000);
+        }
+        if (retry.hidden) label.textContent = pending ? 'Comparing flight options…' : 'Opening flight search…';
+      }
+
+      function update() {
+        frame = 0;
+        const list = root(tickets);
+        const busy = !!list.querySelector(busySelector);
+        const failed = root(document.getElementById('tpwl-modals'))?.querySelector(failureSelector);
+        const ready = form.scrollHeight > 32;
+        const populated = !!list.querySelector('[class*="FlightCard-module__card___"],[class*="TicketsWidget-module__wrapper"]');
+        panel.classList.toggle('is-empty', !busy && !populated && tickets.scrollHeight <= 48);
+        if (failed || busy) {
+          clearTimeout(settleTimer);
+          settleTimer = null;
+          pending = sawProgress = busy && !failed;
+        } else if (pending && (sawProgress || populated) && !settleTimer) {
+          // Allow the skeleton to be replaced by the streaming results widget.
+          settleTimer = setTimeout(() => {
+            settleTimer = null;
+            if (!root(tickets).querySelector(busySelector)) pending = sawProgress = false;
+            update();
+          }, 550);
+        }
+        render(!failed && (!ready || pending));
+      }
+      function schedule() {
+        if (!frame) frame = requestAnimationFrame(update);
+      }
+      function start() {
+        clearTimeout(settleTimer);
+        settleTimer = null;
+        sawProgress = false;
+        pending = true;
+        render(true);
+        schedule();
+      }
+      const observer = new MutationObserver(schedule);
+      const watched = new WeakSet();
+      function connect() {
+        const hosts = [form,tickets,document.getElementById('tpwl-modals')];
+        for (const host of hosts) {
+          const node = root(host);
+          if (!node || watched.has(node)) continue;
+          watched.add(node);
+          observer.observe(node, {childList:true,subtree:true,attributes:true,attributeFilter:['aria-busy','class']});
+          if (host === form) node.addEventListener('submit',start,true);
+          schedule();
+        }
+        return hosts.every(host => host?.shadowRoot);
+      }
+      const resize = new ResizeObserver(() => { connect(); schedule(); });
+      resize.observe(form);
+      resize.observe(tickets);
+      if (!connect()) {
+        const discovery = setInterval(() => { if (connect()) clearInterval(discovery); }, 300);
+        setTimeout(() => clearInterval(discovery), 60000);
+      }
+      function routeChanged() {
+        if (hasRoute()) start();
+        else { pending = sawProgress = false; schedule(); }
+      }
+      window.navigation?.addEventListener('currententrychange',routeChanged);
+      window.addEventListener('popstate',routeChanged);
+      update();
     })();
   </script>
 </body>
