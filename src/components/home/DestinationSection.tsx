@@ -1,3 +1,4 @@
+import { showCardPlaceholder } from '../../utils/cardImage';
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { MapPin, Plane, ChevronRight } from 'lucide-react';
@@ -141,6 +142,7 @@ export const DestinationSection: React.FC<DestinationSectionProps> = ({
           onClick={() => handleCardClick(featuredDest.name)}
         >
           <img
+            onError={showCardPlaceholder}
             src={featuredDest.imageUrl}
             alt={featuredDest.name}
             loading="lazy"
@@ -215,6 +217,7 @@ export const DestinationSection: React.FC<DestinationSectionProps> = ({
               className="group relative rounded-2xl overflow-hidden min-h-[155px] flex items-end p-5 cursor-pointer border border-[#071A33]/12 bg-[#071A33] transition-colors"
             >
               <img
+                onError={showCardPlaceholder}
                 src={dest.imageUrl}
                 alt={dest.name}
                 loading="lazy"

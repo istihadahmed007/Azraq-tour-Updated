@@ -1,3 +1,4 @@
+import { showCardPlaceholder } from '../../utils/cardImage';
 import React from 'react';
 import { BookOpen, Clock, ArrowRight, Plane, Sparkles } from 'lucide-react';
 import { TRAVEL_GUIDES, TravelGuide } from '../../data/travelGuidesData';
@@ -63,6 +64,7 @@ export const EditorialStoriesSection: React.FC<EditorialStoriesSectionProps> = (
           >
             <div className="relative h-64 sm:h-80 md:h-96 w-full overflow-hidden bg-slate-900">
               <img
+                onError={showCardPlaceholder}
                 src={getOptimizedUnsplashUrl(featuredGuide.featuredImage, 1000, 80)}
                 alt={featuredGuide.imageAlt}
                 loading="lazy"
@@ -118,6 +120,7 @@ export const EditorialStoriesSection: React.FC<EditorialStoriesSectionProps> = (
             >
               <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden shrink-0 bg-slate-900 relative">
                 <img
+                  onError={showCardPlaceholder}
                   src={getOptimizedUnsplashUrl(guide.featuredImage, 300, 75)}
                   alt={guide.imageAlt}
                   loading="lazy"

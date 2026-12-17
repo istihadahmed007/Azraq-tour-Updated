@@ -1,3 +1,4 @@
+import { showCardPlaceholder, cardPlaceholder } from '../utils/cardImage';
 import React from 'react';
 import { TourPackage } from '../types';
 import { getVisaFeeForDestination } from '../data/visaRequirementsData';
@@ -7,7 +8,6 @@ import {
   CheckCircle2,
   FileCheck,
   Heart,
-  ArrowRight,
   Eye
 } from 'lucide-react';
 import { getOptimizedUnsplashUrl, getUnsplashSrcSet } from '../utils/imageOptimization';
@@ -20,8 +20,6 @@ const formatDisplayLocation = (val?: string) => {
     .replace(/\bSingapure\b/gi, 'Singapore');
 };
 
-const FALLBACK_PACKAGE_IMAGE =
-  'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=75';
 
 interface PackageCardProps {
   pkg: TourPackage;
@@ -42,25 +40,19 @@ export const PackageCard: React.FC<PackageCardProps> = ({
   const displayImage =
     pkg.images && pkg.images.length > 0
       ? pkg.images[0]
-      : FALLBACK_PACKAGE_IMAGE;
+      : cardPlaceholder;
 
   return (
-    <div className="group ocean-card rounded-2xl overflow-hidden flex flex-col h-full">
+    <div className="group catalog-card flex flex-col h-full">
       {/* Hero Image & Badges */}
-      <div className="relative h-56 sm:h-60 overflow-hidden bg-slate-900">
+      <div className="relative h-52 overflow-hidden bg-slate-900">
         <img
           src={getOptimizedUnsplashUrl(displayImage, 800, 75)}
           srcSet={getUnsplashSrcSet(displayImage, [400, 800, 1000], 75)}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
           alt={pkg.package_name}
           loading="lazy"
-          onError={(e) => {
-            const img = e.currentTarget;
-            if (img.dataset.fallbackApplied) return;
-            img.dataset.fallbackApplied = '1';
-            img.srcset = '';
-            img.src = FALLBACK_PACKAGE_IMAGE;
-          }}
+          onError={showCardPlaceholder}
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#071A33]/85 via-transparent to-transparent" />
@@ -108,7 +100,7 @@ export const PackageCard: React.FC<PackageCardProps> = ({
           {/* Package Title */}
           <h3
             onClick={() => onViewDetails(pkg)}
-            className="text-lg font-semibold text-[#071A33] group-hover:text-[#086788] transition-colors line-clamp-2 cursor-pointer leading-snug"
+            className="catalog-title cursor-pointer"
           >
             {pkg.package_name}
           </h3>
@@ -148,7 +140,7 @@ export const PackageCard: React.FC<PackageCardProps> = ({
           <button
             onClick={() => onViewDetails(pkg)}
             type="button"
-            className="w-full min-h-[44px] py-2 px-3 rounded-xl bg-[#FAF8F5] hover:bg-slate-100 text-[#071A33] font-semibold text-xs border border-[#071A33]/12 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+            className="w-full min-h-[44px] py-2 px-1.5 rounded-xl bg-[#FAF8F5] hover:bg-slate-100 text-[#071A33] font-semibold text-xs border border-[#071A33]/12 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <Eye className="w-3.5 h-3.5 text-slate-600" />
             <span>Itinerary</span>
@@ -157,10 +149,9 @@ export const PackageCard: React.FC<PackageCardProps> = ({
           <button
             onClick={() => onRequestQuote(pkg)}
             type="button"
-            className="w-full min-h-[44px] py-2 px-3 rounded-xl bg-[#071A33] hover:bg-[#086788] text-white font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+            className="w-full min-h-[44px] py-2 px-1.5 rounded-xl bg-[#071A33] hover:bg-[#086788] text-white font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <span>Book / Quote</span>
-            <ArrowRight className="w-3.5 h-3.5 text-[#17BEBB]" />
           </button>
         </div>
       </div>

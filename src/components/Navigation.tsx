@@ -1,3 +1,4 @@
+import { WhatsAppLink } from './WhatsAppLink';
 import React, { useState, useEffect, useRef } from 'react';
 import { NavView } from '../types';
 import { useAuth } from '../context/AuthContext';
@@ -188,18 +189,14 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
       onClick?: () => void;
     }
 
-    // Desktop Primary Navigation Items (5 main items always visible)
+    const exploreActive = ['destinations', 'destination-detail', 'guides', 'guide-detail', 'itineraries', 'itinerary-detail'].includes(currentView);
     const desktopNavItems: DesktopNavItem[] = [
       {
         id: 'explore',
         label: 'Explore',
         icon: <Compass className="w-4 h-4" />,
         view: 'destinations' as NavView,
-        isActive:
-          currentView === 'destinations' ||
-          currentView === 'destination-detail' ||
-          currentView === 'guides' ||
-          currentView === 'guide-detail',
+        isActive: exploreActive,
       },
       {
         id: 'flights',
@@ -262,13 +259,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
         label: 'Explore',
         icon: <Compass className="w-5 h-5" />,
         view: 'destinations' as NavView,
-        isActive:
-          currentView === 'destinations' ||
-          currentView === 'destination-detail' ||
-          currentView === 'guides' ||
-          currentView === 'guide-detail' ||
-          currentView === 'itineraries' ||
-          currentView === 'itinerary-detail',
+        isActive: exploreActive,
       },
       {
         id: 'buddies',
@@ -336,7 +327,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
                         href={item.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group relative flex items-center gap-1.5 px-2 xl:px-2.5 2xl:px-3 py-1.5 rounded-xl text-[12px] 2xl:text-[13px] font-medium transition-all duration-200 whitespace-nowrap cursor-pointer text-[#071A33]/80 hover:text-[#071A33] hover:bg-white/70 border border-transparent hover:border-white/80 shrink-0"
+                        className="group relative flex items-center gap-1.5 min-h-[44px] px-1.5 2xl:px-3 py-1.5 rounded-xl text-[12px] 2xl:text-[13px] font-medium transition-all duration-200 whitespace-nowrap cursor-pointer text-[#071A33]/80 hover:text-[#071A33] hover:bg-white/70 border border-transparent hover:border-white/80 shrink-0"
                       >
                         <span className="text-[#086788]/80 group-hover:text-[#086788] transition-colors">
                           {item.icon}
@@ -349,6 +340,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
                   return (
                     <button
                       key={item.id}
+                      aria-current={isActive ? 'page' : undefined}
                       type="button"
                       onClick={() => {
                         if (item.onClick) {
@@ -357,7 +349,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
                           handleNavigate(item.view);
                         }
                       }}
-                      className={`group relative flex items-center gap-1.5 px-2 xl:px-2.5 2xl:px-3 py-1.5 rounded-xl text-[12px] 2xl:text-[13px] font-medium transition-all duration-200 whitespace-nowrap cursor-pointer shrink-0 ${
+                      className={`group relative flex items-center gap-1.5 min-h-[44px] px-1.5 2xl:px-3 py-1.5 rounded-xl text-[12px] 2xl:text-[13px] font-medium transition-all duration-200 whitespace-nowrap cursor-pointer shrink-0 ${
                         isActive
                           ? 'bg-white/88 text-[#071A33] font-semibold border border-white shadow-[inset_0_1px_0_rgba(255,255,255,1),0_2px_8px_rgba(7,26,51,0.06)]'
                           : 'text-[#071A33]/80 hover:text-[#071A33] hover:bg-white/65 border border-transparent hover:border-white/75'
@@ -387,7 +379,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
               </nav>
 
               {/* RIGHT SIDE UTILITIES */}
-              <div className="flex items-center gap-1.5 sm:gap-2 xl:gap-2.5 shrink-0 ml-auto">
+              <div className="flex items-center gap-0 sm:gap-1 2xl:gap-2 shrink-0 ml-auto">
                 
                 {/* Search Quick Action (Desktop & Tablet) */}
                 <button
@@ -408,11 +400,13 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
                   </kbd>
                 </button>
 
+                <WhatsAppLink />
                 {/* NOTIFICATION BELL */}
                 <div className="relative shrink-0" ref={notifRef}>
                   <button
                     type="button"
                     onClick={() => {
+                      setMobileMenuOpen(false);
                       setNotifDropdownOpen(!notifDropdownOpen);
                       setUserDropdownOpen(false);
                     }}
@@ -421,7 +415,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
                         ? 'bg-[#17BEBB]/20 text-[#071A33] border-[#17BEBB]'
                         : 'bg-white/65 hover:bg-white/90 text-[#071A33] border-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]'
                     }`}
-                    aria-label="View notifications"
+                    aria-expanded={notifDropdownOpen} aria-label="View notifications"
                     title="Travel Alerts & Notifications"
                   >
                     <Bell className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
@@ -434,8 +428,8 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
 
                   {/* NOTIFICATION POPOVER */}
                   {notifDropdownOpen && (
-                    <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 text-slate-800 py-3 z-50 animate-fadeIn">
-                      <div className="px-4 pb-2.5 border-b border-slate-100 flex items-center justify-between">
+                    <div className="absolute right-0 mt-2 w-96 max-md:fixed max-md:inset-x-3 max-md:top-14 max-md:w-auto max-md:mx-auto max-w-sm max-h-[calc(100dvh-6rem)] max-md:max-h-[calc(100dvh-9rem-env(safe-area-inset-bottom,0px))] overflow-y-auto overscroll-contain bg-white rounded-2xl shadow-2xl border border-slate-200 text-slate-800 py-3 z-50 animate-fadeIn">
+                      <div className="px-3 pb-2.5 border-b border-slate-100 flex flex-wrap gap-2 items-center justify-between">
                         <div className="flex items-center gap-2">
                           <Bell className="w-4 h-4 text-[#17BEBB]" />
                           <span className="text-sm font-bold text-slate-900">Notifications</span>
@@ -553,6 +547,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
                     <button
                       type="button"
                       onClick={() => {
+                        setMobileMenuOpen(false);
                         setUserDropdownOpen(!userDropdownOpen);
                         setNotifDropdownOpen(false);
                       }}
@@ -577,7 +572,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
 
                     {/* Account Dropdown Menu */}
                     {userDropdownOpen && (
-                      <div className="absolute right-0 mt-2 w-60 bg-white rounded-2xl shadow-xl border border-slate-200 text-slate-800 py-2 z-50 animate-fadeIn">
+                      <div className="absolute right-0 mt-2 w-60 max-md:fixed max-md:top-14 max-md:right-3 max-h-[calc(100dvh-9rem-env(safe-area-inset-bottom,0px))] overflow-y-auto overscroll-contain bg-white rounded-2xl shadow-xl border border-slate-200 text-slate-800 py-2 z-50 animate-fadeIn">
                         <div className="px-4 py-3 border-b border-slate-100">
                           <p className="text-xs font-bold text-slate-900 truncate">
                             {user?.fullName || 'Valued Traveler'}
@@ -641,7 +636,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
                     <button
                       type="button"
                       onClick={() => openAuthModal('login')}
-                      className="px-2.5 sm:px-3 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold text-slate-700 hover:text-[#071A33] transition-colors cursor-pointer shrink-0 whitespace-nowrap flex items-center"
+                      className="px-1 sm:px-3 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold text-slate-700 hover:text-[#071A33] transition-colors cursor-pointer shrink-0 whitespace-nowrap flex items-center"
                     >
                       Sign In
                     </button>
@@ -658,7 +653,12 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
                 {/* Mobile Drawer Toggle */}
                 <button
                   type="button"
-                  onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                  aria-expanded={mobileMenuOpen}
+                  onClick={() => {
+                    setNotifDropdownOpen(false);
+                    setUserDropdownOpen(false);
+                    setMobileMenuOpen(!mobileMenuOpen);
+                  }}
                   className="xl:hidden p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-[#071A33] hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
                   aria-label="Toggle navigation menu"
                 >
@@ -670,11 +670,12 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
 
           {/* SECONDARY MOBILE / TABLET DRAWER */}
           {mobileMenuOpen && (
-            <div className="xl:hidden border-t border-white/60 bg-white/88 backdrop-blur-2xl px-4 pt-4 pb-6 space-y-4 shadow-[0_18px_40px_rgba(7,26,51,0.12)] text-slate-800">
+            <div className="xl:hidden max-h-[calc(100dvh-9rem-env(safe-area-inset-bottom,0px))] md:max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain border-t border-white/60 bg-white/95 backdrop-blur-2xl px-4 pt-4 pb-6 space-y-4 shadow-[0_18px_40px_rgba(7,26,51,0.12)] text-slate-800">
               <div className="flex flex-col gap-1.5">
                 {allNavItems.map((item) => (
                   <button
                     key={item.id}
+                    aria-current={item.isActive ? 'page' : undefined}
                     type="button"
                     onClick={() => {
                       if (item.isExternal && item.href) {
@@ -688,7 +689,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
                     }}
                     className={`flex items-center justify-between p-3 rounded-xl text-sm font-medium transition-colors cursor-pointer text-left min-h-[44px] ${
                       item.isActive
-                        ? 'bg-[#FAF8F5] text-[#071A33] font-semibold border border-[#071A33]/12'
+                        ? 'bg-teal-50 text-[#073B4C] font-semibold border border-teal-200'
                         : 'text-slate-700 hover:bg-[#FAF8F5]'
                     }`}
                   >
@@ -737,7 +738,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
         <nav
           id="mobile-bottom-nav"
           aria-label="Mobile Navigation"
-          className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/75 backdrop-blur-2xl border-t border-white/60 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] flex items-center justify-around shadow-[0_-4px_30px_rgba(0,0,0,0.06)]"
+          className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/75 backdrop-blur-2xl border-t border-white/60 px-1 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] flex items-center justify-around shadow-[0_-4px_30px_rgba(0,0,0,0.06)]"
         >
           {mobileBottomTabs.map((tab) => {
             const isActive = tab.isActive;
@@ -753,7 +754,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
                     handleNavigate(tab.view);
                   }
                 }}
-                className={`relative flex flex-col items-center justify-center min-h-[48px] min-w-[56px] px-2 py-1 rounded-xl transition-all cursor-pointer touch-manipulation select-none ${
+                className={`relative flex flex-col items-center justify-center min-h-[48px] min-w-[44px] flex-1 px-0 py-1 rounded-xl transition-all cursor-pointer touch-manipulation select-none ${
                   isActive
                     ? 'text-[#073B4C] font-bold'
                     : 'text-slate-500 hover:text-slate-900 font-medium'
@@ -799,6 +800,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
               </button>
             );
           })}
+          <WhatsAppLink mobile />
         </nav>
       </>
     );

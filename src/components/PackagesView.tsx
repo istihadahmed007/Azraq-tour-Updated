@@ -1,3 +1,4 @@
+import { showCardPlaceholder } from '../utils/cardImage';
 import React, { useState } from 'react';
 import { usePackages } from '../context/PackageContext';
 import { PackageCard } from './PackageCard';
@@ -25,8 +26,6 @@ import { RouteLineMotif } from './shared/RouteLineMotif';
 const formatPackageLabel = (value: string) =>
   value.replace(/\bSrilanka\b/gi, 'Sri Lanka').replace(/\bSingapure\b/gi, 'Singapore');
 
-const FALLBACK_DESTINATION_THUMB =
-  'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=75';
 
 export const PackagesView: React.FC = () => {
   const {
@@ -319,13 +318,7 @@ export const PackagesView: React.FC = () => {
                     sizes="(max-width: 640px) 120px, 160px"
                     alt={formatPackageLabel(dest.name)}
                     loading="lazy"
-                    onError={(e) => {
-                      const img = e.currentTarget;
-                      if (img.dataset.fallbackApplied) return;
-                      img.dataset.fallbackApplied = '1';
-                      img.srcset = '';
-                      img.src = FALLBACK_DESTINATION_THUMB;
-                    }}
+                    onError={showCardPlaceholder}
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#071A33]/92 via-[#071A33]/35 to-transparent" />

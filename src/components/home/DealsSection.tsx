@@ -1,3 +1,4 @@
+import { showCardPlaceholder } from '../../utils/cardImage';
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Tag, Sparkles, Clock, ArrowRight, ShieldCheck, CheckCircle, Plane, Building2, FileCheck } from 'lucide-react';
@@ -200,6 +201,7 @@ export const DealsSection: React.FC<DealsSectionProps> = ({
             {/* Image Banner */}
             <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-slate-100">
               <img
+                onError={showCardPlaceholder}
                 src={deal.image}
                 alt={deal.title}
                 referrerPolicy="no-referrer"

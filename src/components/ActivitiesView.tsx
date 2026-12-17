@@ -1,3 +1,4 @@
+import { showCardPlaceholder } from '../utils/cardImage';
 import React, { useState, useMemo } from 'react';
 import { SEOHead } from './SEOHead';
 import { Breadcrumbs } from './Breadcrumbs';
@@ -351,12 +352,13 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
           {filteredActivities.map((act) => (
             <div
               key={act.id}
-              className="bg-white rounded-2xl border border-[#071A33]/10 shadow-xs hover:shadow-[0_10px_28px_rgba(7,26,51,0.08)] hover:border-[#086788]/40 transition-all duration-200 overflow-hidden flex flex-col justify-between group"
+              className="catalog-card flex flex-col justify-between group"
             >
               <div>
                 {/* Image & Tags */}
                 <div className="relative h-52 w-full overflow-hidden bg-slate-900">
                   <img
+                    onError={showCardPlaceholder}
                     src={act.image}
                     alt={act.title}
                     className="w-full h-full object-cover"
@@ -364,13 +366,15 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#071A33]/80 via-transparent to-transparent" />
 
-                  <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-[#071A33]/90 text-white border border-white/15">
-                    {act.city}, {act.country}
-                  </span>
+                  <div className="absolute inset-x-3 top-3 flex flex-wrap items-start justify-between gap-2">
+                    <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#071A33]/90 text-white border border-white/15">
+                      {act.city}, {act.country}
+                    </span>
 
-                  <span className="absolute top-3 right-3 px-3 py-1 rounded-full text-[11px] font-semibold bg-white text-[#071A33] border border-[#071A33]/10">
-                    {act.tag}
-                  </span>
+                    <span className="px-3 py-1 rounded-full text-[11px] font-semibold bg-white text-[#071A33] border border-[#071A33]/10">
+                      {act.tag}
+                    </span>
+                  </div>
 
                   <div className="absolute bottom-3 left-3 flex items-center gap-1.5 text-white">
                     <span className="px-2 py-0.5 rounded-lg bg-[#086788] text-white text-xs font-semibold tabular-nums">
@@ -391,7 +395,7 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
                     <span className="text-[#086788] font-semibold">{act.category}</span>
                   </div>
 
-                  <h3 className="text-base font-semibold text-[#071A33] font-manrope group-hover:text-[#086788] transition-colors line-clamp-2 leading-snug">
+                  <h3 className="catalog-title">
                     {act.title}
                   </h3>
 
@@ -408,7 +412,7 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
               </div>
 
               {/* Price & Booking Footer */}
-              <div className="p-5 pt-3 border-t border-[#071A33]/8 flex items-center justify-between bg-[#FAF8F5]">
+              <div className="catalog-actions mx-5 mb-5">
                 <div>
                   <div className="flex items-baseline gap-1">
                     <span className="text-xs text-slate-500 font-medium">From</span>
@@ -427,7 +431,7 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
                     target="_blank"
                     rel="sponsored noopener noreferrer"
                     onClick={() => trackAffiliateClick('klook', 'activities_catalog_klook')}
-                    className="min-h-[44px] px-4 py-2 rounded-xl bg-[#071A33] hover:bg-[#086788] text-white text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
+                    className="flex-1 justify-center min-h-[44px] px-3 py-2 rounded-xl bg-[#071A33] hover:bg-[#086788] text-white text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
                   >
                     <span>Explore on Klook</span>
                     <ExternalLink className="w-3.5 h-3.5" />

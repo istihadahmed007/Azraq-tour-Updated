@@ -28,13 +28,11 @@ import { AboutView } from './components/AboutView';
 import { ContactView } from './components/ContactView';
 import { DestinationModal } from './components/DestinationModal';
 import { Footer } from './components/Footer';
-import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
 import { VisaQuoteModal } from './components/VisaQuoteModal';
 import { AiLocationFinderModal } from './components/AiLocationFinderModal';
 import { VoiceTripModal, StructuredVoiceTripData } from './components/VoiceTripModal';
 import { FlightSearchParams } from './components/AzraqTripFinder';
 import AuthCallback from './pages/AuthCallback';
-import { AZRAQ_AGENCY_CONFIG } from './data/agencyConfig';
 import { POPULAR_AIRPORTS, buildWhiteLabelSearchUrl } from './data/flightsData';
 import { SEOHead } from './components/SEOHead';
 import { getOrganizationSchema, getWebSiteSchema } from './lib/seo';
@@ -974,12 +972,6 @@ function AppContent() {
           handleSearchFlights(flightParams);
         }}
         initialTranscript={voiceModalTranscript}
-      />
-
-      {/* Persistent Floating WhatsApp Chat Widget */}
-      <FloatingWhatsAppButton
-        phoneNumber={AZRAQ_AGENCY_CONFIG.whatsappNumber}
-        defaultMessage="Hello Azraq! I would like to inquire about tour packages, flights, or visa assistance."
       />
 
       {/* Auth Modal & Toast Notifications */}

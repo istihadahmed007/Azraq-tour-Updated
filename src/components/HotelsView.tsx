@@ -1,3 +1,4 @@
+import { showCardPlaceholder } from '../utils/cardImage';
 import { validStay, type HotelSearch } from '../utils/hotelSearch';
 import { tripDate } from '../utils/tripDates';
 import { reportEnquiry } from '../services/nexus';
@@ -761,7 +762,7 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView, initia
             {filteredHotels.map((hotel) => (
               <div
                 key={hotel.id}
-                className={`bg-white rounded-2xl border border-[#071A33]/10 hover:border-[#086788]/40 shadow-xs hover:shadow-[0_10px_28px_rgba(7,26,51,0.08)] transition-all duration-200 overflow-hidden flex flex-col justify-between group ${
+                className={`catalog-card flex flex-col justify-between group ${
                   viewMode === 'list' ? 'md:flex-row' : ''
                 }`}
               >
@@ -772,6 +773,7 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView, initia
                   }`}
                 >
                   <img
+                    onError={showCardPlaceholder}
                     src={hotel.imageUrl}
                     alt={hotel.name}
                     className="w-full h-full object-cover"
@@ -780,16 +782,18 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView, initia
                   <div className="absolute inset-0 bg-gradient-to-t from-[#071A33]/80 via-transparent to-transparent" />
 
                   {/* Destination Badge */}
-                  <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-[#071A33]/90 text-white border border-white/15">
-                    {hotel.city}, {hotel.country}
-                  </span>
-
-                  {/* Featured Tag */}
-                  {hotel.featuredTag && (
-                    <span className="absolute top-3 right-3 px-3 py-1 rounded-full text-[11px] font-semibold bg-white text-[#071A33] border border-[#071A33]/12">
-                      {hotel.featuredTag}
+                  <div className="absolute inset-x-3 top-3 flex flex-wrap items-start justify-between gap-2">
+                    <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#071A33]/90 text-white border border-white/15">
+                      {hotel.city}, {hotel.country}
                     </span>
-                  )}
+
+                    {/* Featured Tag */}
+                    {hotel.featuredTag && (
+                      <span className="px-3 py-1 rounded-full text-[11px] font-semibold bg-white text-[#071A33] border border-[#071A33]/12">
+                        {hotel.featuredTag}
+                      </span>
+                    )}
+                  </div>
 
                   {/* Rating Overlay */}
                   <div className="absolute bottom-3 left-3 flex items-center gap-1.5 text-white">
@@ -821,7 +825,7 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView, initia
                       )}
                     </div>
 
-                    <h3 className="text-base sm:text-lg font-bold text-slate-900 font-poppins group-hover:text-[#0759B8] transition-colors leading-snug">
+                    <h3 className="catalog-title">
                       {hotel.name}
                     </h3>
 
@@ -853,7 +857,7 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView, initia
                   </div>
 
                   {/* Price & Action Area */}
-                  <div className="pt-3 border-t border-[#071A33]/8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="catalog-actions">
                     <div>
                       <div className="flex items-baseline gap-1.5">
                         <span className="text-lg sm:text-xl font-semibold text-[#071A33] font-manrope tabular-nums">
@@ -870,7 +874,7 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView, initia
                       <button
                         type="button"
                         onClick={() => handleOpenHotelQuote(hotel)}
-                        className="min-h-[44px] px-4 py-2 rounded-xl bg-[#071A33] hover:bg-[#086788] text-white font-semibold text-xs transition-colors flex items-center gap-1.5 cursor-pointer"
+                        className="flex-1 justify-center min-h-[44px] px-3 py-2 rounded-xl bg-[#071A33] hover:bg-[#086788] text-white font-semibold text-xs transition-colors flex items-center gap-1.5 cursor-pointer"
                       >
                         <Building2 className="w-3.5 h-3.5 text-[#17BEBB]" />
                         <span>Request Quote</span>

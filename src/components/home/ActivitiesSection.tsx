@@ -1,3 +1,4 @@
+import { showCardPlaceholder } from '../../utils/cardImage';
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Compass, Star, MapPin, Clock, ArrowRight, Sparkles, ExternalLink } from 'lucide-react';
@@ -176,6 +177,7 @@ export const ActivitiesSection: React.FC<ActivitiesSectionProps> = ({
             {/* Image */}
             <div className="relative h-44 sm:h-48 w-full overflow-hidden bg-slate-100">
               <img
+                onError={showCardPlaceholder}
                 src={item.image}
                 alt={item.title}
                 referrerPolicy="no-referrer"
