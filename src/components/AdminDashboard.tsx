@@ -1,3 +1,5 @@
+import { TravelpayoutsReport } from './TravelpayoutsReport';
+import { useAuth } from '../context/AuthContext';
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   QuoteRequest,
@@ -92,7 +94,9 @@ const STAFF_MEMBERS: StaffMember[] = [
 
 export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
   // Tabs: quotes | packages | users | activity_logs
-  const [activeTab, setActiveTab] = useState<'quotes' | 'packages' | 'users' | 'activity_logs'>('quotes');
+  const { user: signedIn } = useAuth();
+  const canReport = signedIn?.isAdmin || signedIn?.role === 'admin' || signedIn?.role === 'owner';
+  const [activeTab, setActiveTab] = useState<'quotes' | 'packages' | 'users' | 'activity_logs' | 'performance'>('quotes');
 
   // Role Simulation
   const [currentRole, setCurrentRole] = useState<AdminRole>('super_admin');
@@ -667,6 +671,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
           <FileText className="w-4 h-4" />
           <span>Flight & Visa Quotes ({quotes.length})</span>
         </button>
+        {canReport && <button onClick={() => setActiveTab('performance')}
+          aria-pressed={activeTab === 'performance'}
+          className="min-h-11 rounded-2xl px-5 bg-sky-50 text-slate-800 font-bold text-sm aria-pressed:bg-teal-700 aria-pressed:text-white">
+          Travelpayouts
+        </button>}
 
         <button
           onClick={() => setActiveTab('packages')}
@@ -704,6 +713,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
           <span>Audit & Activity Logs ({activityLogs.length})</span>
         </button>
       </div>
+
+      {activeTab === 'performance' && canReport && <TravelpayoutsReport key={signedIn?.email} />}
 
       {/* TAB 1: QUOTATION MANAGEMENT */}
       {activeTab === 'quotes' && (

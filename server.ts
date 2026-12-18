@@ -1,4 +1,5 @@
 import "dotenv/config";
+import { partnerReport } from "./server/travelpayouts";
 import { tripDate } from "./src/utils/tripDates";
 import express from "express";
 import path from "path";
@@ -1487,7 +1488,7 @@ app.post("/api/admin/settings", requireAdmin, (req, res) => {
 
 // 1. Health check
 app.get(["/api/health", "/healthz"], (req, res) => {
-  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.10", time: new Date().toISOString() });
+  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.11", time: new Date().toISOString() });
 });
 
 // Helper function to build dynamic, tailored, high-detail itineraries when external API tiers are exhausted
@@ -7466,6 +7467,8 @@ app.post('/api/partner-event/:event', (req,res) => {
   }, 1500);
   res.set('Access-Control-Allow-Origin',origin).status(204).end();
 });
+app.get("/api/admin/travelpayouts", requireAdmin, partnerReport);
+
 app.get("/api/admin/activity-logs", requireAdmin, (req, res) => {
   const days = partnerWindow();
   const partnerCounts = Object.fromEntries(partnerEvents.map(name =>
@@ -8990,8 +8993,7 @@ app.get("/api/flights/aviasales-prices", async (req, res) => {
 
     const token =
       process.env.TRAVELPAYOUTS_TOKEN ||
-      process.env.AVIASALES_TOKEN ||
-      "4952772dc70587f75fad10b25d26bf4d";
+      process.env.AVIASALES_TOKEN;
     let liveOffers: any[] = [];
     let liveApiResponse: any = null;
     const nowIso = new Date().toISOString();
@@ -9008,7 +9010,6 @@ app.get("/api/flights/aviasales-prices", async (req, res) => {
           destination,
           departure_at: departDate,
           currency: currency === "BDT" ? "usd" : currency.toLowerCase(),
-          token,
           limit: "15",
           one_way: tripType === "oneway" ? "true" : "false",
         });
@@ -9021,7 +9022,10 @@ app.get("/api/flights/aviasales-prices", async (req, res) => {
 
         const queryUrl = `https://api.travelpayouts.com/aviasales/v3/prices_for_dates?${queryParams.toString()}`;
         const resp = await fetch(queryUrl, {
+          redirect: "error",
+          signal: AbortSignal.timeout(10000),
           headers: {
+            "X-Access-Token": token,
             "Accept": "application/json",
             "Accept-Encoding": "gzip, deflate",
           },
@@ -9077,7 +9081,7 @@ app.get("/api/flights/aviasales-prices", async (req, res) => {
           }
         }
       } catch (tpErr) {
-        console.warn("Travelpayouts API fetch warning:", tpErr);
+        console.warn("Travelpayouts price data unavailable");
       }
     }
 
@@ -9147,8 +9151,7 @@ app.post("/api/flights/revalidate-price", async (req, res) => {
     const totalPassengers = Math.max(1, (Number(adults) || 1) + (Number(children) || 0) + (Number(infants) || 0));
     const token =
       process.env.TRAVELPAYOUTS_TOKEN ||
-      process.env.AVIASALES_TOKEN ||
-      "4952772dc70587f75fad10b25d26bf4d";
+      process.env.AVIASALES_TOKEN;
     const nowIso = new Date().toISOString();
 
     const USD_TO_BDT_RATE = 121.50;
@@ -9191,7 +9194,6 @@ app.post("/api/flights/revalidate-price", async (req, res) => {
           destination: destCode,
           departure_at: departDate,
           currency: currency === "BDT" ? "usd" : currency.toLowerCase(),
-          token,
           limit: "15",
           one_way: tripType === "oneway" ? "true" : "false",
         });
@@ -9201,7 +9203,10 @@ app.post("/api/flights/revalidate-price", async (req, res) => {
 
         const queryUrl = `https://api.travelpayouts.com/aviasales/v3/prices_for_dates?${queryParams.toString()}`;
         const resp = await fetch(queryUrl, {
+          redirect: "error",
+          signal: AbortSignal.timeout(10000),
           headers: {
+            "X-Access-Token": token,
             "Accept": "application/json",
             "Cache-Control": "no-cache",
           },
@@ -9239,7 +9244,7 @@ app.post("/api/flights/revalidate-price", async (req, res) => {
           }
         }
       } catch (liveErr) {
-        console.warn("Revalidate Live API warning:", liveErr);
+        console.warn("Price revalidation unavailable");
       }
     }
 

@@ -62,6 +62,61 @@ describe('Security & Business Flow Regression Suite', () => {
     }
   });
 
+  it('protects affiliate reports, requests aggregate metrics only and never exposes the token', async () => {
+    const saved = process.env.TRAVELPAYOUTS_TOKEN;
+    const sessionFetch = globalThis.fetch;
+    const report = (token = adminToken, days = 30) => originalFetch(baseUrl + '/api/admin/travelpayouts?days='+days, {
+      headers: { Authorization: 'Bearer '+token },
+    });
+    const secret = 'private-unit-test-key';
+    const calls: string[] = [];
+    let fail = false;
+    globalThis.fetch = async (url, init) => {
+      if (!String(url).startsWith('https://api.travelpayouts.com/')) return sessionFetch(url,init);
+      calls.push(String(url));
+      expect(String(url)).not.toContain(secret);
+      expect(new Headers(init?.headers).get('X-Access-Token')).toBe(secret);
+      expect(init?.redirect).toBe('error');
+      if (fail) return new Response(secret,{status:403});
+      if (String(url).includes('prices_for_dates')) return Response.json({data:[]});
+      if (String(url).includes('get_fields_list')) return Response.json({
+        fields:['campaign_id','paid_profit_usd_sum','processing_profit_usd_sum','redirect_count','paid_actions_count'].map(name=>({name})),
+      });
+      const query = JSON.parse(String(init?.body));
+      expect(query.group).toEqual(['campaign_id']);
+      expect(query.filters[0].field).toBe('date');
+      expect(Date.parse(query.filters[1].value)-Date.parse(query.filters[0].value)).toBe(29*86400000);
+      return Response.json({results:[{campaign_id:100,paid_profit_usd_sum:'7.24',processing_profit_usd_sum:'2.2',redirect_count:25,paid_actions_count:1,extra:secret}]});
+    };
+    try {
+      delete process.env.TRAVELPAYOUTS_TOKEN;
+      expect((await report()).status).toBe(503);
+      process.env.TRAVELPAYOUTS_TOKEN = secret;
+      expect((await report('')).status).toBe(401);
+      expect((await report(testUserToken)).status).toBe(403);
+      expect((await report(adminToken,500)).status).toBe(400);
+      expect(calls).toHaveLength(0);
+      const result = await report();
+      expect(result.status).toBe(200);
+      expect(result.headers.get('cache-control')).toContain('no-store');
+      const body = await result.json();
+      expect(JSON.stringify(body)).not.toContain(secret);
+      expect(body.rows[0]).toMatchObject({program:'Aviasales',clicks:25,confirmed:1,earnings:7.24,potential:2.2,searches:null});
+      await report();
+      expect(calls).toHaveLength(2);
+      await originalFetch(baseUrl+'/api/flights/aviasales-prices?origin=DAC&destination=DXB&departDate=2030-01-01');
+      expect(calls.some(url=>url.includes('prices_for_dates'))).toBe(true);
+      fail = true;
+      const denied = await report(adminToken,7);
+      expect(denied.status).toBe(502);
+      expect(await denied.text()).not.toContain(secret);
+    } finally {
+      globalThis.fetch = sessionFetch;
+      if (saved === undefined) delete process.env.TRAVELPAYOUTS_TOKEN;
+      else process.env.TRAVELPAYOUTS_TOKEN = saved;
+    }
+  });
+
   beforeAll(async () => {
     // Mock Google tokeninfo verification in Vitest to run completely offline without network latency
     globalThis.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
