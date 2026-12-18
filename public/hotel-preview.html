@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Hotel search preview | AzraqTrips</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#092346;font:16px/1.55 system-ui,sans-serif;background:#f3f7fc}
+header,main{max-width:1160px;width:94%;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+header img{display:block;width:clamp(130px,30vw,180px)}
+header a{color:#075672;font-weight:650;padding:10px 0}
+.intro{background:linear-gradient(115deg,#052550,#075c82);padding:clamp(20px,4vw,48px);border-radius:24px;color:white}
+.intro strong{background:#ffefbc;color:#643900;font-size:13px;padding:6px 12px;border-radius:12px}
+h1{font-size:clamp(27px,4vw,44px);letter-spacing:-.03em;margin:18px 0 4px;line-height:1.15}
+p{margin:6px 0}
+.panel{background:white;border-radius:20px;margin:18px 0;padding:clamp(10px,2vw,24px);box-shadow:0 6px 30px #0525500c}
+#status{color:#075672;font-weight:600}
+dialog{border:none;border-radius:20px;padding:28px;max-width:min(92%,420px);color:#092346}
+dialog::backdrop{background:#05255080}
+dialog button,#retry{border:none;border-radius:10px;background:#075672;color:white;padding:14px 24px;font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+<header><a href="/"><img src="/images/brand/azraq-trips-logo.webp" alt="AzraqTrips"></a><a href="/hotels">Hotel quotes</a></header>
+<main>
+<section class="intro">
+<strong>Sandbox preview</strong>
+<h1>Find a place to stay</h1>
+<p>Search by city and dates. These test rates do not confirm availability. Booking is disabled here.</p>
+</section>
+<section class="panel" aria-label="Hotel search">
+<p id="status" role="status">Loading Nuitée hotel search…</p>
+<button id="retry" hidden onclick="location.reload()">Try again</button>
+<div id="hotel-list"></div>
+</section>
+<dialog id="notice" aria-labelledby="title"><h2 id="title">Preview only</h2><p>No reservation was made. You can request a quote from the AzraqTrips team.</p><form method="dialog"><button>Back to results</button></form></dialog>
+</main>
+<script>
+const statusLine = document.getElementById('status');
+const list = document.getElementById('hotel-list');
+function failed() {
+  statusLine.textContent = 'Hotel search could not load. Try again or use Hotel quotes.';
+  document.getElementById('retry').hidden = false;
+}
+const sdk = document.createElement('script');
+const timeout = setTimeout(failed, 18000);
+sdk.src = 'https://components.liteapi.travel/v1.0/sdk.umd.js';
+sdk.onerror = failed;
+sdk.onload = async () => {
+  try {
+    LiteAPI.init({domain:'azraqtrips.nuitee.link'});
+    await LiteAPI.HotelsList.create({
+      selector:'#hotel-list', hasSearchBar:true, rows:2, primaryColor:'#075672',
+      onHotelClick:() => document.getElementById('notice').showModal()
+    });
+    if (!list.childElementCount) throw new Error('Widget unavailable');
+    statusLine.textContent = '';
+    document.getElementById('retry').hidden = true;
+  } catch { failed(); } finally { clearTimeout(timeout); }
+};
+document.head.append(sdk);
+</script>
+</body>
+</html>
