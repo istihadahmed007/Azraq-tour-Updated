@@ -1,4 +1,6 @@
-import type { HotelSearch } from './utils/hotelSearch';
+import type { StructuredVoiceTripData } from './components/VoiceTripModal';
+import { AdminAccess } from './components/AdminAccess';
+import { readHotelQuery, hotelQuery, type HotelSearch } from './utils/hotelSearch';
 import { tripDate } from './utils/tripDates';
 import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
@@ -22,15 +24,15 @@ import { Toast } from './components/Toast';
 import { Navigation } from './components/Navigation';
 import { ClientLayout } from './components/ClientLayout';
 import { DiscoverView } from './components/DiscoverView';
-import { DestinationsView } from './components/DestinationsView';
-import { VisaView } from './components/VisaView';
-import { AboutView } from './components/AboutView';
-import { ContactView } from './components/ContactView';
-import { DestinationModal } from './components/DestinationModal';
+const DestinationsView = lazy(() => import('./components/DestinationsView').then(m => ({ default: m.DestinationsView })));
+const VisaView = lazy(() => import('./components/VisaView').then(m => ({ default: m.VisaView })));
+const AboutView = lazy(() => import('./components/AboutView').then(m => ({ default: m.AboutView })));
+const ContactView = lazy(() => import('./components/ContactView').then(m => ({ default: m.ContactView })));
+const DestinationModal = lazy(() => import('./components/DestinationModal').then(m => ({ default: m.DestinationModal })));
 import { Footer } from './components/Footer';
-import { VisaQuoteModal } from './components/VisaQuoteModal';
-import { AiLocationFinderModal } from './components/AiLocationFinderModal';
-import { VoiceTripModal, StructuredVoiceTripData } from './components/VoiceTripModal';
+const VisaQuoteModal = lazy(() => import('./components/VisaQuoteModal').then(m => ({ default: m.VisaQuoteModal })));
+const AiLocationFinderModal = lazy(() => import('./components/AiLocationFinderModal').then(m => ({ default: m.AiLocationFinderModal })));
+const VoiceTripModal = lazy(() => import('./components/VoiceTripModal').then(m => ({ default: m.VoiceTripModal })));
 import { FlightSearchParams } from './components/AzraqTripFinder';
 import AuthCallback from './pages/AuthCallback';
 import { POPULAR_AIRPORTS, buildWhiteLabelSearchUrl } from './data/flightsData';
@@ -214,7 +216,7 @@ function parseUrlToRoute(): RouteState {
     return { view: 'packages' };
   }
   if (pathname === '/hotels' || pathname === '/hotel' || pathname === '/resorts') {
-    return { view: 'hotels' };
+    return { view: 'hotels', hotel: readHotelQuery(search, tripDate(0)) };
   }
   if (pathname === '/activities' || pathname === '/activity' || pathname === '/tours-activities' || pathname === '/experiences') {
     return { view: 'activities' };
@@ -473,7 +475,7 @@ function AppContent() {
       const redirectUrl = requestedFlightParams
         ? buildWhiteLabelUrlFromFlightParams(requestedFlightParams)
         : 'https://flights.azraqtrips.com/?marker=765415&trs=565363&currency=bdt';
-      window.location.replace(redirectUrl);
+      window.location.assign(redirectUrl);
       return;
     }
 
@@ -482,7 +484,8 @@ function AppContent() {
     // Update browser URL without full page reload
     if (typeof window !== 'undefined' && window.history) {
       const scrollToSection = extra?.scrollToSection as string | undefined;
-      const newUrl = getViewUrl(targetView, targetSlug) + (scrollToSection ? `#${scrollToSection}` : '');
+      const stayQuery = targetView === 'hotels' && extra?.hotel ? '?' + hotelQuery(extra.hotel) : '';
+      const newUrl = getViewUrl(targetView, targetSlug) + stayQuery + (scrollToSection ? `#${scrollToSection}` : '');
       window.history.pushState({}, '', newUrl);
 
       if (scrollToSection) {
@@ -502,7 +505,7 @@ function AppContent() {
   const handleSearchFlights = (params: FlightSearchParams) => {
     const redirectUrl = buildWhiteLabelUrlFromFlightParams(params);
     if (typeof window !== 'undefined') {
-      window.location.replace(redirectUrl);
+      window.location.assign(redirectUrl);
     }
   };
 
@@ -844,7 +847,7 @@ function AppContent() {
         {currentView === 'packages' && <PackagesView />}
 
         {currentView === 'hotels' && (
-          <HotelsView initialSearch={routeState.hotel} onNavigateToView={handleNavigate} />
+          <HotelsView key={routeState.hotel ? hotelQuery(routeState.hotel) : 'directory'} initialSearch={routeState.hotel} onNavigateToView={handleNavigate} />
         )}
 
         {currentView === 'activities' && (
@@ -916,7 +919,7 @@ function AppContent() {
         )}
 
         {currentView === 'admin' && (
-          <AdminDashboard onClose={() => handleNavigate('discover')} />
+          <AdminAccess><AdminDashboard onClose={() => handleNavigate('discover')} /></AdminAccess>
         )}
 
         {currentView === 'not-found' && (
@@ -932,14 +935,17 @@ function AppContent() {
       />
 
       {/* Destination Inspector Modal */}
-      <DestinationModal
+      {modalDestination && <Suspense fallback={<RouteLoadingFallback />}>
+        <DestinationModal
         destination={modalDestination}
         onClose={() => setModalDestination(null)}
         onGenerateItinerary={handleQuickGenerateItinerary}
       />
+      </Suspense>}
 
       {/* Quotation Modals */}
-      <VisaQuoteModal
+      {isVisaModalOpen && <Suspense fallback={<RouteLoadingFallback />}>
+        <VisaQuoteModal
         isOpen={isVisaModalOpen}
         onClose={() => {
           setIsVisaModalOpen(false);
@@ -947,9 +953,11 @@ function AppContent() {
         }}
         initialCountry={visaModalCountry}
       />
+      </Suspense>}
 
       {/* Global AI Location Scout Modal */}
-      <AiLocationFinderModal
+      {isLocationFinderOpen && <Suspense fallback={<RouteLoadingFallback />}>
+        <AiLocationFinderModal
         isOpen={isLocationFinderOpen}
         onClose={() => {
           setIsLocationFinderOpen(false);
@@ -957,9 +965,11 @@ function AppContent() {
         }}
         initialQuery={locationFinderQuery}
       />
+      </Suspense>}
 
       {/* Global Voice Trip & Flight Modal */}
-      <VoiceTripModal
+      {isVoiceModalOpen && <Suspense fallback={<RouteLoadingFallback />}>
+        <VoiceTripModal
         isOpen={isVoiceModalOpen}
         onClose={() => {
           setIsVoiceModalOpen(false);
@@ -973,6 +983,7 @@ function AppContent() {
         }}
         initialTranscript={voiceModalTranscript}
       />
+      </Suspense>}
 
       {/* Auth Modal & Toast Notifications */}
       <AuthModal brandTitle="Azraq" onNavigate={handleNavigate} />

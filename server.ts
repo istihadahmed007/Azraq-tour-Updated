@@ -1488,7 +1488,7 @@ app.post("/api/admin/settings", requireAdmin, (req, res) => {
 
 // 1. Health check
 app.get(["/api/health", "/healthz"], (req, res) => {
-  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.11", time: new Date().toISOString() });
+  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.12", time: new Date().toISOString() });
 });
 
 // Helper function to build dynamic, tailored, high-detail itineraries when external API tiers are exhausted
@@ -7252,7 +7252,7 @@ app.patch("/api/quotes/admin/:id", requireAdmin, (req, res) => {
 
     const targetQuote = quotesStore[quoteIndex];
     const prevStatus = targetQuote.status;
-    const actor = performedBy || "Staff Member";
+    const actor = (req as any).user.fullName || "Administrator";
 
     if (status && status !== prevStatus) {
       targetQuote.status = status;
@@ -7331,7 +7331,7 @@ app.patch("/api/quotes/admin/:id", requireAdmin, (req, res) => {
       const noteEntry: InternalNoteRecord = {
         id: `note_${Date.now()}`,
         authorName: actor,
-        authorRole: actor.includes("Super Admin") ? "Super Admin" : "Support Agent",
+        authorRole: (req as any).user.role === "owner" ? "Owner" : "Admin",
         text: newInternalNote.trim(),
         createdAt: new Date().toISOString(),
       };
@@ -7368,7 +7368,7 @@ app.delete("/api/quotes/admin/:id", requireAdmin, (req, res) => {
     const removedQuote = quotesStore.splice(quoteIndex, 1)[0];
     saveQuotesToDisk();
 
-    logActivity(id, "Quote Deleted", performedBy || "Super Admin", `Deleted quote for ${removedQuote.customerName}`);
+    logActivity(id, "Quote Deleted", (req as any).user.fullName || "Administrator", `Deleted quote for ${removedQuote.customerName}`);
 
     res.json({ success: true, message: `Quotation ${id} was permanently removed.` });
   } catch (err: any) {
@@ -7385,7 +7385,7 @@ app.post("/api/quotes/admin/bulk-action", requireAdmin, (req, res) => {
       return res.status(400).json({ error: "Please select at least one quote." });
     }
 
-    const actor = performedBy || "Staff Member";
+    const actor = (req as any).user.fullName || "Administrator";
     let updatedCount = 0;
 
     quotesStore = quotesStore.map((q) => {
@@ -7467,6 +7467,7 @@ app.post('/api/partner-event/:event', (req,res) => {
   }, 1500);
   res.set('Access-Control-Allow-Origin',origin).status(204).end();
 });
+app.get("/api/admin/access", requireAdmin, (_req, res) => { res.set("Cache-Control", "no-store").status(204).end(); });
 app.get("/api/admin/travelpayouts", requireAdmin, partnerReport);
 
 app.get("/api/admin/activity-logs", requireAdmin, (req, res) => {

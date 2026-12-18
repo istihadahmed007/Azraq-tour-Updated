@@ -94,13 +94,12 @@ const STAFF_MEMBERS: StaffMember[] = [
 
 export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
   // Tabs: quotes | packages | users | activity_logs
-  const { user: signedIn } = useAuth();
+  const { user: signedIn, showToast } = useAuth();
   const canReport = signedIn?.isAdmin || signedIn?.role === 'admin' || signedIn?.role === 'owner';
   const [activeTab, setActiveTab] = useState<'quotes' | 'packages' | 'users' | 'activity_logs' | 'performance'>('quotes');
 
-  // Role Simulation
-  const [currentRole, setCurrentRole] = useState<AdminRole>('super_admin');
-  const [currentStaff, setCurrentStaff] = useState<StaffMember>(STAFF_MEMBERS[0]);
+  const currentRole: AdminRole = canReport ? 'super_admin' : 'support_agent';
+  const currentStaff = { name: signedIn?.fullName || 'Administrator' };
 
   // Quotes state
   const [quotes, setQuotes] = useState<QuoteRequest[]>([]);
@@ -174,16 +173,29 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
   const [isUpdating, setIsUpdating] = useState(false);
   const [updateSuccess, setUpdateSuccess] = useState('');
 
+  const [loadError, setLoadError] = useState('');
+  async function adminFetch(path: string, options: RequestInit = {}) {
+    const token = localStorage.getItem('azraq_tours_session_token');
+    if (!token) throw new Error('Sign in again');
+    const headers = new Headers(options.headers);
+    headers.set('Authorization', 'Bearer ' + token);
+    const response = await fetch(path, { ...options, headers, cache: 'no-store', redirect: 'error' });
+    if (!response.ok) throw new Error('Admin request failed');
+    return response;
+  }
+
   // Fetch Quotes
   const fetchQuotes = async () => {
     setIsLoading(true);
     try {
-      const res = await fetch('/api/quotes/admin');
+      const res = await adminFetch('/api/quotes/admin');
       const data = await res.json();
       if (data.quotes) {
         setQuotes(data.quotes);
       }
+      setLoadError('');
     } catch (err) {
+      setLoadError('Unable to load requests. Refresh or sign in again.');
       console.error('Failed to load admin quotes:', err);
     } finally {
       setIsLoading(false);
@@ -194,12 +206,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
   const fetchUsers = async () => {
     setIsLoading(true);
     try {
-      const res = await fetch('/api/auth/users/admin');
+      const res = await adminFetch('/api/admin/users');
       const data = await res.json();
       if (data.users) {
         setUsers(data.users);
       }
+      setLoadError('');
     } catch (err) {
+      setLoadError('Unable to load clients. Refresh or sign in again.');
       console.error('Failed to load admin users:', err);
     } finally {
       setIsLoading(false);
@@ -209,16 +223,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
   // Fetch Activity Logs
   const fetchActivityLogs = async () => {
     try {
-      const token = localStorage.getItem('azraq_tours_session_token') || localStorage.getItem('azraq_auth_token');
-      const res = await fetch('/api/admin/activity-logs', {
-        headers: token ? { Authorization: `Bearer ${token}` } : {},
-      });
+      const res = await adminFetch('/api/admin/activity-logs');
       const data = await res.json();
       if (res.ok) {
         setActivityLogs(data.activityLogs ?? data.logs ?? []);
         setPartnerCounts(data.partnerCounts ?? null);
       }
+      setLoadError('');
     } catch (err) {
+      setLoadError('Unable to load activity. Refresh or sign in again.');
       console.error('Failed to load activity logs:', err);
     }
   };
@@ -226,7 +239,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
   // Fetch Notifications
   const fetchNotifications = async () => {
     try {
-      const res = await fetch('/api/admin/notifications');
+      const res = await adminFetch('/api/admin/notifications');
       const data = await res.json();
       if (data.notifications) {
         setNotifications(data.notifications);
@@ -239,7 +252,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
   // Mark all notifications as read
   const handleMarkNotificationsRead = async () => {
     try {
-      await fetch('/api/admin/notifications/mark-read', {
+      await adminFetch('/api/admin/notifications/mark-read', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({}),
@@ -253,7 +266,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
   useEffect(() => {
     if (activeTab === 'quotes') {
       fetchQuotes();
-      fetchNotifications();
     } else if (activeTab === 'users') {
       fetchUsers();
     } else if (activeTab === 'packages') {
@@ -293,19 +305,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
     setUpdateSuccess('');
 
     try {
-      // Build internal notes payload if new note typed
-      const updatedNotes = [...(selectedQuote.internalNotes || [])];
-      if (newInternalNoteText.trim()) {
-        updatedNotes.push({
-          id: 'note_' + Date.now(),
-          authorName: currentStaff.name,
-          authorRole: currentStaff.specialty,
-          text: newInternalNoteText.trim(),
-          createdAt: new Date().toISOString(),
-        });
-      }
-
-      const res = await fetch(`/api/quotes/admin/${selectedQuote.id}`, {
+      const res = await adminFetch(`/api/quotes/admin/${selectedQuote.id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -314,14 +314,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
           flightOptions: editFlightOptions,
           staffNote: editStaffNote,
           assignedStaff: editAssignedStaff || currentStaff.name,
-          internalNotes: updatedNotes,
+          newInternalNote: newInternalNoteText.trim(),
           performedBy: `${currentStaff.name} (${currentRole})`,
         }),
       });
 
       const data = await res.json();
       if (data.success && data.quote) {
-        setUpdateSuccess(`Quotation ${selectedQuote.id} updated & customer notified!`);
+        setUpdateSuccess(`Quotation ${selectedQuote.id} updated.`);
         // Refresh local state
         setQuotes((prev) =>
           prev.map((item) => (item.id === data.quote.id ? data.quote : item))
@@ -341,26 +341,17 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
   };
 
   // Bulk Actions Handler
-  const handleBulkAction = async (action: 'status_update' | 'delete', newStatus?: QuoteStatus) => {
-    if (selectedQuoteIds.length === 0) return;
-    if (action === 'delete' && currentRole !== 'super_admin') {
-      alert('Only Super Admin can bulk-delete quote records.');
-      return;
-    }
-    if (action === 'delete' && !confirm(`Are you sure you want to permanently delete ${selectedQuoteIds.length} quote(s)?`)) {
-      return;
-    }
-
+  const handleBulkAction = async (newStatus: QuoteStatus) => {
+    if (!selectedQuoteIds.length || !confirm(`Change ${selectedQuoteIds.length} requests to ${newStatus}?`)) return;
     setIsBulkProcessing(true);
     try {
-      const res = await fetch('/api/quotes/admin/bulk-action', {
+      const res = await adminFetch('/api/quotes/admin/bulk-action', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          quoteIds: selectedQuoteIds,
-          action,
-          status: newStatus,
-          performedBy: `${currentStaff.name} (${currentRole})`,
+          ids: selectedQuoteIds,
+          action: 'status',
+          value: newStatus,
         }),
       });
       const data = await res.json();
@@ -370,7 +361,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
         setSelectedQuoteIds([]);
       }
     } catch (err) {
-      console.error('Bulk action failed:', err);
+      showToast('Could not confirm the status change. Refresh before retrying.', 'error');
     } finally {
       setIsBulkProcessing(false);
     }
@@ -454,45 +445,22 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
     }
   };
 
-  // Toggle user suspension
-  const handleToggleUserStatus = async (userEmail: string) => {
-    if (currentRole !== 'super_admin') {
-      alert('Only Super Admins can alter user suspension status.');
-      return;
-    }
+  const changeAccount = async (uid: string, field: 'isSuspended' | 'emailVerified' | 'phoneVerified') => {
+    const account = users.find(u => u.uid === uid);
+    if (!account || !uid || currentRole !== 'super_admin') return;
+    const labels = { isSuspended: 'suspension', emailVerified: 'email verification', phoneVerified: 'phone verification' };
+    if (!window.confirm(`Turn ${account[field] ? 'off' : 'on'} ${labels[field]} for ${account.email}?`)) return;
     try {
-      const res = await fetch('/api/auth/users/toggle-status', {
-        method: 'POST',
+      const res = await adminFetch('/api/admin/users/' + encodeURIComponent(uid) + '/status', {
+        method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: userEmail }),
+        body: JSON.stringify({ [field]: !account[field] }),
       });
       const data = await res.json();
-      if (data.success) {
-        setUsers((prev) =>
-          prev.map((u) => (u.email === userEmail ? { ...u, isSuspended: data.isSuspended } : u))
-        );
-      }
-    } catch (err) {
-      console.error('Error toggling user status:', err);
-    }
-  };
-
-  // Toggle user verification
-  const handleToggleUserVerification = async (userEmail: string, field: 'email' | 'phone') => {
-    try {
-      const res = await fetch('/api/auth/users/toggle-verification', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: userEmail, field }),
-      });
-      const data = await res.json();
-      if (data.success) {
-        setUsers((prev) =>
-          prev.map((u) => (u.email === userEmail ? { ...u, ...data.user } : u))
-        );
-      }
-    } catch (err) {
-      console.error('Error toggling user verification:', err);
+      if (data.user?.uid !== uid) throw new Error('Unexpected response');
+      setUsers(prev => prev.map(u => u.uid === uid ? data.user : u));
+    } catch {
+      showToast('Account update could not be confirmed. Refresh before retrying.', 'error');
     }
   };
 
@@ -509,7 +477,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
       if (searchQuery.trim()) {
         const query = searchQuery.toLowerCase();
         const nameMatch = q.customerName.toLowerCase().includes(query);
-        const emailMatch = q.email.toLowerCase().includes(query);
+        const emailMatch = (q.email || '').toLowerCase().includes(query);
         const idMatch = q.id.toLowerCase().includes(query);
         const destMatch =
           q.type === 'flight'
@@ -520,6 +488,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
       return true;
     });
   }, [quotes, filterType, filterStatus, filterStaff, searchQuery]);
+
+  useEffect(() => {
+    setSelectedQuoteIds(prev => prev.filter(id => filteredQuotes.some(q => q.id === id)));
+  }, [filteredQuotes]);
 
   // Metrics
   const totalCount = quotes.length;
@@ -551,7 +523,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
               <div className="flex items-center gap-2 bg-white/8 px-3 py-1 rounded-full border border-line text-xs">
                 <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
                 <span className="text-muted">Staff: <strong className="text-ink">{currentStaff.name}</strong></span>
-                <span className="text-sea font-semibold">({currentRole === 'super_admin' ? 'Super Admin' : 'Support Agent'})</span>
+                <span className="text-sea font-semibold">({signedIn?.role === 'owner' ? 'Owner' : 'Admin'})</span>
               </div>
             </div>
 
@@ -628,25 +600,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
             )}
           </div>
 
-          {/* Role Switcher Selector */}
-          <select
-            value={currentStaff.id}
-            onChange={(e) => {
-              const staff = STAFF_MEMBERS.find((s) => s.id === e.target.value);
-              if (staff) {
-                setCurrentStaff(staff);
-                setCurrentRole(staff.role);
-              }
-            }}
-            className="px-3 py-2 rounded-2xl bg-mist border border-line text-xs font-bold text-sea focus:outline-none cursor-pointer"
-          >
-            {STAFF_MEMBERS.map((s) => (
-              <option key={s.id} value={s.id}>
-                {s.name} ({s.role === 'super_admin' ? 'Super Admin' : 'Agent'})
-              </option>
-            ))}
-          </select>
-
           {onClose && (
             <button
               onClick={onClose}
@@ -658,61 +611,22 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
         </div>
       </div>
 
+      {loadError && <p role="alert" className="rounded-xl bg-amber-50 p-4 text-amber-950">{loadError}</p>}
       {/* Main Tab Navigation */}
-      <div className="flex items-center gap-2 border-b border-line pb-3 overflow-x-auto hide-scrollbar">
-        <button
-          onClick={() => setActiveTab('quotes')}
-          className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 cursor-pointer ${
-            activeTab === 'quotes'
-              ? 'bg-gradient-to-r from-amber-400 to-emerald-400 text-slate-950 shadow-md font-bold'
-              : 'bg-mist text-muted hover:text-ink'
-          }`}
-        >
-          <FileText className="w-4 h-4" />
-          <span>Flight & Visa Quotes ({quotes.length})</span>
-        </button>
-        {canReport && <button onClick={() => setActiveTab('performance')}
-          aria-pressed={activeTab === 'performance'}
-          className="min-h-11 rounded-2xl px-5 bg-sky-50 text-slate-800 font-bold text-sm aria-pressed:bg-teal-700 aria-pressed:text-white">
-          Travelpayouts
-        </button>}
-
-        <button
-          onClick={() => setActiveTab('packages')}
-          className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 cursor-pointer ${
-            activeTab === 'packages'
-              ? 'bg-gradient-to-r from-amber-400 to-emerald-400 text-slate-950 shadow-md font-bold'
-              : 'bg-mist text-muted hover:text-ink'
-          }`}
-        >
-          <Globe className="w-4 h-4" />
-          <span>Tour Packages ({packages.length})</span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab('users')}
-          className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 cursor-pointer ${
-            activeTab === 'users'
-              ? 'bg-gradient-to-r from-amber-400 to-emerald-400 text-slate-950 shadow-md font-bold'
-              : 'bg-mist text-muted hover:text-ink'
-          }`}
-        >
-          <Users className="w-4 h-4" />
-          <span>Client Users ({users.length})</span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab('activity_logs')}
-          className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 cursor-pointer ${
-            activeTab === 'activity_logs'
-              ? 'bg-gradient-to-r from-amber-400 to-emerald-400 text-slate-950 shadow-md font-bold'
-              : 'bg-mist text-muted hover:text-ink'
-          }`}
-        >
-          <Activity className="w-4 h-4" />
-          <span>Audit & Activity Logs ({activityLogs.length})</span>
-        </button>
-      </div>
+      <nav aria-label="Dashboard sections" className="grid grid-cols-2 gap-2 rounded-2xl bg-white p-2 shadow-sm lg:grid-cols-5">
+        {([
+          ['quotes', `Quotes (${quotes.length})`],
+          ['performance', `Travelpayouts`],
+          ['packages', `Packages (${packages.length})`],
+          ['users', `Clients (${users.length})`],
+          ['activity_logs', `Activity (${activityLogs.length})`],
+        ] as const).map(([id, label]) => (id !== 'performance' || canReport) && (
+          <button key={id} onClick={() => setActiveTab(id)} aria-pressed={activeTab === id}
+            className="min-h-12 rounded-xl bg-slate-100 px-1 text-sm font-semibold text-slate-800 hover:bg-sky-100 aria-pressed:bg-sky-800 aria-pressed:text-white">
+            {label}
+          </button>
+        ))}
+      </nav>
 
       {activeTab === 'performance' && canReport && <TravelpayoutsReport key={signedIn?.email} />}
 
@@ -725,7 +639,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
               <div className="text-2xl font-extrabold text-ink font-serif-display">{totalCount}</div>
               <div className="text-xs text-muted mt-0.5">Total Requests</div>
             </div>
-            <div className="p-4 bg-amber-950/40 rounded-2xl border border-amber-500/30">
+            <div className="p-4 bg-amber-50 rounded-2xl border border-amber-500/30">
               <div className="text-2xl font-extrabold text-amber-700 font-serif-display">{newCount}</div>
               <div className="text-xs text-amber-700 mt-0.5">🟡 New / Pending</div>
             </div>
@@ -737,7 +651,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
               <div className="text-2xl font-extrabold text-sea font-serif-display">{sentCount}</div>
               <div className="text-xs text-sea mt-0.5">🟢 Quote Sent</div>
             </div>
-            <div className="p-4 bg-purple-950/40 rounded-2xl border border-purple-500/30 col-span-2 sm:col-span-1">
+            <div className="p-4 bg-purple-50 rounded-2xl border border-purple-500/30 col-span-2 sm:col-span-1">
               <div className="text-2xl font-extrabold text-purple-700 font-serif-display">{confirmedCount}</div>
               <div className="text-xs text-purple-700 mt-0.5">🟣 Confirmed / Booked</div>
             </div>
@@ -817,35 +731,26 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
 
               <div className="flex flex-wrap items-center gap-2">
                 <button
-                  onClick={() => handleBulkAction('status_update', 'Reviewing')}
+                  onClick={() => handleBulkAction('Reviewing')}
                   disabled={isBulkProcessing}
                   className="px-3 py-1.5 rounded-xl bg-sky-500 text-slate-950 font-bold hover:bg-teal-800 transition-all cursor-pointer"
                 >
                   Mark Processing 🔵
                 </button>
                 <button
-                  onClick={() => handleBulkAction('status_update', 'Quotation Prepared')}
+                  onClick={() => handleBulkAction('Quotation Prepared')}
                   disabled={isBulkProcessing}
                   className="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-bold hover:bg-emerald-400 transition-all cursor-pointer"
                 >
                   Mark Quoted 🟢
                 </button>
                 <button
-                  onClick={() => handleBulkAction('status_update', 'Customer Confirmed')}
+                  onClick={() => handleBulkAction('Customer Confirmed')}
                   disabled={isBulkProcessing}
                   className="px-3 py-1.5 rounded-xl bg-purple-500 text-ink font-bold hover:bg-purple-400 transition-all cursor-pointer"
                 >
                   Mark Booked 🟣
                 </button>
-                {currentRole === 'super_admin' && (
-                  <button
-                    onClick={() => handleBulkAction('delete')}
-                    disabled={isBulkProcessing}
-                    className="px-3 py-1.5 rounded-xl bg-rose-500/20 text-rose-700 border border-rose-400/40 font-bold hover:bg-rose-500 hover:text-ink transition-all cursor-pointer"
-                  >
-                    Delete Selected
-                  </button>
-                )}
                 <button
                   onClick={() => setSelectedQuoteIds([])}
                   className="px-3 py-1.5 rounded-xl bg-mist text-muted hover:text-ink cursor-pointer"
@@ -1213,7 +1118,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
               </div>
               <div className="text-xs text-emerald-700 mt-0.5">Email Verified</div>
             </div>
-            <div className="p-4 bg-amber-950/40 rounded-2xl border border-amber-500/30">
+            <div className="p-4 bg-amber-50 rounded-2xl border border-amber-500/30">
               <div className="text-2xl font-bold text-amber-700">
                 {users.filter((u) => u.phoneVerified).length}
               </div>
@@ -1251,7 +1156,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                     </td>
                     <td className="p-4">
                       <button
-                        onClick={() => handleToggleUserVerification(u.email, 'email')}
+                        onClick={() => changeAccount(u.uid, 'emailVerified')}
                         className={`px-3 py-1 rounded-full text-xs font-bold ${
                           u.emailVerified ? 'bg-emerald-500/20 text-emerald-700' : 'bg-rose-500/20 text-rose-700'
                         }`}
@@ -1261,7 +1166,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                     </td>
                     <td className="p-4">
                       <button
-                        onClick={() => handleToggleUserVerification(u.email, 'phone')}
+                        onClick={() => changeAccount(u.uid, 'phoneVerified')}
                         className={`px-3 py-1 rounded-full text-xs font-bold ${
                           u.phoneVerified ? 'bg-amber-500/20 text-amber-700' : 'bg-mist text-muted'
                         }`}
@@ -1271,9 +1176,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                     </td>
                     <td className="p-4 text-right">
                       <button
-                        onClick={() => handleToggleUserStatus(u.email)}
+                        onClick={() => changeAccount(u.uid, 'isSuspended')}
                         className={`px-3 py-1.5 rounded-xl font-bold text-xs ${
-                          u.isSuspended ? 'bg-emerald-500 text-slate-950' : 'bg-rose-500/20 text-rose-300'
+                          u.isSuspended ? 'bg-emerald-500 text-slate-950' : 'bg-rose-50 text-rose-800'
                         }`}
                       >
                         {u.isSuspended ? 'Reactivate' : 'Suspend'}

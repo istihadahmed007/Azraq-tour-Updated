@@ -1,5 +1,5 @@
 import { usePackages } from '../context/PackageContext';
-import { validStay } from '../utils/hotelSearch';
+import { validStay, isCalendarDay } from '../utils/hotelSearch';
 import { tripDate } from '../utils/tripDates';
 import React, { useState, useRef, useEffect } from 'react';
 import {
@@ -104,7 +104,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
   const [hotelCheckOut, setHotelCheckOut] = useState(defaultRetDate);
   const [hotelGuests, setHotelGuests] = useState(2);
   const [hotelRooms, setHotelRooms] = useState(1);
-  const stayValid = validStay(hotelCheckIn, hotelCheckOut, todayStr);
+  const stayValid = !!hotelCity.split(',')[0].trim() && validStay(hotelCheckIn, hotelCheckOut, todayStr);
   const packages = usePackages();
 
   // Tour Package states
@@ -209,6 +209,11 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
 
   const handleFlightSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!isCalendarDay(departureDate) || departureDate < tripDate(0) ||
+        (tripType === 'round' && (!isCalendarDay(returnDate) || returnDate < departureDate))) {
+      setValidationError('Choose a departure from today and a return on or after departure.');
+      return;
+    }
     if (origin.code === destination.code) {
       setValidationError('Origin and destination cannot be the same airport.');
       return;
@@ -377,17 +382,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                   >
                     One-way
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setTripType('multi')}
-                    className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                      tripType === 'multi'
-                        ? 'bg-[#071A33] text-white font-semibold'
-                        : 'text-slate-600 hover:text-[#071A33] hover:bg-white/70'
-                    }`}
-                  >
-                    Multi-city
-                  </button>
+
                 </div>
 
                 {/* Cabin Class Popover */}
@@ -458,18 +453,18 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                         <div className="flex items-center gap-2">
                           <button
                             type="button"
-                            disabled={adults <= 1}
-                            onClick={() => setAdults(Math.max(1, adults - 1))}
-                            className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-sm font-bold disabled:opacity-30 cursor-pointer flex items-center justify-center"
+                            disabled={adults <= Math.max(1, infants)}
+                            aria-label="Remove adult" onClick={() => setAdults(Math.max(1, adults - 1))}
+                            className="w-11 h-11 rounded-lg bg-slate-100 hover:bg-slate-200 text-sm font-bold disabled:opacity-30 cursor-pointer flex items-center justify-center"
                           >
                             -
                           </button>
                           <span className="w-4 text-center text-xs font-bold">{adults}</span>
                           <button
                             type="button"
-                            disabled={adults >= 9}
-                            onClick={() => setAdults(adults + 1)}
-                            className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-sm font-bold cursor-pointer flex items-center justify-center"
+                            disabled={adults + children >= 9}
+                            aria-label="Add adult" onClick={() => setAdults(adults + 1)}
+                            className="w-11 h-11 rounded-lg bg-slate-100 hover:bg-slate-200 text-sm font-bold cursor-pointer flex items-center justify-center"
                           >
                             +
                           </button>
@@ -486,17 +481,17 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                           <button
                             type="button"
                             disabled={children <= 0}
-                            onClick={() => setChildren(Math.max(0, children - 1))}
-                            className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-sm font-bold disabled:opacity-30 cursor-pointer flex items-center justify-center"
+                            aria-label="Remove child" onClick={() => setChildren(Math.max(0, children - 1))}
+                            className="w-11 h-11 rounded-lg bg-slate-100 hover:bg-slate-200 text-sm font-bold disabled:opacity-30 cursor-pointer flex items-center justify-center"
                           >
                             -
                           </button>
                           <span className="w-4 text-center text-xs font-bold">{children}</span>
                           <button
                             type="button"
-                            disabled={children >= 8}
-                            onClick={() => setChildren(children + 1)}
-                            className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-sm font-bold cursor-pointer flex items-center justify-center"
+                            disabled={adults + children >= 9}
+                            aria-label="Add child" onClick={() => setChildren(children + 1)}
+                            className="w-11 h-11 rounded-lg bg-slate-100 hover:bg-slate-200 text-sm font-bold cursor-pointer flex items-center justify-center"
                           >
                             +
                           </button>
@@ -513,8 +508,8 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                           <button
                             type="button"
                             disabled={infants <= 0}
-                            onClick={() => setInfants(Math.max(0, infants - 1))}
-                            className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-sm font-bold disabled:opacity-30 cursor-pointer flex items-center justify-center"
+                            aria-label="Remove infant" onClick={() => setInfants(Math.max(0, infants - 1))}
+                            className="w-11 h-11 rounded-lg bg-slate-100 hover:bg-slate-200 text-sm font-bold disabled:opacity-30 cursor-pointer flex items-center justify-center"
                           >
                             -
                           </button>
@@ -522,8 +517,8 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                           <button
                             type="button"
                             disabled={infants >= adults}
-                            onClick={() => setInfants(infants + 1)}
-                            className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-sm font-bold cursor-pointer flex items-center justify-center"
+                            aria-label="Add infant" onClick={() => setInfants(infants + 1)}
+                            className="w-11 h-11 rounded-lg bg-slate-100 hover:bg-slate-200 text-sm font-bold cursor-pointer flex items-center justify-center"
                           >
                             +
                           </button>
@@ -792,13 +787,14 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                   returnDate, tripType, adults, children, infants, cabin: cabinClass,
                 }) + '?marker=765415&trs=565363&currency=bdt&locale=en'}
                 onClick={() => recordPartnerEvent('fallback')} target="_blank" rel="noopener sponsored">
-                Search unavailable? Try the same trip on Aviasales ↗
+                Compare on Aviasales ↗
               </a>
             )}
 
+            <p className="text-sm text-slate-700">Book and pay with your chosen seller. Check the final fare, baggage and cancellation rules before paying.</p>
             {/* Validation Error Message */}
             {validationError && (
-              <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-center gap-2">
+              <div role="alert" className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
                 <span>{validationError}</span>
               </div>
@@ -854,7 +850,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                     </label>
                     <input
                       type="text"
-                      value={hotelCity}
+                      aria-label="Hotel destination" value={hotelCity}
                       onChange={(e) => setHotelCity(e.target.value)}
                       placeholder="e.g. Bangkok, Dubai, Maldives, Singapore..."
                       className="w-full text-xs font-semibold text-slate-900 bg-transparent border-none p-0 focus:outline-none placeholder-slate-400 truncate"
@@ -882,11 +878,11 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                 </label>
               </div>
               <div className="flex gap-1 lg:col-span-2 bg-white h-[54px] rounded-xl px-1 text-xs text-slate-900">
-                <select aria-label="Guests" className="min-w-0 flex-1" value={hotelGuests} onChange={e => setHotelGuests(Number(e.target.value))}>
+                <select aria-label="Guests" className="min-w-0 flex-1" value={hotelGuests} onChange={e => { setHotelGuests(Number(e.target.value)); setHotelRooms(Math.min(hotelRooms, Number(e.target.value))); }}>
                   {[1,2,3,4,5,6].map(n => <option key={n} value={n}>{n} Guest{n > 1 && 's'}</option>)}
                 </select>
                 <select aria-label="Rooms" className="min-w-0 flex-1" value={hotelRooms} onChange={e => setHotelRooms(Number(e.target.value))}>
-                  {[1,2,3,4].map(n => <option key={n} value={n}>{n} Room{n > 1 && 's'}</option>)}
+                  {[1,2,3,4].slice(0, hotelGuests).map(n => <option key={n} value={n}>{n} Room{n > 1 && 's'}</option>)}
                 </select>
               </div>
 
@@ -907,7 +903,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
               </div>
             </div>
             <div className="pt-2 border-t border-[#071A33]/8 text-xs text-slate-600">
-              {stayValid ? 'Curated hotels across Asian and Middle East hubs with transparent booking options.' : 'Choose a check-in from today and a later check-out.'}
+              {stayValid ? 'Curated hotels across Asian and Middle East hubs with transparent booking options.' : 'Enter a destination and choose a valid check-in and later check-out.'}
             </div>
           </div>
         )}

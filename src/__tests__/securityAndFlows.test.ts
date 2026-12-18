@@ -62,6 +62,17 @@ describe('Security & Business Flow Regression Suite', () => {
     }
   });
 
+  it("checks dashboard access on the server before rendering admin widgets", async () => {
+    const access = (token?: string) => originalFetch(baseUrl + "/api/admin/access", {
+      headers: token ? { Authorization: "Bearer " + token } : {},
+    });
+    expect((await access()).status).toBe(401);
+    expect((await access(testUserToken)).status).toBe(403);
+    const allowed = await access(adminToken);
+    expect(allowed.status).toBe(204);
+    expect(allowed.headers.get("cache-control")).toContain("no-store");
+  });
+
   it('protects affiliate reports, requests aggregate metrics only and never exposes the token', async () => {
     const saved = process.env.TRAVELPAYOUTS_TOKEN;
     const sessionFetch = globalThis.fetch;

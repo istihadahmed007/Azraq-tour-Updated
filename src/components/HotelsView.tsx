@@ -1,6 +1,6 @@
 import { recordPartnerEvent } from '../data/agencyConfig';
 import { showCardPlaceholder } from '../utils/cardImage';
-import { validStay, type HotelSearch } from '../utils/hotelSearch';
+import { stayNights, validStay, type HotelSearch } from '../utils/hotelSearch';
 import { tripDate } from '../utils/tripDates';
 import { reportEnquiry } from '../services/nexus';
 import React, { useState, useMemo } from 'react';
@@ -347,6 +347,7 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView, initia
   const [guestCount, setGuestCount] = useState(initialSearch?.guests || 2);
   const [roomCount, setRoomCount] = useState(initialSearch?.rooms || 1);
   const stayValid = validStay(checkInDate, checkOutDate, tripDate(0));
+  const nights = stayNights(checkInDate, checkOutDate);
   const [selectedStar, setSelectedStar] = useState<number | 'All'>('All');
   const [selectedPropertyType, setSelectedPropertyType] = useState<string>('All');
   const [halalOnly, setHalalOnly] = useState<boolean>(false);
@@ -447,6 +448,7 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView, initia
         checkOutDate,
         roomType: activeHotelQuote.roomType,
         guestsCount: guestCount,
+        roomsCount: roomCount,
         budgetBDT: activeHotelQuote.pricePerNightBDT,
         specialRequests: quoteForm.specialNotes,
       });
@@ -475,7 +477,7 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView, initia
     <div className="w-full bg-transparent min-h-screen pb-24 text-slate-900">
       <SEOHead
         title="Hotels & Resorts for Bangladeshi Travelers – AzraqTrips"
-        description="Book verified 4-star and 5-star hotels in Bangkok, Kuala Lumpur, Singapore, Bali, Dubai, and Cox's Bazar. Transparent BDT pricing, halal dining options, and instant room hold."
+        description="Compare hotels in Bangkok, Kuala Lumpur, Singapore, Bali, Dubai, and Cox's Bazar. Explore estimated BDT rates, breakfast options and request a hotel quote."
         canonical={canonicalUrl}
         keywords={[
           'Bangkok hotels for Bangladeshi',
@@ -502,7 +504,7 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView, initia
           <div className="max-w-3xl space-y-3">
             <div className="inline-flex items-center gap-2 text-xs font-medium text-sea">
               <Building2 className="w-3.5 h-3.5 text-sea" />
-              <span>Hotel Directory &amp; Offline Desk Hold</span>
+              <span>Hotels &amp; stays</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.02em] text-ink font-manrope">
@@ -510,7 +512,7 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView, initia
             </h1>
 
             <p className="text-sm sm:text-base text-muted max-w-2xl leading-relaxed">
-              Compare centrally located properties across Asian hubs with halal dining filters, breakfast options, and room hold quotes in BDT.
+              Rates are estimates per room. Check availability, taxes and the final price with the booking partner. A quote does not reserve a room.
             </p>
           </div>
 
@@ -524,7 +526,7 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView, initia
                   <span>Destination / City</span>
                 </label>
                 <select
-                  value={searchDestination}
+                  aria-label="Destination" value={searchDestination}
                   onChange={(e) => setSearchDestination(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#071A33]/12 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:border-[#086788]"
                 >
@@ -544,13 +546,14 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView, initia
                 </label>
                 <div className="grid grid-cols-2 gap-2">
                   <input
-                    type="date"
+                    type="date" aria-label="Check-in"
                     min={tripDate(0)} value={checkInDate}
-                    onChange={(e) => setCheckInDate(e.target.value)}
+                    onChange={(e) => { const day = e.target.value; setCheckInDate(day);
+                      if (day && day >= checkOutDate) setCheckOutDate(tripDate(1, day)); }}
                     className="w-full px-2.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#071A33]/12 text-xs font-semibold text-slate-900 focus:bg-white focus:outline-none focus:border-[#086788]"
                   />
                   <input
-                    type="date"
+                    type="date" aria-label="Check-out"
                     min={tripDate(1, checkInDate)} value={checkOutDate}
                     onChange={(e) => setCheckOutDate(e.target.value)}
                     className="w-full px-2.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#071A33]/12 text-xs font-semibold text-slate-900 focus:bg-white focus:outline-none focus:border-[#086788]"
@@ -567,8 +570,8 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView, initia
                 </label>
                 <div className="grid grid-cols-2 gap-2">
                   <select
-                    value={guestCount}
-                    onChange={(e) => setGuestCount(Number(e.target.value))}
+                    aria-label="Guests" value={guestCount}
+                    onChange={(e) => { setGuestCount(Number(e.target.value)); setRoomCount(Math.min(roomCount, Number(e.target.value))); }}
                     className="w-full px-2.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#071A33]/12 text-xs font-semibold text-slate-900 focus:bg-white focus:outline-none"
                   >
                     {[1, 2, 3, 4, 5, 6].map((num) => (
@@ -578,11 +581,11 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView, initia
                     ))}
                   </select>
                   <select
-                    value={roomCount}
+                    aria-label="Rooms" value={roomCount}
                     onChange={(e) => setRoomCount(Number(e.target.value))}
                     className="w-full px-2.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#071A33]/12 text-xs font-semibold text-slate-900 focus:bg-white focus:outline-none"
                   >
-                    {[1, 2, 3, 4].map((num) => (
+                    {[1, 2, 3, 4].slice(0, guestCount).map((num) => (
                       <option key={num} value={num}>
                         {num} {num === 1 ? 'Room' : 'Rooms'}
                       </option>
@@ -600,7 +603,7 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView, initia
                 <div className="relative">
                   <input
                     type="text"
-                    value={searchKeyword}
+                    aria-label="Hotel name or amenity" value={searchKeyword}
                     onChange={(e) => setSearchKeyword(e.target.value)}
                     placeholder="e.g. Sukhumvit, Pool..."
                     className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#071A33]/12 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:border-[#086788]"
@@ -732,6 +735,13 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView, initia
               <Building2 className="w-7 h-7" strokeWidth={1.5} />
             </div>
             <h3 className="text-lg font-semibold text-[#071A33]">No hotels match your filters</h3>
+            {stayValid && (searchKeyword.trim() || searchDestination !== 'All') && (
+              <a className="inline-flex min-h-11 items-center rounded-xl bg-sky-800 px-4 font-semibold text-white"
+                href={hotelService.buildHotelPartnerUrl(searchKeyword.trim() || searchDestination, checkInDate, checkOutDate, guestCount, roomCount)}
+                target="_blank" rel="noopener sponsored" onClick={() => recordPartnerEvent('hotel')}>
+                Search more stays on Booking.com ↗
+              </a>
+            )}
             <p className="text-xs text-slate-600 max-w-md mx-auto">
               Try adjusting your destination, budget filter, or clearing the star rating filter to see more options.
             </p>
@@ -866,9 +876,10 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView, initia
                         </span>
                         <span className="text-[11px] text-slate-500 font-medium">/ night</span>
                       </div>
-                      <span className="text-[11px] text-slate-400 block line-through tabular-nums">
-                        ৳{hotel.originalPriceBDT.toLocaleString()}
-                      </span>
+                      {stayValid && <p className="mt-1 text-sm font-semibold text-sky-900">
+                        Est. ৳{(hotel.pricePerNightBDT * nights * roomCount).toLocaleString('en-US')} · {nights} night{nights !== 1 && 's'} · {roomCount} room{roomCount !== 1 && 's'}
+                      </p>}
+
                     </div>
 
                     <div className="flex items-center gap-2">
@@ -882,9 +893,9 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView, initia
                       </button>
 
                       <a
-                        href={stayValid ? hotelService.buildHotelPartnerUrl(hotel.name, checkInDate, checkOutDate) : undefined}
+                        href={stayValid ? hotelService.buildHotelPartnerUrl(hotel.name, checkInDate, checkOutDate, guestCount, roomCount) : undefined}
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel="noopener noreferrer sponsored"
                         className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 rounded-xl bg-[#FAF8F5] hover:bg-slate-100 border border-[#071A33]/12 text-[#071A33] transition-colors"
                         onClick={() => { if (stayValid) recordPartnerEvent('hotel'); }}
                         title="View on Booking Partner"
@@ -926,7 +937,7 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView, initia
                 <span>Azraq Hotel Concierge</span>
               </div>
               <h3 className="text-xl font-bold text-slate-900 font-poppins">
-                Request Room Hold: {activeHotelQuote.name}
+                Request a quote for {activeHotelQuote.name}
               </h3>
               <p className="text-xs text-slate-500">
                 {activeHotelQuote.city}, {activeHotelQuote.country} • {activeHotelQuote.roomType}
@@ -1013,7 +1024,7 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView, initia
                   className="px-6 py-2.5 rounded-xl bg-[#0759B8] hover:bg-blue-700 text-white font-extrabold text-xs shadow-md transition-all flex items-center gap-2 disabled:opacity-50"
                 >
                   <Building2 className="w-3.5 h-3.5" />
-                  <span>{isSubmittingQuote ? 'Submitting...' : 'Submit Room Hold Request'}</span>
+                  <span>{isSubmittingQuote ? 'Submitting...' : 'Request quote'}</span>
                 </button>
               </div>
             </form>
