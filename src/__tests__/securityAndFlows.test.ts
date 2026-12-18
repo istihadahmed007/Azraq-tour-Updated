@@ -26,11 +26,12 @@ describe('Security & Business Flow Regression Suite', () => {
     const before = (await (await report(adminToken)).json()).partnerCounts;
     expect((await event('connection','https://example.org')).status).toBe(403);
     expect((await event('unknown')).status).toBe(400);
+    expect((await event('kkday','https://www.azraqtrips.com')).status).toBe(204);
     const response = await event('connection');
     expect(response.status).toBe(204);
     expect(response.headers.get('access-control-allow-origin')).toBe('https://flights.azraqtrips.com');
     const after = (await (await report(adminToken)).json()).partnerCounts;
-    expect(after).toEqual({ ...before, connection: before.connection + 1 });
+    expect(after).toEqual({ ...before, kkday: before.kkday + 1, connection: before.connection + 1 });
   });
 
   it('sets browser protections before API handlers', async () => {

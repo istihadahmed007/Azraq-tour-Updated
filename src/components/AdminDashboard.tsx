@@ -1213,7 +1213,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
             <p className="text-sm text-slate-600 my-2">Approximate browser events since tracking began. See Travelpayouts for bookings and commissions.</p>
             <dl className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {Object.entries(partnerCounts).map(([name,count]) => {
-                const labels: Record<string,string> = {search:'Flight searches',connection:'Connection errors',offers:'Results displayed',fallback:'Aviasales backup clicks'};
+                const labels: Record<string,string> = {kkday:'KKday clicks',search:'Flight searches',connection:'Connection errors',offers:'Results displayed',fallback:'Aviasales backup clicks'};
                 return <div key={name} className="rounded-xl bg-slate-50 p-3">
                   <dt className="text-sm capitalize">{labels[name] || name+' clicks'}</dt>
                   <dd className="font-bold text-xl">{count}</dd>

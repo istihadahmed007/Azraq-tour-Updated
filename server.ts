@@ -1488,7 +1488,7 @@ app.post("/api/admin/settings", requireAdmin, (req, res) => {
 
 // 1. Health check
 app.get(["/api/health", "/healthz"], (req, res) => {
-  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.12", time: new Date().toISOString() });
+  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.13", time: new Date().toISOString() });
 });
 
 // Helper function to build dynamic, tailored, high-detail itineraries when external API tiers are exhausted
@@ -7437,7 +7437,7 @@ app.post("/api/admin/notifications/mark-read", requireAdmin, (req, res) => {
 });
 
 // Anonymous, approximate first-party diagnostics. Never count these as sales.
-const partnerEvents = ['search', 'connection', 'offers', 'fallback', 'hotel', 'aviasales', 'klook', 'airalo', 'yesim', 'kiwitaxi', 'gettransfer'];
+const partnerEvents = ['search', 'connection', 'offers', 'fallback', 'hotel', 'kkday', 'aviasales', 'klook', 'airalo', 'yesim', 'kiwitaxi', 'gettransfer'];
 const partnerFile = path.join(DATA_DIR, '.partner_counts_db.json');
 type DailyCounts = Record<string,Record<string,number>>;
 let partnerDays: DailyCounts = {};

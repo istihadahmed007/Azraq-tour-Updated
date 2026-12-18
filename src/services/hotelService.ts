@@ -58,12 +58,4 @@ export const hotelService = {
 
     return await res.json();
   },
-
-  // Build verified booking partner search deep link (Travelpayouts Booking.com partner handoff)
-  buildHotelPartnerUrl(destination: string, checkIn?: string, checkOut?: string, guests = 2, rooms = 1): string {
-    const query = encodeURIComponent(destination);
-    const bookingUrl = `https://www.booking.com/searchresults.html?ss=${query}&checkin=${checkIn || ''}&checkout=${checkOut || ''}&group_adults=${guests}&no_rooms=${rooms}&selected_currency=BDT`;
-    // Travelpayouts Booking.com campaign (p=4115) with official Azraq marker 765415 and TRS 565363
-    return `https://tp.media/r?marker=765415&trs=565363&p=4115&u=${encodeURIComponent(bookingUrl)}`;
-  },
 };

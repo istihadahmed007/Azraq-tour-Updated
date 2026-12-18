@@ -1,4 +1,4 @@
-import { recordPartnerEvent } from '../data/agencyConfig';
+import { getAffiliateLink, trackAffiliateClick } from '../data/agencyConfig';
 import { showCardPlaceholder } from '../utils/cardImage';
 import { stayNights, validStay, type HotelSearch } from '../utils/hotelSearch';
 import { tripDate } from '../utils/tripDates';
@@ -728,6 +728,19 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView, initia
           </div>
         </div>
 
+        <aside aria-label="KKday travel partner" className="my-5 flex flex-col gap-4 rounded-2xl border border-sky-200 bg-sky-50 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="max-w-xl">
+            <h2 className="text-lg font-bold text-[#071A33]">Explore more of your trip with KKday</h2>
+            <p className="mt-1 text-sm text-slate-700">Opens the KKday homepage in a new tab. Enter your destination and dates there to see available options.</p>
+            <p className="mt-2 text-xs text-slate-600">We may earn a commission on eligible bookings at no extra cost to you.</p>
+          </div>
+          <a href={getAffiliateLink('kkday')} target="_blank" rel="noopener sponsored"
+            onClick={() => trackAffiliateClick('kkday', 'hotels')}
+            className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#075672] px-5 text-sm font-bold text-white hover:bg-[#071A33]">
+            Explore KKday <ExternalLink aria-hidden="true" className="h-4 w-4" />
+          </a>
+        </aside>
+
         {/* Empty State */}
         {filteredHotels.length === 0 ? (
           <div className="bg-white rounded-2xl p-12 text-center border border-[#071A33]/10 shadow-xs max-w-xl mx-auto space-y-4">
@@ -735,13 +748,6 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView, initia
               <Building2 className="w-7 h-7" strokeWidth={1.5} />
             </div>
             <h3 className="text-lg font-semibold text-[#071A33]">No hotels match your filters</h3>
-            {stayValid && (searchKeyword.trim() || searchDestination !== 'All') && (
-              <a className="inline-flex min-h-11 items-center rounded-xl bg-sky-800 px-4 font-semibold text-white"
-                href={hotelService.buildHotelPartnerUrl(searchKeyword.trim() || searchDestination, checkInDate, checkOutDate, guestCount, roomCount)}
-                target="_blank" rel="noopener sponsored" onClick={() => recordPartnerEvent('hotel')}>
-                Search more stays on Booking.com ↗
-              </a>
-            )}
             <p className="text-xs text-slate-600 max-w-md mx-auto">
               Try adjusting your destination, budget filter, or clearing the star rating filter to see more options.
             </p>
@@ -892,17 +898,7 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView, initia
                         <span>Request Quote</span>
                       </button>
 
-                      <a
-                        href={stayValid ? hotelService.buildHotelPartnerUrl(hotel.name, checkInDate, checkOutDate, guestCount, roomCount) : undefined}
-                        target="_blank"
-                        rel="noopener noreferrer sponsored"
-                        className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 rounded-xl bg-[#FAF8F5] hover:bg-slate-100 border border-[#071A33]/12 text-[#071A33] transition-colors"
-                        onClick={() => { if (stayValid) recordPartnerEvent('hotel'); }}
-                        title="View on Booking Partner"
-                      >
-                        <span className="text-xs font-semibold mr-1">Check rates</span>
-                        <ExternalLink className="w-4 h-4" />
-                      </a>
+
                     </div>
                   </div>
                 </div>

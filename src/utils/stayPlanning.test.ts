@@ -1,6 +1,6 @@
 import { it, expect } from 'vitest';
 import { validStay, stayNights, hotelQuery, readHotelQuery } from './hotelSearch';
-import { hotelService } from '../services/hotelService';
+import { getAffiliateLink } from '../data/agencyConfig';
 
 it('rejects impossible dates and counts nights through leap day', () => {
   expect(validStay('2027-02-29','2027-03-01','2027-01-01')).toBe(false);
@@ -8,16 +8,8 @@ it('rejects impossible dates and counts nights through leap day', () => {
   expect(stayNights('','2028-03-01')).toBe(0);
 });
 
-it('keeps party, dates, property and affiliate attribution through the hotel redirect', () => {
-  const link = new URL(hotelService.buildHotelPartnerUrl('Bay & Beach', '2028-02-28', '2028-03-01', 5, 3));
-  expect(link.hostname).toBe('tp.media');
-  expect(link.searchParams.get('marker')).toBe('765415');
-  expect(link.searchParams.get('trs')).toBe('565363');
-  const destination = new URL(link.searchParams.get('u')!);
-  expect(destination.hostname).toBe('www.booking.com');
-  expect(Object.fromEntries(destination.searchParams)).toMatchObject({
-    ss:'Bay & Beach', checkin:'2028-02-28', checkout:'2028-03-01', group_adults:'5', no_rooms:'3', selected_currency:'BDT'
-  });
+it('preserves the exact KKday short link without appending stay details', () => {
+  expect(getAffiliateLink('kkday')).toBe('https://kkday.tp.st/jOswvry0');
 });
 
 it('restores the original search on refresh and rejects outdated or impossible room combinations', () => {

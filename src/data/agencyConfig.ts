@@ -1,4 +1,5 @@
 export const AZRAQ_AFFILIATE_LINKS = {
+  kkday: 'https://kkday.tp.st/jOswvry0',
   aviasales: 'https://aviasales.tp.st/iSztvBRi',
   klook: 'https://klook.tp.st/aXDQ3uLD',
   airalo: 'https://airalo.tp.st/tsOiboPM',
@@ -50,7 +51,7 @@ export function trackAffiliateClick(brand: AffiliateBrand, placement: string): v
 }
 
 export const AFFILIATE_DISCLOSURE_TEXT =
-  'Affiliate Disclosure: Flight comparison is powered by our White Label engine at flights.azraqtrips.com. Tours, travel eSIMs, and airport transfers are fulfilled through authorized global partners (Klook, Airalo, Yesim, Kiwitaxi, GetTransfer, Aviasales). Azraq Trips may earn an affiliate commission on qualifying purchases at no extra cost to you. Final prices and terms are established on respective partner websites.';
+  'Affiliate Disclosure: Flight comparison is powered by our White Label engine at flights.azraqtrips.com. Tours, travel eSIMs, and airport transfers are fulfilled through authorized global partners (KKday, Klook, Airalo, Yesim, Kiwitaxi, GetTransfer, Aviasales). Azraq Trips may earn an affiliate commission on qualifying purchases at no extra cost to you. Final prices and terms are established on respective partner websites.';
 
 export interface AgencyConfig {
   agencyName: string;
