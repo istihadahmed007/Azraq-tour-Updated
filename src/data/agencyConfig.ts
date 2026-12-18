@@ -7,6 +7,11 @@ export const AZRAQ_AFFILIATE_LINKS = {
   gettransfer: 'https://gettransfer.tp.st/L24TtJvV',
 } as const;
 
+export function recordPartnerEvent(event: keyof typeof AZRAQ_AFFILIATE_LINKS | 'hotel' | 'search' | 'fallback') {
+  if (typeof window === 'undefined' || !['www.azraqtrips.com','azraqtrips.com'].includes(window.location.hostname)) return;
+  void fetch('/api/partner-event/'+event, {method:'POST',credentials:'omit',referrerPolicy:'origin',keepalive:true}).catch(() => {});
+}
+
 export type AffiliateBrand = keyof typeof AZRAQ_AFFILIATE_LINKS;
 
 /**
@@ -27,6 +32,7 @@ export function getAffiliateLink(brand: AffiliateBrand, placement?: string): str
 export function trackAffiliateClick(brand: AffiliateBrand, placement: string): void {
   try {
     if (typeof window !== 'undefined') {
+      recordPartnerEvent(brand);
       const detail = {
         event: 'affiliate_click',
         brand,

@@ -1,3 +1,4 @@
+import { recordPartnerEvent } from '../data/agencyConfig';
 import { showCardPlaceholder } from '../utils/cardImage';
 import { validStay, type HotelSearch } from '../utils/hotelSearch';
 import { tripDate } from '../utils/tripDates';
@@ -885,8 +886,10 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView, initia
                         target="_blank"
                         rel="noopener noreferrer"
                         className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 rounded-xl bg-[#FAF8F5] hover:bg-slate-100 border border-[#071A33]/12 text-[#071A33] transition-colors"
+                        onClick={() => { if (stayValid) recordPartnerEvent('hotel'); }}
                         title="View on Booking Partner"
                       >
+                        <span className="text-xs font-semibold mr-1">Check rates</span>
                         <ExternalLink className="w-4 h-4" />
                       </a>
                     </div>

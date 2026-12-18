@@ -1487,7 +1487,7 @@ app.post("/api/admin/settings", requireAdmin, (req, res) => {
 
 // 1. Health check
 app.get(["/api/health", "/healthz"], (req, res) => {
-  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.9", time: new Date().toISOString() });
+  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.10", time: new Date().toISOString() });
 });
 
 // Helper function to build dynamic, tailored, high-detail itineraries when external API tiers are exhausted
@@ -7435,8 +7435,42 @@ app.post("/api/admin/notifications/mark-read", requireAdmin, (req, res) => {
   res.json({ success: true, notifications: notificationsStore });
 });
 
+// Anonymous, approximate first-party diagnostics. Never count these as sales.
+const partnerEvents = ['search', 'connection', 'offers', 'fallback', 'hotel', 'aviasales', 'klook', 'airalo', 'yesim', 'kiwitaxi', 'gettransfer'];
+const partnerFile = path.join(DATA_DIR, '.partner_counts_db.json');
+type DailyCounts = Record<string,Record<string,number>>;
+let partnerDays: DailyCounts = {};
+try {
+  if (fs.existsSync(partnerFile)) partnerDays = JSON.parse(fs.readFileSync(partnerFile,'utf8'));
+} catch { console.warn('Could not restore partner activity'); }
+function partnerWindow() {
+  const cutoff = new Date(Date.now()-29*86400000).toISOString().slice(0,10);
+  for (const day of Object.keys(partnerDays)) if (day < cutoff) delete partnerDays[day];
+  return Object.values(partnerDays);
+}
+let partnerFlush: ReturnType<typeof setTimeout> | undefined;
+app.post('/api/partner-event/:event', (req,res) => {
+  const origin = req.get('origin');
+  if (!origin || !['https://www.azraqtrips.com','https://azraqtrips.com','https://flights.azraqtrips.com'].includes(origin)) return res.sendStatus(403);
+  const name = req.params.event;
+  if (!partnerEvents.includes(name)) return res.sendStatus(400);
+  partnerWindow();
+  const day = partnerDays[new Date().toISOString().slice(0,10)] ??= {};
+  day[name] = (day[name] || 0) + 1;
+  if (!partnerFlush && process.env.NODE_ENV !== 'test') partnerFlush = setTimeout(() => {
+    partnerFlush = undefined;
+    try {
+      fs.writeFileSync(partnerFile+'.tmp',JSON.stringify(partnerDays));
+      fs.renameSync(partnerFile+'.tmp',partnerFile);
+    } catch { console.warn('Partner activity storage unavailable'); }
+  }, 1500);
+  res.set('Access-Control-Allow-Origin',origin).status(204).end();
+});
 app.get("/api/admin/activity-logs", requireAdmin, (req, res) => {
-  res.json({ success: true, activityLogs: activityLogsStore });
+  const days = partnerWindow();
+  const partnerCounts = Object.fromEntries(partnerEvents.map(name =>
+    [name, days.reduce((sum, row) => sum + (row[name] || 0), 0)]));
+  res.json({ success: true, activityLogs: activityLogsStore, partnerCounts });
 });
 
 // --- Tour Package Management Database ---

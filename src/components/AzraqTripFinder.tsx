@@ -24,9 +24,10 @@ import {
   POPULAR_AIRPORTS,
   BANGLADESH_AIRPORTS,
   Airport,
+  getAviasalesSearchKey,
   trackFlightSearchEvent,
 } from '../data/flightsData';
-import { AZRAQ_AGENCY_CONFIG } from '../data/agencyConfig';
+import { AZRAQ_AGENCY_CONFIG, recordPartnerEvent } from '../data/agencyConfig';
 import { AirportAutocompleteField } from './AirportAutocompleteField';
 import { FlightDatepickerModal } from './FlightDatepickerModal';
 
@@ -215,6 +216,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
 
     setValidationError(null);
     setIsSubmitting(true);
+    recordPartnerEvent('search');
 
     trackFlightSearchEvent('search_submitted', {
       origin: origin.code,
@@ -781,6 +783,18 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                 )}
               </div>
             </div>
+
+            {tripType !== 'multi' && origin.code !== destination.code && departureDate >= todayStr &&
+              (tripType !== 'round' || returnDate >= departureDate) && (
+              <a className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#075a68] underline underline-offset-4"
+                href={'https://www.aviasales.com/search/' + getAviasalesSearchKey({
+                  origin: origin.code, destination: destination.code, departDate: departureDate,
+                  returnDate, tripType, adults, children, infants, cabin: cabinClass,
+                }) + '?marker=765415&trs=565363&currency=bdt&locale=en'}
+                onClick={() => recordPartnerEvent('fallback')} target="_blank" rel="noopener sponsored">
+                Search unavailable? Try the same trip on Aviasales ↗
+              </a>
+            )}
 
             {/* Validation Error Message */}
             {validationError && (

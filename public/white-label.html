@@ -901,6 +901,21 @@
       .az-section-head .az-section-label {text-align:left}
       .az-nav-links::-webkit-scrollbar {display:none}
     }
+
+    #az-backup, #az-route-picker {
+      color:#102741;background:#f1fbff;border:1px solid #badce5;border-radius:18px;
+      padding:16px;line-height:1.55;font-size:15px;
+    }
+    #az-backup {margin-bottom:16px}
+    #az-route-picker {width:min(92%,370px);padding:24px}
+    #az-route-picker::backdrop {background:#071a3399}
+    #az-route-picker input {display:block;width:100%;margin:8px 0 16px;padding:10px;background:white;border:1px solid #98b2ca;border-radius:10px;font:inherit}
+    #az-route-picker button,#az-backup a {
+      display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;
+      background:#006e71;color:white;border:0;border-radius:12px;font:inherit;font-weight:600;cursor:pointer;
+    }
+    #az-backup a[hidden]{display:none}
+    #az-route-picker button[type=button],#az-backup a:last-child {background:transparent;color:#07546b}
   </style>
 
   <!-- Travelpayouts Injected Template Tags -->
@@ -996,6 +1011,20 @@
     <!-- Flight Results & Directory: Glassy Surfaces -->
     <section class="az-content">
       <div class="az-shell">
+        <aside hidden id="az-backup" aria-live="polite">
+          <p>Still waiting for fares? Try another search.</p>
+          <a hidden target="_blank" rel="noopener sponsored">Search on Aviasales ↗</a>
+          <a href="#tpwl-search">Edit search</a>
+        </aside>
+        <dialog id="az-route-picker" aria-labelledby="az-city">
+          <form>
+            <h2 id="az-city"></h2>
+            <p>One way · 1 adult · Economy</p>
+            <label>Departure date<input type="date" required /></label>
+            <button type="submit">Find flights</button>
+            <button type="button">Cancel</button>
+          </form>
+        </dialog>
         <!-- Live Results Target -->
         <section class="az-results" aria-label="Flight results">
           <div id="tpwl-tickets"></div>
@@ -1008,38 +1037,38 @@
               <p class="az-section-label">Popular routes from Dhaka</p>
               <h2 id="routes-title">Start with a destination.</h2>
             </div>
-            <p>Choose a destination below, then enter your route and dates in the search form.</p>
+            <p>Choose a city and departure date for a one-way fare. Use the form above for more travellers or a return trip.</p>
           </div>
           <div class="az-route-grid">
-            <a class="az-route" href="#tpwl-search">
+            <a class="az-route" data-airport="BKK" href="#tpwl-search">
               <small>From DAC</small>
               <b>Bangkok</b>
-              <span>Go to search</span>
+              <span>Choose date</span>
             </a>
-            <a class="az-route" href="#tpwl-search">
+            <a class="az-route" data-airport="DXB" href="#tpwl-search">
               <small>From DAC</small>
               <b>Dubai</b>
-              <span>Go to search</span>
+              <span>Choose date</span>
             </a>
-            <a class="az-route" href="#tpwl-search">
+            <a class="az-route" data-airport="KUL" href="#tpwl-search">
               <small>From DAC</small>
               <b>Kuala Lumpur</b>
-              <span>Go to search</span>
+              <span>Choose date</span>
             </a>
-            <a class="az-route" href="#tpwl-search">
+            <a class="az-route" data-airport="SIN" href="#tpwl-search">
               <small>From DAC</small>
               <b>Singapore</b>
-              <span>Go to search</span>
+              <span>Choose date</span>
             </a>
-            <a class="az-route" href="#tpwl-search">
+            <a class="az-route" data-airport="KTM" href="#tpwl-search">
               <small>From DAC</small>
               <b>Kathmandu</b>
-              <span>Go to search</span>
+              <span>Choose date</span>
             </a>
-            <a class="az-route" href="#tpwl-search">
+            <a class="az-route" data-airport="MLE" href="#tpwl-search">
               <small>From DAC</small>
               <b>Malé</b>
-              <span>Go to search</span>
+              <span>Choose date</span>
             </a>
           </div>
         </section>
@@ -1129,6 +1158,29 @@
       const panel = tickets.parentElement;
       const label = loader.querySelector('span');
       const retry = loader.querySelector('a');
+      const picker = document.getElementById('az-route-picker');
+      const date = picker.querySelector('input');
+      document.querySelectorAll('.az-route[data-airport]').forEach(link => {
+        link.addEventListener('click', event => {
+          if (!picker.showModal) return;
+          event.preventDefault();
+          picker.dataset.code = link.dataset.airport;
+          picker.querySelector('h2').textContent = 'Dhaka → ' + link.querySelector('b').textContent;
+          const now = new Date();
+          date.min = new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+          const end = new Date(date.min);
+          end.setUTCFullYear(end.getUTCFullYear()+1);
+          end.setUTCDate(end.getUTCDate()-1);
+          date.max = end.toISOString().slice(0,10);
+          picker.showModal();
+        });
+      });
+      picker.querySelector('button[type=button]').onclick = () => picker.close();
+      picker.querySelector('form').onsubmit = event => {
+        event.preventDefault();
+        const key = 'DAC'+date.value.slice(8)+date.value.slice(5,7)+picker.dataset.code+'1';
+        location.assign('https://flights.azraqtrips.com/?flightSearch='+key+'&marker=765415&trs=565363&currency=bdt');
+      };
       if (loader.hasAttribute('data-preview')) {
         sky.hidden = false;
         panel.hidden = true;
@@ -1145,6 +1197,24 @@
       const failureSelector = ['NoFlightsModal','NoConnectionModal','BadSearchModal','NoTicketModal']
         .map(name => '[class*="' + name + '-module__"]').join(',');
       const hasRoute = () => new URLSearchParams(location.search).has('flightSearch');
+      const backup = document.getElementById('az-backup');
+      const partner = backup.querySelector('a');
+      const record = name => {
+        if (location.hostname !== 'flights.azraqtrips.com') return;
+        fetch('https://www.azraqtrips.com/api/partner-event/'+name, {
+          method:'POST', credentials:'omit', referrerPolicy:'origin',keepalive:true
+        }).catch(() => {});
+      };
+      partner.onclick = () => record('fallback');
+      let outcome = '';
+      function offerBackup(message) {
+        const key = new URLSearchParams(location.search).get('flightSearch') || '';
+        const valid = /^[A-Z]{3}[0-9]{4}[A-Z]{3}(?:[0-9]{4})?[cywf]?[1-9][0-9]{0,2}$/.test(key);
+        partner.hidden = !valid;
+        if (valid) partner.href = 'https://www.aviasales.com/search/'+key+'?marker=765415&trs=565363&currency=bdt&locale=en';
+        backup.querySelector('p').textContent = message;
+        backup.hidden = false;
+      }
       let pending = hasRoute();
       let sawProgress = false;
       let slowTimer, settleTimer, frame;
@@ -1161,6 +1231,7 @@
           slowTimer = setTimeout(() => {
             label.textContent = 'Still waiting for the flight provider. ';
             retry.hidden = false;
+            if (hasRoute()) offerBackup('Still waiting? You can also compare fares on Aviasales.');
           }, 30000);
         }
         if (retry.hidden) label.textContent = pending ? 'Comparing flight options…' : 'Opening flight search…';
@@ -1174,6 +1245,14 @@
         const ready = form.scrollHeight > 32;
         const populated = !!list.querySelector('[class*="FlightCard-module__card___"],[class*="TicketsWidget-module__wrapper"]');
         panel.classList.toggle('is-empty', !busy && !populated && tickets.scrollHeight <= 48);
+        if (failed && outcome !== 'error') {
+          outcome = 'error';
+          const offline = failed.matches('[class*="NoConnectionModal-module__"]');
+          if (offline) record('connection');
+          offerBackup(offline ? 'The flight provider could not connect. Try Aviasales or edit your search.' : 'No fares available for this search. Try another date or provider.');
+        } else if (!failed && busy && outcome === 'offers') {
+          outcome = '';
+        }
         if (failed || busy) {
           clearTimeout(settleTimer);
           settleTimer = null;
@@ -1186,12 +1265,19 @@
             update();
           }, 550);
         }
+        if (!pending && !failed && !busy && outcome !== 'offers' && list.querySelector('[class*="FlightCard-module__card___"]')) {
+          outcome = 'offers';
+          backup.hidden = true;
+          record('offers');
+        }
         render(!failed && (!ready || pending));
       }
       function schedule() {
         if (!frame) frame = requestAnimationFrame(update);
       }
       function start() {
+        backup.hidden = true;
+        outcome = '';
         clearTimeout(settleTimer);
         settleTimer = null;
         sawProgress = false;
@@ -1224,7 +1310,14 @@
         if (hasRoute()) start();
         else { pending = sawProgress = false; schedule(); }
       }
-      window.navigation?.addEventListener('currententrychange',routeChanged);
+      let previousKey = new URLSearchParams(location.search).get('flightSearch');
+      window.navigation?.addEventListener('currententrychange', () => {
+        const key = new URLSearchParams(location.search).get('flightSearch');
+        if (key !== previousKey) {
+          previousKey = key;
+          routeChanged();
+        }
+      });
       window.addEventListener('popstate',routeChanged);
       update();
     })();

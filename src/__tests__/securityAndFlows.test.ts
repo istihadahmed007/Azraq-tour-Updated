@@ -16,6 +16,23 @@ describe('Security & Business Flow Regression Suite', () => {
   let dynamicOwnerEmail: string;
   const originalFetch = globalThis.fetch;
 
+  it('accepts known partner events and restricts aggregate reports to administrators', async () => {
+    const event = (name: string, origin = 'https://flights.azraqtrips.com') =>
+      fetch(baseUrl + '/api/partner-event/' + name, { method: 'POST', headers: { Origin: origin } });
+    const report = (token: string) => fetch(baseUrl + '/api/admin/activity-logs', {
+      headers: { Authorization: 'Bearer ' + token },
+    });
+    expect((await report(testUserToken)).status).toBe(403);
+    const before = (await (await report(adminToken)).json()).partnerCounts;
+    expect((await event('connection','https://example.org')).status).toBe(403);
+    expect((await event('unknown')).status).toBe(400);
+    const response = await event('connection');
+    expect(response.status).toBe(204);
+    expect(response.headers.get('access-control-allow-origin')).toBe('https://flights.azraqtrips.com');
+    const after = (await (await report(adminToken)).json()).partnerCounts;
+    expect(after).toEqual({ ...before, connection: before.connection + 1 });
+  });
+
   it('sets browser protections before API handlers', async () => {
     const { headers } = await fetch(baseUrl + '/api/health');
     expect(headers.has('x-powered-by')).toBe(false);

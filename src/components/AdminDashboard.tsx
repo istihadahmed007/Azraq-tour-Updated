@@ -101,6 +101,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
   // Quotes state
   const [quotes, setQuotes] = useState<QuoteRequest[]>([]);
   const [users, setUsers] = useState<any[]>([]);
+  const [partnerCounts, setPartnerCounts] = useState<Record<string,number> | null>(null);
   const [activityLogs, setActivityLogs] = useState<ActivityLog[]>([]);
   const [notifications, setNotifications] = useState<AdminNotification[]>([]);
   const [isNotifDrawerOpen, setIsNotifDrawerOpen] = useState(false);
@@ -204,10 +205,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
   // Fetch Activity Logs
   const fetchActivityLogs = async () => {
     try {
-      const res = await fetch('/api/admin/activity-logs');
+      const token = localStorage.getItem('azraq_tours_session_token') || localStorage.getItem('azraq_auth_token');
+      const res = await fetch('/api/admin/activity-logs', {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      });
       const data = await res.json();
-      if (data.logs) {
-        setActivityLogs(data.logs);
+      if (res.ok) {
+        setActivityLogs(data.activityLogs ?? data.logs ?? []);
+        setPartnerCounts(data.partnerCounts ?? null);
       }
     } catch (err) {
       console.error('Failed to load activity logs:', err);
@@ -1287,6 +1292,19 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
               <span>Refresh Logs</span>
             </button>
           </div>
+          {partnerCounts && <section className="rounded-3xl bg-white p-5 border border-line text-ink">
+            <h3 className="font-bold">Partner activity · Last 30 days (UTC)</h3>
+            <p className="text-sm text-slate-600 my-2">Approximate browser events since tracking began. See Travelpayouts for bookings and commissions.</p>
+            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {Object.entries(partnerCounts).map(([name,count]) => {
+                const labels: Record<string,string> = {search:'Flight searches',connection:'Connection errors',offers:'Results displayed',fallback:'Aviasales backup clicks'};
+                return <div key={name} className="rounded-xl bg-slate-50 p-3">
+                  <dt className="text-sm capitalize">{labels[name] || name+' clicks'}</dt>
+                  <dd className="font-bold text-xl">{count}</dd>
+                </div>;
+              })}
+            </dl>
+          </section>}
 
           <div className="bg-white rounded-3xl border border-line shadow-studio overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
