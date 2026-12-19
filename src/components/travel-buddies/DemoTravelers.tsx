@@ -22,7 +22,7 @@ function Portrait({ index, large = false }: { index: number; large?: boolean }) 
 
 function DemoBadge() {
   return <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-800">
-    <span aria-hidden="true" className="size-2 rounded-full bg-emerald-500" />Demo
+    <span aria-hidden="true" className="size-2 rounded-full bg-emerald-500" />AI profile
   </span>;
 }
 
@@ -44,7 +44,7 @@ export function DemoTravelers() {
         </button>
       ))}
       <dialog ref={dialog} className="tb-dialog text-center" aria-labelledby="demo-traveler">
-        <button type="button" aria-label="Close demo profile" className="absolute top-2 right-2 grid place-items-center"
+        <button type="button" aria-label="Close AI profile" className="absolute top-2 right-2 grid place-items-center"
           onClick={() => dialog.current?.close()}><X size={20} /></button>
         <div className="flex flex-col items-center gap-2">
           <Portrait index={index} large />
@@ -53,7 +53,7 @@ export function DemoTravelers() {
           <p className="flex items-center gap-1 text-sm text-slate-600"><MapPin size={16} />{current.city}, Bangladesh</p>
           <p className="text-sm leading-relaxed my-2">{current.bio}</p>
           <div className="bg-mist rounded-xl p-3 w-full text-sm font-medium">{current.interest} · {current.place}</div>
-          <p className="text-xs text-slate-600 mt-2">Fictional demo profile with an AI-generated portrait.</p>
+          <p className="text-xs text-slate-600 mt-2">Fictional profile with an AI-generated portrait.</p>
         </div>
       </dialog>
     </>

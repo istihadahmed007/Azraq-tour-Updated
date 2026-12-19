@@ -88,6 +88,17 @@ describe('Azraq Account Profile Picture Upload & Persistence Suite', () => {
     expect(typeof data.url).toBe('string');
     expect(data.url.length).toBeGreaterThan(0);
 
+    if (data.url.startsWith('/uploads/')) {
+      const { avatarDir, communityDir } = await import('../../server/communityStorage');
+      const fs = await import('node:fs');
+      const path = await import('node:path');
+      expect(avatarDir).toBe(path.join(communityDir, 'uploads', 'avatars'));
+      const stored = fs.readFileSync(path.join(avatarDir, path.basename(data.url)));
+      const img = await fetch(baseUrl + data.url);
+      expect(img.headers.get('content-type')).toBe('image/jpeg');
+      expect(Buffer.from(await img.arrayBuffer()).equals(stored)).toBe(true);
+    }
+
     // Verify persistence via GET /api/auth/me
     const meRes = await fetch(`${baseUrl}/api/auth/me`, {
       headers: {

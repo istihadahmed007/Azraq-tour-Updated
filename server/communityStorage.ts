@@ -42,3 +42,25 @@ export function migrateCommunity() {
   }
   fs.copyFileSync(source, target, fs.constants.COPYFILE_EXCL);
 }
+
+// Keep account identities and profile media across release-directory swaps.
+// Only avatarDir is mounted as public static content.
+export const accountFile = '.users_db.json';
+export const avatarDir = path.join(communityDir, 'uploads', 'avatars');
+
+export function prepareAccountStorage() {
+  fs.mkdirSync(avatarDir, {recursive:true, mode:0o700});
+  if (process.env.DATA_DIR || communityDir === legacy) return;
+  const oldUsers = path.join(legacy, accountFile);
+  const users = path.join(communityDir, accountFile);
+  if (fs.existsSync(oldUsers) && !fs.existsSync(users)) {
+    fs.copyFileSync(oldUsers, users, fs.constants.COPYFILE_EXCL);
+  }
+  const oldUploads = path.join(legacy, 'public', 'uploads');
+  if (!fs.existsSync(oldUploads)) return;
+  for (const file of fs.readdirSync(oldUploads, {withFileTypes:true})) {
+    if (!file.isFile() || !/^avatar_[a-zA-Z0-9_-]+\.jpg$/.test(file.name)) continue;
+    const dest = path.join(avatarDir, file.name);
+    if (!fs.existsSync(dest)) fs.copyFileSync(path.join(oldUploads, file.name), dest, fs.constants.COPYFILE_EXCL);
+  }
+}

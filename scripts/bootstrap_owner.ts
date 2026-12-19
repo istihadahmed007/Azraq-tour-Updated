@@ -12,7 +12,7 @@ import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 
-const DATA_DIR = process.env.DATA_DIR || (process.env.VERCEL ? '/tmp' : process.cwd());
+import { communityDir as DATA_DIR } from '../server/communityStorage';
 const DB_FILE = path.join(DATA_DIR, '.users_db.json');
 
 function hashPassword(password: string, existingSalt?: string): { hash: string; salt: string } {

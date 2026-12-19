@@ -1,5 +1,6 @@
 import { HOTEL_SITE, hotelBookingUrl, readHotelQuery } from './src/utils/hotelSearch';
 import "dotenv/config";
+import { accountFile, avatarDir, communityDir, prepareAccountStorage } from "./server/communityStorage";
 import { partnerReport } from "./server/travelpayouts";
 import { tripDate } from "./src/utils/tripDates";
 import express from "express";
@@ -58,7 +59,14 @@ function checkAuthRateLimit(identifier: string, cooldownMs: number = 60000): { a
 
 const PORT = Number(process.env.PORT) || 3000;
 
-// Ensure public/uploads and public/uploads/posts directories exist for permanent media storage
+prepareAccountStorage();
+function removeLocalAvatar(uid: string, url?: string) {
+  if (!url?.startsWith(`/uploads/avatar_${uid}_`) || !/^\/uploads\/avatar_[\w-]+\.jpg$/.test(url)) return;
+  for (const directory of [avatarDir, uploadsDir]) {
+    try { fs.rmSync(path.join(directory, path.basename(url)), {force:true}); }
+    catch { console.warn("Could not remove previous avatar"); }
+  }
+}
 const uploadsDir = path.join(process.cwd(), "public", "uploads");
 
 try {
@@ -101,6 +109,12 @@ app.use("/uploads/posts", express.static(postUploadsDir, {
   },
 }));
 // Keep previously uploaded media reachable at the original URLs.
+app.use("/uploads", express.static(avatarDir, {
+  index: false,
+  setHeaders(res) {
+    res.setHeader("Content-Security-Policy", "sandbox; default-src 'none'; frame-ancestors 'self'");
+  },
+}));
 app.use("/uploads", express.static(uploadsDir, {
   setHeaders(res) {
     res.setHeader("Content-Security-Policy", "sandbox; default-src 'none'; frame-ancestors 'self'");
@@ -272,7 +286,7 @@ interface ServerUser {
   resetTokenExpiry?: number;
 }
 
-const DB_FILE = path.join(DATA_DIR, ".users_db.json");
+const DB_FILE = path.join(communityDir, accountFile);
 
 function isOwnerEmail(email: string): boolean {
   const norm = (email || '').toLowerCase().trim();
@@ -321,9 +335,12 @@ function saveUsersToDisk() {
     usersStore.forEach((val, key) => {
       obj[key] = val;
     });
-    atomicWriteJsonSync(DB_FILE, obj);
+    const tmp = DB_FILE + ".tmp." + process.pid;
+    fs.writeFileSync(tmp, JSON.stringify(obj), {mode:0o600});
+    fs.renameSync(tmp, DB_FILE);
   } catch (err) {
     console.error("Failed to save user DB file:", err);
+    throw new Error("Unable to save account changes");
   }
 }
 
@@ -1329,7 +1346,7 @@ app.post("/api/auth/update-profile", requireAuth, (req, res) => {
         travelBuddiesStore.upsertProfile({
           ...buddy,
           displayName: user.fullName || buddy.displayName,
-          avatarUrl: user.photoURL !== undefined ? user.photoURL : buddy.avatarUrl,
+          avatarUrl: photoURL !== undefined ? photoURL : buddy.avatarUrl,
           homeCity: user.homeLocation || buddy.homeCity,
           bio: user.bio || buddy.bio,
           updatedAt: new Date().toISOString(),
@@ -1546,7 +1563,7 @@ app.get(['/api/hotels/places', '/hotels', '/hotel', '/resorts'], async (req, res
 
 // 1. Health check
 app.get(["/api/health", "/healthz"], (req, res) => {
-  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.26", time: new Date().toISOString() });
+  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.27", time: new Date().toISOString() });
 });
 
 // Helper function to build dynamic, tailored, high-detail itineraries when external API tiers are exhausted
@@ -8248,52 +8265,25 @@ app.post("/api/upload/avatar", requireAuth, async (req, res) => {
       }
     }
 
-    // 2. Fallback: Save to public/uploads
+    // The URL stays compatible with both old and new avatar storage.
     if (!finalUrl) {
-      if (!fs.existsSync(uploadsDir)) {
-        fs.mkdirSync(uploadsDir, { recursive: true });
-      }
       const filename = `avatar_${authUser.uid}_${Date.now()}.jpg`;
-      const diskPath = path.join(uploadsDir, filename);
-      fs.writeFileSync(diskPath, optimizedBuffer);
+      fs.writeFileSync(path.join(avatarDir, filename), optimizedBuffer, {flag:"wx"});
       finalUrl = `/uploads/${filename}`;
     }
 
-    // 3. PERSIST to usersStore & save to disk
     const userRecord = usersStore.get(authUser.email.toLowerCase());
-    if (userRecord) {
-      const oldPhotoUrl = userRecord.photoURL;
-      // Clean up previous local avatar file if it belonged to this authenticated user
-      if (oldPhotoUrl && oldPhotoUrl.startsWith(`/uploads/avatar_${authUser.uid}_`)) {
-        try {
-          const oldFilePath = path.join(uploadsDir, path.basename(oldPhotoUrl));
-          if (fs.existsSync(oldFilePath)) {
-            fs.unlinkSync(oldFilePath);
-          }
-        } catch (cleanupErr) {
-          console.warn("[Avatar Upload] Cleanup old file notice:", cleanupErr);
-        }
-      }
-
-      userRecord.photoURL = finalUrl;
-      userRecord.updatedAt = new Date().toISOString();
-      usersStore.set(userRecord.email.toLowerCase(), userRecord);
-      saveUsersToDisk();
+    if (!userRecord) return res.status(404).json({success:false,error:"Account unavailable."});
+    const oldPhotoUrl = userRecord.photoURL;
+    travelBuddiesStore.refresh();
+    const buddy = travelBuddiesStore.getProfile(authUser.uid);
+    if (buddy) {
+      travelBuddiesStore.upsertProfile({...buddy, avatarUrl:finalUrl, updatedAt:new Date().toISOString()});
     }
-
-    // 4. Sync to Travel Buddies social community profile
-    try {
-      const buddy = travelBuddiesStore.getProfile(authUser.uid);
-      if (buddy) {
-        travelBuddiesStore.upsertProfile({
-          ...buddy,
-          avatarUrl: finalUrl,
-          updatedAt: new Date().toISOString(),
-        });
-      }
-    } catch (buddyErr) {
-      console.warn("[Avatar Upload] Travel buddies sync notice:", buddyErr);
-    }
+    userRecord.photoURL = finalUrl;
+    userRecord.updatedAt = new Date().toISOString();
+    saveUsersToDisk();
+    if (oldPhotoUrl !== finalUrl) removeLocalAvatar(authUser.uid, oldPhotoUrl);
 
     return res.json({
       success: true,
@@ -8315,15 +8305,7 @@ app.delete("/api/upload/avatar", requireAuth, (req, res) => {
     const userRecord = usersStore.get(authUser.email.toLowerCase());
     if (userRecord) {
       const oldPhotoUrl = userRecord.photoURL;
-      if (oldPhotoUrl && oldPhotoUrl.startsWith(`/uploads/avatar_${authUser.uid}_`)) {
-        try {
-          const oldFilePath = path.join(uploadsDir, path.basename(oldPhotoUrl));
-          if (fs.existsSync(oldFilePath)) {
-            fs.unlinkSync(oldFilePath);
-          }
-        } catch {}
-      }
-
+      removeLocalAvatar(authUser.uid, oldPhotoUrl);
       userRecord.photoURL = "";
       userRecord.updatedAt = new Date().toISOString();
       usersStore.set(userRecord.email.toLowerCase(), userRecord);

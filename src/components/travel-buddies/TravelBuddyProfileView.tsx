@@ -1,3 +1,4 @@
+import { UserAvatar } from '../UserAvatar';
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   User,
@@ -75,8 +76,7 @@ export const TravelBuddyProfileView: React.FC<TravelBuddyProfileViewProps> = ({
   const [editUsername, setEditUsername] = useState('');
   const [editBio, setEditBio] = useState('');
   const [editHomeCity, setEditHomeCity] = useState('');
-  const [editAvatarUrl, setEditAvatarUrl] = useState('');
-  const [editCoverUrl, setEditCoverUrl] = useState('');
+  const [uploading, setUploading] = useState<'avatar' | 'cover' | null>(null);
   const [editLanguages, setEditLanguages] = useState<string[]>([]);
   const [editStyles, setEditStyles] = useState<string[]>([]);
   const [editDestinations, setEditDestinations] = useState<string[]>([]);
@@ -120,8 +120,7 @@ export const TravelBuddyProfileView: React.FC<TravelBuddyProfileViewProps> = ({
           setEditUsername(res.profile.username);
           setEditBio(res.profile.bio || '');
           setEditHomeCity(res.profile.homeCity || '');
-          setEditAvatarUrl(res.profile.avatarUrl || '');
-          setEditCoverUrl(res.profile.coverUrl || '');
+
           setEditLanguages(res.profile.languages || ['English', 'Bangla']);
           setEditStyles(res.profile.travelStyles || []);
           setEditDestinations(res.profile.destinationsVisited || []);
@@ -189,6 +188,8 @@ export const TravelBuddyProfileView: React.FC<TravelBuddyProfileViewProps> = ({
   };
 
   const handleImageUpload = async (file: File, target: 'avatar' | 'cover') => {
+    if (!file || uploading || isSavingProfile) return;
+    setUploading(target);
     try {
       const dataUrl = await new Promise<string>((resolve, reject) => {
         const reader = new FileReader();
@@ -213,7 +214,8 @@ export const TravelBuddyProfileView: React.FC<TravelBuddyProfileViewProps> = ({
           throw new Error(uploadData.error || 'Failed to update avatar photo');
         }
         finalUrl = uploadData.photoURL || uploadData.url || uploadData.secure_url;
-        setEditAvatarUrl(finalUrl);
+        if (!finalUrl) throw new Error('Avatar upload was not confirmed.');
+        setProfile(prev => prev ? {...prev, avatarUrl: finalUrl} : prev);
         if (updateUserProfile) {
           await updateUserProfile({ photoURL: finalUrl });
         }
@@ -223,11 +225,16 @@ export const TravelBuddyProfileView: React.FC<TravelBuddyProfileViewProps> = ({
           throw new Error(res.error || 'Upload failed');
         }
         finalUrl = res.url;
-        setEditCoverUrl(finalUrl);
+        const saved = await apiUpdateMyProfile({coverUrl: finalUrl});
+        if (!saved.success || saved.profile?.coverUrl !== finalUrl)
+          throw new Error(saved.error || 'Cover could not be saved. Please retry.');
+        setProfile(saved.profile);
       }
       showToast(`${target === 'avatar' ? 'Profile picture' : 'Cover image'} updated successfully!`, 'success');
     } catch (err: any) {
       showToast(err?.message || 'Image processing failed', 'error');
+    } finally {
+      setUploading(null);
     }
   };
 
@@ -239,8 +246,6 @@ export const TravelBuddyProfileView: React.FC<TravelBuddyProfileViewProps> = ({
       username: editUsername.trim().toLowerCase(),
       bio: editBio.trim(),
       homeCity: editHomeCity.trim(),
-      avatarUrl: editAvatarUrl,
-      coverUrl: editCoverUrl,
       languages: editLanguages,
       travelStyles: editStyles,
       destinationsVisited: editDestinations,
@@ -338,11 +343,8 @@ export const TravelBuddyProfileView: React.FC<TravelBuddyProfileViewProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 -mt-16 sm:-mt-20 mb-6">
           {/* Avatar & Identifiers */}
           <div className="flex items-end gap-4">
-            <img
-              src={profile.avatarUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(profile.displayName)}&background=0047BA&color=fff&size=200`}
-              alt={profile.displayName}
-              className="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl object-cover border-4 border-line shadow-studio bg-white"
-            />
+            <UserAvatar size="2xl" name={profile.displayName} photoURL={profile.avatarUrl}
+              className="border-4 border-line shadow-studio" />
             <div className="mb-2">
               <h1 className="text-2xl font-bold text-ink leading-tight flex items-center gap-2">
                 {profile.displayName}
@@ -580,8 +582,9 @@ export const TravelBuddyProfileView: React.FC<TravelBuddyProfileViewProps> = ({
                   <label className="block font-semibold text-ink mb-1">Profile Photo</label>
                   <label className="flex items-center justify-center gap-2 p-3 bg-mist border border-dashed border-line rounded-xl cursor-pointer hover:bg-teal-50 transition-colors">
                     <Camera className="w-4 h-4 text-sea" />
-                    <span className="text-xs text-muted truncate">Upload Photo</span>
+                    <span className="text-xs text-muted truncate">{uploading === 'avatar' ? 'Saving…' : 'Upload Photo'}</span>
                     <input
+                      disabled={!!uploading || isSavingProfile}
                       type="file"
                       accept="image/*"
                       className="hidden"
@@ -594,8 +597,9 @@ export const TravelBuddyProfileView: React.FC<TravelBuddyProfileViewProps> = ({
                   <label className="block font-semibold text-ink mb-1">Cover Image</label>
                   <label className="flex items-center justify-center gap-2 p-3 bg-mist border border-dashed border-line rounded-xl cursor-pointer hover:bg-teal-50 transition-colors">
                     <Camera className="w-4 h-4 text-sea" />
-                    <span className="text-xs text-muted truncate">Upload Cover</span>
+                    <span className="text-xs text-muted truncate">{uploading === 'cover' ? 'Saving…' : 'Upload Cover'}</span>
                     <input
+                      disabled={!!uploading || isSavingProfile}
                       type="file"
                       accept="image/*"
                       className="hidden"
@@ -728,7 +732,7 @@ export const TravelBuddyProfileView: React.FC<TravelBuddyProfileViewProps> = ({
                 </button>
                 <button
                   type="submit"
-                  disabled={isSavingProfile}
+                  disabled={isSavingProfile || !!uploading}
                   className="px-6 py-2 rounded-xl bg-gradient-to-r from-sea to-sea text-white font-bold shadow-studio"
                 >
                   {isSavingProfile ? 'Saving...' : 'Save Profile'}
