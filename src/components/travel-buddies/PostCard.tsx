@@ -225,7 +225,6 @@ export const PostCard: React.FC<PostCardProps> = ({
               {(post.profile?.is_verified || isAzraqOfficial) && (
                 <CheckCircle2 className="w-3.5 h-3.5 text-sea shrink-0" />
               )}
-              {isAzraqOfficial && <span className="rounded-full bg-blue-50 text-blue-800 px-2 text-xs font-semibold">Bot</span>}
               {renderTypeBadge()}
             </div>
             <div className="flex items-center gap-2 text-xs text-muted">

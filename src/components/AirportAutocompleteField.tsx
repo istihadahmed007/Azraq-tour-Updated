@@ -303,7 +303,7 @@ export const AirportAutocompleteField: React.FC<AirportAutocompleteFieldProps> =
             {icon ? icon : <Plane className="w-4 h-4" />}
           </div>
           <div className="min-w-0 flex-1">
-            <div className="text-[11px] font-medium text-slate-500 whitespace-nowrap">
+            <div className="text-xs font-medium text-slate-600 whitespace-nowrap">
               {label}
             </div>
             <div className="text-base sm:text-lg font-semibold text-[#071A33] truncate leading-tight mt-0.5 whitespace-nowrap">

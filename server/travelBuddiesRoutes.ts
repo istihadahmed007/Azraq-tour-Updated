@@ -1221,7 +1221,7 @@ export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): e
     const caller = (req as any).user as UserLookup;
     const { targetUserId, recipientId, text } = req.body;
     const target = targetUserId || recipientId;
-    if(target===BOT)return res.status(400).json({success:false,error:'This automated account cannot receive messages.'});
+    if(target===BOT)return res.status(400).json({success:false,error:'For booking support, visit the Azraq Trips Help Center.'});
 
     if (!target || typeof target !== 'string') {
       return res.status(400).json({ success: false, error: 'Missing target traveler ID.' });

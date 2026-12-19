@@ -34,6 +34,11 @@ it("publishes three times per Dhaka calendar day and skips completed slots", asy
   expect(posts).toHaveLength(4);
   expect(quote).toHaveBeenCalledTimes(2);
   expect(profile.userId).toBe(BOT);
+  const originalBio = profile.bio;
+  expect(originalBio).not.toMatch(/automated|bot/i);
+  profile.bio = "Official automated updates from Azraq Trips.";
+  await publish(hours(32), store, quote);
+  expect(profile.bio).toBe(originalBio);
   expect(new Set(posts.map((p) => p.id)).size).toBe(4);
   for (const p of posts.slice(0, 3)) {
     expect(p.caption).not.toContain("USD");

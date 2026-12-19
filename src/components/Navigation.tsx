@@ -789,7 +789,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
                 )}
 
                 <span
-                  className={`text-[10px] tracking-tight mt-1 transition-colors ${
+                  className={`text-[12px] tracking-tight mt-1 transition-colors ${
                     isActive ? 'text-[#073B4C] font-extrabold' : 'text-slate-500'
                   }`}
                 >

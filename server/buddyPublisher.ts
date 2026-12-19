@@ -265,7 +265,11 @@ export async function publish(
   quote = flightPrice,
 ) {
   const time = new Date(now).toISOString();
-  if (!store.getProfile(BOT)) {
+  const bio = "Official Azraq Trips updates. Flights, hotel tips and travel tools. For booking support visit the Help Center.";
+  const profile = store.getProfile(BOT);
+  if (profile?.bio?.startsWith("Official automated updates from Azraq Trips."))
+    store.upsertProfile({ ...profile, bio, updatedAt: time });
+  if (!profile) {
     if (store.isUsernameTaken("azraq_official"))
       throw Error("Official handle unavailable");
     store.upsertProfile({
@@ -274,7 +278,7 @@ export async function publish(
       displayName: "Azraq Trips",
       avatarUrl: "/apple-touch-icon.png",
       coverUrl: "/images/hero/coast.webp",
-      bio: "Official automated updates from Azraq Trips. Flights, hotel tips and travel tools. For booking support visit the Help Center.",
+      bio,
       languages: ["English"],
       travelInterests: [],
       travelStyles: [],

@@ -600,7 +600,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                         <Calendar className="w-4 h-4" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <span className="text-[11px] font-medium text-slate-500 block whitespace-nowrap">
+                        <span className="text-xs font-medium text-slate-600 block whitespace-nowrap">
                           Departure
                         </span>
                         <span className="text-sm sm:text-base font-semibold text-[#071A33] block leading-tight mt-0.5 whitespace-nowrap tabular-nums">
@@ -646,7 +646,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                         <Calendar className="w-4 h-4" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <span className="text-[11px] font-medium text-slate-500 block whitespace-nowrap">
+                        <span className="text-xs font-medium text-slate-600 block whitespace-nowrap">
                           Return
                         </span>
                         <span className="text-sm sm:text-base font-semibold text-[#071A33] block leading-tight mt-0.5 whitespace-nowrap tabular-nums">
@@ -784,7 +784,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                 <div className="w-full h-[54px] px-3 py-1.5 bg-[#FAF8F5] hover:bg-white rounded-xl border border-[#071A33]/12 focus-within:border-[#086788] flex items-center gap-2 transition-colors">
                   <Package className="w-4 h-4 text-[#086788] shrink-0" />
                   <div className="flex-1 min-w-0">
-                    <label className="text-[11px] font-medium text-slate-500 block">
+                    <label className="text-xs font-medium text-slate-600 block">
                       Destination Country
                     </label>
                     <select
@@ -804,7 +804,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                 <div className="w-full h-[54px] px-3 py-1.5 bg-[#FAF8F5] hover:bg-white rounded-xl border border-[#071A33]/12 focus-within:border-[#086788] flex items-center gap-2 transition-colors">
                   <ShieldCheck className="w-4 h-4 text-[#086788] shrink-0" />
                   <div className="flex-1 min-w-0">
-                    <label className="text-[11px] font-medium text-slate-500 block">
+                    <label className="text-xs font-medium text-slate-600 block">
                       Duration
                     </label>
                     <select
@@ -853,7 +853,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                 <div className="w-full h-[54px] px-3 py-1.5 bg-[#FAF8F5] hover:bg-white rounded-xl border border-[#071A33]/12 focus-within:border-[#086788] flex items-center gap-2 transition-colors">
                   <FileCheck2 className="w-4 h-4 text-[#086788] shrink-0" />
                   <div className="flex-1 min-w-0">
-                    <label className="text-[11px] font-medium text-slate-500 block">
+                    <label className="text-xs font-medium text-slate-600 block">
                       Destination Embassy
                     </label>
                     <select
@@ -877,7 +877,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                 <div className="w-full h-[54px] px-3 py-1.5 bg-[#FAF8F5] hover:bg-white rounded-xl border border-[#071A33]/12 focus-within:border-[#086788] flex items-center gap-2 transition-colors">
                   <ShieldCheck className="w-4 h-4 text-[#086788] shrink-0" />
                   <div className="flex-1 min-w-0">
-                    <label className="text-[11px] font-medium text-slate-500 block">
+                    <label className="text-xs font-medium text-slate-600 block">
                       Passport Type
                     </label>
                     <select
@@ -923,7 +923,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                 <div className="w-full h-[54px] px-3 py-1.5 bg-[#FAF8F5] hover:bg-white rounded-xl border border-[#071A33]/12 focus-within:border-[#086788] flex items-center gap-2 transition-colors">
                   <Sparkles className="w-4 h-4 text-[#086788] shrink-0" />
                   <div className="flex-1 min-w-0">
-                    <label className="text-[11px] font-medium text-slate-500 block">
+                    <label className="text-xs font-medium text-slate-600 block">
                       Describe your trip (day-by-day BDT itinerary)
                     </label>
                     <input
