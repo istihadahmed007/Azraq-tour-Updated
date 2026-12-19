@@ -206,6 +206,13 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
         href: 'https://flights.azraqtrips.com/?marker=765415&trs=565363&currency=bdt',
       },
       {
+        id: 'hotels',
+        label: 'Hotels',
+        icon: <Building2 className="w-4 h-4" />,
+        view: 'hotels',
+        isActive: currentView === 'hotels',
+      },
+      {
         id: 'visa',
         label: 'Visa',
         icon: <FileCheck2 className="w-4 h-4" />,

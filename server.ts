@@ -1485,10 +1485,43 @@ app.post("/api/admin/settings", requireAdmin, (req, res) => {
 });
 
 // --- API Endpoints ---
+// Only public destination suggestions. Rates, guest details and payment stay at Nuitée.
+const placeLimits = new Map<string, {until: number, count: number}>();
+app.get('/api/hotels/places', async (req, res) => {
+  const query = typeof req.query.q === 'string' ? req.query.q.trim() : '';
+  if (query.length < 3 || query.length > 100 || !/^[\p{L}\p{M}\p{N} ,.'’()&-]+$/u.test(query)) {
+    return res.status(400).json([]);
+  }
+  const key = req.ip || 'unknown';
+  const now = Date.now();
+  if (placeLimits.size > 1000) {
+    for (const [id, bucket] of placeLimits) if (bucket.until <= now) placeLimits.delete(id);
+    if (placeLimits.size > 5000) return res.status(429).json([]);
+  }
+  let bucket = placeLimits.get(key);
+  if (!bucket || bucket.until <= now) {
+    bucket = {until: now + 60000, count: 0};
+    placeLimits.set(key, bucket);
+  }
+  if (++bucket.count > 60) return res.status(429).json([]);
+  try {
+    const params = new URLSearchParams({query, language:'en'});
+    const response = await fetch('https://azraqtrips.nuitee.link/v1/places/search?' + params,
+      {redirect:'error', signal:AbortSignal.timeout(6000)});
+    if (!response.ok) throw new Error();
+    const {predictions} = await response.json();
+    return res.json(predictions.slice(0, 6).flatMap((item: any) =>
+      typeof item.description === 'string' && typeof item.place_id === 'string' && /^[\w-]{10,250}$/.test(item.place_id)
+        ? [{label:item.description.slice(0,180), id:item.place_id}] : []));
+  } catch {
+    return res.status(502).json([]);
+  }
+});
+
 
 // 1. Health check
 app.get(["/api/health", "/healthz"], (req, res) => {
-  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.13", time: new Date().toISOString() });
+  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.14", time: new Date().toISOString() });
 });
 
 // Helper function to build dynamic, tailored, high-detail itineraries when external API tiers are exhausted

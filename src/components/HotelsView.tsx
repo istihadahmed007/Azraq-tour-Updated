@@ -1,3 +1,4 @@
+import { LiveHotelSearch } from './LiveHotelSearch';
 import { getAffiliateLink, trackAffiliateClick } from '../data/agencyConfig';
 import { showCardPlaceholder } from '../utils/cardImage';
 import { stayNights, validStay, type HotelSearch } from '../utils/hotelSearch';
@@ -337,6 +338,7 @@ interface HotelsViewProps {
 export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView, initialSearch }) => {
   const { user, showToast } = useAuth();
 
+  const [quotes, setQuotes] = useState(false);
   // Search & Filter State
   const city = initialSearch?.city || '';
   const destination = CURATED_HOTELS.find(h => h.destination.toLowerCase() === city.toLowerCase())?.destination;
@@ -477,7 +479,7 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView, initia
     <div className="w-full bg-transparent min-h-screen pb-24 text-slate-900">
       <SEOHead
         title="Hotels & Resorts for Bangladeshi Travelers – AzraqTrips"
-        description="Compare hotels in Bangkok, Kuala Lumpur, Singapore, Bali, Dubai, and Cox's Bazar. Explore estimated BDT rates, breakfast options and request a hotel quote."
+        description="Search live hotel rates by destination, dates and guests. Compare rooms and cancellation terms with Azraq Trips on Nuitée, or request a quote from our Dhaka team."
         canonical={canonicalUrl}
         keywords={[
           'Bangkok hotels for Bangladeshi',
@@ -501,21 +503,25 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView, initia
             className="text-muted"
           />
 
-          <div className="max-w-3xl space-y-3">
-            <div className="inline-flex items-center gap-2 text-xs font-medium text-sea">
-              <Building2 className="w-3.5 h-3.5 text-sea" />
-              <span>Hotels &amp; stays</span>
+          <div className="rounded-3xl bg-cover bg-center p-4 sm:p-9 shadow-lg" style={{backgroundImage:"linear-gradient(105deg,rgba(4,27,52,.85),rgba(6,55,73,.34)),url('/images/hero/coast.webp')"}}>
+            <p className="text-xs font-bold tracking-[.16em] uppercase !text-white">Azraq Trips · Hotels &amp; Resorts</p>
+            <h1 className="mt-2 mb-6 text-3xl sm:text-5xl tracking-tight font-manrope font-bold !text-white">Where will you stay?</h1>
+            <div className="rounded-2xl bg-white/95 backdrop-blur-md p-4 sm:p-6">
+              <LiveHotelSearch initial={initialSearch}/>
             </div>
-
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.02em] text-ink font-manrope">
-              Hotels &amp; Resorts Curated for You
-            </h1>
-
-            <p className="text-sm sm:text-base text-muted max-w-2xl leading-relaxed">
-              Rates are estimates per room. Check availability, taxes and the final price with the booking partner. A quote does not reserve a room.
-            </p>
           </div>
-
+          <button type="button" aria-expanded={quotes} onClick={()=>setQuotes(!quotes)} className="inline-flex min-h-12 items-center gap-2 bg-white rounded-xl px-5 font-semibold text-[#075672] shadow-sm">
+            <Building2 size={18}/>{quotes ? 'Hide hotel quotes' : 'Request a quote from our Dhaka team'}
+          </button>
+        </div>
+      </section>
+      <div hidden={!quotes}>
+      <section className="px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto space-y-6">
+          <div className="p-4 rounded-xl bg-white text-slate-800">
+            <h2 className="text-xl font-bold">Hotel quote estimates</h2>
+            <p>These sample rates are estimates per room. A quote does not reserve a room.</p>
+          </div>
           {/* Unified Hotel Search Bar */}
           <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-[0_12px_32px_rgba(7,26,51,0.16)] border border-[#071A33]/12 text-slate-900 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -907,7 +913,9 @@ export const HotelsView: React.FC<HotelsViewProps> = ({ onNavigateToView, initia
           </div>
         )}
 
-        {/* Day Tours & Activities Partner Showcase (Placed after curated stays for faster hotel discovery) */}
+      </div>
+      </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="pt-4">
           <ErrorBoundary fallback={<KlookWidgetFallbackCard />}>
             <KlookActivitiesWidget />

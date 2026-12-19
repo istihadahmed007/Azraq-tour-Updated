@@ -748,15 +748,15 @@ html, body, #root {
   .site-links > :is(button,a) { padding-inline: 10px; }
   html { scroll-padding-top: 150px; }
 }
-@media (1280px <= width < 1400px) {
+@media (1280px <= width < 1500px) {
   .site-links > :is(button,a) > span:first-child { display: none; }
-  .site-links > :is(button,a) { gap: 0; padding-inline: 9px; }
+  .site-links > :is(button,a) { gap: 0; padding-inline: 5px; }
 }
 @media (prefers-reduced-transparency: reduce) {
   #main-navigation-header { background: #f7fcff; }
 }
 
-@media (1400px <= width < 1460px) {
+@media (min-width: 1500px) {
   .site-links > :is(button,a) { padding-inline: 5px; gap: 4px; }
 }
 @media (min-width: 1024px) {

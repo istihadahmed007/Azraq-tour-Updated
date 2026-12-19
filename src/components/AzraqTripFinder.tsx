@@ -1,5 +1,6 @@
 import { usePackages } from '../context/PackageContext';
-import { validStay, isCalendarDay } from '../utils/hotelSearch';
+import { LiveHotelSearch } from './LiveHotelSearch';
+import { isCalendarDay } from '../utils/hotelSearch';
 import { tripDate } from '../utils/tripDates';
 import React, { useState, useRef, useEffect } from 'react';
 import {
@@ -98,13 +99,6 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
   const cabinMenuRef = useRef<HTMLDivElement>(null);
   const currencyMenuRef = useRef<HTMLDivElement>(null);
 
-  // Hotel search states
-  const [hotelCity, setHotelCity] = useState('Bangkok, Thailand');
-  const [hotelCheckIn, setHotelCheckIn] = useState(defaultDepDate);
-  const [hotelCheckOut, setHotelCheckOut] = useState(defaultRetDate);
-  const [hotelGuests, setHotelGuests] = useState(2);
-  const [hotelRooms, setHotelRooms] = useState(1);
-  const stayValid = !!hotelCity.split(',')[0].trim() && validStay(hotelCheckIn, hotelCheckOut, todayStr);
   const packages = usePackages();
 
   // Tour Package states
@@ -837,76 +831,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
         )}
 
         {/* ================= MODE 2: STAYS & HOTELS ================= */}
-        {activeTab === 'hotels' && (
-          <div className="space-y-3">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2 sm:gap-2.5 items-center">
-              {/* Destination Input */}
-              <div className="sm:col-span-2 lg:col-span-4 relative">
-                <div className="w-full h-[54px] px-3 py-1.5 bg-[#FAF8F5] hover:bg-white rounded-xl border border-[#071A33]/12 focus-within:border-[#086788] flex items-center gap-2 transition-colors">
-                  <MapPin className="w-4 h-4 text-[#086788] shrink-0" />
-                  <div className="flex-1 min-w-0">
-                    <label className="text-[11px] font-medium text-slate-500 block">
-                      Where are you going?
-                    </label>
-                    <input
-                      type="text"
-                      aria-label="Hotel destination" value={hotelCity}
-                      onChange={(e) => setHotelCity(e.target.value)}
-                      placeholder="e.g. Bangkok, Dubai, Maldives, Singapore..."
-                      className="w-full text-xs font-semibold text-slate-900 bg-transparent border-none p-0 focus:outline-none placeholder-slate-400 truncate"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-2 sm:col-span-2 lg:col-span-4">
-                <label className="min-w-0 rounded-xl bg-white px-2 py-1.5 text-xs text-slate-600">
-                  Check-in
-                  <input type="date" min={todayStr} value={hotelCheckIn}
-                    className="block w-full min-w-0 text-xs font-semibold text-slate-900"
-                    onChange={e => {
-                      const date = e.target.value;
-                      setHotelCheckIn(date);
-                      if (date && date >= hotelCheckOut) setHotelCheckOut(tripDate(1, date));
-                    }} />
-                </label>
-                <label className="min-w-0 rounded-xl bg-white px-2 py-1.5 text-xs text-slate-600">
-                  Check-out
-                  <input type="date" min={tripDate(1, hotelCheckIn || todayStr)} value={hotelCheckOut}
-                    className="block w-full min-w-0 text-xs font-semibold text-slate-900"
-                    onChange={e => setHotelCheckOut(e.target.value)} />
-                </label>
-              </div>
-              <div className="flex gap-1 lg:col-span-2 bg-white h-[54px] rounded-xl px-1 text-xs text-slate-900">
-                <select aria-label="Guests" className="min-w-0 flex-1" value={hotelGuests} onChange={e => { setHotelGuests(Number(e.target.value)); setHotelRooms(Math.min(hotelRooms, Number(e.target.value))); }}>
-                  {[1,2,3,4,5,6].map(n => <option key={n} value={n}>{n} Guest{n > 1 && 's'}</option>)}
-                </select>
-                <select aria-label="Rooms" className="min-w-0 flex-1" value={hotelRooms} onChange={e => setHotelRooms(Number(e.target.value))}>
-                  {[1,2,3,4].slice(0, hotelGuests).map(n => <option key={n} value={n}>{n} Room{n > 1 && 's'}</option>)}
-                </select>
-              </div>
-
-              {/* Search Stays Button */}
-              <div className="sm:col-span-1 lg:col-span-2">
-                <button
-                  type="button"
-                  disabled={!stayValid}
-                  onClick={() => onNavigateToView('hotels', { hotel: {
-                    city: hotelCity.split(',')[0].trim(), checkIn: hotelCheckIn, checkOut: hotelCheckOut,
-                    guests: hotelGuests, rooms: hotelRooms,
-                  } })}
-                  className="w-full h-[54px] px-4 rounded-xl bg-[#086788] hover:bg-[#075672] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-1.5 cursor-pointer min-h-[44px]"
-                >
-                  <Search className="w-4 h-4" />
-                  <span>Search Stays</span>
-                </button>
-              </div>
-            </div>
-            <div className="pt-2 border-t border-[#071A33]/8 text-xs text-slate-600">
-              {stayValid ? 'Curated hotels across Asian and Middle East hubs with transparent booking options.' : 'Enter a destination and choose a valid check-in and later check-out.'}
-            </div>
-          </div>
-        )}
+        {activeTab === 'hotels' && <LiveHotelSearch />}
 
         {/* ================= MODE 3: TOUR PACKAGES ================= */}
         {activeTab === 'packages' && (

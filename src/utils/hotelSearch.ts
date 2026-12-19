@@ -38,3 +38,18 @@ export function readHotelQuery(query: string, today: string): HotelSearch | unde
       rooms < 1 || rooms > 4 || guests < rooms || guests > 6) return;
   return { city, checkIn, checkOut, guests, rooms };
 }
+
+export const HOTEL_SITE = 'https://azraqtrips.nuitee.link/';
+
+export function hotelBookingUrl(placeId: string, stay: HotelSearch, today: string) {
+  if (!/^[\w-]{10,250}$/.test(placeId) || !readHotelQuery(hotelQuery(stay), today)) return;
+  const rooms = Array.from({length: stay.rooms}, (_, i) => ({
+    adults: Math.floor(stay.guests / stay.rooms) + Number(i < stay.guests % stay.rooms),
+    children: [],
+  }));
+  const query = new URLSearchParams({
+    placeId, checkin: stay.checkIn, checkout: stay.checkOut,
+    occupancies: btoa(JSON.stringify(rooms)),
+  });
+  return HOTEL_SITE + 'hotels?' + query;
+}
