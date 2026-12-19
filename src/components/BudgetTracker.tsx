@@ -8,6 +8,7 @@ import {
   BUDGET_TIER_OPTIONS,
 } from '../types';
 import { useAuth } from '../context/AuthContext';
+import { buildRealisticTripBudget } from '../utils/tripBudget';
 import {
   DollarSign,
   Plus,
@@ -140,7 +141,10 @@ export const BudgetTracker: React.FC<BudgetTrackerProps> = ({
   const { showToast } = useAuth();
   const storageKey = `azraq_itinerary_budget_${itinerary.id || 'default'}`;
 
-  // Default initial budget items generator with tailored everyday normal price ranges
+  const travelerCount = Math.max(1, itinerary.request?.travelerCount ?? 2);
+  const daysCount = itinerary.durationDays || itinerary.days?.length || 5;
+
+  // Realistic initial budget generator scaled by destination, days, and travelers
   const getInitialBudget = useCallback((): ItineraryBudget => {
     if (itinerary.budget && itinerary.budget.items?.length) return itinerary.budget;
     try {
@@ -153,56 +157,15 @@ export const BudgetTracker: React.FC<BudgetTrackerProps> = ({
       }
     } catch {}
 
-    const days = itinerary.durationDays || itinerary.days?.length || 5;
-    const destName = itinerary.destination ? itinerary.destination.split(',')[0] : 'Destination';
-
-    return {
+    return buildRealisticTripBudget({
+      destination: itinerary.destination || 'Bangkok, Thailand',
+      durationDays: daysCount,
+      travelerCount,
+      tier: 'economy',
+      targetBudgetBDT: itinerary.request?.targetBudget,
       currency: 'BDT',
-      totalBudget: 98000,
-      items: [
-        {
-          id: `init_fl_${Date.now()}`,
-          name: `Round-trip Scheduled Flights to ${destName}`,
-          category: 'Flights',
-          estimatedCost: 42000,
-          isPaid: false,
-          notes: 'Standard scheduled economy seats with 20-30kg baggage allowance',
-        },
-        {
-          id: `init_stay_${Date.now()}`,
-          name: `Comfort 2-3★ Hotel / Airbnb (${days} Nights)`,
-          category: 'Accommodation',
-          estimatedCost: 24000,
-          isPaid: false,
-          notes: 'Clean private ensuite room with AC, breakfast & Wi-Fi',
-        },
-        {
-          id: `init_food_${Date.now()}`,
-          name: `Casual Dining, Cafes & Local Specialties (${days} Days)`,
-          category: 'Food & Dining',
-          estimatedCost: 14000,
-          isPaid: false,
-          notes: 'Authentic local restaurants, night markets & cafe brunches',
-        },
-        {
-          id: `init_transit_${Date.now()}`,
-          name: 'City Metro Passes, Airport Rail & Rideshares',
-          category: 'Transport',
-          estimatedCost: 7000,
-          isPaid: false,
-          notes: 'Metro smartcard passes, airport transfers & Grab/Uber rides',
-        },
-        {
-          id: `init_act_${Date.now()}`,
-          name: 'Attraction Entries, Visa & Sightseeing Pass',
-          category: 'Activities',
-          estimatedCost: 11000,
-          isPaid: false,
-          notes: 'Key cultural landmark passes, visa fees & day tour entries',
-        },
-      ],
-    };
-  }, [itinerary, storageKey]);
+    }).budget;
+  }, [itinerary, storageKey, daysCount, travelerCount]);
 
   // State Management
   const [budget, setBudget] = useState<ItineraryBudget>(getInitialBudget);
@@ -210,6 +173,16 @@ export const BudgetTracker: React.FC<BudgetTrackerProps> = ({
   const [showTips, setShowTips] = useState<boolean>(true);
   const [isEditingTotal, setIsEditingTotal] = useState(false);
   const [tempTotalInput, setTempTotalInput] = useState(budget.totalBudget.toString());
+  const hasUserEditedRef = React.useRef(false);
+
+  // Sync fresh itinerary budget when a new itinerary is generated
+  useEffect(() => {
+    if (itinerary.budget && itinerary.budget.items?.length) {
+      hasUserEditedRef.current = false;
+      setBudget(itinerary.budget);
+      setTempTotalInput(String(itinerary.budget.totalBudget));
+    }
+  }, [itinerary.id]);
 
   // Filter & Search Controls
   const [statusFilter, setStatusFilter] = useState<'all' | 'pending' | 'paid'>('all');
@@ -230,11 +203,11 @@ export const BudgetTracker: React.FC<BudgetTrackerProps> = ({
   const [formNotes, setFormNotes] = useState('');
   const [formIsPaid, setFormIsPaid] = useState(false);
 
-  // Sync to parent and localStorage
+  // Sync to parent and localStorage only after user edits
   useEffect(() => {
     try {
       localStorage.setItem(storageKey, JSON.stringify(budget));
-      if (onUpdateItinerary) {
+      if (hasUserEditedRef.current && onUpdateItinerary) {
         onUpdateItinerary({
           ...itinerary,
           budget,
@@ -309,6 +282,7 @@ export const BudgetTracker: React.FC<BudgetTrackerProps> = ({
 
     // Conversion factor = targetRate / sourceRate
     const conversionFactor = newCfg.ratePerUSD / oldCfg.ratePerUSD;
+    hasUserEditedRef.current = true;
 
     setBudget((prev) => ({
       ...prev,
@@ -325,182 +299,35 @@ export const BudgetTracker: React.FC<BudgetTrackerProps> = ({
     showToast(`Currency converted to ${newCfg.name}`, 'info');
   };
 
-  // Select Preset Budget Tier for Normal Everyday People
+  // Select Preset Budget Tier dynamically scaled by destination, days, and travelerCount
   const handleSelectTierPreset = (tierId: BudgetTier) => {
     setSelectedTier(tierId);
-    const daysCount = itinerary.durationDays || itinerary.days?.length || 5;
-    const dest = itinerary.destination ? itinerary.destination.split(',')[0] : 'Destination';
+    hasUserEditedRef.current = true;
 
     const cur = CURRENCY_CONFIGS.find((c) => c.code === budget.currency) || CURRENCY_CONFIGS[0];
-    const usdFactor = cur.ratePerUSD;
+    const bdtCfg = CURRENCY_CONFIGS[0];
+    const rateFromBDT = cur.ratePerUSD / bdtCfg.ratePerUSD;
 
-    let targetUSD = 380;
-    let itemsUSD: {
-      name: string;
-      category: ExpenseCategory;
-      costUSD: number;
-      notes: string;
-    }[] = [];
-
-    if (tierId === 'backpacker') {
-      targetUSD = 560;
-      itemsUSD = [
-        {
-          name: `Budget Flight / Value Airline Connection to ${dest}`,
-          category: 'Flights',
-          costUSD: 265,
-          notes: 'Promotional discount flight / saver economy ticket',
-        },
-        {
-          name: `Hostel / Clean Guesthouse Stay (${daysCount} Nights)`,
-          category: 'Accommodation',
-          costUSD: 115,
-          notes: 'Clean top-rated dorm/private room in traveler hub',
-        },
-        {
-          name: `Street Food & Local Market Dining (${daysCount} Days)`,
-          category: 'Food & Dining',
-          costUSD: 75,
-          notes: 'Authentic local food courts, night markets & budget meals',
-        },
-        {
-          name: 'City Metro Passes, Shared Vans & Buses',
-          category: 'Transport',
-          costUSD: 38,
-          notes: 'Public transport smartcards & walking routes',
-        },
-        {
-          name: 'Attraction Entries, Visa Fee & Self-Guided Tours',
-          category: 'Activities',
-          costUSD: 67,
-          notes: 'Standard visa processing, temple passes & landmark entries',
-        },
-      ];
-    } else if (tierId === 'economy') {
-      targetUSD = 820;
-      itemsUSD = [
-        {
-          name: `Round-trip Scheduled Flights to ${dest}`,
-          category: 'Flights',
-          costUSD: 350,
-          notes: 'Standard airline ticket with 20-30kg checked luggage',
-        },
-        {
-          name: `Comfort 2-3★ Hotel / Airbnb (${daysCount} Nights)`,
-          category: 'Accommodation',
-          costUSD: 200,
-          notes: 'Private ensuite room with AC, breakfast & Wi-Fi',
-        },
-        {
-          name: `Authentic Casual Dining & Cafes (${daysCount} Days)`,
-          category: 'Food & Dining',
-          costUSD: 115,
-          notes: 'Family-owned restaurants, cafes & local specialties',
-        },
-        {
-          name: 'City Metro Cards, Airport Rail & Rideshares',
-          category: 'Transport',
-          costUSD: 60,
-          notes: 'Metro smart passes, airport train & Grab/Bolt/Uber rides',
-        },
-        {
-          name: 'Museums, Visa & Key Attraction Passes',
-          category: 'Activities',
-          costUSD: 95,
-          notes: 'Visa processing, iconic landmark tickets & day excursion',
-        },
-      ];
-    } else if (tierId === 'moderate') {
-      targetUSD = 1380;
-      itemsUSD = [
-        {
-          name: `Direct Scheduled Flights to ${dest}`,
-          category: 'Flights',
-          costUSD: 540,
-          notes: 'Prime time daytime flights with baggage & halal meals',
-        },
-        {
-          name: `4★ Central Hotel with Buffet Breakfast (${daysCount} Nights)`,
-          category: 'Accommodation',
-          costUSD: 400,
-          notes: 'City center hotel with swimming pool & full buffet breakfast',
-        },
-        {
-          name: `Curated Restaurants & Rooftop Dining (${daysCount} Days)`,
-          category: 'Food & Dining',
-          costUSD: 185,
-          notes: 'Sit-down specialty dining, seafood & scenic dinners',
-        },
-        {
-          name: 'Private Airport Transfers & Air-conditioned Cabs',
-          category: 'Transport',
-          costUSD: 100,
-          notes: 'Pre-booked private transfers & comfortable city rides',
-        },
-        {
-          name: 'Guided Day Tours, Visa & Fast-Track Tickets',
-          category: 'Activities',
-          costUSD: 155,
-          notes: 'Skip-the-line attraction tickets, visa & day boat cruise',
-        },
-      ];
-    } else {
-      targetUSD = 2400;
-      itemsUSD = [
-        {
-          name: `Premium / Business Class Flights to ${dest}`,
-          category: 'Flights',
-          costUSD: 950,
-          notes: 'Flexible flight bookings with premium baggage allowance & lounge access',
-        },
-        {
-          name: `5★ Luxury Resort / Suite (${daysCount} Nights)`,
-          category: 'Accommodation',
-          costUSD: 790,
-          notes: 'Luxury suites with spa access & premier lounge perks',
-        },
-        {
-          name: `Fine Dining, Michelin-Guide & Gourmet Feasts`,
-          category: 'Food & Dining',
-          costUSD: 315,
-          notes: 'Multi-course tasting menus & premium beachfront dining',
-        },
-        {
-          name: 'Private Chauffeur & Executive Vehicles',
-          category: 'Transport',
-          costUSD: 165,
-          notes: 'Dedicated driver & private transfers throughout trip',
-        },
-        {
-          name: 'VIP Private Tour Guide & Bespoke Excursions',
-          category: 'Activities',
-          costUSD: 180,
-          notes: 'Exclusive private yacht/boat tour, visa VIP & personalized guide',
-        },
-      ];
-    }
-
-    const calculatedTotal = Math.round(targetUSD * usdFactor);
-    const convertedItems: BudgetItem[] = itemsUSD.map((item, idx) => ({
-      id: `tier_${tierId}_${Date.now()}_${idx}`,
-      name: item.name,
-      category: item.category,
-      estimatedCost: Math.round(item.costUSD * usdFactor),
-      isPaid: false,
-      notes: item.notes,
-    }));
-
-    setBudget({
+    const { budget: recalibrated } = buildRealisticTripBudget({
+      destination: itinerary.destination || 'Bangkok, Thailand',
+      durationDays: daysCount,
+      travelerCount,
+      tier: tierId,
       currency: budget.currency,
-      totalBudget: calculatedTotal,
-      items: convertedItems,
+      rateFromBDT,
     });
-    setTempTotalInput(calculatedTotal.toString());
-    showToast(`Recalibrated to ${tierId.toUpperCase()} tier estimates for everyday travelers!`, 'success');
+
+    setBudget(recalibrated);
+    setTempTotalInput(recalibrated.totalBudget.toString());
+    showToast(
+      `Recalibrated ${tierId.toUpperCase()} budget for ${travelerCount} traveler${travelerCount > 1 ? 's' : ''} (${daysCount} days)`,
+      'success'
+    );
   };
 
   // Toggle Single Item Paid Status
   const handleTogglePaid = (itemId: string) => {
+    hasUserEditedRef.current = true;
     setBudget((prev) => {
       const item = prev.items.find((it) => it.id === itemId);
       const nextStatus = !item?.isPaid;
@@ -519,6 +346,7 @@ export const BudgetTracker: React.FC<BudgetTrackerProps> = ({
 
   // Bulk Actions: Mark All Paid / Pending
   const handleToggleAllPaid = (makeAllPaid: boolean) => {
+    hasUserEditedRef.current = true;
     setBudget((prev) => ({
       ...prev,
       items: prev.items.map((it) => ({ ...it, isPaid: makeAllPaid })),
@@ -531,6 +359,7 @@ export const BudgetTracker: React.FC<BudgetTrackerProps> = ({
 
   // Delete Single Item
   const handleDeleteItem = (itemId: string) => {
+    hasUserEditedRef.current = true;
     const itemToDelete = budget.items.find((it) => it.id === itemId);
     setBudget((prev) => ({
       ...prev,
@@ -543,6 +372,7 @@ export const BudgetTracker: React.FC<BudgetTrackerProps> = ({
   const handleSaveTotalBudget = () => {
     const parsed = parseFloat(tempTotalInput);
     if (!isNaN(parsed) && parsed >= 0) {
+      hasUserEditedRef.current = true;
       setBudget((prev) => ({
         ...prev,
         totalBudget: Math.round(parsed),
@@ -559,6 +389,7 @@ export const BudgetTracker: React.FC<BudgetTrackerProps> = ({
     costInUSD: number;
     notes: string;
   }) => {
+    hasUserEditedRef.current = true;
     const cur = CURRENCY_CONFIGS.find((c) => c.code === budget.currency) || CURRENCY_CONFIGS[0];
     const cost = Math.max(50, Math.round(preset.costInUSD * cur.ratePerUSD));
 
@@ -617,6 +448,7 @@ export const BudgetTracker: React.FC<BudgetTrackerProps> = ({
       return;
     }
 
+    hasUserEditedRef.current = true;
     if (editingItemId) {
       setBudget((prev) => ({
         ...prev,
@@ -919,8 +751,8 @@ export const BudgetTracker: React.FC<BudgetTrackerProps> = ({
             )}
 
             <div className="flex items-center justify-between text-xs text-muted">
-              <span>Tier: <strong className="text-sea uppercase">{selectedTier}</strong></span>
-              <span className="italic">Click value to edit</span>
+              <span>Per Traveler: <strong className="text-ink tabular-nums">{formatMoney(budget.totalBudget / travelerCount)}</strong></span>
+              <span className="tabular-nums">{travelerCount} pax · {daysCount}d</span>
             </div>
           </div>
 
@@ -957,8 +789,8 @@ export const BudgetTracker: React.FC<BudgetTrackerProps> = ({
           <div
             className={`p-5 rounded-2xl border flex flex-col justify-between gap-3 min-w-0 sm:col-span-2 lg:col-span-1 ${
               remainingBudget < 0
-                ? 'bg-rose-950/50 border-rose-500/50 text-rose-700'
-                : 'bg-mist border-emerald-500/50 text-emerald-700'
+                ? 'bg-rose-50 border-rose-300 text-rose-700'
+                : 'bg-mist border-emerald-500/40 text-emerald-700'
             }`}
           >
             <div className="flex items-center justify-between text-xs font-semibold">

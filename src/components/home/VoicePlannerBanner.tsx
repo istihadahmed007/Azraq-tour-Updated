@@ -23,15 +23,15 @@ export const VoicePlannerBanner: React.FC<VoicePlannerBannerProps> = ({
           <div className="space-y-3 max-w-2xl">
             <div className="inline-flex items-center gap-2 text-xs font-medium text-[#17BEBB]">
               <Mic className="w-3.5 h-3.5 text-[#17BEBB]" />
-              <span>Voice Itinerary Draft</span>
+              <span>Azraq AI Voice &amp; Chat Assistant</span>
             </div>
 
             <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-white leading-tight">
-              Speak your trip dates and destinations
+              Talk to AI in English or বাংলা
             </h2>
 
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal font-inter">
-              Describe where you want to fly from Dhaka, trip duration, and travel style to generate an editable day-by-day draft with BDT cost estimates.
+              Ask about BDT budgets, visas, or flights from Dhaka — or describe your dream dates to generate an instant day-by-day itinerary.
             </p>
 
             <div className="pt-1 flex flex-wrap items-center gap-2">
@@ -56,7 +56,7 @@ export const VoicePlannerBanner: React.FC<VoicePlannerBannerProps> = ({
               className="min-h-[48px] px-6 py-3 rounded-xl bg-[#086788] hover:bg-[#09789E] text-white text-sm font-semibold transition-colors flex items-center justify-center gap-2.5 cursor-pointer"
             >
               <Mic className="w-4 h-4 text-[#17BEBB]" />
-              <span>Start Speaking</span>
+              <span>Talk to AI</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

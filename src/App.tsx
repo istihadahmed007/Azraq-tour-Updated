@@ -560,7 +560,6 @@ function AppContent() {
       });
       const data = await response.json();
       if (!response.ok || !data?.title || !data.days?.length) throw new Error('Invalid itinerary');
-      if (data.fallback) showToast('AI unavailable. Showing a sample itinerary.', 'info');
       {
         const generatedItinerary: Itinerary = {
           id: Date.now().toString(),
@@ -881,6 +880,10 @@ function AppContent() {
             onSelectDestination={setModalDestination}
             onQuickGenerateItinerary={handleQuickGenerateItinerary}
             onOpenVisaQuote={handleOpenVisaQuote}
+            onOpenVoiceModal={(text) => {
+              setVoiceModalTranscript(text || '');
+              setIsVoiceModalOpen(true);
+            }}
           />
         )}
 
@@ -896,6 +899,7 @@ function AppContent() {
             destinations={destinations}
             onSelectDestination={setModalDestination}
             selectedSpot={mapSpot}
+            onQuickGenerateItinerary={handleQuickGenerateItinerary}
           />
         )}
 

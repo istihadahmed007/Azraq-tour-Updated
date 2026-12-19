@@ -19,6 +19,12 @@ import sharp, { type Metadata } from "sharp";
 import {startPublisher} from './server/buddyPublisher';
 import { travelBuddiesStore, postUploadsDir } from "./server/travelBuddiesStore";
 import { createTravelBuddiesRouter } from "./server/travelBuddiesRoutes";
+import {
+  buildRealisticFallbackItinerary,
+  buildSmartConciergeReply,
+  enrichItineraryDays,
+  parseVoiceTripSmart,
+} from "./server/itineraryKnowledgeBase";
 
 const INITIAL_BLOG_POSTS: any[] = [];
 
@@ -1955,41 +1961,12 @@ Keep your tone warm, sophisticated, concise, and inspiring. Provide bulleted hig
       return res.json({ response: responseText });
     } catch (aiErr: any) {
       console.warn("Gemini AI Chat fallback engaged:", aiErr?.message || aiErr);
-      
-      const lower = message.toLowerCase();
-      let fallbackReply = `Thank you for consulting Azraq Travel Concierge! Here are our expert recommendations for your inquiry:
-
-• **Flight Connectivity**: Direct and 1-stop flights operate regularly from Dhaka (DAC) to key Asian and Middle Eastern destinations via Biman Bangladesh, Emirates, Singapore Airlines, Thai Airways, and US-Bangla.
-• **Visa Assistance**: Our concierge team provides comprehensive document checklists, appointment booking, and visa processing support.
-• **Personalized Itineraries**: We customize multi-day holiday and Umrah packages tailored to your schedule, group size, and budget.
-
-Feel free to refine your dates or destination, or connect with our Dhaka flight desk via WhatsApp for instant assistance!`;
-
-      if (lower.includes("bangkok") || lower.includes("thailand")) {
-        fallbackReply = `✨ **Bangkok & Thailand Travel Advice from Azraq Concierge**:
-• **Flights**: Daily non-stop flights from Dhaka (DAC) to Bangkok (BKK) on Thai Airways, Biman Bangladesh, and US-Bangla (flight time ~2h 30m).
-• **Highlights**: Visit the Grand Palace & Wat Pho, experience Chatuchak Weekend Market, and dine along the Chao Phraya River.
-• **Visa**: E-Visa / Sticker visa processing takes 3-5 business days. Passport validity must be 6+ months.
-• **Tip**: Use the BTS Skytrain to easily bypass downtown traffic!`;
-      } else if (lower.includes("dubai") || lower.includes("uae")) {
-        fallbackReply = `✨ **Dubai & UAE Travel Advice from Azraq Concierge**:
-• **Flights**: Direct flights on Emirates, Flydubai, and Biman Bangladesh departing DAC daily (duration ~4h 45m).
-• **Highlights**: Burj Khalifa & Dubai Mall, Desert Safari with BBQ dinner, Dubai Marina yacht cruises, and Old Dubai Gold Souk.
-• **Visa**: 30-day or 60-day tourist visas available with 24-48 hour rapid approval through Azraq.
-• **Best Time**: November to March for ideal outdoor weather.`;
-      } else if (lower.includes("maldives")) {
-        fallbackReply = `✨ **Maldives Island Getaway Advice from Azraq Concierge**:
-• **Flights**: Flights available from DAC to Male (MLE) via US-Bangla, SriLankan Airlines, and Air India.
-• **Highlights**: Overwater bungalows, bioluminescent beaches in Vaadhoo, world-class coral reef snorkeling, and sunset dolphin cruises.
-• **Visa**: Free 30-day tourist visa on arrival for all nationalities with confirmed hotel booking.`;
-      } else if (lower.includes("visa")) {
-        fallbackReply = `📋 **Azraq Verified Visa Desk Support**:
-• **Supported Countries**: Thailand, Singapore, Malaysia, UAE, Saudi Arabia (Umrah/Tourist), UK, Schengen, and Turkey.
-• **Standard Requirements**: Original passport (6+ months validity), 2 recent biometric photos, 6-month bank statement & solvency certificate, visiting card, and company NOC / trade license.
-• **How to apply**: Open our Visa Services tab or reach out directly to our visa specialists via WhatsApp.`;
-      }
-
-      return res.json({ fallback: true, response: fallbackReply });
+      const smart = buildSmartConciergeReply(message);
+      return res.json({
+        fallback: true,
+        response: smart.response,
+        suggestedAction: smart.suggestedAction,
+      });
     }
   } catch (err: any) {
     console.error("Error in /api/ai/chat:", err);
@@ -2165,30 +2142,37 @@ Keep output compact. Give two realistic stops per day with local times and one s
           itineraryData.budget?.currency === curr && Array.isArray(itineraryData.budget.items) &&
           itineraryData.budget.items.length && itineraryData.budget.items.every((item:any) =>
             Number.isFinite(item.estimatedCost) && item.estimatedCost >= 0)) {
-        // Enrich each spot with real Google Maps search URL and place metadata
+        // Enrich each spot with unique photography, real coordinates, and Google Maps link
         const destQuery = itineraryData.destination || destination;
-        const enrichedDays = itineraryData.days.map((day: any) => ({
-          ...day,
-          spots: (day.spots || []).map((spot: any) => {
-            const spotName = spot.name || "Attraction";
-            return {
-              ...spot,
-              googleMapsUrl:
-                spot.googleMapsUrl ||
-                `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(spotName + " " + destQuery)}`,
-              formattedAddress: spot.formattedAddress || `${spotName}, ${destQuery}`,
-            };
-          }),
+        const enrichedDays = enrichItineraryDays(itineraryData.days, destQuery);
+
+        const rawItems = itineraryData.budget.items.map((item: any, i: number) => ({
+          ...item,
+          id: 'estimate-' + i,
+          estimatedCost: Math.max(0, Math.round(Number(item.estimatedCost) || 0)),
         }));
+        const rawSum = rawItems.reduce((sum: number, item: any) => sum + item.estimatedCost, 0);
+        let finalItems = rawItems;
+        const resolvedTotal = targetBudget && targetBudget > 0 ? targetBudget : rawSum;
+        if (targetBudget && targetBudget > 0 && rawSum > 0 && Math.abs(rawSum - targetBudget) > 10) {
+          finalItems = rawItems.map((item: any) => ({
+            ...item,
+            estimatedCost: Math.round((item.estimatedCost / rawSum) * targetBudget),
+          }));
+          const diff = targetBudget - finalItems.reduce((s: number, it: any) => s + it.estimatedCost, 0);
+          if (diff !== 0 && finalItems.length > 0) {
+            finalItems[0].estimatedCost = Math.max(0, finalItems[0].estimatedCost + diff);
+          }
+        }
 
         return res.json({
           ...itineraryData,
           durationDays: daysRequested,
-          days: enrichedDays.map((day:any, i:number) => ({ ...day, dayNumber:i+1 })),
+          days: enrichedDays,
           budget: {
             ...itineraryData.budget,
-            totalBudget: targetBudget ?? itineraryData.budget.items.reduce((sum:number,item:any)=>sum+item.estimatedCost,0),
-            items: itineraryData.budget.items.map((item:any,i:number)=>({...item,id:'estimate-'+i})),
+            totalBudget: resolvedTotal,
+            items: finalItems,
           },
           isMapsGrounded: false,
         });
@@ -2196,10 +2180,29 @@ Keep output compact. Give two realistic stops per day with local times and one s
       throw new Error("Invalid itinerary JSON schema received from model");
     } catch (geminiErr: any) {
       console.warn("Gemini Itinerary resilient fallback activated:", geminiErr?.message || geminiErr);
-      const contextualItinerary = buildContextualFallbackItinerary(destination, start, end, vibesList, pax, tier, targetBudget, curr);
-      return res.json({ ...contextualItinerary,
-        budget: { ...contextualItinerary.budget, items: contextualItinerary.budget.items.map((item,i)=>({...item,id:'sample-'+i})) },
-        weatherSummary: "Forecast unavailable", fallback: true, aiSummary: "Sample itinerary (AI unavailable). Verify prices and opening hours before booking." });
+      const contextualItinerary = buildRealisticFallbackItinerary({
+        destination,
+        startDate: start,
+        endDate: end,
+        vibes: vibesList,
+        travelerCount: pax,
+        budgetTier: tier,
+        targetBudget,
+        currency: curr,
+        origin,
+        notes,
+      });
+      return res.json({
+        ...contextualItinerary,
+        budget: {
+          ...contextualItinerary.budget,
+          items: contextualItinerary.budget.items.map((item, i) => ({
+            ...item,
+            id: `plan-item-${i}-${Date.now()}`,
+          })),
+        },
+        fallback: true,
+      });
     }
   } catch (err: any) {
     console.error("Error in /api/ai/itinerary:", err);
@@ -2414,152 +2417,9 @@ Output strictly valid JSON matching the schema:
       throw new Error("Invalid voice parse JSON schema");
     } catch (geminiErr) {
       console.warn("Gemini voice parsing fallback used:", geminiErr);
-
-      // Fast, resilient heuristic fallback
-      let durationDays = 5;
-      const daysMatch = cleanText.match(/(\d+)\s*(?:day|days|d)/i);
-      if (daysMatch) {
-        durationDays = Math.max(2, Math.min(21, parseInt(daysMatch[1], 10)));
-      }
-
-      let destCity = "Bangkok";
-      let destCountry = "Thailand";
-      let destCode = "BKK";
-      let destAirportName = "Suvarnabhumi Airport";
-
-      const lower = cleanText.toLowerCase();
-      if (lower.includes("dubai") || lower.includes("uae") || lower.includes("dxb")) {
-        destCity = "Dubai";
-        destCountry = "United Arab Emirates";
-        destCode = "DXB";
-        destAirportName = "Dubai International Airport";
-      } else if (lower.includes("maldives") || lower.includes("male") || lower.includes("mle")) {
-        destCity = "Male";
-        destCountry = "Maldives";
-        destCode = "MLE";
-        destAirportName = "Velana International Airport";
-      } else if (lower.includes("bali") || lower.includes("indonesia") || lower.includes("dps")) {
-        destCity = "Bali";
-        destCountry = "Indonesia";
-        destCode = "DPS";
-        destAirportName = "Ngurah Rai International Airport";
-      } else if (lower.includes("phuket") || lower.includes("hkt")) {
-        destCity = "Phuket";
-        destCountry = "Thailand";
-        destCode = "HKT";
-        destAirportName = "Phuket International Airport";
-      } else if (lower.includes("malaysia") || lower.includes("kuala lumpur") || lower.includes("kul")) {
-        destCity = "Kuala Lumpur";
-        destCountry = "Malaysia";
-        destCode = "KUL";
-        destAirportName = "Kuala Lumpur International Airport";
-      } else if (lower.includes("singapore") || lower.includes("sin")) {
-        destCity = "Singapore";
-        destCountry = "Singapore";
-        destCode = "SIN";
-        destAirportName = "Singapore Changi Airport";
-      } else if (lower.includes("tokyo") || lower.includes("japan") || lower.includes("nrt") || lower.includes("hnd")) {
-        destCity = "Tokyo";
-        destCountry = "Japan";
-        destCode = "NRT";
-        destAirportName = "Narita International Airport";
-      } else if (lower.includes("cox") || lower.includes("bazar") || lower.includes("cxb")) {
-        destCity = "Cox's Bazar";
-        destCountry = "Bangladesh";
-        destCode = "CXB";
-        destAirportName = "Cox's Bazar Airport";
-      } else if (lower.includes("chittagong") || lower.includes("cgp")) {
-        destCity = "Chittagong";
-        destCountry = "Bangladesh";
-        destCode = "CGP";
-        destAirportName = "Shah Amanat International Airport";
-      } else if (lower.includes("sylhet") || lower.includes("zyl")) {
-        destCity = "Sylhet";
-        destCountry = "Bangladesh";
-        destCode = "ZYL";
-        destAirportName = "Osmani International Airport";
-      } else if (lower.includes("jeddah") || lower.includes("umrah") || lower.includes("saudi") || lower.includes("jed")) {
-        destCity = "Jeddah";
-        destCountry = "Saudi Arabia";
-        destCode = "JED";
-        destAirportName = "King Abdulaziz International Airport";
-      } else if (lower.includes("doha") || lower.includes("qatar") || lower.includes("doh")) {
-        destCity = "Doha";
-        destCountry = "Qatar";
-        destCode = "DOH";
-        destAirportName = "Hamad International Airport";
-      } else if (lower.includes("istanbul") || lower.includes("turkey") || lower.includes("ist")) {
-        destCity = "Istanbul";
-        destCountry = "Turkey";
-        destCode = "IST";
-        destAirportName = "Istanbul Airport";
-      } else if (lower.includes("london") || lower.includes("uk") || lower.includes("lhr")) {
-        destCity = "London";
-        destCountry = "United Kingdom";
-        destCode = "LHR";
-        destAirportName = "London Heathrow Airport";
-      } else if (lower.includes("new york") || lower.includes("usa") || lower.includes("jfk")) {
-        destCity = "New York";
-        destCountry = "United States";
-        destCode = "JFK";
-        destAirportName = "John F. Kennedy International Airport";
-      }
-
-      // Check passenger counts
-      let adults = 2;
-      let children = 0;
-      const adultMatch = cleanText.match(/(\d+)\s*(?:adult|adults|people|passengers|person)/i);
-      if (adultMatch) {
-        adults = Math.max(1, parseInt(adultMatch[1], 10));
-      } else if (/solo|myself|alone/i.test(cleanText)) {
-        adults = 1;
-      } else if (/couple|honeymoon|wife|husband/i.test(cleanText)) {
-        adults = 2;
-      }
-
-      const childMatch = cleanText.match(/(\d+)\s*(?:child|children|kid|kids)/i);
-      if (childMatch) {
-        children = parseInt(childMatch[1], 10);
-      }
-
-      const isOneWay = /one[\s-]?way|single|return\s*no/i.test(cleanText);
-      const cabinClass = /business/i.test(cleanText) ? "Business" : /first/i.test(cleanText) ? "First" : /premium/i.test(cleanText) ? "Premium Economy" : "Economy";
-
-      const isFlight = /flight|fly|ticket|airline|airport|route|book/i.test(cleanText);
-
       return res.json({
         success: true,
-        data: {
-          isFlightIntent: isFlight,
-          destination: `${destCity}, ${destCountry}`,
-          durationDays,
-          startDate: defaultStart,
-          endDate: tripDate(durationDays - 1, defaultStart),
-          vibes: ["Culture", "Local Cuisine", "Sightseeing"],
-          travelerCount: adults + children,
-          travelStyle: "Curated Holiday",
-          budgetLevel: "Moderate / Value",
-          structuredPrompt: `Plan a ${durationDays}-day curated trip to ${destCity}, ${destCountry} for ${adults} adult(s)${children ? ` and ${children} child(ren)` : ''} featuring authentic cultural landmarks, local culinary hotspots, and scenic photography highlights.`,
-          spokenSummary: `Got it! Ready to plan your ${durationDays}-day ${isOneWay ? 'one-way' : 'round-trip'} journey to ${destCity}, ${destCountry} for ${adults} passenger(s) departing from Dhaka.`,
-          flightParams: {
-            originCode: "DAC",
-            originCity: "Dhaka",
-            originName: "Hazrat Shahjalal International Airport",
-            originCountry: "Bangladesh",
-            destinationCode: destCode,
-            destinationCity: destCity,
-            destinationName: destAirportName,
-            destinationCountry: destCountry,
-            tripType: isOneWay ? "oneway" : "round",
-            departureDate: defaultStart,
-            returnDate: isOneWay ? defaultStart : tripDate(durationDays - 1, defaultStart),
-            adults,
-            children,
-            infants: 0,
-            cabinClass,
-            preferredAirline: "Biman Bangladesh Airlines",
-          },
-        },
+        data: parseVoiceTripSmart(cleanText),
       });
     }
   } catch (err: any) {

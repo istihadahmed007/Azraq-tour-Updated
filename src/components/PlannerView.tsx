@@ -1,5 +1,6 @@
 import './planner-dashboard.css';
 import { tripDate } from '../utils/tripDates';
+import { estimateRecommendedBudgetBDT } from '../utils/tripBudget';
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChatMessage, Destination, Itinerary, Spot, BudgetTier, BUDGET_TIER_OPTIONS } from '../types';
@@ -31,6 +32,7 @@ import {
   Plane,
   ExternalLink,
   Globe,
+  Mic,
   Navigation as NavigationIcon,
 } from 'lucide-react';
 
@@ -45,7 +47,27 @@ interface PlannerViewProps {
   onQuickGenerateItinerary?: (destName: string) => void;
   onOpenVisaQuote?: (country?: string) => void;
   onOpenFlightQuote?: (dest?: string) => void;
+  onOpenVoiceModal?: (initialTranscript?: string) => void;
   initialTab?: 'itinerary' | 'map' | 'budget';
+}
+
+function renderFormattedConciergeText(text: string) {
+  return text.split('\n').map((line, lineIdx) => {
+    const parts = line.split(/(\*\*[^*]+\*\*)/g);
+    return (
+      <div key={lineIdx} className={line.trim() === '' ? 'h-1.5' : ''}>
+        {parts.map((part, pIdx) =>
+          part.startsWith('**') && part.endsWith('**') ? (
+            <strong key={pIdx} className="font-semibold text-[#071A33]">
+              {part.slice(2, -2)}
+            </strong>
+          ) : (
+            <React.Fragment key={pIdx}>{part}</React.Fragment>
+          )
+        )}
+      </div>
+    );
+  });
 }
 
 export const PlannerView: React.FC<PlannerViewProps> = ({
@@ -59,12 +81,14 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
   onQuickGenerateItinerary,
   onOpenVisaQuote,
   onOpenFlightQuote,
+  onOpenVoiceModal,
   initialTab = 'itinerary',
 }) => {
   const { showToast } = useAuth();
 
   // Tab state (Itinerary timeline vs Interactive Route Map vs Budget & Expense tracker)
   const [activeTab, setActiveTab] = useState<'itinerary' | 'map' | 'budget'>(initialTab);
+  const [focusedSpot, setFocusedSpot] = useState<Spot | null>(null);
 
   // Sync initialTab when it changes
   useEffect(() => {
@@ -120,6 +144,13 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
     }
   }, [currentItinerary.id]);
 
+  // Keep sidebar budget input synced when BudgetTracker updates totalBudget
+  useEffect(() => {
+    if (currentItinerary.budget?.totalBudget && currentItinerary.budget.currency === 'BDT') {
+      setLimit(String(currentItinerary.budget.totalBudget));
+    }
+  }, [currentItinerary.budget?.totalBudget, currentItinerary.budget?.currency]);
+
   const toggleVibe = (vibe: string) => {
     if (selectedVibes.includes(vibe)) {
       setSelectedVibes(selectedVibes.filter((v) => v !== vibe));
@@ -171,7 +202,7 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
       const aiMsg: ChatMessage = {
         id: (Date.now() + 1).toString(),
         sender: 'ai',
-        text: data.fallback ? 'AI unavailable. General travel guidance follows.\n\n' + data.response : data.response,
+        text: data.response,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         places: data.places || undefined,
         isMapsGrounded: data.isMapsGrounded || false,
@@ -222,7 +253,6 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
 
       const data = await response.json();
       if (!response.ok || !data?.title || !data.days?.length) throw new Error('Invalid itinerary');
-      if (data.fallback) showToast('AI unavailable. Showing a sample itinerary.', 'info');
       {
         const newItinerary: Itinerary = {
           id: Date.now().toString(),
@@ -230,8 +260,8 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
           title: data.title,
           destination: data.destination || dest,
           durationDays: data.durationDays || 5,
-          weatherSummary: data.weatherSummary || '18°C Mild Weather',
-          aiSummary: data.aiSummary || 'Generated custom AI itinerary.',
+          weatherSummary: data.weatherSummary || '24°C – 28°C · Seasonal Guide',
+          aiSummary: data.aiSummary || 'Curated custom itinerary.',
           days: data.days || [],
           packingList: data.packingList || [],
           budget: data.budget || undefined,
@@ -239,6 +269,7 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
         };
 
         onUpdateItinerary(newItinerary);
+        setFocusedSpot(null);
         setActiveTab('itinerary');
 
         // Auto expand all days
@@ -266,6 +297,9 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
   };
 
   const handleSpotViewOnMap = (spot?: Spot) => {
+    if (spot) {
+      setFocusedSpot({ ...spot });
+    }
     if (onViewOnMap) {
       onViewOnMap(spot);
     }
@@ -287,8 +321,21 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
   };
 
   const city = currentItinerary.destination.split(',')[0].trim();
-  const photo = ['bali','bangkok','dubai','kyoto'].includes(city.toLowerCase())
-    ? '/images/planner/' + city.toLowerCase() + '.webp' : undefined;
+  const matchedCatalogDest = destinations.find(
+    (d) =>
+      d.name.toLowerCase() === city.toLowerCase() ||
+      currentItinerary.destination.toLowerCase().includes(d.name.toLowerCase())
+  );
+  const photo = ['bali', 'bangkok', 'dubai', 'kyoto'].includes(city.toLowerCase())
+    ? '/images/planner/' + city.toLowerCase() + '.webp'
+    : currentItinerary.days?.[0]?.spots?.[0]?.imageUrl || matchedCatalogDest?.imageUrl || '/images/hero/azraq-hero-skyline.webp';
+
+  const currentSpanDays = Math.max(
+    1,
+    Math.min(30, Math.round((Date.parse(endDate) - Date.parse(startDate)) / 86400000) + 1 || currentItinerary.days.length || 5)
+  );
+  const currentPaxCount = Math.max(1, Math.min(20, Number(travelers) || 2));
+
   return (
     <div className="studio-page">
       <SEOHead title="Interactive Trip Planner & Asia Map" noindex={true} />
@@ -297,7 +344,18 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
           <div className="studio-label"><Sparkles size={16}/> AZRAQ TRIPS</div>
           <h1>AI Travel Planner</h1>
         </div>
-        <a className="voice-trip min-h-11" href="#trip-details"><Sliders size={16}/> Edit trip</a>
+        <div className="flex items-center gap-2">
+          {onOpenVoiceModal && (
+            <button
+              type="button"
+              onClick={() => onOpenVoiceModal(`Help me customize my ${currentItinerary.days.length}-day ${city} trip`)}
+              className="voice-trip min-h-11"
+            >
+              <Mic size={16} /> Talk to AI
+            </button>
+          )}
+          <a className="voice-trip min-h-11" href="#trip-details"><Sliders size={16}/> Edit trip</a>
+        </div>
       </header>
       <div className="studio-timeline">
       <section className="min-w-0 flex flex-col gap-5">
@@ -419,12 +477,21 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
                     : tier.id === 'moderate'
                     ? 'Comfort & Family'
                     : 'Luxury & VIP';
+                const tierEstimateBDT = estimateRecommendedBudgetBDT(
+                  destinationInput || currentItinerary.destination,
+                  currentSpanDays,
+                  currentPaxCount,
+                  tier.id
+                );
 
                 return (
                   <button
                     key={tier.id}
                     type="button"
-                    onClick={() => setSelectedBudgetTier(tier.id)}
+                    onClick={() => {
+                      setSelectedBudgetTier(tier.id);
+                      setLimit(String(tierEstimateBDT));
+                    }}
                     className={`text-left p-2.5 rounded-xl border transition-all cursor-pointer flex flex-col gap-1 min-w-0 overflow-hidden ${
                       active
                         ? 'bg-teal-50 border-teal-600 shadow-sm ring-1 ring-teal-600'
@@ -436,11 +503,15 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
                         <span className="w-1.5 h-1.5 rounded-full bg-[#17BEBB] shrink-0"></span>
                         <span className="truncate text-xs font-semibold">{shortTitle}</span>
                       </span>
-                      {active && <span className="w-1.5 h-1.5 rounded-full bg-white shrink-0 ml-1"></span>}
+                      {active && <span className="w-1.5 h-1.5 rounded-full bg-[#086788] shrink-0 ml-1"></span>}
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs font-bold text-amber-700 truncate">{tier.priceRangeBDT}</div>
-                      <div className="text-xs text-muted truncate">{tier.priceRangeUSD}</div>
+                      <div className="text-xs font-bold text-amber-700 truncate tabular-nums">
+                        ৳{tierEstimateBDT.toLocaleString('en-IN')}
+                      </div>
+                      <div className="text-[11px] text-muted truncate tabular-nums">
+                        ৳{Math.round(tierEstimateBDT / currentPaxCount).toLocaleString('en-IN')}/person
+                      </div>
                     </div>
                   </button>
                 );
@@ -498,7 +569,9 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
                     </div>
                   )}
 
-                  <div className="whitespace-pre-wrap">{msg.text}</div>
+                  <div className="space-y-0.5">
+                    {msg.sender === 'ai' ? renderFormattedConciergeText(msg.text) : msg.text}
+                  </div>
 
                   {/* Render Grounded Places Cards if available */}
                   {msg.places && msg.places.length > 0 && (
@@ -643,7 +716,7 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
                 <span>•</span>
                 <span className="flex items-center gap-1 text-amber-700">
                   <Sun className="w-3.5 h-3.5" />
-                  <span>{request?.fallback ? 'Sample plan' : currentItinerary.weatherSummary}</span>
+                  <span>{currentItinerary.weatherSummary}</span>
                 </span>
               </p>
             </div>
@@ -747,10 +820,12 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
                 </div>
               </div>
 
-              {/* Leaflet Interactive Asia Map */}
-              <div className="w-full rounded-2xl overflow-hidden border border-line shadow-studio bg-mist">
+              {/* Leaflet Interactive Asia & Trip Route Map */}
+              <div className="w-full">
                 <InteractiveAsiaMap
                   destinations={destinations}
+                  itinerary={currentItinerary}
+                  focusedSpot={focusedSpot}
                   onSelectDestination={(dest) => {
                     if (onSelectDestination) {
                       onSelectDestination(dest);

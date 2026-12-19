@@ -264,7 +264,16 @@ export class TravelBuddiesStore {
       // Reject stale snapshots instead of replacing another worker's newer posts.
       if (this.unreadable || revision() !== this.version)
         throw new CommunityStorageError('Community data changed');
-      fs.renameSync(tmp, DB_FILE);
+      try {
+        fs.renameSync(tmp, DB_FILE);
+      } catch (renameErr: any) {
+        if (renameErr && (renameErr.code === 'EPERM' || renameErr.code === 'EBUSY')) {
+          fs.copyFileSync(tmp, DB_FILE);
+          try { fs.rmSync(tmp, { force: true }); } catch { /* best effort */ }
+        } else {
+          throw renameErr;
+        }
+      }
       this.version = revision();
     } catch (error) {
       try { fs.rmSync(tmp, {force:true}); } catch { /* best effort */ }

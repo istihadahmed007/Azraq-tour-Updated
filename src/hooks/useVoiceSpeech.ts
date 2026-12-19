@@ -107,6 +107,7 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
   const isExplicitlyListeningRef = useRef<boolean>(false);
   const isStartingRef = useRef<boolean>(false);
   const transcriptRef = useRef<string>('');
+  const interimRef = useRef<string>('');
   const langRef = useRef<string>('en-US');
   const audioContextRef = useRef<AudioContext | null>(null);
   const analyserRef = useRef<AnalyserNode | null>(null);
@@ -312,7 +313,8 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
     });
   };
 
-  // Start listening (Dual engine: MediaRecorder + Web Speech API)
+  // Start listening — use Web Speech API directly when supported to avoid Windows/Chrome dual-capture mic conflict,
+  // and fall back cleanly to MediaRecorder audio capture on browsers without SpeechRecognition.
   const startListening = useCallback(
     async (options?: { lang?: string }): Promise<boolean> => {
       if (typeof window === 'undefined') return false;
@@ -321,6 +323,7 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
       isStartingRef.current = true;
       setError(null);
       setInterimTranscript('');
+      interimRef.current = '';
       setRecordedAudioBase64(null);
       audioChunksRef.current = [];
 
@@ -330,13 +333,115 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
         setSelectedLang(options.lang);
       }
 
+      const SpeechRecognitionConstructor =
+        (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+
       try {
         setMicInitState('requesting');
 
-        // 1. Request microphone stream
-        let stream: MediaStream | null = null;
+        if (SpeechRecognitionConstructor) {
+          // Primary path: clean Web Speech API without competing MediaRecorder handle
+          if (recognitionRef.current) {
+            try {
+              recognitionRef.current.abort();
+            } catch {}
+            recognitionRef.current = null;
+          }
+
+          const recognition: SpeechRecognitionInstance = new SpeechRecognitionConstructor();
+          recognition.continuous = true;
+          recognition.interimResults = true;
+          recognition.lang = targetLang;
+          recognition.maxAlternatives = 1;
+
+          recognition.onstart = () => {
+            setAudioStreamActive(true);
+            setHasMicPermission(true);
+            setMicInitState('listening');
+            setSpeechEngineState('active');
+            setAudioLevel(35);
+            addEventLog('onstart', 'Live speech recognition started', `lang: ${recognition.lang}`);
+          };
+
+          recognition.onresult = (event: SpeechRecognitionEvent) => {
+            let currentFinal = '';
+            let currentInterim = '';
+
+            for (let i = event.resultIndex; i < event.results.length; i++) {
+              const res = event.results[i];
+              const text = res[0].transcript;
+              if (res.isFinal) {
+                currentFinal += text + ' ';
+              } else {
+                currentInterim += text;
+              }
+            }
+
+            if (currentFinal) {
+              addEventLog('onresult', `Captured: "${currentFinal.trim()}"`);
+              setTranscript((prev) => {
+                const combined = (prev + ' ' + currentFinal).replace(/\s+/g, ' ').trim();
+                transcriptRef.current = combined;
+                return combined;
+              });
+              interimRef.current = '';
+              setInterimTranscript('');
+            }
+            if (currentInterim) {
+              interimRef.current = currentInterim;
+              setInterimTranscript(currentInterim);
+              setAudioLevel(68);
+            }
+            setError(null);
+          };
+
+          recognition.onerror = (event: SpeechRecognitionErrorEvent) => {
+            addEventLog('onerror', `Code: ${event.error}`, event.message, event.error !== 'no-speech');
+            if (event.error === 'no-speech' || event.error === 'aborted') {
+              return;
+            }
+            if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+              isExplicitlyListeningRef.current = false;
+              setIsListening(false);
+              setHasMicPermission(false);
+              setMicInitState('denied');
+              setAudioStreamActive(false);
+              setError('Microphone permission was blocked. Allow mic access in your browser address bar, or type your message below.');
+            } else if (event.error === 'network') {
+              setError('Voice recognition service could not connect. You can type your message directly below.');
+            } else if (event.error === 'audio-capture') {
+              setError('No microphone detected. Check your mic or type your message directly below.');
+            }
+          };
+
+          recognition.onend = () => {
+            if (isExplicitlyListeningRef.current && recognitionRef.current) {
+              setTimeout(() => {
+                if (isExplicitlyListeningRef.current && recognitionRef.current) {
+                  try {
+                    recognition.start();
+                  } catch {}
+                }
+              }, 160);
+            } else {
+              setAudioStreamActive(false);
+              setAudioLevel(0);
+            }
+          };
+
+          isExplicitlyListeningRef.current = true;
+          setIsListening(true);
+          setSpeechEngineState('active');
+          setMicInitState('listening');
+          recognitionRef.current = recognition;
+          recognition.start();
+          isStartingRef.current = false;
+          return true;
+        }
+
+        // Fallback path when Web Speech API is unavailable: direct MediaRecorder audio capture
         if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-          stream = await navigator.mediaDevices.getUserMedia({
+          const stream = await navigator.mediaDevices.getUserMedia({
             audio: {
               echoCancellation: true,
               noiseSuppression: true,
@@ -352,10 +457,8 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
             setMicDeviceName(tracks[0].label);
           }
 
-          // Start Audio Visualizer
           startAudioVisualizer(stream);
 
-          // 2. Initialize MediaRecorder for multimodal audio fallback
           let mime = 'audio/webm';
           if (typeof MediaRecorder !== 'undefined') {
             if (MediaRecorder.isTypeSupported('audio/webm;codecs=opus')) {
@@ -377,98 +480,21 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
             };
             mediaRecorderRef.current = recorder;
             recorder.start(250);
-            addEventLog('recording', 'MediaRecorder audio capture started', `MIME: ${mime}`);
+            addEventLog('recording', 'Audio recorder started', `MIME: ${mime}`);
           }
+
+          isExplicitlyListeningRef.current = true;
+          setIsListening(true);
+          setSpeechEngineState('active');
+          setMicInitState('listening');
+          isStartingRef.current = false;
+          return true;
         }
 
-        isExplicitlyListeningRef.current = true;
-        setIsListening(true);
-        setSpeechEngineState('active');
-        setMicInitState('listening');
-
-        // 3. Initialize Web Speech API for live transcription
-        const SpeechRecognitionConstructor =
-          (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-
-        if (SpeechRecognitionConstructor) {
-          try {
-            if (recognitionRef.current) {
-              try {
-                recognitionRef.current.abort();
-              } catch {}
-              recognitionRef.current = null;
-            }
-
-            const recognition: SpeechRecognitionInstance = new SpeechRecognitionConstructor();
-            recognition.continuous = true;
-            recognition.interimResults = true;
-            recognition.lang = targetLang;
-            recognition.maxAlternatives = 1;
-
-            recognition.onstart = () => {
-              addEventLog('onstart', 'Speech recognition engine started & listening', `lang: ${recognition.lang}`);
-            };
-
-            recognition.onresult = (event: SpeechRecognitionEvent) => {
-              let currentFinal = '';
-              let currentInterim = '';
-
-              for (let i = event.resultIndex; i < event.results.length; i++) {
-                const res = event.results[i];
-                const text = res[0].transcript;
-                if (res.isFinal) {
-                  currentFinal += text + ' ';
-                } else {
-                  currentInterim += text;
-                }
-              }
-
-              if (currentFinal) {
-                addEventLog('onresult', `Captured: "${currentFinal.trim()}"`);
-                setTranscript((prev) => {
-                  const combined = (prev + ' ' + currentFinal).replace(/\s+/g, ' ').trim();
-                  return combined;
-                });
-              }
-              if (currentInterim) {
-                setInterimTranscript(currentInterim);
-              }
-              setError(null);
-            };
-
-            recognition.onerror = (event: SpeechRecognitionErrorEvent) => {
-              addEventLog('onerror', `Code: ${event.error}`, event.message, event.error !== 'no-speech');
-              if (event.error === 'no-speech' || event.error === 'aborted') {
-                return;
-              }
-              if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-                // Keep recording via MediaRecorder! Just inform user that live speech streaming is restricted
-                addEventLog('onerror', 'Web Speech API restricted; using direct audio recording mode.');
-              }
-            };
-
-            recognition.onend = () => {
-              // If user is still actively speaking, auto-resume speech recognition safely
-              if (isExplicitlyListeningRef.current && recognitionRef.current) {
-                setTimeout(() => {
-                  if (isExplicitlyListeningRef.current && recognitionRef.current) {
-                    try {
-                      recognition.start();
-                    } catch {}
-                  }
-                }, 150);
-              }
-            };
-
-            recognitionRef.current = recognition;
-            recognition.start();
-          } catch (speechErr: any) {
-            console.warn('SpeechRecognition start notice (falling back to audio recording):', speechErr);
-          }
-        }
-
+        setMicInitState('unsupported');
+        setError('Voice recording is not supported in this browser. Please type your request below.');
         isStartingRef.current = false;
-        return true;
+        return false;
       } catch (err: any) {
         isStartingRef.current = false;
         isExplicitlyListeningRef.current = false;
@@ -478,10 +504,10 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
         if (err?.name === 'NotAllowedError' || err?.name === 'PermissionDeniedError') {
           setHasMicPermission(false);
           setMicInitState('denied');
-          setError('Microphone access was denied. Please allow microphone permissions in your browser or select a sample query below.');
+          setError('Microphone access was denied. Allow mic permissions in your browser or type your message below.');
         } else {
           setMicInitState('error');
-          setError('Could not access microphone hardware. You can type your request or tap a sample below.');
+          setError('Could not access microphone. You can type your request or tap a suggestion below.');
         }
         return false;
       }
@@ -489,13 +515,24 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
     [addEventLog, startAudioVisualizer, stopAudioHardware]
   );
 
-  // Stop listening and finalize audio/transcript payload
+  // Stop listening and finalize audio/transcript payload (preserving any interim speech!)
   const stopListening = useCallback(async (): Promise<VoiceAudioPayload> => {
     isExplicitlyListeningRef.current = false;
     isStartingRef.current = false;
     setIsListening(false);
     setSpeechEngineState('idle');
     setMicInitState('ready');
+
+    const capturedCombined = [transcriptRef.current, interimRef.current]
+      .filter(Boolean)
+      .join(' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (capturedCombined) {
+      transcriptRef.current = capturedCombined;
+      setTranscript(capturedCombined);
+    }
+    interimRef.current = '';
     setInterimTranscript('');
 
     // 1. Stop SpeechRecognition
@@ -524,7 +561,7 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
             const base64 = await blobToBase64(audioBlob);
             audioBase64 = base64;
             setRecordedAudioBase64(base64);
-            addEventLog('recording', `Audio captured successfully (${Math.round(audioBlob.size / 1024)} KB)`);
+            addEventLog('recording', `Audio captured (${Math.round(audioBlob.size / 1024)} KB)`);
           }
         }
       } catch (e) {
@@ -536,7 +573,7 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
     stopAudioHardware();
 
     return {
-      transcript: transcriptRef.current,
+      transcript: capturedCombined,
       audioBase64,
       mimeType: mime,
     };
@@ -546,6 +583,7 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
     setTranscript('');
     setInterimTranscript('');
     transcriptRef.current = '';
+    interimRef.current = '';
     setRecordedAudioBase64(null);
     audioChunksRef.current = [];
     setError(null);

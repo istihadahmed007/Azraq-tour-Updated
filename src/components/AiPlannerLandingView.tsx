@@ -27,13 +27,18 @@ import {
   Compass,
 } from 'lucide-react';
 import { tripDate } from '../utils/tripDates';
+import { estimateRecommendedBudgetBDT } from '../utils/tripBudget';
 import './planner-dashboard.css';
 
-const places = [
-  ['Bali', 'Indonesia'],
-  ['Bangkok', 'Thailand'],
-  ['Kyoto', 'Japan'],
-  ['Dubai', 'UAE'],
+const places: Array<[string, string, string]> = [
+  ['Bali', 'Indonesia', '/images/planner/bali.webp'],
+  ['Bangkok', 'Thailand', '/images/planner/bangkok.webp'],
+  ['Kyoto', 'Japan', '/images/planner/kyoto.webp'],
+  ['Dubai', 'UAE', '/images/planner/dubai.webp'],
+  ['Maldives', 'Maldives', 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=80'],
+  ['Kuala Lumpur', 'Malaysia', 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=900&q=80'],
+  ['Singapore', 'Singapore', 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=80'],
+  ["Cox's Bazar", 'Bangladesh', 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80'],
 ];
 const interests = [
   ['Nature', Trees],
@@ -68,19 +73,29 @@ export function AiPlannerLandingView({
   const [start, setStart] = useState(tripDate(14));
   const [end, setEnd] = useState(tripDate(18));
   const [people, setPeople] = useState(2);
-  const [amount, setAmount] = useState('180000');
+  const [amount, setAmount] = useState(() => String(estimateRecommendedBudgetBDT('Bali, Indonesia', 5, 2, 'economy')));
+  const [budgetManuallyEdited, setBudgetManuallyEdited] = useState(false);
   const [vibes, setVibes] = useState<string[]>(['Nature', 'Culture']);
   const [notes, setNotes] = useState('');
   const [busy, setBusy] = useState(false);
   const days = (Date.parse(end) - Date.parse(start)) / 86400000 + 1;
   const valid = days >= 1 && days <= 30;
+  const recommendedBudget = estimateRecommendedBudgetBDT(destination, valid ? days : 5, people, 'economy');
+
+  React.useEffect(() => {
+    if (!budgetManuallyEdited && valid) {
+      setAmount(String(recommendedBudget));
+    }
+  }, [recommendedBudget, budgetManuallyEdited, valid]);
+
   const place = places.find(([city, country]) =>
     [city, city + ', ' + country].some(
       (x) => x.toLowerCase() === destination.trim().toLowerCase(),
     ),
   );
   const city = place?.[0] || destination.trim() || 'Your trip';
-  const budget = Number(amount);
+  const parsedAmount = Number(amount);
+  const budget = Number.isFinite(parsedAmount) && parsedAmount > 0 ? Math.round(parsedAmount) : recommendedBudget;
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (busy || !valid || !destination.trim() || !origin.trim()) return;
@@ -259,11 +274,14 @@ export function AiPlannerLandingView({
                   Total budget (BDT)
                   <input
                     type="number"
-                    required
                     min="1"
                     max="999999999"
+                    placeholder={String(recommendedBudget)}
                     value={amount}
-                    onChange={(e) => setAmount(e.target.value)}
+                    onChange={(e) => {
+                      setBudgetManuallyEdited(e.target.value.trim().length > 0);
+                      setAmount(e.target.value);
+                    }}
                   />
                 </label>
               </div>
@@ -325,7 +343,7 @@ export function AiPlannerLandingView({
               <img
                 src={
                   place
-                    ? '/images/planner/' + place[0].toLowerCase() + '.webp'
+                    ? place[2]
                     : '/images/hero/azraq-hero-skyline.webp'
                 }
                 alt=""
@@ -362,23 +380,44 @@ export function AiPlannerLandingView({
                   </b>
                 </div>
               </div>
-              <p>Based on your spending limit. Actual prices may vary.</p>
+              <p>
+                {budgetManuallyEdited ? (
+                  <>
+                    Custom ceiling set · Typical market estimate:{' '}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setBudgetManuallyEdited(false);
+                        setAmount(String(recommendedBudget));
+                      }}
+                      className="inline underline font-semibold text-[#086788] !min-h-0 !p-0"
+                    >
+                      {taka(recommendedBudget)}
+                    </button>
+                  </>
+                ) : (
+                  'Auto-estimated from Dhaka flights, shared 3★ rooms, meals & transfers.'
+                )}
+              </p>
             </div>
             <div className="studio-card studio-picks">
               <h2>
                 <Compass size={19} /> Quick picks
               </h2>
               <div>
-                {places.map(([name, country]) => (
+                {places.map(([name, country, imgUrl]) => (
                   <button
                     type="button"
                     key={name}
                     disabled={busy}
                     aria-pressed={place?.[0] === name}
-                    onClick={() => setDestination(name + ', ' + country)}
+                    onClick={() => {
+                      setDestination(name + ', ' + country);
+                      setBudgetManuallyEdited(false);
+                    }}
                   >
                     <img
-                      src={'/images/planner/' + name.toLowerCase() + '.webp'}
+                      src={imgUrl}
                       alt=""
                     />
                     {name}
