@@ -8,7 +8,7 @@ type Props = {
   isOpen: boolean;
   mode?: Format;
   onClose: () => void;
-  onPostCreated: () => void;
+  onPostCreated: (id: string) => void;
 };
 export const CreatePostModal = ({ isOpen, ...props }: Props) =>
   isOpen ? createPortal(<Composer {...props} />, document.body) : null;
@@ -70,8 +70,8 @@ function Composer({
         destination: location.trim(),
         mediaUrls,
       });
-      if (!res.success) throw Error(res.error || "Could not publish.");
-      onPostCreated();
+      if (!res.success || !res.post?.id) throw Error(res.error || "Could not confirm publication. Please check your feed.");
+      onPostCreated(res.post.id);
     } catch (e) {
       fail(e instanceof Error ? e.message : "Could not publish.");
       setBusy(false);
@@ -98,7 +98,7 @@ function Composer({
           <p className="text-sm text-slate-600">
             {story
               ? "Visible in Stories for 24 hours. Uploaded files may remain accessible by link."
-              : "Share with the Travel Buddies community."}
+              : "Posts and reels stay on your profile. Only stories expire after 24 hours."}
           </p>
           <textarea
             autoFocus

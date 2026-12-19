@@ -758,9 +758,14 @@ export const TravelBuddiesHub: React.FC<TravelBuddiesHubProps> = ({
         mode={mode}
         isOpen={isCreatePostOpen}
         onClose={() => setIsCreatePostOpen(false)}
-        onPostCreated={() => {
+        onPostCreated={(postId) => {
+          showToast(mode === "story" ? "Story published for 24 hours." :
+            mode === "reel" ? "Reel published." : "Post published.", "success");
           const url = new URL(window.location.href);
-          if (url.searchParams.has("post")) {
+          if (mode === "post") {
+            url.searchParams.set("post", postId);
+            history.replaceState(history.state, "", url);
+          } else if (url.searchParams.has("post")) {
             url.searchParams.delete("post");
             history.replaceState(history.state, "", url);
           }
