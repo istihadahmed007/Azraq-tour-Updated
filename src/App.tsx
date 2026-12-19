@@ -1,6 +1,6 @@
 import type { StructuredVoiceTripData } from './components/VoiceTripModal';
 import { AdminAccess } from './components/AdminAccess';
-import { readHotelQuery, hotelQuery, type HotelSearch } from './utils/hotelSearch';
+import { HOTEL_SITE, readHotelQuery, hotelQuery, type HotelSearch } from './utils/hotelSearch';
 import { tripDate } from './utils/tripDates';
 import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
@@ -479,13 +479,17 @@ function AppContent() {
       return;
     }
 
+    if (targetView === 'hotels') {
+      window.location.assign(extra?.hotel ? '/hotels?' + hotelQuery(extra.hotel) : HOTEL_SITE);
+      return;
+    }
+
     setRouteState({ view: targetView, slug: targetSlug, hotel: extra?.hotel });
 
     // Update browser URL without full page reload
     if (typeof window !== 'undefined' && window.history) {
       const scrollToSection = extra?.scrollToSection as string | undefined;
-      const stayQuery = targetView === 'hotels' && extra?.hotel ? '?' + hotelQuery(extra.hotel) : '';
-      const newUrl = getViewUrl(targetView, targetSlug) + stayQuery + (scrollToSection ? `#${scrollToSection}` : '');
+      const newUrl = getViewUrl(targetView, targetSlug) + (scrollToSection ? `#${scrollToSection}` : '');
       window.history.pushState({}, '', newUrl);
 
       if (scrollToSection) {

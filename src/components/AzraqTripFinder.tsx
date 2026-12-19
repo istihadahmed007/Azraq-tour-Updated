@@ -1,3 +1,4 @@
+import { HOTEL_SITE } from '../utils/hotelSearch';
 import { usePackages } from '../context/PackageContext';
 import { LiveHotelSearch } from './LiveHotelSearch';
 import { isCalendarDay } from '../utils/hotelSearch';
@@ -330,7 +331,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
 
           <button
             type="button"
-            onClick={() => setActiveTab('hotels')}
+            onClick={() => window.location.assign(HOTEL_SITE)}
             className={`flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
               activeTab === 'hotels'
                 ? 'bg-white text-[#071A33] shadow-xs'

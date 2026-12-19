@@ -59,6 +59,9 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Allow native cross-origin navigation for legacy hotel links.
+  if (/^\/(hotels?|resorts)\/?$/i.test(url.pathname)) return;
+
   // HTML Navigation Requests: Network with cache fallback to cached "/" app shell
   if (request.mode === 'navigate') {
     event.respondWith(

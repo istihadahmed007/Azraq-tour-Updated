@@ -1,3 +1,4 @@
+import { HOTEL_SITE } from '../utils/hotelSearch';
 import { WhatsAppLink } from './WhatsAppLink';
 import React, { useState, useEffect, useRef } from 'react';
 import { NavView } from '../types';
@@ -209,8 +210,8 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
         id: 'hotels',
         label: 'Hotels',
         icon: <Building2 className="w-4 h-4" />,
-        view: 'hotels',
-        isActive: currentView === 'hotels',
+        isExternal: true,
+        href: HOTEL_SITE,
       },
       {
         id: 'visa',

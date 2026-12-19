@@ -1,3 +1,4 @@
+import { HOTEL_SITE, hotelBookingUrl, readHotelQuery } from './src/utils/hotelSearch';
 import "dotenv/config";
 import { partnerReport } from "./server/travelpayouts";
 import { tripDate } from "./src/utils/tripDates";
@@ -1487,41 +1488,58 @@ app.post("/api/admin/settings", requireAdmin, (req, res) => {
 // --- API Endpoints ---
 // Only public destination suggestions. Rates, guest details and payment stay at Nuitée.
 const placeLimits = new Map<string, {until: number, count: number}>();
-app.get('/api/hotels/places', async (req, res) => {
-  const query = typeof req.query.q === 'string' ? req.query.q.trim() : '';
+app.get(['/api/hotels/places', '/hotels', '/hotel', '/resorts'], async (req, res) => {
+  const redirect = !req.path.startsWith('/api/');
+  const today = tripDate(0);
+  const stay = redirect ? readHotelQuery(new URL(req.originalUrl, HOTEL_SITE).search, today) : undefined;
+  const fallback = (status: number) => redirect ? res.redirect(302, HOTEL_SITE) : res.status(status).json([]);
+  if (redirect) {
+    res.set('Cache-Control', 'no-store');
+    if (!stay) return fallback(400);
+    if (/^bangkok(, thailand)?$/i.test(stay.city)) {
+      return res.redirect(302, hotelBookingUrl('ChIJ82ENKDJgHTERIEjiXbIAAQE', stay, today) || HOTEL_SITE);
+    }
+  }
+  const query = stay?.city ?? (typeof req.query.q === 'string' ? req.query.q.trim() : '');
   if (query.length < 3 || query.length > 100 || !/^[\p{L}\p{M}\p{N} ,.'’()&-]+$/u.test(query)) {
-    return res.status(400).json([]);
+    return fallback(400);
   }
   const key = req.ip || 'unknown';
   const now = Date.now();
   if (placeLimits.size > 1000) {
     for (const [id, bucket] of placeLimits) if (bucket.until <= now) placeLimits.delete(id);
-    if (placeLimits.size > 5000) return res.status(429).json([]);
+    if (placeLimits.size > 5000) return fallback(429);
   }
   let bucket = placeLimits.get(key);
   if (!bucket || bucket.until <= now) {
     bucket = {until: now + 60000, count: 0};
     placeLimits.set(key, bucket);
   }
-  if (++bucket.count > 60) return res.status(429).json([]);
+  if (++bucket.count > 60) return fallback(429);
   try {
     const params = new URLSearchParams({query, language:'en'});
     const response = await fetch('https://hotel.azraqtrips.com/v1/places/search?' + params,
       {redirect:'error', signal:AbortSignal.timeout(6000)});
     if (!response.ok) throw new Error();
     const {predictions} = await response.json();
+    if (stay) {
+      const city = stay.city.toLowerCase();
+      const match = predictions.find((item: any) =>
+        item.description?.toLowerCase() === city || item.structured_formatting?.main_text?.toLowerCase() === city);
+      return res.redirect(302, match?.place_id && hotelBookingUrl(match.place_id, stay, today) || HOTEL_SITE);
+    }
     return res.json(predictions.slice(0, 6).flatMap((item: any) =>
       typeof item.description === 'string' && typeof item.place_id === 'string' && /^[\w-]{10,250}$/.test(item.place_id)
         ? [{label:item.description.slice(0,180), id:item.place_id}] : []));
   } catch {
-    return res.status(502).json([]);
+    return fallback(502);
   }
 });
 
 
 // 1. Health check
 app.get(["/api/health", "/healthz"], (req, res) => {
-  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.16", time: new Date().toISOString() });
+  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.17", time: new Date().toISOString() });
 });
 
 // Helper function to build dynamic, tailored, high-detail itineraries when external API tiers are exhausted
