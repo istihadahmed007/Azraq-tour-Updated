@@ -69,14 +69,19 @@ export interface UseVoiceSpeechReturn {
   isSpeaking: boolean;
   recordedAudioBase64: string | null;
   recordedMimeType: string;
-  startListening: (options?: { lang?: string }) => Promise<boolean>;
+  startListening: (options?: {
+    lang?: string;
+    singleTurn?: boolean;
+    onComplete?: (payload: VoiceAudioPayload) => void;
+  }) => Promise<boolean>;
   stopListening: () => Promise<VoiceAudioPayload>;
   resetTranscript: () => void;
   setTranscriptManual: (text: string) => void;
   testMicrophone: () => Promise<boolean>;
   clearEventLogs: () => void;
   setSelectedLang: (lang: string) => void;
-  speakText: (text: string) => void;
+  speakText: (text: string, langOverride?: string) => void;
+  playAudioBase64: (base64: string, mimeType?: string) => Promise<boolean>;
   stopSpeaking: () => void;
 }
 
@@ -113,6 +118,10 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
   const analyserRef = useRef<AnalyserNode | null>(null);
   const microphoneStreamRef = useRef<MediaStream | null>(null);
   const animationFrameRef = useRef<number | null>(null);
+  const playbackAudioRef = useRef<HTMLAudioElement | null>(null);
+  const onCompleteRef = useRef<((payload: VoiceAudioPayload) => void) | null>(null);
+  const singleTurnModeRef = useRef<boolean>(false);
+  const completedTurnRef = useRef<boolean>(false);
 
   // Sync refs
   useEffect(() => {
@@ -313,15 +322,24 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
     });
   };
 
-  // Start listening — use Web Speech API directly when supported to avoid Windows/Chrome dual-capture mic conflict,
-  // and fall back cleanly to MediaRecorder audio capture on browsers without SpeechRecognition.
+  // Start listening — single-turn natural utterance capture when singleTurn=true (no duplicate restart loops!)
   const startListening = useCallback(
-    async (options?: { lang?: string }): Promise<boolean> => {
+    async (options?: {
+      lang?: string;
+      singleTurn?: boolean;
+      onComplete?: (payload: VoiceAudioPayload) => void;
+    }): Promise<boolean> => {
       if (typeof window === 'undefined') return false;
       if (isStartingRef.current || isExplicitlyListeningRef.current) return true;
 
       isStartingRef.current = true;
+      completedTurnRef.current = false;
+      singleTurnModeRef.current = Boolean(options?.singleTurn);
+      onCompleteRef.current = options?.onComplete || null;
+
       setError(null);
+      setTranscript('');
+      transcriptRef.current = '';
       setInterimTranscript('');
       interimRef.current = '';
       setRecordedAudioBase64(null);
@@ -340,7 +358,6 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
         setMicInitState('requesting');
 
         if (SpeechRecognitionConstructor) {
-          // Primary path: clean Web Speech API without competing MediaRecorder handle
           if (recognitionRef.current) {
             try {
               recognitionRef.current.abort();
@@ -349,7 +366,7 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
           }
 
           const recognition: SpeechRecognitionInstance = new SpeechRecognitionConstructor();
-          recognition.continuous = true;
+          recognition.continuous = !singleTurnModeRef.current;
           recognition.interimResults = true;
           recognition.lang = targetLang;
           recognition.maxAlternatives = 1;
@@ -364,57 +381,88 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
           };
 
           recognition.onresult = (event: SpeechRecognitionEvent) => {
-            let currentFinal = '';
-            let currentInterim = '';
-
-            for (let i = event.resultIndex; i < event.results.length; i++) {
+            // Reconstruct full transcript deterministically from event.results to avoid duplicate words
+            let finalText = '';
+            let interimText = '';
+            for (let i = 0; i < event.results.length; i++) {
               const res = event.results[i];
-              const text = res[0].transcript;
+              const chunk = res[0]?.transcript || '';
               if (res.isFinal) {
-                currentFinal += text + ' ';
+                finalText += chunk + ' ';
               } else {
-                currentInterim += text;
+                interimText += chunk;
               }
             }
 
-            if (currentFinal) {
-              addEventLog('onresult', `Captured: "${currentFinal.trim()}"`);
-              setTranscript((prev) => {
-                const combined = (prev + ' ' + currentFinal).replace(/\s+/g, ' ').trim();
-                transcriptRef.current = combined;
-                return combined;
-              });
-              interimRef.current = '';
-              setInterimTranscript('');
-            }
-            if (currentInterim) {
-              interimRef.current = currentInterim;
-              setInterimTranscript(currentInterim);
-              setAudioLevel(68);
-            }
+            const cleanFinal = finalText.replace(/\s+/g, ' ').trim();
+            const cleanInterim = interimText.replace(/\s+/g, ' ').trim();
+
+            transcriptRef.current = cleanFinal;
+            interimRef.current = cleanInterim;
+            setTranscript(cleanFinal);
+            setInterimTranscript(cleanInterim);
+            setAudioLevel(cleanInterim ? 72 : 48);
             setError(null);
           };
 
           recognition.onerror = (event: SpeechRecognitionErrorEvent) => {
             addEventLog('onerror', `Code: ${event.error}`, event.message, event.error !== 'no-speech');
-            if (event.error === 'no-speech' || event.error === 'aborted') {
+            if (event.error === 'aborted') {
               return;
             }
+            if (event.error === 'no-speech') {
+              if (singleTurnModeRef.current) {
+                isExplicitlyListeningRef.current = false;
+                setIsListening(false);
+                setAudioStreamActive(false);
+                setMicInitState('ready');
+                setAudioLevel(0);
+              }
+              return;
+            }
+            isExplicitlyListeningRef.current = false;
+            setIsListening(false);
+            setAudioStreamActive(false);
+            setAudioLevel(0);
             if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-              isExplicitlyListeningRef.current = false;
-              setIsListening(false);
               setHasMicPermission(false);
               setMicInitState('denied');
-              setAudioStreamActive(false);
-              setError('Microphone permission was blocked. Allow mic access in your browser address bar, or type your message below.');
+              setError('Microphone permission blocked. Allow mic access in your browser bar or type below.');
             } else if (event.error === 'network') {
-              setError('Voice recognition service could not connect. You can type your message directly below.');
+              setError('Voice recognition could not connect. Type your message below.');
             } else if (event.error === 'audio-capture') {
-              setError('No microphone detected. Check your mic or type your message directly below.');
+              setError('No microphone found. Check your mic or type below.');
             }
           };
 
           recognition.onend = () => {
+            if (singleTurnModeRef.current) {
+              isExplicitlyListeningRef.current = false;
+              setIsListening(false);
+              setSpeechEngineState('idle');
+              setMicInitState('ready');
+              setAudioStreamActive(false);
+              setAudioLevel(0);
+              recognitionRef.current = null;
+
+              const finalCombined = [transcriptRef.current, interimRef.current]
+                .filter(Boolean)
+                .join(' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+              interimRef.current = '';
+              setInterimTranscript('');
+              if (finalCombined) {
+                transcriptRef.current = finalCombined;
+                setTranscript(finalCombined);
+                if (!completedTurnRef.current && onCompleteRef.current) {
+                  completedTurnRef.current = true;
+                  onCompleteRef.current({ transcript: finalCombined });
+                }
+              }
+              return;
+            }
+
             if (isExplicitlyListeningRef.current && recognitionRef.current) {
               setTimeout(() => {
                 if (isExplicitlyListeningRef.current && recognitionRef.current) {
@@ -594,27 +642,93 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
     transcriptRef.current = text;
   }, []);
 
-  // Text to Speech (TTS) for Voice AI replies
-  const speakText = useCallback(
-    (text: string) => {
-      if (typeof window === 'undefined' || !window.speechSynthesis) return;
+  const stopSpeaking = useCallback(() => {
+    if (playbackAudioRef.current) {
+      try {
+        playbackAudioRef.current.pause();
+        playbackAudioRef.current.currentTime = 0;
+      } catch {}
+      playbackAudioRef.current = null;
+    }
+    if (typeof window !== 'undefined' && window.speechSynthesis) {
       try {
         window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = langRef.current || 'en-US';
-        utterance.rate = 1.0;
-        utterance.pitch = 1.02;
+      } catch {}
+    }
+    setIsSpeaking(false);
+  }, []);
+
+  // Play studio neural audio (e.g. Gemini 3.8 Flash-Lite TTS WAV) cleanly
+  const playAudioBase64 = useCallback(
+    async (base64: string, mimeType: string = 'audio/wav'): Promise<boolean> => {
+      if (typeof window === 'undefined' || !base64) return false;
+      stopSpeaking();
+      try {
+        const src = base64.startsWith('data:') ? base64 : `data:${mimeType};base64,${base64}`;
+        const audio = new Audio(src);
+        playbackAudioRef.current = audio;
+        setIsSpeaking(true);
+
+        audio.onended = () => {
+          if (playbackAudioRef.current === audio) playbackAudioRef.current = null;
+          setIsSpeaking(false);
+        };
+        audio.onerror = () => {
+          if (playbackAudioRef.current === audio) playbackAudioRef.current = null;
+          setIsSpeaking(false);
+        };
+
+        await audio.play();
+        return true;
+      } catch (err) {
+        console.warn('Neural audio playback fallback notice:', err);
+        setIsSpeaking(false);
+        return false;
+      }
+    },
+    [stopSpeaking]
+  );
+
+  // Pick the highest-quality natural/neural browser voice available for English or Bangla
+  const speakText = useCallback(
+    (rawText: string, langOverride?: string) => {
+      if (typeof window === 'undefined' || !window.speechSynthesis) return;
+      const clean = rawText.replace(/[*•#`_~]/g, '').replace(/\s+/g, ' ').trim();
+      if (!clean) return;
+
+      stopSpeaking();
+      try {
+        const isBanglaText = /[\u0980-\u09FF]/.test(clean);
+        const targetLang = langOverride || (isBanglaText ? 'bn-BD' : langRef.current || 'en-US');
+        const langPrefix = targetLang.split('-')[0].toLowerCase();
+
+        const utterance = new SpeechSynthesisUtterance(clean);
+        utterance.lang = targetLang;
+        utterance.rate = 0.98;
+        utterance.pitch = 1.0;
+
+        const voices = window.speechSynthesis.getVoices() || [];
+        if (voices.length > 0) {
+          const matching = voices.filter((v) => v.lang.toLowerCase().startsWith(langPrefix));
+          const preferred =
+            matching.find((v) => /natural|neural|online|google|aria|jenny|nabanita|tanishaa/i.test(v.name)) ||
+            matching.find((v) => v.lang.toLowerCase() === targetLang.toLowerCase()) ||
+            matching[0];
+          if (preferred) {
+            utterance.voice = preferred;
+          } else if (isBanglaText) {
+            // Avoid reading Bangla script with an English robotic voice
+            setIsSpeaking(false);
+            return;
+          }
+        }
 
         utterance.onstart = () => {
           setIsSpeaking(true);
-          addEventLog('tts', `Speaking AI Voice: "${text.slice(0, 40)}..."`);
+          addEventLog('tts', `Speaking: "${clean.slice(0, 40)}..."`);
         };
-        utterance.onend = () => {
-          setIsSpeaking(false);
-        };
-        utterance.onerror = () => {
-          setIsSpeaking(false);
-        };
+        utterance.onend = () => setIsSpeaking(false);
+        utterance.onerror = () => setIsSpeaking(false);
 
         window.speechSynthesis.speak(utterance);
       } catch (err) {
@@ -622,15 +736,8 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
         setIsSpeaking(false);
       }
     },
-    [addEventLog]
+    [addEventLog, stopSpeaking]
   );
-
-  const stopSpeaking = useCallback(() => {
-    if (typeof window !== 'undefined' && window.speechSynthesis) {
-      window.speechSynthesis.cancel();
-      setIsSpeaking(false);
-    }
-  }, []);
 
   // Cleanup on unmount
   useEffect(() => {
@@ -643,9 +750,15 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
         } catch {}
       }
       stopAudioHardware();
-      if (typeof window !== 'undefined' && window.speechSynthesis) {
-        window.speechSynthesis.cancel();
-      }
+    if (playbackAudioRef.current) {
+      try {
+        playbackAudioRef.current.pause();
+      } catch {}
+      playbackAudioRef.current = null;
+    }
+    if (typeof window !== 'undefined' && window.speechSynthesis) {
+      window.speechSynthesis.cancel();
+    }
     };
   }, [stopAudioHardware]);
 
@@ -677,6 +790,7 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
     clearEventLogs,
     setSelectedLang,
     speakText,
+    playAudioBase64,
     stopSpeaking,
   };
 }

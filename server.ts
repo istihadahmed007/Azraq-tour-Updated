@@ -22,6 +22,7 @@ import { createTravelBuddiesRouter } from "./server/travelBuddiesRoutes";
 import {
   buildRealisticFallbackItinerary,
   buildSmartConciergeReply,
+  buildVoiceConciergeTurn,
   enrichItineraryDays,
   parseVoiceTripSmart,
 } from "./server/itineraryKnowledgeBase";
@@ -2425,6 +2426,138 @@ Output strictly valid JSON matching the schema:
   } catch (err: any) {
     console.error("Error in /api/ai/parse-voice-trip:", err);
     res.status(500).json({ error: err.message || "Failed to parse voice request" });
+  }
+});
+
+// 3c. Unified Modern AI Voice Turn (Spoken reply + Gemini 3.8 Flash-Lite TTS neural audio when API key is active)
+async function synthesizeGeminiVoiceWav(spokenText: string, voiceName: string = "Sulafat"): Promise<string | null> {
+  const apiKey = process.env.GEMINI_API_KEY?.trim() || process.env.GOOGLE_API_KEY?.trim();
+  if (!apiKey || !spokenText.trim()) return null;
+
+  try {
+    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": apiKey,
+      },
+      signal: AbortSignal.timeout(12000),
+      body: JSON.stringify({
+        model: "gemini-3.8-flash-lite-tts",
+        input: [
+          {
+            type: "user_input",
+            content: [
+              {
+                type: "text",
+                text: spokenText.slice(0, 480),
+                annotations: [
+                  {
+                    type: "speech_metadata",
+                    style: "warm, friendly, natural travel concierge",
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+        response_format: { type: "audio" },
+        generation_config: {
+          speech_config: [{ voice: voiceName }],
+        },
+      }),
+    });
+
+    if (!response.ok) return null;
+    const data: any = await response.json();
+    const steps = Array.isArray(data?.steps) ? data.steps : [];
+    for (let i = steps.length - 1; i >= 0; i--) {
+      const content = Array.isArray(steps[i]?.content) ? steps[i].content : [];
+      for (const item of content) {
+        if (item?.type === "audio" && typeof item?.data === "string" && item.data.length > 100) {
+          return item.data;
+        }
+      }
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+app.post("/api/ai/voice-turn", async (req, res) => {
+  try {
+    const { text, audioBase64, mimeType, lang = "en-US", history = [], wantAudio = true } = req.body || {};
+    const cleanText = typeof text === "string" ? text.trim() : "";
+    if (!cleanText && !audioBase64) {
+      return res.status(400).json({ error: "Voice transcript or audio is required" });
+    }
+
+    let replyText = "";
+    let transcription = cleanText;
+    let action: { type: "plan" | "flight" | "visa"; label: string } | null = null;
+    let parsed: any = null;
+    let usedFallback = false;
+
+    const systemPrompt = `You are Azraq Voice, a warm, modern AI travel voice concierge for travelers from Bangladesh (Dhaka DAC).
+Respond strictly as natural spoken speech: 1 to 2 short, friendly, crystal-clear sentences.
+NEVER use markdown, asterisks, bullet points, hashtags, or emojis.
+Match the user's language (English or Bengali/Bangla). Give realistic BDT cost guidance when asked.`;
+
+    try {
+      const contents: any[] = [...chatHistory(history)];
+      if (audioBase64) {
+        const audioMime = mimeType || "audio/webm";
+        const cleanB64 = String(audioBase64).replace(/^data:[^;]+;base64,/, "");
+        contents.push({
+          role: "user",
+          parts: [
+            { inlineData: { mimeType: audioMime, data: cleanB64 } },
+            { text: "Listen to this traveler's voice and answer warmly in 1-2 short spoken sentences in the same language (English or Bangla). No markdown." },
+          ],
+        });
+      } else {
+        contents.push({ role: "user", parts: [{ text: cleanText }] });
+      }
+
+      const rawReply = await generateGeminiContentWithRetry({
+        contents,
+        systemInstruction: systemPrompt,
+        temperature: 0.65,
+        timeoutMs: 12000,
+      });
+
+      replyText = rawReply.replace(/\*\*/g, "").replace(/[•*#`]/g, "").replace(/\s+/g, " ").trim();
+      const localHint = buildVoiceConciergeTurn(cleanText || replyText, lang);
+      action = localHint.action;
+      parsed = localHint.parsed;
+    } catch {
+      usedFallback = true;
+      const localTurn = buildVoiceConciergeTurn(cleanText, lang);
+      replyText = localTurn.replyText;
+      action = localTurn.action;
+      parsed = localTurn.parsed;
+    }
+
+    let synthesizedWavBase64: string | null = null;
+    if (wantAudio && !usedFallback && replyText) {
+      synthesizedWavBase64 = await synthesizeGeminiVoiceWav(replyText, "Sulafat");
+    }
+
+    return res.json({
+      success: true,
+      transcription,
+      replyText,
+      action,
+      parsed,
+      audioBase64: synthesizedWavBase64,
+      audioMimeType: synthesizedWavBase64 ? "audio/wav" : null,
+      voiceEngine: synthesizedWavBase64 ? "gemini-3.8-flash-lite-tts" : "browser",
+      fallback: usedFallback,
+    });
+  } catch (err: any) {
+    console.error("Error in /api/ai/voice-turn:", err);
+    res.status(500).json({ error: err.message || "Voice turn failed" });
   }
 });
 

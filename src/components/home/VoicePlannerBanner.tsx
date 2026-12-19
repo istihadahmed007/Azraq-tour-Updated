@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mic, ArrowRight, Sparkles } from 'lucide-react';
+import { Mic, ArrowRight } from 'lucide-react';
 
 interface VoicePlannerBannerProps {
   onOpenVoiceModal: (initialTranscript?: string) => void;
@@ -8,59 +8,44 @@ interface VoicePlannerBannerProps {
 
 export const VoicePlannerBanner: React.FC<VoicePlannerBannerProps> = ({
   onOpenVoiceModal,
-  onNavigateToPlanner,
 }) => {
-  const samplePrompts = [
-    '5-day family escape in Bangkok & Phuket',
-    '7-day Maldives overwater luxury honeymoon',
-    '4-day Dubai shopping & Burj Khalifa getaway',
-  ];
-
   return (
     <section className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
-      <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl liquid-glass-dark text-white p-6 sm:p-8 lg:p-10">
-        <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-          <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-xs font-medium text-[#17BEBB]">
-              <Mic className="w-3.5 h-3.5 text-[#17BEBB]" />
-              <span>Azraq AI Voice &amp; Chat Assistant</span>
-            </div>
+      <div className="glass-card rounded-[24px] p-5 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-5">
+        <div className="flex items-center gap-4 text-center sm:text-left flex-col sm:flex-row">
+          {/* Dynamic Mini Voice Orb */}
+          <button
+            type="button"
+            onClick={() => onOpenVoiceModal()}
+            aria-label="Open Azraq AI Voice"
+            className="relative w-14 h-14 rounded-full shrink-0 flex items-center justify-center cursor-pointer shadow-[0_10px_26px_-8px_rgba(8,103,136,0.5)] border border-white/60 transition-transform hover:scale-105"
+            style={{
+              background:
+                'radial-gradient(circle at 30% 25%, #17BEBB 0%, #086788 65%, #053550 100%)',
+            }}
+          >
+            <Mic className="w-6 h-6 text-white" strokeWidth={1.9} />
+          </button>
 
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-white leading-tight">
-              Talk to AI in English or বাংলা
+          <div className="space-y-1">
+            <h2 className="text-lg sm:text-xl font-bold text-[#111322] tracking-[-0.02em]">
+              Azraq AI Voice
             </h2>
-
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal font-inter">
-              Ask about BDT budgets, visas, or flights from Dhaka — or describe your dream dates to generate an instant day-by-day itinerary.
+            <p className="text-sm text-[#40576c]">
+              Tap and speak in English or বাংলা for instant trips, budgets, and flights.
             </p>
-
-            <div className="pt-1 flex flex-wrap items-center gap-2">
-              <span className="text-xs font-medium text-slate-300 font-inter">Examples:</span>
-              {samplePrompts.map((sample, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => onOpenVoiceModal(sample)}
-                  className="min-h-[34px] px-3 py-1 rounded-full bg-white/10 hover:bg-white/18 text-slate-100 border border-white/15 text-xs font-medium transition-colors cursor-pointer"
-                >
-                  "{sample}"
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="shrink-0 w-full lg:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-            <button
-              type="button"
-              onClick={() => onOpenVoiceModal()}
-              className="min-h-[48px] px-6 py-3 rounded-xl bg-[#086788] hover:bg-[#09789E] text-white text-sm font-semibold transition-colors flex items-center justify-center gap-2.5 cursor-pointer"
-            >
-              <Mic className="w-4 h-4 text-[#17BEBB]" />
-              <span>Talk to AI</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
           </div>
         </div>
+
+        <button
+          type="button"
+          onClick={() => onOpenVoiceModal()}
+          className="min-h-[46px] px-6 py-2.5 rounded-[14px] bg-[#086788] hover:bg-[#054d69] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer shrink-0 w-full sm:w-auto"
+        >
+          <Mic className="w-4 h-4 text-[#17BEBB]" />
+          <span>Talk to AI</span>
+          <ArrowRight className="w-4 h-4" />
+        </button>
       </div>
     </section>
   );

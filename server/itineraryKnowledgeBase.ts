@@ -1997,3 +1997,128 @@ export function parseVoiceTripSmart(rawInput: string) {
     },
   };
 }
+
+/**
+ * Natural, concise spoken-word responder for the minimal Dynamic AI Voice Card.
+ * Produces 1–2 short, natural conversational sentences with zero markdown syntax,
+ * plus an optional single clear action (Open Itinerary or Search Flights).
+ */
+export function buildVoiceConciergeTurn(rawInput: string, lang: string = 'en-US') {
+  const text = (rawInput || '').trim();
+  const isBangla = /[\u0980-\u09FF]/.test(text) || lang.startsWith('bn');
+  const knowledge = matchDestinationKnowledge(text);
+  const parsed = parseVoiceTripSmart(text);
+  const asksVisa = /visa|ভিসা|embassy|passport/i.test(text);
+  const asksFlight = /flight|fly|ticket|airline|ফ্লাইট|টিকেট|টিকিট|বিমান/i.test(text);
+  const asksBudget = /budget|cost|price|koto|taka|খরচ|বাজেট|কত/i.test(text);
+  const asksPlan = /plan|itinerary|trip|tour|holiday|প্ল্যান|ভ্রমণ|ট্রিপ|ঘুরতে/i.test(text);
+
+  if (!text) {
+    return {
+      replyText: isBangla
+        ? 'হ্যালো! আমি আজরাক এআই। কোথায় ঘুরতে চান বা কোন ফ্লাইট খুঁজছেন বলুন।'
+        : 'Hi, I am Azraq AI. Tell me where you would like to travel or ask about flights, budgets, or visas.',
+      action: null,
+      parsed: null,
+    };
+  }
+
+  if (/^(hi|hello|hey|assalamu|salam|হ্যালো|হাই|সালাম)/i.test(text) && text.split(/\s+/).length <= 4) {
+    return {
+      replyText: isBangla
+        ? 'আসসালামু আলাইকুম! আমি আজরাক এআই ভয়েস অ্যাসিস্ট্যান্ট। কোথায় যেতে চান, বাজেট বা ফ্লাইট সম্পর্কে বলুন।'
+        : 'Hello! I am your Azraq AI voice assistant. Tell me your destination, budget, or flight route and I will help right away.',
+      action: null,
+      parsed: null,
+    };
+  }
+
+  if (knowledge) {
+    const city = knowledge.displayName.split(',')[0].trim();
+    const est = buildRealisticTripBudget({
+      destination: knowledge.displayName,
+      durationDays: parsed.durationDays,
+      travelerCount: parsed.travelerCount,
+      tier: 'economy',
+    });
+    const perPerson = Math.round(est.recommendedTotalBDT / parsed.travelerCount);
+
+    if (asksFlight && !asksPlan) {
+      return {
+        replyText: isBangla
+          ? `ঢাকা থেকে ${city} (${knowledge.airportCode}) যাওয়ার ফ্লাইট রুট তৈরি আছে। ${parsed.travelerCount} জনের জন্য লাইভ ভাড়া দেখতে নিচের বাটনে ট্যাপ করুন।`
+          : `I found the route from Dhaka to ${city} for ${parsed.travelerCount} traveler${parsed.travelerCount > 1 ? 's' : ''}. ${knowledge.flightFromDhaka}`,
+        action: {
+          type: 'flight' as const,
+          label: isBangla ? `ঢাকা → ${city} ফ্লাইট দেখুন` : `Search Dhaka → ${city} Flights`,
+        },
+        parsed,
+      };
+    }
+
+    if (asksVisa) {
+      return {
+        replyText: isBangla
+          ? `${city} (${knowledge.country}) ভিসা তথ্য: ${knowledge.visaSummary}`
+          : `For ${knowledge.country}, ${knowledge.visaSummary}`,
+        action: {
+          type: 'plan' as const,
+          label: isBangla ? `${parsed.durationDays} দিনের ${city} প্ল্যান খুলুন` : `Open ${parsed.durationDays}-Day ${city} Plan`,
+        },
+        parsed,
+      };
+    }
+
+    if (asksBudget && !asksPlan) {
+      return {
+        replyText: isBangla
+          ? `${parsed.durationDays} দিনের ${city} ভ্রমণে জনপ্রতি আনুমানিক ${perPerson.toLocaleString('en-IN')} টাকা এবং ${parsed.travelerCount} জনের মোট প্রায় ${est.recommendedTotalBDT.toLocaleString('en-IN')} টাকা খরচ হবে। চাইলে পুরো প্ল্যান বানিয়ে দিতে পারি।`
+          : `A ${parsed.durationDays}-day ${city} trip from Dhaka costs around ${perPerson.toLocaleString('en-IN')} Taka per person, or ${est.recommendedTotalBDT.toLocaleString('en-IN')} Taka total for ${parsed.travelerCount} travelers including flights and hotel.`,
+        action: {
+          type: 'plan' as const,
+          label: isBangla ? `${city} ট্রিপ প্ল্যান বানান` : `Build ${parsed.durationDays}-Day ${city} Plan`,
+        },
+        parsed,
+      };
+    }
+
+    return {
+      replyText: isBangla
+        ? `${parsed.durationDays} দিনের ${city} ট্রিপের জন্য জনপ্রতি আনুমানিক ${perPerson.toLocaleString('en-IN')} টাকা খরচ হতে পারে। আমি আপনার পুরো দিনভিত্তিক প্ল্যান ও বাজেট তৈরি করতে প্রস্তুত।`
+        : `Great choice! A ${parsed.durationDays}-day ${city} trip for ${parsed.travelerCount} starts around ${est.recommendedTotalBDT.toLocaleString('en-IN')} Taka total. Tap below to open your full day-by-day plan.`,
+      action: {
+        type: 'plan' as const,
+        label: isBangla ? `${parsed.durationDays} দিনের ${city} প্ল্যান খুলুন` : `Open ${parsed.durationDays}-Day ${city} Plan`,
+      },
+      parsed,
+    };
+  }
+
+  if (asksVisa) {
+    return {
+      replyText: isBangla
+        ? 'বাংলাদেশি পাসপোর্টে মালদ্বীপ ও নেপালে ফ্রি ভিসা অন অ্যারাইভাল এবং দুবাই, মালয়েশিয়া ও সিঙ্গাপুরে দ্রুত ই-ভিসা পাওয়া যায়। কোন দেশের ভিসা জানতে চান বলুন।'
+        : 'With a Bangladeshi passport, Maldives and Nepal offer free visa on arrival, while Dubai, Malaysia, and Singapore have fast eVisas. Tell me which country you want to check.',
+      action: null,
+      parsed: null,
+    };
+  }
+
+  if (asksBudget) {
+    return {
+      replyText: isBangla
+        ? 'ঢাকা থেকে ৫ দিনের ট্রিপে কক্সবাজার বা সিলেটে জনপ্রতি ২০ হাজার, ব্যাংকক বা মালয়েশিয়ায় ৭০ হাজার এবং দুবাই বা মালদ্বীপে প্রায় ১ লাখ ২০ হাজার টাকা লাগে। কোন জায়গার প্ল্যান করবেন বলুন।'
+        : 'For a 5-day trip from Dhaka, expect around 20,000 Taka for Cox’s Bazar or Sylhet, 70,000 Taka for Bangkok or Malaysia, and 120,000 Taka for Dubai or Maldives. Which city interests you?',
+      action: null,
+      parsed: null,
+    };
+  }
+
+  return {
+    replyText: isBangla
+      ? 'বুঝেছি! আপনি কোন শহরে যেতে চান, কয়দিন থাকবেন এবং কতজন যাচ্ছেন—এইটুকু বললেই আমি সাথে সাথে বাজেটসহ প্ল্যান বা ফ্লাইট দেখিয়ে দেব।'
+      : 'Got it! Just tell me your destination, how many days, and how many travelers — for example, five days in Dubai for two people.',
+    action: null,
+    parsed: null,
+  };
+}

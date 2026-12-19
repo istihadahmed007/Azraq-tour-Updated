@@ -3,6 +3,7 @@ import { buildRealisticTripBudget, estimateRecommendedBudgetBDT } from '../utils
 import {
   buildRealisticFallbackItinerary,
   buildSmartConciergeReply,
+  buildVoiceConciergeTurn,
   parseVoiceTripSmart,
 } from '../../server/itineraryKnowledgeBase';
 
@@ -81,5 +82,16 @@ describe('AI Trip Planner, Budget Math, Unique Imagery & Bilingual Voice Regress
     const englishReply = buildSmartConciergeReply('What are the visa rules for Maldives?');
     expect(englishReply.response).toContain('Maldives');
     expect(englishReply.response).toMatch(/Visa on Arrival|FREE/i);
+  });
+
+  it('produces short, markdown-free natural spoken replies for the dynamic AI voice card', () => {
+    const enTurn = buildVoiceConciergeTurn('5-day Dubai trip for 2 people', 'en-US');
+    expect(enTurn.replyText).not.toMatch(/[*•#]/);
+    expect(enTurn.replyText).toContain('Dubai');
+    expect(enTurn.action?.type).toBe('plan');
+
+    const bnTurn = buildVoiceConciergeTurn('ঢাকা থেকে ব্যাংকক ফ্লাইট দেখান', 'bn-BD');
+    expect(bnTurn.replyText).not.toMatch(/[*•#]/);
+    expect(bnTurn.action?.type).toBe('flight');
   });
 });
