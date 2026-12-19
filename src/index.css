@@ -5,27 +5,27 @@
 @theme {
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.5;
-  --color-ink: #102941;
-  --color-muted: #496176;
-  --color-line: #d9e4e8;
+  --color-ink: #071A33;
+  --color-muted: #40576c;
+  --color-line: #d8e5ed;
   --color-mist: #f4f9fa;
   --color-sea: #086788;
-  --radius-2xl: 16px;
-  --radius-3xl: 18px;
-  --shadow-studio: 0 8px 32px #16395508;
+  --radius-2xl: 20px;
+  --radius-3xl: 24px;
+  --shadow-studio: 0 8px 32px rgba(7, 26, 51, 0.06);
 }
 @layer base {
   :root {
     color-scheme: light;
-    --surface-radius: 16px;
+    --surface-radius: 20px;
     --action-radius: 14px;
     --surface-padding: 16px;
-    --surface-shadow: 0 2px 6px rgb(16 41 65 / 5%), 0 8px 24px rgb(16 41 65 / 4%);
+    --surface-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 0 0 1px rgba(7, 26, 51, 0.05), 0 8px 28px -8px rgba(7, 26, 51, 0.09);
   }
   @media (min-width: 1024px) {
     :root {
-      --surface-radius: 18px;
-      --action-radius: 12px;
+      --surface-radius: 22px;
+      --action-radius: 14px;
       --surface-padding: 24px;
     }
   }
@@ -112,6 +112,7 @@
 
   html {
     font-family: var(--font-primary);
+    font-feature-settings: "salt" on;
     font-size: 16px;
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
@@ -121,8 +122,9 @@
 
   body {
     font-family: var(--font-primary);
+    font-feature-settings: "salt" on;
     font-weight: 400;
-    line-height: 1.65;
+    line-height: 1.6;
     color: var(--color-text-main);
     background-color: #E7F1F8;
     -webkit-font-smoothing: antialiased;
@@ -134,25 +136,26 @@
 
   h1 {
     font-family: var(--font-primary);
-    font-weight: 600;
-    letter-spacing: -0.025em;
-    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.13;
+    text-wrap: balance;
     color: inherit;
   }
 
   h2 {
     font-family: var(--font-primary);
-    font-weight: 600;
+    font-weight: 650;
     letter-spacing: -0.02em;
-    line-height: 1.2;
+    line-height: 1.22;
     color: inherit;
   }
 
   h3 {
     font-family: var(--font-primary);
-    font-weight: 600;
+    font-weight: 650;
     letter-spacing: -0.015em;
-    line-height: 1.25;
+    line-height: 1.28;
     color: inherit;
   }
 
@@ -397,14 +400,15 @@
   }
 }
 .hero-liquid-glass {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(18px) saturate(110%);
-  -webkit-backdrop-filter: blur(18px) saturate(110%);
-  border: 1px solid rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.66);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  border-radius: 24px;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.96),
     inset 0 -1px 0 rgba(8, 103, 136, 0.06),
-    0 20px 50px -10px rgba(7, 26, 51, 0.24);
+    0 18px 48px -8px rgba(2, 23, 51, 0.22);
 }
 
 .liquid-glass-dark {
@@ -420,22 +424,21 @@
 /* Raised Frosted Card Surfaces */
 .ocean-card {
   background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(12px) saturate(135%);
-  -webkit-backdrop-filter: blur(12px) saturate(135%);
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.86);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.94),
-    0 4px 16px rgba(7, 26, 51, 0.05);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border-radius: var(--surface-radius);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: var(--surface-shadow);
   transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
   overflow: hidden;
 }
 .ocean-card:hover {
-  background: rgba(255, 255, 255, 0.88);
-  border-color: rgba(23, 190, 187, 0.48);
+  background: rgba(255, 255, 255, 0.90);
+  border-color: rgba(8, 103, 136, 0.36);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.98),
-    0 14px 32px rgba(7, 26, 51, 0.09);
+    0 0 0 1px rgba(8, 103, 136, 0.14),
+    0 14px 34px -10px rgba(7, 26, 51, 0.14);
 }
 
 .ocean-img-zoom {
@@ -639,12 +642,32 @@ html, body, #root {
 /* Shared package, hotel and activity cards */
 .catalog-card {
   width: 100%;
-  @apply rounded-2xl overflow-hidden bg-white border border-[#071A33]/10 shadow-xs transition-shadow;
+  background: rgba(255, 255, 255, 0.80);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: var(--surface-radius);
+  box-shadow: var(--surface-shadow);
+  overflow: hidden;
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
   container-type: inline-size;
 }
-.catalog-card:hover { box-shadow: 0 10px 28px rgba(7,26,51,.08); }
+.catalog-card:hover {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(8, 103, 136, 0.36);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 0 0 1px rgba(8, 103, 136, 0.14), 0 14px 34px -10px rgba(7, 26, 51, 0.14);
+}
 .catalog-title {
-  @apply text-base font-semibold text-[#071A33] leading-snug line-clamp-2 transition-colors;
+  font-size: 1.125rem;
+  font-weight: 650;
+  color: #111322;
+  letter-spacing: -0.018em;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 180ms ease;
 }
 .catalog-card:hover .catalog-title { color: #086788; }
 .catalog-actions {
@@ -659,14 +682,29 @@ html, body, #root {
   :root {
     --text-xs: .875rem;
     --text-sm: .9375rem;
-    --panel-edge: 1px solid rgb(255 255 255 / 85%);
+    --panel-edge: 1px solid rgb(255 255 255 / 88%);
+    --panel-depth: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 0 1px rgba(7, 26, 51, 0.05), 0 12px 32px -12px #143c5b29;
   }
   body {
     background: radial-gradient(ellipse at 85% 0, #c5ecee, transparent 55%),
       linear-gradient(130deg,#e0edf9,#f2f7fb 60%,#e3f3f4);
     background-attachment: fixed;
   }
-  #main-navigation-header { overflow: visible; }
+  #main-navigation-header {
+    width: min(calc(100% - 32px), 1660px);
+    margin-inline: auto;
+    top: 12px;
+    border: var(--panel-edge);
+    border-radius: 24px;
+    background: linear-gradient(110deg, #ffffffbf, #edfaff94 54%, #ffffffba);
+    backdrop-filter: blur(22px) saturate(155%);
+    -webkit-backdrop-filter: blur(22px) saturate(155%);
+    box-shadow: inset 0 1px #ffffff91, 0 8px 32px #07294519;
+    overflow: visible;
+  }
+  #main-navigation-header[data-scrolled="true"] {
+    background: rgb(247 252 255 / 84%);
+  }
   #main-navigation-header > div:first-child { max-width: none; padding-inline: clamp(14px, 1.4vw, 26px); }
   .site-toolbar { height: 80px; gap: 10px; }
   .site-toolbar > button > span {
@@ -682,19 +720,19 @@ html, body, #root {
     padding-inline: clamp(6px, calc(2.5vw - 30px), 14px);
     font-size: clamp(15px, 1vw, 16px);
     font-weight: 600;
-    color: #102c43;
+    color: #071A33;
     letter-spacing: -.018em;
-    border-radius: 15px;
+    border-radius: 16px;
   }
   .site-links svg, .site-tools > button svg, .site-tools > div > button > svg {
     width: 19px;
     height: 19px;
-    color: #075e76;
+    color: #086788;
   }
-  .site-links > :is(button,a):hover { background: #f1f7fa; }
+  .site-links > :is(button,a):hover { background: #ffffffa6; }
   .site-links > [aria-current="page"] {
     color: #004f58;
-    background: #eaf5fa;
+    background: #ffffffcf;
     border: var(--panel-edge);
     box-shadow: 0 3px 12px #0a39451a;
   }
@@ -708,22 +746,30 @@ html, body, #root {
   #main-content { padding-top: 16px; }
   .coastal-hero { top: calc(-1 * var(--navbar-height) - 16px); }
   .coastal-hero picture { height: calc(clamp(565px,46vw,730px) + var(--navbar-height)); }
-  .finder-tabs { background: rgb(4 31 56 / 60%); }
+  .finder-tabs { background: rgb(4 31 56 / 58%); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
   .finder-tabs > :is(button,a) { font-size: 16px; min-height: 46px; padding-inline: 20px; }
   .finder-tabs svg { width: 19px; height: 19px; }
-  .hero-liquid-glass { background: rgb(255 255 255 / 95%); }
+  .hero-liquid-glass {
+    background: rgb(255 255 255 / 64%);
+    backdrop-filter: blur(20px) saturate(165%);
+    -webkit-backdrop-filter: blur(20px) saturate(165%);
+    border-radius: 24px;
+  }
   #main-content :is(.max-w-7xl, .studio-page, .trip-studio) {
     max-width: clamp(1280px, 91vw, 1520px);
   }
   #main-content :is(.catalog-card,.ocean-card,.glass-card,.profile-card,.studio-card,.liquid-glass,
     .rounded-2xl.bg-white.border,.rounded-3xl.bg-white.border,.rounded-2xl.bg-white\/75.overflow-hidden):not(button,a,input,select) {
-    background-color: white;
-    border-color: var(--color-line);
+    background-color: rgb(255 255 255 / 80%);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border-color: #ffffffed;
     border-radius: var(--surface-radius);
-    box-shadow: var(--surface-shadow);
+    box-shadow: var(--panel-depth);
   }
   #main-content :is(.catalog-card,.ocean-card,.group.rounded-2xl.border):hover {
-    box-shadow: 0 14px 34px -12px #083e6242;
+    background-color: rgb(255 255 255 / 92%);
+    box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(8, 103, 136, 0.16), 0 14px 34px -12px #083e6242;
     border-color: #87cdcf;
   }
 
@@ -733,12 +779,13 @@ html, body, #root {
   .catalog-card .mb-5 { margin-bottom: 24px; }
   .catalog-title, .ocean-card h3, .studio-grid h2,
   #main-content .group.rounded-2xl.overflow-hidden h3 {
-    font-size: clamp(18px,1.32vw,21px);
-    line-height: 1.32;
-    font-weight: 700;
-    letter-spacing: -.025em;
+    font-size: clamp(18px, 1.25vw, 20px);
+    line-height: 1.3;
+    font-weight: 650;
+    letter-spacing: -.02em;
+    color: #111322;
   }
-  :is(.catalog-card,.ocean-card,.glass-card) p { font-size: .9375rem; line-height: 1.55; }
+  :is(.catalog-card,.ocean-card,.glass-card) p { font-size: .9375rem; line-height: 1.5; color: #40576c; }
   :is(.catalog-card,.ocean-card,.glass-card) :is(button,a).min-h-\[44px\] { min-height: 48px; font-size: .9375rem; }
   #main-content :is(.studio-grid fieldset,.trip-studio button,.studio-page button) { font-size: 15px; }
   #main-content .sticky { scroll-margin-top: calc(var(--navbar-height) + 24px); }
@@ -811,11 +858,15 @@ html, body, #root {
 }
 
 /* Shared storefront surfaces. Keep image overlays and compact controls independent. */
-:where(.catalog-card, .ocean-card, .glass-card, .profile-card, .hero-liquid-glass),
+:where(.catalog-card, .ocean-card, .glass-card, .profile-card),
 :is(article,section,div,form).bg-white.border:is(.rounded-2xl,.rounded-3xl):not(.absolute,.fixed,.sticky) {
   border-radius: var(--surface-radius);
-  border-color: var(--color-line);
+  border-color: rgba(255, 255, 255, 0.90);
   box-shadow: var(--surface-shadow);
+}
+:where(.hero-liquid-glass) {
+  border-radius: 24px;
+  border-color: rgba(255, 255, 255, 0.90);
 }
 :is(.catalog-card,.ocean-card) > .p-5:not(.pt-3),
 :is(section,article,form).bg-white.border:is(.rounded-2xl,.rounded-3xl):is(.p-5,.p-6,.p-8) {
@@ -832,7 +883,7 @@ html, body, #root {
   gap: 8px;
   &:not(:disabled) { background-color: var(--color-sea); }
   @media (hover:hover) {
-    &:not(:disabled):hover { background-color: #075672; }
+    &:not(:disabled):hover { background-color: #054d69; }
   }
 }
 :is(.profile-btn-primary,.profile-btn-secondary,.buddy-action,.studio-primary) {

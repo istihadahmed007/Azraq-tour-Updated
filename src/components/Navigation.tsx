@@ -304,7 +304,11 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
           ref={ref}
           id="main-navigation-header"
           data-scrolled={isScrolled}
-          className="sticky top-0 left-0 right-0 w-full z-50 bg-white text-ink border-b border-line overflow-x-clip data-[scrolled=true]:shadow-sm"
+          className={`sticky top-0 left-0 right-0 w-full z-50 transition-all duration-200 backdrop-blur-xl text-[#071A33] border-b overflow-x-clip ${
+            isScrolled
+              ? 'bg-white/80 border-white/80 shadow-[0_8px_28px_rgba(7,26,51,0.08)]'
+              : 'bg-white/62 border-white/65 shadow-[inset_0_-1px_0_rgba(255,255,255,0.65)]'
+          }`}
         >
           <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-4 lg:px-6 2xl:px-8">
             <div className="site-toolbar h-[72px] lg:h-[4.5rem] flex items-center justify-between gap-2 sm:gap-3 xl:gap-4">
@@ -628,14 +632,14 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
                     <button
                       type="button"
                       onClick={() => openAuthModal('login')}
-                      className="px-2 sm:px-3 py-1.5 min-h-[44px] rounded-[14px] text-sm font-semibold bg-sea text-white hover:bg-[#075672] sm:bg-white sm:text-ink sm:hover:bg-mist transition-colors cursor-pointer shrink-0 whitespace-nowrap flex items-center"
+                      className="px-2.5 sm:px-3.5 py-1.5 min-h-[44px] rounded-[14px] text-sm font-semibold bg-sea text-white hover:bg-[#054d69] sm:bg-white/75 sm:text-[#071A33] sm:border sm:border-white/85 sm:hover:bg-white transition-all cursor-pointer shrink-0 whitespace-nowrap flex items-center"
                     >
                       Sign In
                     </button>
                     <button
                       type="button"
                       onClick={() => openAuthModal('register')}
-                      className="hidden sm:inline-flex items-center px-3 sm:px-3.5 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold text-white bg-sea hover:bg-[#075672] border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-all cursor-pointer shrink-0 whitespace-nowrap"
+                      className="hidden sm:inline-flex items-center px-3.5 sm:px-4 py-1.5 min-h-[44px] rounded-[14px] text-xs font-semibold text-white bg-sea hover:bg-[#054d69] border border-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_4px_14px_rgba(8,103,136,0.22)] transition-all cursor-pointer shrink-0 whitespace-nowrap"
                     >
                       Create Account
                     </button>

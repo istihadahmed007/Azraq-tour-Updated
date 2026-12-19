@@ -60,9 +60,11 @@
 .buddy-card,
 .buddy-empty,
 .buddy-nav {
-  background: #fffffff5;
-  border: 1px solid #dee7f1;
-  box-shadow: 0 8px 28px #1239690b;
+  background: rgba(255, 255, 255, 0.80);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 0 0 1px rgba(7, 26, 51, 0.05), 0 8px 28px -8px rgba(7, 26, 51, 0.09);
   border-radius: var(--surface-radius);
   overflow: hidden;
 }
@@ -305,8 +307,10 @@
 .tb-welcome,
 .tb-switch,
 .tb-focus {
-  background: #fff;
-  border: 1px solid #dfe8f2;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
   border-radius: var(--surface-radius);
   padding: 16px;
   box-shadow: var(--surface-shadow);
