@@ -1,3 +1,5 @@
+import { communityDir, communityFile, migrateCommunity } from './communityStorage';
+export { postUploadsDir } from './communityStorage';
 import fs from 'fs';
 import path from 'path';
 
@@ -179,10 +181,28 @@ interface TravelBuddiesDbFileSchema {
   reports: Record<string, CommunityReport>; // reportId -> CommunityReport
 }
 
-const DATA_DIR = process.env.DATA_DIR || (process.env.VERCEL ? '/tmp' : process.cwd());
-const DB_FILE = path.join(DATA_DIR, '.travel_buddies_db.json');
+migrateCommunity();
+const DB_FILE = path.join(communityDir, communityFile);
+
+export class CommunityStorageError extends Error {}
+
+function revision() {
+  const stat = fs.statSync(DB_FILE, {throwIfNoEntry:false});
+  return stat ? [stat.dev, stat.ino, stat.mtimeMs, stat.size].join(':') : '';
+}
 
 export class TravelBuddiesStore {
+  private version = revision();
+  private unreadable = false;
+
+  refresh() {
+    const current = revision();
+    if (!this.unreadable && current === this.version) return;
+    if (!current && this.version) throw new CommunityStorageError('Missing community data');
+    this.data = this.loadFromDisk();
+    if (this.unreadable) throw new CommunityStorageError('Cannot read community data');
+    this.version = current;
+  }
   private data: TravelBuddiesDbFileSchema;
 
   constructor() {
@@ -194,6 +214,9 @@ export class TravelBuddiesStore {
       if (fs.existsSync(DB_FILE)) {
         const raw = fs.readFileSync(DB_FILE, 'utf-8');
         const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed))
+          throw new Error('Invalid community data');
+        this.unreadable = false;
         return {
           lastEdition:parsed.lastEdition,
           profiles: parsed.profiles || {},
@@ -212,6 +235,7 @@ export class TravelBuddiesStore {
         };
       }
     } catch (e) {
+      this.unreadable = true;
       console.warn('[TravelBuddiesStore] Could not load DB file from disk:', e);
     }
 
@@ -233,19 +257,37 @@ export class TravelBuddiesStore {
   }
 
   public saveToDisk() {
+    const tmp = DB_FILE + '.tmp.' + process.pid + '.' + Date.now();
     try {
-      const dir = path.dirname(DB_FILE);
-      if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-      const tmpFile = `${DB_FILE}.tmp.${Date.now()}_${Math.random().toString(36).substring(2, 6)}`;
-      fs.writeFileSync(tmpFile, JSON.stringify(this.data, null, 2), 'utf-8');
-      fs.renameSync(tmpFile, DB_FILE);
-    } catch (e) {
-      try {
-        fs.writeFileSync(DB_FILE, JSON.stringify(this.data, null, 2), 'utf-8');
-      } catch (err) {
-        console.error('[TravelBuddiesStore] Failed to write DB file:', err);
+      fs.mkdirSync(path.dirname(DB_FILE), {recursive:true});
+      fs.writeFileSync(tmp, JSON.stringify(this.data), {flag:'wx', mode:0o600});
+      // Reject stale snapshots instead of replacing another worker's newer posts.
+      if (this.unreadable || revision() !== this.version)
+        throw new CommunityStorageError('Community data changed');
+      fs.renameSync(tmp, DB_FILE);
+      this.version = revision();
+    } catch (error) {
+      try { fs.rmSync(tmp, {force:true}); } catch { /* best effort */ }
+      this.unreadable = false;
+      this.data = this.loadFromDisk();
+      console.error('[TravelBuddiesStore] Commit failed', error);
+      throw new CommunityStorageError('Could not save community data');
+    }
+  }
+
+  suggestedProfiles(viewer: string | undefined, official: string) {
+    const excluded = new Set([official]);
+    if (viewer) {
+      excluded.add(viewer);
+      for (const id of this.getFollowingIds(viewer)) excluded.add(id);
+      for (const block of this.data.blocks) {
+        if (block.blockerId === viewer) excluded.add(block.blockedId);
+        if (block.blockedId === viewer) excluded.add(block.blockerId);
       }
     }
+    return Object.values(this.data.profiles)
+      .filter(p => !p.isPrivate && !excluded.has(p.userId))
+      .sort((a,b) => (b.createdAt || '').localeCompare(a.createdAt || '') || a.userId.localeCompare(b.userId));
   }
 
   // --------------------------------------------------------------------------

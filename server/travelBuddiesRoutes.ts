@@ -5,7 +5,7 @@ import path from 'path';
 import fs from 'fs';
 import sharp from 'sharp';
 import {
-  travelBuddiesStore,
+  travelBuddiesStore, postUploadsDir, CommunityStorageError,
   CommunityProfile,
   CommunityPost,
   CommunityTrip,
@@ -33,11 +33,17 @@ export interface UserLookup {
 export interface TravelBuddiesRouteOptions {
   findUserById: (uid: string) => UserLookup | undefined;
   findUserByEmail: (email: string) => UserLookup | undefined;
+  suspendedIds?: () => Set<string>;
   updateUserAvatar?: (uid: string, avatarUrl: string) => void;
 }
 
 export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): express.Router {
   const router = express.Router();
+  router.use((req,res,next) => {
+    travelBuddiesStore.refresh();
+    res.set('Cache-Control','private, no-store');
+    next();
+  });
   router.get('/posters/:id.webp',async(req,res)=>{
     const post=travelBuddiesStore.getPost(req.params.id);
     if(!post?.poster || post.authorId!==BOT)return res.sendStatus(404);
@@ -46,7 +52,7 @@ export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): e
   });
   const { findUserById, findUserByEmail, updateUserAvatar } = options;
 
-  const postUploadsDir = path.join(process.cwd(), 'public', 'uploads', 'posts');
+
   if (!fs.existsSync(postUploadsDir)) {
     fs.mkdirSync(postUploadsDir, { recursive: true });
   }
@@ -339,6 +345,24 @@ export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): e
     const caller = (req as any).user as UserLookup;
     travelBuddiesStore.deleteProfile(caller.uid);
     res.json({ success: true, message: 'Community profile deleted successfully.' });
+  });
+
+  router.get('/suggestions', (req,res) => {
+    const viewer = getCallerUser(req)?.uid;
+    const suspended = options.suspendedIds?.();
+    const profiles = travelBuddiesStore.suggestedProfiles(viewer, BOT)
+      .filter(p => !suspended?.has(p.userId));
+    // Keep the newest traveler visible while giving older profiles turns on page one.
+    if (profiles.length > 4) {
+      const turn = Math.floor(Date.now() / 60000) % (profiles.length - 1);
+      const rotated = profiles.splice(1, turn);
+      profiles.push(...rotated);
+    }
+    const offset = Math.max(0, Number.parseInt(String(req.query.offset), 10) || 0);
+    const start = offset < profiles.length ? offset : 0;
+    const page = profiles.slice(start, start + 4);
+    res.json({success:true, profiles:page.map(p => sanitizeProfile(p,viewer)),
+      nextOffset:start + page.length < profiles.length ? start + page.length : 0});
   });
 
   router.get('/profiles', (req: express.Request, res: express.Response) => {
@@ -1457,5 +1481,9 @@ export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): e
     res.json({ success: true, report });
   });
 
+  router.use(((err, _req, res, next) => {
+    if (!(err instanceof CommunityStorageError)) return next(err);
+    res.status(503).json({success:false, error:'Storage unavailable. Please refresh and try again.'});
+  }) as express.ErrorRequestHandler);
   return router;
 }

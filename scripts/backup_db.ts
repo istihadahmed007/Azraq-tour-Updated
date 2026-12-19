@@ -5,6 +5,7 @@
  */
 
 import fs from 'fs';
+import { communityDir, communityFile } from '../server/communityStorage';
 import path from 'path';
 
 const DATA_DIR = process.env.DATA_DIR || (process.env.VERCEL ? '/tmp' : process.cwd());
@@ -39,7 +40,7 @@ export function createDatabaseBackup(): string {
   };
 
   for (const file of DB_FILES) {
-    const filePath = path.join(DATA_DIR, file);
+    const filePath = path.join(file === communityFile ? communityDir : DATA_DIR, file);
     if (fs.existsSync(filePath)) {
       try {
         const content = fs.readFileSync(filePath, 'utf-8');
@@ -74,7 +75,7 @@ export function restoreDatabaseBackup(backupFilePath: string): boolean {
 
     for (const [filename, data] of Object.entries(archive.tables)) {
       if (data !== null) {
-        const targetPath = path.join(DATA_DIR, filename);
+        const targetPath = path.join(filename === communityFile ? communityDir : DATA_DIR, filename);
         fs.writeFileSync(targetPath, JSON.stringify(data, null, 2), 'utf-8');
         console.log(`[Restore] Restored ${filename}`);
       }

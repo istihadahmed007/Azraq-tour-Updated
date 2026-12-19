@@ -1,3 +1,4 @@
+import { PeopleSuggestions } from "./PeopleSuggestions";
 import React, { useState, useRef, useEffect } from "react";
 import {
   apiGetPosts,
@@ -267,6 +268,9 @@ export const TravelBuddiesFeed: React.FC<Props> = ({
           <Plus />
           Create reel
         </button>
+      )}
+      {home && !following && !tag && !link && (
+        <PeopleSuggestions key={user?.uid || "guest"} profile={profile} />
       )}
       {tag && <button onClick={() => filter("")}>{tag} ×</button>}
       {focused && (

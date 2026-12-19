@@ -315,6 +315,7 @@ export function startPublisher() {
     if (busy) return;
     busy = true;
     try {
+      travelBuddiesStore.refresh();
       await publish();
     } catch {
       console.warn("[Travel Buddies] Official publication unavailable");

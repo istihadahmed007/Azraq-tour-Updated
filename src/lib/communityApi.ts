@@ -540,3 +540,11 @@ export async function publicBuddies() {
   if (!result.success || !result.data) throw new Error('Profiles unavailable');
   return result.data.profiles.filter(p => !p.isPrivate && !p.isBlocked && !p.hasBlocked);
 }
+
+export async function buddySuggestions(offset: number) {
+  const res = await request<{profiles:ApiProfile[]; nextOffset:number}>(
+    '/api/travel-buddies/suggestions?offset=' + offset,
+    {cache:'no-store'},
+  );
+  return res.data;
+}

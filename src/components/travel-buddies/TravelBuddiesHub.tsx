@@ -727,23 +727,7 @@ export const TravelBuddiesHub: React.FC<TravelBuddiesHubProps> = ({
           {social && (
             <aside className="tb-side">
               <section>
-                <h2>People to follow</h2>
-                {people
-                  .filter((p) => !p.isFollowing)
-                  .slice(0, 4)
-                  .map((p) => (
-                    <button
-                      key={p.userId}
-                      onClick={() => handleViewUserProfile(p.userId)}
-                    >
-                      <UserAvatar
-                        name={p.displayName}
-                        photoURL={p.avatarUrl}
-                        size="sm"
-                      />
-                      <span>{p.displayName}</span>
-                    </button>
-                  ))}
+                <h2>Meet travelers</h2>
                 <button onClick={() => go("discover")}>
                   <Compass size={18} />
                   Discover travelers →
@@ -775,6 +759,12 @@ export const TravelBuddiesHub: React.FC<TravelBuddiesHubProps> = ({
         isOpen={isCreatePostOpen}
         onClose={() => setIsCreatePostOpen(false)}
         onPostCreated={() => {
+          const url = new URL(window.location.href);
+          if (url.searchParams.has("post")) {
+            url.searchParams.delete("post");
+            history.replaceState(history.state, "", url);
+          }
+          window.scrollTo(0, 0);
           refreshFeed((k) => k + 1);
           setIsCreatePostOpen(false);
           setActiveTab(mode === "reel" ? "reels" : "feed");

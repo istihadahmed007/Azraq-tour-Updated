@@ -16,7 +16,7 @@ import { emailService } from "./server/emailService";
 import { sessionStore } from "./server/sessionStore";
 import sharp, { type Metadata } from "sharp";
 import {startPublisher} from './server/buddyPublisher';
-import { travelBuddiesStore } from "./server/travelBuddiesStore";
+import { travelBuddiesStore, postUploadsDir } from "./server/travelBuddiesStore";
 import { createTravelBuddiesRouter } from "./server/travelBuddiesRoutes";
 
 const INITIAL_BLOG_POSTS: any[] = [];
@@ -60,7 +60,7 @@ const PORT = Number(process.env.PORT) || 3000;
 
 // Ensure public/uploads and public/uploads/posts directories exist for permanent media storage
 const uploadsDir = path.join(process.cwd(), "public", "uploads");
-const postUploadsDir = path.join(process.cwd(), "public", "uploads", "posts");
+
 try {
   if (!fs.existsSync(uploadsDir)) {
     fs.mkdirSync(uploadsDir, { recursive: true });
@@ -95,6 +95,12 @@ const handleBodyError: express.ErrorRequestHandler = (err, _req, res, next) => {
   res.status(err.status).json({ error: err.status === 413 ? "Request too large" : "Invalid request body" });
 };
 app.use(handleBodyError);
+app.use("/uploads/posts", express.static(postUploadsDir, {
+  setHeaders(res) {
+    res.setHeader("Content-Security-Policy", "sandbox; default-src 'none'; frame-ancestors 'self'");
+  },
+}));
+// Keep previously uploaded media reachable at the original URLs.
 app.use("/uploads", express.static(uploadsDir, {
   setHeaders(res) {
     res.setHeader("Content-Security-Policy", "sandbox; default-src 'none'; frame-ancestors 'self'");
@@ -1540,7 +1546,7 @@ app.get(['/api/hotels/places', '/hotels', '/hotel', '/resorts'], async (req, res
 
 // 1. Health check
 app.get(["/api/health", "/healthz"], (req, res) => {
-  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.23", time: new Date().toISOString() });
+  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.24", time: new Date().toISOString() });
 });
 
 // Helper function to build dynamic, tailored, high-detail itineraries when external API tiers are exhausted
@@ -5963,6 +5969,7 @@ app.post("/api/feed/read", requireAuth, (req, res) => {
 
 // Travel Buddies Social Community API (Canonical Store & Handlers)
 const travelBuddiesRouter = createTravelBuddiesRouter({
+  suspendedIds: () => new Set(Array.from(usersStore.values()).filter(u => u.isSuspended).map(u => u.uid)),
   findUserById: (uid: string) => {
     for (const u of usersStore.values()) {
       if (u.uid === uid) return u;
