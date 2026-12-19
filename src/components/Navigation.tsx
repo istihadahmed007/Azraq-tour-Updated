@@ -11,7 +11,6 @@ import {
   Building2,
   FileCheck2,
   Package,
-  Compass,
   Users,
   Sparkles,
   Tag,
@@ -211,7 +210,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
       id: string;
       label: string;
       icon: React.ReactNode;
-      segment: 'discover' | 'book' | 'connect';
+      segment: 'book' | 'connect';
       view?: NavView;
       isActive?: boolean;
       isExternal?: boolean;
@@ -227,7 +226,6 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
       }>;
     }
 
-    const exploreActive = ['destinations', 'destination-detail', 'guides', 'guide-detail', 'itineraries', 'itinerary-detail'].includes(currentView);
     const packagesActive = currentView === 'packages';
     const touristVisaActive = currentView === 'visa' || currentView === 'visa-detail';
     const studentVisaActive = currentView.startsWith('student-visa');
@@ -261,14 +259,6 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
     ];
 
     const desktopNavItems: DesktopNavItem[] = [
-      {
-        id: 'explore',
-        label: 'Explore',
-        segment: 'discover',
-        icon: <Compass className="w-4 h-4" />,
-        view: 'destinations' as NavView,
-        isActive: exploreActive,
-      },
       {
         id: 'flights',
         label: 'Flights',
@@ -324,11 +314,11 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
         isActive: currentView === 'discover',
       },
       {
-        id: 'explore',
-        label: 'Explore',
-        icon: <Compass className="w-5 h-5" />,
-        view: 'destinations' as NavView,
-        isActive: exploreActive,
+        id: 'packages-visa',
+        label: 'Packages',
+        icon: <Package className="w-5 h-5" />,
+        view: 'packages' as NavView,
+        isActive: packagesAndVisaActive,
       },
       {
         id: 'buddies',
@@ -863,10 +853,10 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
           {/* SECONDARY MOBILE / TABLET DRAWER */}
           {mobileMenuOpen && (
             <div className="lg:hidden max-h-[calc(100dvh-9rem-env(safe-area-inset-bottom,0px))] md:max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain border-t border-white/60 bg-white/95 backdrop-blur-2xl px-4 pt-4 pb-6 space-y-4 shadow-[0_18px_40px_rgba(7,26,51,0.12)] text-slate-800">
-              {/* Segment 1: Explore, Flights & Hotels */}
+              {/* Segment 1: Flights & Hotels */}
               <div className="space-y-1.5">
                 <p className="px-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#086788]">
-                  Discover &amp; Book
+                  Flights &amp; Hotels
                 </p>
                 <div className="flex flex-col gap-1">
                   {mobilePrimaryLinks
