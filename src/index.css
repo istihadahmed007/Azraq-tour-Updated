@@ -787,3 +787,16 @@ html, body, #root {
   }
   .section-toolbar button svg { width: 18px; height: 18px; }
 }
+
+/* Keep the five travel services visible without horizontal scrolling. */
+.finder-tabs > a {min-height:44px}
+@media(max-width:767px){
+  .finder-tabs {display:grid!important; grid-template-columns:repeat(5,minmax(0,1fr));width:100%;gap:0;background:#052941e6}
+  .finder-tabs > :is(button,a){flex-direction:column;justify-content:center;gap:5px;min-height:56px;font-size:clamp(10px,2.85vw,13px);padding:5px 0;color:white;line-height:1.15}
+  .finder-tabs > button.bg-white {color:#071a33}
+  .finder-tabs svg {width:18px;height:18px}
+}
+@media(max-width:639px){
+  .finder-dates > div > div > div > div:first-child:has(> svg) {display:none}
+  .finder-dates > div > div:has(svg) {padding-inline:8px}
+}

@@ -1,3 +1,4 @@
+import { recordPartnerEvent } from '../data/agencyConfig';
 import { HOTEL_SITE } from '../utils/hotelSearch';
 import { WhatsAppLink } from './WhatsAppLink';
 import React, { useState, useEffect, useRef } from 'react';
@@ -333,7 +334,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
                     return (
                       <a
                         key={item.id}
-                        href={item.href}
+                        href={item.href} onClick={() => { if (item.id === 'hotels') recordPartnerEvent('hotel'); }}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="group relative flex items-center gap-1.5 min-h-[44px] px-1.5 2xl:px-3 py-1.5 rounded-xl text-[15px] font-medium transition-all duration-200 whitespace-nowrap cursor-pointer text-[#071A33]/80 hover:text-[#071A33] hover:bg-white/70 border border-transparent hover:border-white/80 shrink-0"
@@ -674,7 +675,8 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
                     type="button"
                     onClick={() => {
                       if (item.isExternal && item.href) {
-                        window.open(item.href, '_blank');
+                        if (item.id === 'hotels') recordPartnerEvent('hotel');
+                        window.open(item.href, '_blank', 'noopener');
                       } else if (item.onClick) {
                         item.onClick();
                       } else if (item.view) {
@@ -712,6 +714,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
                 <span>Start AI Trip Plan</span>
               </button>
 
+              <a href="/help" className="block px-4 py-3 font-semibold text-teal-800">Booking Help Center</a>
               {/* Contact Desk */}
               <div className="flex items-center justify-between text-xs text-slate-600 px-3.5 py-2.5 bg-white/60 backdrop-blur-md rounded-xl border border-white/60">
                 <span className="flex items-center gap-1.5 font-medium text-[#071A33]">

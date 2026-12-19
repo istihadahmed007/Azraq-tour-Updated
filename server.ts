@@ -1539,7 +1539,7 @@ app.get(['/api/hotels/places', '/hotels', '/hotel', '/resorts'], async (req, res
 
 // 1. Health check
 app.get(["/api/health", "/healthz"], (req, res) => {
-  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.17", time: new Date().toISOString() });
+  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.18", time: new Date().toISOString() });
 });
 
 // Helper function to build dynamic, tailored, high-detail itineraries when external API tiers are exhausted
@@ -9446,6 +9446,7 @@ app.use("/images/brand", (_req, res, next) => {
 
 // Serve static files from public directory
 // Travelpayouts expands the template tags only on the white-label host.
+app.get('/help', (_req,res) => res.sendFile(path.resolve('public/booking-help.html')));
 app.get("/flight-template.txt", (_req, res) => {
   res.type("text/plain").sendFile(path.resolve("public/white-label.html"));
 });

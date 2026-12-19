@@ -64,21 +64,19 @@ export function renderSeoPage(pathname: string, htmlTemplate: string): SeoRender
 
   // 1. Homepage
   if (cleanPath === '/') {
-    const title = 'AzraqTrips – AI Travel Planner & Travel Services for Bangladesh';
+    const title = 'Flights from Dhaka, Hotels & Visa Help | Azraq Trips';
     const description =
-      'AzraqTrips is an AI-powered travel platform for travelers from Bangladesh. Discover destinations, create personalized day-by-day itineraries, explore flights from Dhaka, read in-depth travel guides, verify visa requirements, and optimize your travel budget in BDT.';
+      'Compare flights from Dhaka, search live hotel rates and explore holiday packages. Get visa guidance and booking support from Azraq Trips in Bangladesh.';
     const canonical = `${SITE_URL}/`;
     const schemas = [getOrganizationSchema(), getWebSiteSchema()];
 
     const bodySnippet = `
-      <header class="sr-only">
-        <h1>AI Travel Planner for Your Perfect Trip</h1>
-        <p>${escapeHtml(description)}</p>
-      </header>
       <main class="min-h-screen bg-slate-900 text-white flex flex-col items-center justify-center p-6 text-center">
-        <h1 class="text-3xl sm:text-5xl font-black text-white mb-4">AI Travel Planner for Your Perfect Trip</h1>
+        <h1 class="text-3xl sm:text-5xl font-black text-white mb-4">Where will you go next?</h1>
         <p class="max-w-2xl text-slate-200 mb-6 text-base sm:text-lg">${escapeHtml(description)}</p>
         <div class="flex flex-wrap gap-4 justify-center">
+          <a href="/help">Booking Help Center</a>
+          <a href="/packages">Holiday packages</a>
           <a href="/destinations" class="px-6 py-3 rounded-xl bg-blue-600 text-white font-bold">Explore Destinations</a>
           <a href="/ai-travel-planner" class="px-6 py-3 rounded-xl bg-amber-400 text-slate-950 font-bold">Plan with AI</a>
           <a href="/travel-guides" class="px-6 py-3 rounded-xl bg-slate-800 text-white font-bold">Travel Guides</a>

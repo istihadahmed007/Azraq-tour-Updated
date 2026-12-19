@@ -117,7 +117,7 @@ export const AZRAQ_AGENCY_CONFIG: AgencyConfig = {
   partnerDisclaimer:
     'Flight search results, prices, availability, booking conditions, payment, ticket issuance, changes, and refunds may be handled by the selected travel partner. Azraq provides travel guidance and concierge assistance according to the applicable service terms.',
   affiliateDisclosureText:
-    'Azraq collaborates with licensed global travel distribution partners and Travelpayouts to provide comprehensive flight and lodging rate comparisons. When you search or book through partner links, Azraq may earn an affiliate commission at no additional cost to you. Direct airline and visa concierge services are serviced by our Dhaka travel desk.',
+    'Flight comparisons use Travelpayouts and Aviasales. Hotel reservations use our Nuitée storefront. For changes or refunds, follow the provider details in your confirmation. When you search or book through partner links, Azraq may earn an affiliate commission at no additional cost to you. Direct airline and visa concierge services are serviced by our Dhaka travel desk.',
   affiliateLinks: AZRAQ_AFFILIATE_LINKS,
 };
 

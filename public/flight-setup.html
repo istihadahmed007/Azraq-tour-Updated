@@ -1,0 +1,16 @@
+<!doctype html><html lang="bn"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Azraq Trips | Flight template</title>
+<style>body{margin:5vh auto;padding:18px;max-width:760px;background:#f3f8fb;color:#071a33;font:17px/1.7 system-ui}button{padding:14px 22px;border:0;border-radius:14px;background:#086788;color:white;font:inherit}textarea{display:block;width:100%;box-sizing:border-box;padding:16px;border-radius:16px;border:1px solid #ccdbea;margin-top:16px;height:35vh}a{color:#075672}</style>
+<img src="/images/brand/azraq-trips-logo.webp" width="170" alt="Azraq Trips"><h1>ফ্লাইট টেমপ্লেট</h1>
+<p>Travelpayouts → Flights → White Label Web → Custom HTML খুলুন। বর্তমান কোড ব্যাকআপ করে রাখুন। নিচের সম্পূর্ণ কোড বসিয়ে Preview দেখুন। তারপর Save ও Publish করুন।</p>
+<button disabled>HTML কপি করুন</button> <output></output><textarea readonly aria-label="Flight HTML"></textarea>
+<a href="/flight-template.txt">সম্পূর্ণ HTML খুলুন</a>
+<script>
+const button=document.querySelector('button'),area=document.querySelector('textarea'),msg=document.querySelector('output');
+fetch('/flight-template.txt',{cache:'no-store'}).then(async r=>{
+ const text=await r.text();
+ if(!r.ok||!text.includes('[:embed_script:]')||!text.includes('Booking Help Center'))throw Error();
+ area.value=text;button.disabled=false;
+}).catch(()=>msg.textContent='লোড হয়নি। রিফ্রেশ করুন।');
+button.onclick=async()=>{try{await navigator.clipboard.writeText(area.value);msg.textContent='কপি হয়েছে।'}catch{area.select();msg.textContent='নির্বাচিত কোড কপি করুন।'}};
+</script></html>

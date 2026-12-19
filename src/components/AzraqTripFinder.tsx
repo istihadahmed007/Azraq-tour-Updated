@@ -86,19 +86,19 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
   const [children, setChildren] = useState<number>(0);
   const [infants, setInfants] = useState<number>(0);
   const [cabinClass, setCabinClass] = useState<'Economy' | 'Premium Economy' | 'Business' | 'First'>('Economy');
-  const [currency, setCurrency] = useState<string>('BDT');
-  const [directOnly, setDirectOnly] = useState<boolean>(false);
+
+
   const [validationError, setValidationError] = useState<string | null>(null);
 
   // Popover menus & loading state
   const [openTravelersMenu, setOpenTravelersMenu] = useState(false);
   const [openCabinMenu, setOpenCabinMenu] = useState(false);
-  const [openCurrencyMenu, setOpenCurrencyMenu] = useState(false);
+
   const [openDatePicker, setOpenDatePicker] = useState<'departure' | 'return' | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const travelersMenuRef = useRef<HTMLDivElement>(null);
   const cabinMenuRef = useRef<HTMLDivElement>(null);
-  const currencyMenuRef = useRef<HTMLDivElement>(null);
+
 
   const packages = usePackages();
 
@@ -123,9 +123,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
       if (cabinMenuRef.current && !cabinMenuRef.current.contains(target)) {
         setOpenCabinMenu(false);
       }
-      if (currencyMenuRef.current && !currencyMenuRef.current.contains(target)) {
-        setOpenCurrencyMenu(false);
-      }
+
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
@@ -228,7 +226,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
       children,
       infants,
       cabinClass,
-      currency,
+      currency: 'BDT',
     });
 
     onSearchFlights({
@@ -241,7 +239,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
       children,
       infants,
       cabinClass,
-      currency,
+      currency: 'BDT',
     });
 
     // Safety fallback to restore button state if navigation doesn't occur immediately
@@ -290,6 +288,9 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
             <span>Flights</span>
           </button>
 
+          <a href={HOTEL_SITE} onClick={() => recordPartnerEvent('hotel')} className="flex items-center gap-1.5 px-3 rounded-xl text-sm font-semibold text-white hover:bg-white/15">
+            <Building2 size={17}/>Hotels
+          </a>
           <button
             type="button"
             onClick={() => setActiveTab('packages')}
@@ -300,7 +301,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
             }`}
           >
             <Package className={`w-4 h-4 ${activeTab === 'packages' ? 'text-[#086788]' : 'text-white/75'}`} />
-            <span>Holiday Packages</span>
+            <span>Packages</span>
           </button>
 
           <button
@@ -313,7 +314,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
             }`}
           >
             <FileCheck2 className={`w-4 h-4 ${activeTab === 'visa' ? 'text-[#086788]' : 'text-white/75'}`} />
-            <span>Visa Assistance</span>
+            <span>Visa</span>
           </button>
 
           <button
@@ -326,21 +327,10 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
             }`}
           >
             <Sparkles className={`w-4 h-4 ${activeTab === 'planner' ? 'text-[#086788]' : 'text-white/75'}`} />
-            <span>AI Trip Planner</span>
+            <span>AI Planner</span>
           </button>
 
-          <button
-            type="button"
-            onClick={() => window.location.assign(HOTEL_SITE)}
-            className={`flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-              activeTab === 'hotels'
-                ? 'bg-white text-[#071A33] shadow-xs'
-                : 'text-white/85 hover:text-white hover:bg-white/10'
-            }`}
-          >
-            <Building2 className={`w-4 h-4 ${activeTab === 'hotels' ? 'text-[#086788]' : 'text-white/75'}`} />
-            <span>Hotels</span>
-          </button>
+
         </div>
       </div>
 
@@ -531,58 +521,9 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                   )}
                 </div>
 
-                {/* Currency Selector Popover */}
-                <div className="relative" ref={currencyMenuRef}>
-                  <button
-                    type="button"
-                    onClick={() => setOpenCurrencyMenu(!openCurrencyMenu)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/75 hover:bg-white/95 backdrop-blur-md border border-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] text-xs font-semibold text-[#071A33] transition-colors cursor-pointer"
-                  >
-                    <span className="font-mono text-[#086788] font-semibold">
-                      {currency === 'BDT' ? '৳' : currency === 'USD' ? '$' : '€'}
-                    </span>
-                    <span>{currency}</span>
-                    <ChevronDown className="w-3.5 h-3.5 text-slate-500" />
-                  </button>
-                  {openCurrencyMenu && (
-                    <div className="absolute top-full left-0 mt-1.5 w-32 bg-white rounded-xl shadow-lg border border-[#071A33]/12 z-50 p-1 text-slate-800 space-y-0.5">
-                      {[
-                        { code: 'BDT', symbol: '৳' },
-                        { code: 'USD', symbol: '$' },
-                        { code: 'EUR', symbol: '€' },
-                      ].map((c) => (
-                        <button
-                          key={c.code}
-                          type="button"
-                          onClick={() => {
-                            setCurrency(c.code);
-                            setOpenCurrencyMenu(false);
-                          }}
-                          className={`w-full text-left px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer flex items-center justify-between ${
-                            currency === c.code ? 'bg-[#071A33] text-white font-semibold' : 'hover:bg-[#FAF8F5] text-slate-700'
-                          }`}
-                        >
-                          <span>
-                            {c.code} ({c.symbol})
-                          </span>
-                          {currency === c.code && <Check className="w-3.5 h-3.5 text-[#17BEBB]" />}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </div>
+                <span className="px-3 py-2 text-sm font-semibold rounded-xl bg-white/90 text-[#075672]">৳ BDT</span>
               </div>
-
-              {/* Direct Flights Only Toggle */}
-              <label className="inline-flex items-center gap-2 text-xs font-medium text-[#071A33] hover:text-black cursor-pointer select-none">
-                <input
-                  type="checkbox"
-                  checked={directOnly}
-                  onChange={(e) => setDirectOnly(e.target.checked)}
-                  className="w-4 h-4 rounded text-[#086788] border-[#071A33]/25 focus:ring-[#086788] cursor-pointer"
-                />
-                <span>Direct flights only</span>
-              </label>
+              <span className="text-xs font-medium text-[#071A33]">Filter by stops in results</span>
             </div>
 
             {/* Main Primary Search Row (Unified Flight Engine Grid) */}
@@ -621,7 +562,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                     type="button"
                     onClick={handleSwapAirports}
                     aria-label="Swap departure and arrival airports"
-                    className="px-3 py-1 rounded-full bg-white/80 hover:bg-white backdrop-blur-md border border-white/90 text-xs font-medium text-[#071A33] flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
+                    className="min-h-11 px-3 py-1 rounded-full bg-white/80 hover:bg-white backdrop-blur-md border border-white/90 text-xs font-medium text-[#071A33] flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
                   >
                     <ArrowRightLeft className="w-3.5 h-3.5 text-[#086788]" />
                     <span>Swap cities</span>
@@ -643,7 +584,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
               </div>
 
               {/* Departure & Return Dates Container */}
-              <div className="md:col-span-2 xl:col-span-1 relative grid grid-cols-1 sm:grid-cols-2 gap-2 h-full">
+              <div className="md:col-span-2 xl:col-span-1 relative grid finder-dates grid-cols-2 gap-2 h-full">
                 {/* Departure Date Card */}
                 <div className="min-w-0">
                   <div
@@ -786,7 +727,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
               </a>
             )}
 
-            <p className="text-sm text-slate-700">Book and pay with your chosen seller. Check the final fare, baggage and cancellation rules before paying.</p>
+            <p className="text-sm text-slate-700">Book and pay with your chosen seller. Check the final fare, baggage and cancellation rules before paying. <a href="/help" className="underline font-semibold">Booking help</a></p>
             {/* Validation Error Message */}
             {validationError && (
               <div role="alert" className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-center gap-2">
@@ -825,7 +766,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                   Partner Airline Fares
                 </span>
                 <span>·</span>
-                <span>Priced in {currency}</span>
+                <span>Priced in BDT</span>
               </div>
             </div>
           </form>

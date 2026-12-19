@@ -81,8 +81,8 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
   return (
     <article className="w-full min-h-screen bg-transparent flex flex-col pb-16 relative">
       <SEOHead
-        title="Azraq Trips – Bangladesh’s Smart Travel Platform | Holiday Packages, Flights & Visas"
-        description="Book cheap flights, all-inclusive verified Asian holiday packages, fast visa assistance, and customized AI trip itineraries with Azraq Trips Dhaka."
+        title="Flights from Dhaka, Hotels &amp; Visa Help | Azraq Trips"
+        description="Compare flights from Dhaka, search live hotel rates and explore holiday packages. Get visa guidance and booking support from Azraq Trips in Bangladesh."
         canonical="https://www.azraqtrips.com/"
         structuredData={getOrganizationSchema()}
       />

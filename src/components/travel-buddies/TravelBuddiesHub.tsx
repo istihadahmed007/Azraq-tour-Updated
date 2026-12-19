@@ -1,3 +1,4 @@
+import { recordPartnerEvent } from '../../data/agencyConfig';
 import { HOTEL_SITE } from '../../utils/hotelSearch';
 import { UserAvatar } from '../UserAvatar';
 import '../planner-dashboard.css';
@@ -704,7 +705,7 @@ export const TravelBuddiesHub: React.FC<TravelBuddiesHubProps> = ({
                   <ArrowRight className="w-3.5 h-3.5 text-sea" />
                 </a>
                 <a
-                  href={HOTEL_SITE}
+                  href={HOTEL_SITE} onClick={() => recordPartnerEvent('hotel')}
                   className="flex items-center justify-between p-2 rounded-xl bg-mist hover:bg-teal-50 text-ink hover:text-ink transition-colors"
                 >
                   <span>Book Hotels</span>

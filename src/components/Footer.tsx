@@ -191,6 +191,7 @@ export const Footer: React.FC<FooterProps> = ({
                 Support
               </h4>
               <ul className="space-y-2 text-xs">
+                <li><a href="/help" className="inline-flex min-h-11 items-center text-sea font-bold">Booking Help Center</a></li>
                 <li>
                   <a
                     href={`https://wa.me/${AZRAQ_AGENCY_CONFIG.whatsappNumber}`}

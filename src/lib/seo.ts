@@ -32,7 +32,7 @@ export function buildPageTitle(pageTitle?: string): string {
   if (!pageTitle || pageTitle === DEFAULT_TITLE) {
     return DEFAULT_TITLE;
   }
-  if (pageTitle.includes('AzraqTrips')) {
+  if (/azraq\s*trips/i.test(pageTitle)) {
     return pageTitle;
   }
   return `${pageTitle} | AzraqTrips`;

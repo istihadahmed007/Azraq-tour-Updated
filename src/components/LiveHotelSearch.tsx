@@ -1,3 +1,4 @@
+import { recordPartnerEvent } from '../data/agencyConfig';
 import React, {useEffect, useState} from 'react';
 import {Search, MapPin, ExternalLink, Building2} from 'lucide-react';
 import {HOTEL_SITE, hotelBookingUrl, type HotelSearch} from '../utils/hotelSearch';
@@ -40,7 +41,7 @@ export function LiveHotelSearch({initial, onQuote}: {initial?: HotelSearch; onQu
   }, [city, place]);
   const link = hotelBookingUrl(place?.id || '', {city, checkIn, checkOut, guests, rooms}, today);
   return <section aria-label="Live hotel search" className="text-left text-[#071A33]">
-    <form onSubmit={event => {event.preventDefault(); if (link) window.location.assign(link);}}>
+    <form onSubmit={event => {event.preventDefault(); if (link) {recordPartnerEvent('hotel'); window.location.assign(link);}}}>
       <div className="grid grid-cols-2 lg:grid-cols-12 gap-3 items-start text-xs font-semibold text-slate-600">
         <div className="col-span-2 lg:col-span-4 min-w-0">
           <label>Destination
@@ -65,7 +66,7 @@ export function LiveHotelSearch({initial, onQuote}: {initial?: HotelSearch; onQu
       <span className="flex gap-2 items-center"><Building2 size={16} className="shrink-0"/>Compare live rates and book on Azraq Trips via Nuitée.</span>
       {onQuote && <button type="button" disabled={!link} className="min-h-11 font-semibold text-[#075672] disabled:opacity-50"
         onClick={()=>onQuote({city, checkIn, checkOut, guests, rooms})}>Request a quote from our Dhaka team</button>}
-      <a href={HOTEL_SITE} className="inline-flex items-center gap-1 min-h-11 text-[#075672] font-semibold">Direct hotel search &amp; families <ExternalLink size={14}/></a>
+      <a href={HOTEL_SITE} onClick={() => recordPartnerEvent('hotel')} className="inline-flex items-center gap-1 min-h-11 text-[#075672] font-semibold">Direct hotel search &amp; families <ExternalLink size={14}/></a>
     </div>
   </section>;
 }
