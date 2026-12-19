@@ -1340,11 +1340,12 @@ function injectSeo(template: string, params: InjectSeoParams): string {
 
   result = result.replace('</head>', `${metaHead}\n</head>`);
 
-  // Optionally pre-populate <div id="root">
+  // Keep SEO/no-JS fallback markup inside <noscript> so JS-enabled browsers never flash
+  // an unhydrated placeholder screen before React mounts.
   if (params.bodySnippet) {
     result = result.replace(
       /<div id="root">\s*<\/div>/is,
-      `<div id="root">${params.bodySnippet}</div>`
+      `<div id="root"><noscript>${params.bodySnippet}</noscript></div>`
     );
   }
 
