@@ -7,7 +7,7 @@ type Place = {label:string; id:string};
 const bangkok = {label:'Bangkok, Thailand', id:'ChIJ82ENKDJgHTERIEjiXbIAAQE'};
 const field = 'block mt-1 min-h-12 rounded-xl w-full min-w-0 bg-slate-50 border border-slate-200 px-2 text-base text-[#071A33] font-semibold focus:ring-2 focus:ring-[#086788]';
 
-export function LiveHotelSearch({initial}: {initial?: HotelSearch}) {
+export function LiveHotelSearch({initial, onQuote}: {initial?: HotelSearch; onQuote?: (stay: HotelSearch) => void}) {
   const [city, setCity] = useState(initial?.city || bangkok.label);
   const [place, setPlace] = useState<Place | undefined>(initial ? undefined : bangkok);
   const [options, setOptions] = useState<Place[]>([]);
@@ -63,6 +63,8 @@ export function LiveHotelSearch({initial}: {initial?: HotelSearch}) {
     </form>
     <div className="flex flex-wrap justify-between items-center gap-x-4 mt-3 pt-2 border-t border-slate-200 text-xs text-slate-600">
       <span className="flex gap-2 items-center"><Building2 size={16} className="shrink-0"/>Compare live rates and book on Azraq Trips via Nuitée.</span>
+      {onQuote && <button type="button" disabled={!link} className="min-h-11 font-semibold text-[#075672] disabled:opacity-50"
+        onClick={()=>onQuote({city, checkIn, checkOut, guests, rooms})}>Request a quote from our Dhaka team</button>}
       <a href={HOTEL_SITE} className="inline-flex items-center gap-1 min-h-11 text-[#075672] font-semibold">Direct hotel search &amp; families <ExternalLink size={14}/></a>
     </div>
   </section>;

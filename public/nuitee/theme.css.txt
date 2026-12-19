@@ -1,0 +1,34 @@
+/* Azraq Trips | Nuitée storefront */
+:root{--az-ink:#071a33;--az-sea:#086788;--az-line:#d8e5ed}
+header[data-testid="header-container"]{background:rgba(255,255,255,.96)!important;box-shadow:0 4px 22px #071a3312;border-bottom:1px solid var(--az-line)}
+#header-content .logo-container a.head{display:flex;align-items:center;min-height:44px}
+#header-content .logo-container img{display:block;width:clamp(108px,35vw,184px);height:auto;max-height:46px;object-fit:contain}
+#header-content a.az-home{display:flex;align-items:center}
+#header-content .az-home + a.head{display:none!important}
+#header-content .login-button,.home-search button.search-btn{
+ background:var(--az-sea)!important;color:white!important;border-color:transparent!important;
+ border-radius:14px!important;font-weight:650;min-height:44px
+}
+#header-content .login-button:hover,.home-search button.search-btn:not(:disabled):hover{background:#054d69!important}
+.v-product-hero .hero-bg-layer{background:linear-gradient(115deg,#031d3fd9,#04334f66),url("https://www.azraqtrips.com/images/hero/coast.webp") center 53%/cover no-repeat!important}
+.v-product-hero .claim .title{color:white!important;font-size:clamp(30px,4.3vw,60px)!important;letter-spacing:-.035em;line-height:1.13!important;text-wrap:balance}
+.v-product-hero .claim .subtitle{color:#f1f9ff!important;line-height:1.45;text-wrap:balance}
+.v-product-hero .home-search{background:rgba(255,255,255,.97)!important;border-radius:22px!important;box-shadow:0 18px 48px #02173330!important;padding:14px!important;color:var(--az-ink)}
+.home-search .field{min-height:48px;border-radius:12px!important;background:#f6f9fc!important;border:1px solid var(--az-line)!important}
+.home-search .field:focus-within{border-color:var(--az-sea)!important}
+.home-search :focus-visible,#header-content :focus-visible{outline:3px solid #1687bd!important;outline-offset:2px}
+.highlights-section .highlights-section__item{padding:20px;border:1px solid var(--az-line);border-radius:20px;background:#fff;box-shadow:0 6px 20px #05223d09}
+.highlights-section__text-title{color:var(--az-ink)!important}
+.highlights-section__text-description{color:#40576c!important}
+[data-az-stay]{border-radius:18px!important;box-shadow:0 5px 18px #071a3312;outline:1px solid var(--az-line)}
+@media(hover:hover){[data-az-stay]:hover{outline-color:#086788;box-shadow:0 10px 26px #071a331c}}
+@media(max-width:640px){
+ .v-product-hero .hero-bg-layer{background-image:linear-gradient(#031d3fb3,#04334f80),url("https://www.azraqtrips.com/images/hero/coast-mobile.webp")!important}
+ .v-product-hero .home-search{padding:10px!important;border-radius:18px!important}
+ #header-content .menu{gap:5px!important}
+ .highlights-section .highlights-section__item{padding:14px}
+}
+.v-product-hero .p-search--content_search{border-radius:18px!important;box-shadow:0 15px 36px #03193233!important;background:#fffffff7!important;border:1px solid #fff!important}
+.v-product-hero .hero-search-button__button{background:var(--az-sea)!important;color:#fff!important;border-radius:12px!important;min-height:44px;min-width:44px}
+.v-product-hero .hero-search-button__button:hover{background:#054d69!important}
+.v-product-hero .p-search--content_search:focus-within{outline:3px solid #7edcff;outline-offset:3px}

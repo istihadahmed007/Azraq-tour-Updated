@@ -1521,7 +1521,7 @@ app.get('/api/hotels/places', async (req, res) => {
 
 // 1. Health check
 app.get(["/api/health", "/healthz"], (req, res) => {
-  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.14", time: new Date().toISOString() });
+  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.15", time: new Date().toISOString() });
 });
 
 // Helper function to build dynamic, tailored, high-detail itineraries when external API tiers are exhausted

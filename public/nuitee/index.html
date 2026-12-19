@@ -1,0 +1,36 @@
+<!doctype html><html lang="bn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Azraq Trips · Nuitée theme</title>
+<style>
+body{background:#f1f7fb;color:#071a33;font:16px/1.6 system-ui;max-width:740px;margin:auto;padding:24px}
+img{width:174px}section{background:white;padding:20px;border-radius:18px;margin:18px 0}
+button{background:#086788;color:white;font:inherit;min-height:46px;padding:8px 18px;border:0;border-radius:12px;cursor:pointer}
+textarea{width:100%;box-sizing:border-box;height:126px;margin:12px 0;color:#183853;border:1px solid #ccdce6;border-radius:10px;padding:10px}
+a{color:#075672}output{display:block}
+</style>
+<img src="/images/brand/azraq-trips-logo.png" alt="Azraq Trips">
+<h1>Nuitée থিম সেটআপ</h1>
+<p>Azraq Trips স্টোরফ্রন্টের Settings → Custom code খুলুন। পুরোনো কোড থাকলে আগে কপি করে রাখুন। প্রতিটি ঘরে সংশ্লিষ্ট কোড পেস্ট করে Save করুন। আলাদা ট্যাগ লাগবে না।</p>
+<section><button data-file="theme.css.txt">১ · Custom CSS কপি করুন</button></section>
+<section><button data-file="theme.js.txt">২ · Custom JavaScript কপি করুন</button></section>
+<p>Logo redirect URL ঘরে <strong>https://www.azraqtrips.com/</strong> দিন।</p>
+<a href="https://azraqtrips.nuitee.link/">স্টোরফ্রন্ট দেখুন</a>
+<script>
+for(const button of document.querySelectorAll('button')){
+ const area=document.createElement('textarea'), status=document.createElement('output');
+ area.readOnly=true;
+ area.setAttribute('aria-label',button.textContent);
+ button.after(area,status);
+ button.disabled=true;
+ fetch('/nuitee/'+button.dataset.file,{cache:'no-store'}).then(async response=>{
+  if(!response.ok)throw Error();
+  const code=await response.text();
+  if(!code.startsWith(button.dataset.file.includes('css')?'/* Azraq':'(() =>'))throw Error();
+  area.value=code;
+  button.disabled=false;
+ }).catch(()=>status.textContent='কোড লোড হয়নি। পেজ রিফ্রেশ করুন।');
+ button.onclick=async()=>{
+  try{await navigator.clipboard.writeText(area.value);status.textContent='কপি হয়েছে।'}
+  catch{area.focus();area.select();status.textContent='নির্বাচিত কোডটি কপি করুন।'}
+ };
+}
+</script></html>

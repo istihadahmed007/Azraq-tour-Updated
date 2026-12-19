@@ -12,6 +12,8 @@ describe('HotelsView render check', () => {
       </AuthProvider>
     );
     expect(html).toContain('Search hotels');
+    expect(html).not.toContain('Indicative Room Rate');
+    expect(html).toContain('Request a quote from our Dhaka team');
     expect(html).toContain('https://azraqtrips.nuitee.link/');
     expect(html).toContain('Hotels &amp; Resorts');
     expect(html).toContain('Explore activities with Klook');

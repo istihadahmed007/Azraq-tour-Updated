@@ -1,0 +1,37 @@
+(() => {
+  if (!['azraqtrips.nuitee.link','hotel.azraqtrips.com'].includes(location.hostname) || window.azraqHotelTheme) return;
+  window.azraqHotelTheme = true;
+  const base = 'https://www.azraqtrips.com';
+  function start(){
+    const icon = document.createElement('link');
+    icon.rel = 'icon';
+    icon.href = base + '/favicon.png';
+    document.head.append(icon);
+    const logo = new Image();
+    logo.alt = 'Azraq Trips home';
+    logo.width = 174;
+    const home = document.createElement('a');
+    home.className = 'az-home';
+    home.href = base + '/';
+    home.append(logo);
+    function refresh(){
+      const original = document.querySelector('#header-content .logo-container a.head');
+      if (original && logo.naturalWidth && original.previousElementSibling !== home) original.before(home);
+      document.querySelectorAll('[id^="listcard-"]').forEach(link => {
+        const card = link.parentElement;
+        if (card && card.querySelector('img') && card.querySelectorAll('[id^="listcard-"]').length === 1) card.dataset.azStay = '';
+      });
+    }
+    logo.onload = refresh;
+    logo.src = base + '/images/brand/azraq-trips-logo.png';
+    let queued = false;
+    new MutationObserver(() => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {queued = false; refresh();});
+    }).observe(document.body,{childList:true,subtree:true});
+    refresh();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once:true});
+  else start();
+})();
