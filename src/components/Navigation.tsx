@@ -23,6 +23,7 @@ import {
   Menu,
   X,
   ChevronRight,
+  ChevronDown,
   ShieldCheck,
   Globe,
   Home,
@@ -69,6 +70,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [userDropdownOpen, setUserDropdownOpen] = useState(false);
     const [notifDropdownOpen, setNotifDropdownOpen] = useState(false);
+    const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
 
     // Initial realistic notification list
     const [notifications, setNotifications] = useState<TravelNotification[]>([
@@ -108,6 +110,23 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
 
     const notifRef = useRef<HTMLDivElement>(null);
     const userMenuRef = useRef<HTMLDivElement>(null);
+    const servicesRef = useRef<HTMLDivElement>(null);
+    const servicesCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    const openServicesMenu = () => {
+      if (servicesCloseTimer.current) {
+        clearTimeout(servicesCloseTimer.current);
+        servicesCloseTimer.current = null;
+      }
+      setServicesDropdownOpen(true);
+    };
+
+    const scheduleCloseServicesMenu = () => {
+      if (servicesCloseTimer.current) clearTimeout(servicesCloseTimer.current);
+      servicesCloseTimer.current = setTimeout(() => {
+        setServicesDropdownOpen(false);
+      }, 140);
+    };
 
     // Handle scroll state for transparent-to-solid transition
     useEffect(() => {
@@ -131,10 +150,16 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
         if (userMenuRef.current && !userMenuRef.current.contains(event.target as Node)) {
           setUserDropdownOpen(false);
         }
+        if (servicesRef.current && !servicesRef.current.contains(event.target as Node)) {
+          setServicesDropdownOpen(false);
+        }
       };
 
       document.addEventListener('mousedown', handleClickOutside);
-      return () => document.removeEventListener('mousedown', handleClickOutside);
+      return () => {
+        document.removeEventListener('mousedown', handleClickOutside);
+        if (servicesCloseTimer.current) clearTimeout(servicesCloseTimer.current);
+      };
     }, []);
 
     // Keyboard shortcut for Smart Search (Cmd+K / Ctrl+K) and Escape to close dropdowns
@@ -143,6 +168,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
         if (e.key === 'Escape') {
           setNotifDropdownOpen(false);
           setUserDropdownOpen(false);
+          setServicesDropdownOpen(false);
           setMobileMenuOpen(false);
         }
         if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
@@ -161,6 +187,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
       setMobileMenuOpen(false);
       setUserDropdownOpen(false);
       setNotifDropdownOpen(false);
+      setServicesDropdownOpen(false);
 
       if (extra?.scrollToSection) {
         setTimeout(() => {
@@ -184,18 +211,60 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
       id: string;
       label: string;
       icon: React.ReactNode;
+      segment: 'discover' | 'book' | 'connect';
       view?: NavView;
       isActive?: boolean;
       isExternal?: boolean;
       href?: string;
       onClick?: () => void;
+      subItems?: Array<{
+        id: string;
+        label: string;
+        description: string;
+        icon: React.ReactNode;
+        view: NavView;
+        isActive: boolean;
+      }>;
     }
 
     const exploreActive = ['destinations', 'destination-detail', 'guides', 'guide-detail', 'itineraries', 'itinerary-detail'].includes(currentView);
+    const packagesActive = currentView === 'packages';
+    const touristVisaActive = currentView === 'visa' || currentView === 'visa-detail';
+    const studentVisaActive = currentView.startsWith('student-visa');
+    const packagesAndVisaActive = packagesActive || touristVisaActive || studentVisaActive;
+
+    const packagesVisaSubItems = [
+      {
+        id: 'packages',
+        label: 'Holiday Packages',
+        description: 'Curated Asian tours & verified BDT itineraries',
+        icon: <Package className="w-4 h-4" />,
+        view: 'packages' as NavView,
+        isActive: packagesActive,
+      },
+      {
+        id: 'visa',
+        label: 'Tourist Visa',
+        description: 'Embassy checklists, fees & Dhaka visa filing',
+        icon: <FileCheck2 className="w-4 h-4" />,
+        view: 'visa' as NavView,
+        isActive: touristVisaActive,
+      },
+      {
+        id: 'student-visa',
+        label: 'Student Visa',
+        description: 'University admissions & study abroad desk',
+        icon: <GraduationCap className="w-4 h-4" />,
+        view: 'student-visa' as NavView,
+        isActive: studentVisaActive,
+      },
+    ];
+
     const desktopNavItems: DesktopNavItem[] = [
       {
         id: 'explore',
         label: 'Explore',
+        segment: 'discover',
         icon: <Compass className="w-4 h-4" />,
         view: 'destinations' as NavView,
         isActive: exploreActive,
@@ -203,6 +272,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
       {
         id: 'flights',
         label: 'Flights',
+        segment: 'book',
         icon: <Plane className="w-4 h-4" />,
         isExternal: true,
         href: 'https://flights.azraqtrips.com/?marker=765415&trs=565363&currency=bdt',
@@ -210,34 +280,24 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
       {
         id: 'hotels',
         label: 'Hotels',
+        segment: 'book',
         icon: <Building2 className="w-4 h-4" />,
         isExternal: true,
         href: HOTEL_SITE,
       },
       {
-        id: 'visa',
-        label: 'Visa',
-        icon: <FileCheck2 className="w-4 h-4" />,
-        view: 'visa' as NavView,
-        isActive: currentView === 'visa' || currentView === 'visa-detail',
-      },
-      {
-        id: 'student-visa',
-        label: 'Student Visa',
-        icon: <GraduationCap className="w-4 h-4" />,
-        view: 'student-visa' as NavView,
-        isActive: currentView.startsWith('student-visa'),
-      },
-      {
-        id: 'packages',
-        label: 'Packages',
+        id: 'packages-visa',
+        label: 'Packages & Visa',
+        segment: 'book',
         icon: <Package className="w-4 h-4" />,
         view: 'packages' as NavView,
-        isActive: currentView === 'packages',
+        isActive: packagesAndVisaActive,
+        subItems: packagesVisaSubItems,
       },
       {
         id: 'planner',
         label: 'Trip Planner',
+        segment: 'connect',
         icon: <Sparkles className="w-4 h-4" />,
         view: 'ai-planner' as NavView,
         isActive: currentView === 'planner' || currentView === 'ai-planner',
@@ -245,14 +305,14 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
       {
         id: 'buddies',
         label: 'Travel Buddies',
+        segment: 'connect',
         icon: <Users className="w-4 h-4" />,
         view: 'feed' as NavView,
         isActive: currentView === 'feed',
       },
     ];
 
-    // All items for the mobile drawer
-    const allNavItems = desktopNavItems;
+    const mobilePrimaryLinks = desktopNavItems.filter((item) => item.id !== 'packages-visa');
 
     // Mobile Bottom Navigation Items (5 items)
     const mobileBottomTabs = [
@@ -304,7 +364,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
           ref={ref}
           id="main-navigation-header"
           data-scrolled={isScrolled}
-          className={`sticky top-0 left-0 right-0 w-full z-50 transition-all duration-200 backdrop-blur-xl text-[#071A33] border-b overflow-x-clip ${
+          className={`sticky top-0 left-0 right-0 w-full z-50 transition-all duration-200 backdrop-blur-xl text-[#071A33] border-b ${
             isScrolled
               ? 'bg-white/80 border-white/80 shadow-[0_8px_28px_rgba(7,26,51,0.08)]'
               : 'bg-white/62 border-white/65 shadow-[inset_0_-1px_0_rgba(255,255,255,0.65)]'
@@ -325,65 +385,201 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
                 </span>
               </button>
 
-              {/* DESKTOP NAVIGATION LINKS */}
+              {/* DESKTOP NAVIGATION LINKS — Cleanly Segmented */}
               <nav aria-label="Main navigation" className="site-links hidden lg:flex items-center shrink-0">
-                {desktopNavItems.map((item) => {
+                {desktopNavItems.map((item, idx) => {
                   const isActive = !!item.isActive;
+                  const prevItem = idx > 0 ? desktopNavItems[idx - 1] : null;
+                  const showDivider = prevItem && prevItem.segment !== item.segment;
+
+                  if (item.subItems && item.subItems.length > 0) {
+                    return (
+                      <React.Fragment key={item.id}>
+                        {showDivider && (
+                          <span
+                            className="nav-segment-divider hidden xl:block h-5 w-px bg-[#071A33]/12 mx-1.5 shrink-0"
+                            aria-hidden="true"
+                          />
+                        )}
+                        <div
+                          ref={servicesRef}
+                          className="nav-dropdown-wrapper relative shrink-0"
+                          onMouseEnter={openServicesMenu}
+                          onMouseLeave={scheduleCloseServicesMenu}
+                        >
+                          <button
+                            type="button"
+                            aria-current={isActive ? 'page' : undefined}
+                            aria-expanded={servicesDropdownOpen}
+                            aria-haspopup="true"
+                            onClick={() => {
+                              setNotifDropdownOpen(false);
+                              setUserDropdownOpen(false);
+                              setServicesDropdownOpen((prev) => !prev);
+                            }}
+                            className={`nav-link-trigger group relative flex items-center gap-1.5 min-h-[44px] px-2.5 2xl:px-3.5 py-1.5 rounded-xl text-[15px] font-medium transition-all duration-200 whitespace-nowrap cursor-pointer shrink-0 ${
+                              isActive || servicesDropdownOpen
+                                ? 'bg-white/88 text-[#071A33] font-semibold border border-white shadow-[inset_0_1px_0_rgba(255,255,255,1),0_2px_8px_rgba(7,26,51,0.06)]'
+                                : 'text-[#071A33]/80 hover:text-[#071A33] hover:bg-white/65 border border-transparent hover:border-white/75'
+                            }`}
+                          >
+                            <span
+                              className={`transition-colors ${
+                                isActive || servicesDropdownOpen
+                                  ? 'text-[#086788]'
+                                  : 'text-slate-500 group-hover:text-[#086788]'
+                              }`}
+                            >
+                              {item.icon}
+                            </span>
+                            <span>{item.label}</span>
+                            <ChevronDown
+                              className={`w-3.5 h-3.5 text-[#086788]/75 transition-transform duration-200 ${
+                                servicesDropdownOpen ? 'rotate-180 text-[#086788]' : ''
+                              }`}
+                            />
+
+                            {isActive && (
+                              <span
+                                className="absolute bottom-0.5 left-3 right-3 h-[2px] bg-[#17BEBB] rounded-full"
+                                aria-hidden="true"
+                              />
+                            )}
+                          </button>
+
+                          {servicesDropdownOpen && (
+                            <div
+                              role="menu"
+                              aria-label="Packages and Visa segments"
+                              className="absolute left-1/2 -translate-x-1/2 top-[calc(100%+10px)] w-[328px] rounded-[20px] bg-white/95 backdrop-blur-2xl border border-white shadow-[0_20px_50px_-14px_rgba(7,26,51,0.22),0_0_0_1px_rgba(7,26,51,0.06)] p-2 z-50 animate-fadeIn"
+                            >
+                              <div className="px-3 pt-1.5 pb-2 flex items-center justify-between border-b border-[#071A33]/8 mb-1.5">
+                                <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#086788]">
+                                  Packages &amp; Visa Center
+                                </span>
+                                <span className="text-[11px] font-medium text-[#40576c]">
+                                  3 Segments
+                                </span>
+                              </div>
+                              <div className="flex flex-col gap-1">
+                                {item.subItems.map((sub) => (
+                                  <button
+                                    key={sub.id}
+                                    type="button"
+                                    role="menuitem"
+                                    aria-current={sub.isActive ? 'page' : undefined}
+                                    onClick={() => handleNavigate(sub.view)}
+                                    className={`w-full flex items-center gap-3 px-3 py-2.5 min-h-[52px] rounded-[14px] text-left transition-all duration-150 cursor-pointer ${
+                                      sub.isActive
+                                        ? 'bg-[#EAF7F8] text-[#071A33] ring-1 ring-[#086788]/25'
+                                        : 'text-[#071A33] hover:bg-[#F3F8FB]'
+                                    }`}
+                                  >
+                                    <span
+                                      className={`w-9 h-9 rounded-[11px] flex items-center justify-center shrink-0 transition-colors ${
+                                        sub.isActive
+                                          ? 'bg-[#086788] text-white'
+                                          : 'bg-[#086788]/10 text-[#086788]'
+                                      }`}
+                                    >
+                                      {sub.icon}
+                                    </span>
+                                    <span className="min-w-0 flex-1">
+                                      <span className="flex items-center justify-between gap-2">
+                                        <span className="text-[14px] font-semibold text-[#111322] leading-tight">
+                                          {sub.label}
+                                        </span>
+                                        {sub.isActive && (
+                                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#086788]/12 text-[#086788]">
+                                            Active
+                                          </span>
+                                        )}
+                                      </span>
+                                      <span className="block text-[12px] text-[#40576c] leading-snug mt-0.5 truncate">
+                                        {sub.description}
+                                      </span>
+                                    </span>
+                                  </button>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      </React.Fragment>
+                    );
+                  }
 
                   if (item.isExternal && item.href) {
                     return (
-                      <a
-                        key={item.id}
-                        href={item.href} onClick={() => { if (item.id === 'hotels') recordPartnerEvent('hotel'); }}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group relative flex items-center gap-1.5 min-h-[44px] px-1.5 2xl:px-3 py-1.5 rounded-xl text-[15px] font-medium transition-all duration-200 whitespace-nowrap cursor-pointer text-[#071A33]/80 hover:text-[#071A33] hover:bg-white/70 border border-transparent hover:border-white/80 shrink-0"
-                      >
-                        <span className="text-[#086788]/80 group-hover:text-[#086788] transition-colors">
-                          {item.icon}
-                        </span>
-                        <span>{item.label}</span>
-                      </a>
+                      <React.Fragment key={item.id}>
+                        {showDivider && (
+                          <span
+                            className="nav-segment-divider hidden xl:block h-5 w-px bg-[#071A33]/12 mx-1.5 shrink-0"
+                            aria-hidden="true"
+                          />
+                        )}
+                        <a
+                          href={item.href}
+                          onClick={() => {
+                            if (item.id === 'hotels') recordPartnerEvent('hotel');
+                          }}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group relative flex items-center gap-1.5 min-h-[44px] px-2.5 2xl:px-3.5 py-1.5 rounded-xl text-[15px] font-medium transition-all duration-200 whitespace-nowrap cursor-pointer text-[#071A33]/80 hover:text-[#071A33] hover:bg-white/70 border border-transparent hover:border-white/80 shrink-0"
+                        >
+                          <span className="text-[#086788]/80 group-hover:text-[#086788] transition-colors">
+                            {item.icon}
+                          </span>
+                          <span>{item.label}</span>
+                        </a>
+                      </React.Fragment>
                     );
                   }
 
                   return (
-                    <button
-                      key={item.id}
-                      aria-current={isActive ? 'page' : undefined}
-                      type="button"
-                      onClick={() => {
-                        if (item.onClick) {
-                          item.onClick();
-                        } else if (item.view) {
-                          handleNavigate(item.view);
-                        }
-                      }}
-                      className={`group relative flex items-center gap-1.5 min-h-[44px] px-1.5 2xl:px-3 py-1.5 rounded-xl text-[15px] font-medium transition-all duration-200 whitespace-nowrap cursor-pointer shrink-0 ${
-                        isActive
-                          ? 'bg-white/88 text-[#071A33] font-semibold border border-white shadow-[inset_0_1px_0_rgba(255,255,255,1),0_2px_8px_rgba(7,26,51,0.06)]'
-                          : 'text-[#071A33]/80 hover:text-[#071A33] hover:bg-white/65 border border-transparent hover:border-white/75'
-                      }`}
-                    >
-                      <span
-                        className={`transition-colors ${
-                          isActive
-                            ? 'text-[#086788]'
-                            : 'text-slate-500 group-hover:text-[#086788]'
-                        }`}
-                      >
-                        {item.icon}
-                      </span>
-                      <span>{item.label}</span>
-
-                      {/* Active Teal Accent Bar */}
-                      {isActive && (
+                    <React.Fragment key={item.id}>
+                      {showDivider && (
                         <span
-                          className="absolute bottom-0.5 left-3 right-3 h-[2px] bg-[#17BEBB] rounded-full"
+                          className="nav-segment-divider hidden xl:block h-5 w-px bg-[#071A33]/12 mx-1.5 shrink-0"
                           aria-hidden="true"
                         />
                       )}
-                    </button>
+                      <button
+                        aria-current={isActive ? 'page' : undefined}
+                        type="button"
+                        onClick={() => {
+                          if (item.onClick) {
+                            item.onClick();
+                          } else if (item.view) {
+                            handleNavigate(item.view);
+                          }
+                        }}
+                        className={`group relative flex items-center gap-1.5 min-h-[44px] px-2.5 2xl:px-3.5 py-1.5 rounded-xl text-[15px] font-medium transition-all duration-200 whitespace-nowrap cursor-pointer shrink-0 ${
+                          isActive
+                            ? 'bg-white/88 text-[#071A33] font-semibold border border-white shadow-[inset_0_1px_0_rgba(255,255,255,1),0_2px_8px_rgba(7,26,51,0.06)]'
+                            : 'text-[#071A33]/80 hover:text-[#071A33] hover:bg-white/65 border border-transparent hover:border-white/75'
+                        }`}
+                      >
+                        <span
+                          className={`transition-colors ${
+                            isActive
+                              ? 'text-[#086788]'
+                              : 'text-slate-500 group-hover:text-[#086788]'
+                          }`}
+                        >
+                          {item.icon}
+                        </span>
+                        <span>{item.label}</span>
+
+                        {/* Active Teal Accent Bar */}
+                        {isActive && (
+                          <span
+                            className="absolute bottom-0.5 left-3 right-3 h-[2px] bg-[#17BEBB] rounded-full"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </button>
+                    </React.Fragment>
                   );
                 })}
               </nav>
@@ -667,38 +863,134 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
           {/* SECONDARY MOBILE / TABLET DRAWER */}
           {mobileMenuOpen && (
             <div className="lg:hidden max-h-[calc(100dvh-9rem-env(safe-area-inset-bottom,0px))] md:max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain border-t border-white/60 bg-white/95 backdrop-blur-2xl px-4 pt-4 pb-6 space-y-4 shadow-[0_18px_40px_rgba(7,26,51,0.12)] text-slate-800">
-              <div className="flex flex-col gap-1.5">
-                {allNavItems.map((item) => (
-                  <button
-                    key={item.id}
-                    aria-current={item.isActive ? 'page' : undefined}
-                    type="button"
-                    onClick={() => {
-                      if (item.isExternal && item.href) {
-                        if (item.id === 'hotels') recordPartnerEvent('hotel');
-                        window.open(item.href, '_blank', 'noopener');
-                      } else if (item.onClick) {
-                        item.onClick();
-                      } else if (item.view) {
-                        handleNavigate(item.view);
-                      }
-                      setMobileMenuOpen(false);
-                    }}
-                    className={`flex items-center justify-between p-3 rounded-xl text-sm font-medium transition-colors cursor-pointer text-left min-h-[44px] ${
-                      item.isActive
-                        ? 'bg-teal-50 text-[#073B4C] font-semibold border border-teal-200'
-                        : 'text-slate-700 hover:bg-[#FAF8F5]'
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className={item.isActive ? 'text-[#17BEBB]' : 'text-slate-400'}>
-                        {item.icon}
-                      </span>
-                      <span>{item.label}</span>
-                    </div>
-                    <ChevronRight className="w-4 h-4 text-slate-300" />
-                  </button>
-                ))}
+              {/* Segment 1: Explore, Flights & Hotels */}
+              <div className="space-y-1.5">
+                <p className="px-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#086788]">
+                  Discover &amp; Book
+                </p>
+                <div className="flex flex-col gap-1">
+                  {mobilePrimaryLinks
+                    .filter((item) => item.segment !== 'connect')
+                    .map((item) => (
+                      <button
+                        key={item.id}
+                        aria-current={item.isActive ? 'page' : undefined}
+                        type="button"
+                        onClick={() => {
+                          if (item.isExternal && item.href) {
+                            if (item.id === 'hotels') recordPartnerEvent('hotel');
+                            window.open(item.href, '_blank', 'noopener');
+                          } else if (item.onClick) {
+                            item.onClick();
+                          } else if (item.view) {
+                            handleNavigate(item.view);
+                          }
+                          setMobileMenuOpen(false);
+                        }}
+                        className={`flex items-center justify-between p-3 rounded-xl text-sm font-medium transition-colors cursor-pointer text-left min-h-[44px] ${
+                          item.isActive
+                            ? 'bg-teal-50 text-[#073B4C] font-semibold border border-teal-200'
+                            : 'text-slate-700 hover:bg-[#FAF8F5]'
+                        }`}
+                      >
+                        <div className="flex items-center gap-3">
+                          <span className={item.isActive ? 'text-[#086788]' : 'text-slate-400'}>
+                            {item.icon}
+                          </span>
+                          <span>{item.label}</span>
+                        </div>
+                        <ChevronRight className="w-4 h-4 text-slate-300" />
+                      </button>
+                    ))}
+                </div>
+              </div>
+
+              {/* Segment 2: Combined Packages & Visa (3 Segments) */}
+              <div className="rounded-2xl bg-[#F3F8FB]/90 border border-[#d8e5ed] p-2.5 space-y-1.5">
+                <div className="px-1.5 flex items-center justify-between">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#086788]">
+                    Packages &amp; Visa
+                  </span>
+                  <span className="text-[11px] text-[#40576c]">3 Segments</span>
+                </div>
+                <div className="flex flex-col gap-1">
+                  {packagesVisaSubItems.map((sub) => (
+                    <button
+                      key={sub.id}
+                      aria-current={sub.isActive ? 'page' : undefined}
+                      type="button"
+                      onClick={() => {
+                        handleNavigate(sub.view);
+                        setMobileMenuOpen(false);
+                      }}
+                      className={`flex items-center justify-between p-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer text-left min-h-[44px] ${
+                        sub.isActive
+                          ? 'bg-white text-[#071A33] font-semibold border border-[#086788]/25 shadow-xs'
+                          : 'text-[#071A33]/85 hover:bg-white/80'
+                      }`}
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span
+                          className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+                            sub.isActive
+                              ? 'bg-[#086788] text-white'
+                              : 'bg-white text-[#086788]'
+                          }`}
+                        >
+                          {sub.icon}
+                        </span>
+                        <div className="min-w-0">
+                          <span className="block text-sm font-semibold leading-tight">
+                            {sub.label}
+                          </span>
+                          <span className="block text-[11px] text-[#40576c] truncate">
+                            {sub.description}
+                          </span>
+                        </div>
+                      </div>
+                      <ChevronRight className="w-4 h-4 text-slate-300 shrink-0" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Segment 3: AI Planner & Travel Buddies */}
+              <div className="space-y-1.5">
+                <p className="px-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#086788]">
+                  Plan &amp; Community
+                </p>
+                <div className="flex flex-col gap-1">
+                  {mobilePrimaryLinks
+                    .filter((item) => item.segment === 'connect')
+                    .map((item) => (
+                      <button
+                        key={item.id}
+                        aria-current={item.isActive ? 'page' : undefined}
+                        type="button"
+                        onClick={() => {
+                          if (item.onClick) {
+                            item.onClick();
+                          } else if (item.view) {
+                            handleNavigate(item.view);
+                          }
+                          setMobileMenuOpen(false);
+                        }}
+                        className={`flex items-center justify-between p-3 rounded-xl text-sm font-medium transition-colors cursor-pointer text-left min-h-[44px] ${
+                          item.isActive
+                            ? 'bg-teal-50 text-[#073B4C] font-semibold border border-teal-200'
+                            : 'text-slate-700 hover:bg-[#FAF8F5]'
+                        }`}
+                      >
+                        <div className="flex items-center gap-3">
+                          <span className={item.isActive ? 'text-[#086788]' : 'text-slate-400'}>
+                            {item.icon}
+                          </span>
+                          <span>{item.label}</span>
+                        </div>
+                        <ChevronRight className="w-4 h-4 text-slate-300" />
+                      </button>
+                    ))}
+                </div>
               </div>
 
               {/* Mobile CTA */}

@@ -5,9 +5,10 @@ import { PackageCard } from './PackageCard';
 import { PackageDetailModal } from './PackageDetailModal';
 import { PackageQuotationModal } from './PackageQuotationModal';
 import { PackageComparisonModal } from './PackageComparisonModal';
-import { TourPackage } from '../types';
+import { NavView, TourPackage } from '../types';
 import { SEOHead } from './SEOHead';
 import { getTourPackageSchema } from '../lib/seo';
+import { PackagesVisaSegmentBar } from './shared/PackagesVisaSegmentBar';
 import {
   Search,
   Filter,
@@ -27,7 +28,11 @@ const formatPackageLabel = (value: string) =>
   value.replace(/\bSrilanka\b/gi, 'Sri Lanka').replace(/\bSingapure\b/gi, 'Singapore');
 
 
-export const PackagesView: React.FC = () => {
+interface PackagesViewProps {
+  onNavigateToView?: (view: NavView, extra?: any) => void;
+}
+
+export const PackagesView: React.FC<PackagesViewProps> = ({ onNavigateToView }) => {
   const {
     packages,
     destinations,
@@ -79,6 +84,9 @@ export const PackagesView: React.FC = () => {
             : undefined
         }
       />
+
+      {/* Unified 3-Segment Switcher: Holiday Packages · Tourist Visa · Student Visa */}
+      <PackagesVisaSegmentBar activeSegment="packages" onNavigate={onNavigateToView} />
 
       {/* Hero Banner */}
       <section aria-labelledby="packages-hero-heading" className="relative rounded-2xl sm:rounded-3xl overflow-hidden liquid-glass-dark p-6 sm:p-10 text-white">

@@ -848,7 +848,7 @@ function AppContent() {
           />
         )}
 
-        {currentView === 'packages' && <PackagesView />}
+        {currentView === 'packages' && <PackagesView onNavigateToView={handleNavigate} />}
 
         {currentView === 'hotels' && (
           <HotelsView key={routeState.hotel ? hotelQuery(routeState.hotel) : 'directory'} initialSearch={routeState.hotel} onNavigateToView={handleNavigate} />

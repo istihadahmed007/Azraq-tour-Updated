@@ -714,25 +714,36 @@ html, body, #root {
     border: none;
   }
   .site-toolbar picture img { width: clamp(154px, 12vw, 192px); }
-  .site-links { gap: 2px; margin-inline: auto; }
-  .site-links > :is(button,a) {
-    min-height: 48px;
-    padding-inline: clamp(6px, calc(2.5vw - 30px), 14px);
-    font-size: clamp(15px, 1vw, 16px);
+  .site-links { gap: clamp(4px, 0.45vw, 10px); margin-inline: auto; }
+  .site-links > :is(button,a),
+  .site-links .nav-link-trigger {
+    min-height: 46px;
+    padding-inline: clamp(10px, 1.05vw, 16px);
+    font-size: clamp(14.5px, 0.98vw, 15.5px);
     font-weight: 600;
     color: #071A33;
     letter-spacing: -.018em;
     border-radius: 16px;
+    gap: 7px;
   }
-  .site-links svg, .site-tools > button svg, .site-tools > div > button > svg {
-    width: 19px;
-    height: 19px;
+  .site-links > :is(button,a) svg,
+  .site-links .nav-link-trigger svg:not(.lucide-chevron-down),
+  .site-tools > button svg,
+  .site-tools > div > button > svg {
+    width: 18px;
+    height: 18px;
     color: #086788;
   }
-  .site-links > :is(button,a):hover { background: #ffffffa6; }
-  .site-links > [aria-current="page"] {
+  .site-links .nav-link-trigger svg.lucide-chevron-down {
+    width: 15px;
+    height: 15px;
+  }
+  .site-links > :is(button,a):hover,
+  .site-links .nav-link-trigger:hover { background: #ffffffb8; }
+  .site-links > [aria-current="page"],
+  .site-links .nav-link-trigger:is([aria-current="page"],[aria-expanded="true"]) {
     color: #004f58;
-    background: #ffffffcf;
+    background: #ffffffd9;
     border: var(--panel-edge);
     box-shadow: 0 3px 12px #0a39451a;
   }
@@ -791,22 +802,24 @@ html, body, #root {
   #main-content .sticky { scroll-margin-top: calc(var(--navbar-height) + 24px); }
   html { scroll-padding-top: 108px; }
 }
-@media (1024px <= width < 1280px) {
+@media (1024px <= width < 1200px) {
   .site-toolbar { flex-wrap: wrap; height: auto; padding-block: 9px; gap: 6px; }
-  .site-links { order: 3; width: 100%; justify-content: space-evenly; border-top: 1px solid #ffffffa6; padding-top: 5px; }
-  .site-links > :is(button,a) { padding-inline: 10px; }
+  .site-links { order: 3; width: 100%; justify-content: center; gap: 6px; border-top: 1px solid #ffffffa6; padding-top: 6px; }
+  .site-links > :is(button,a),
+  .site-links .nav-link-trigger { padding-inline: 12px; }
   html { scroll-padding-top: 150px; }
 }
-@media (1280px <= width < 1500px) {
-  .site-links > :is(button,a) > span:first-child { display: none; }
-  .site-links > :is(button,a) { gap: 0; padding-inline: 5px; }
+@media (1200px <= width < 1400px) {
+  .site-links > :is(button,a),
+  .site-links .nav-link-trigger { padding-inline: 10px; gap: 6px; }
 }
 @media (prefers-reduced-transparency: reduce) {
   #main-navigation-header { background: #f7fcff; }
 }
 
-@media (min-width: 1500px) {
-  .site-links > :is(button,a) { padding-inline: 5px; gap: 4px; }
+@media (min-width: 1400px) {
+  .site-links > :is(button,a),
+  .site-links .nav-link-trigger { padding-inline: 14px; gap: 7px; }
 }
 @media (min-width: 1024px) {
   .catalog-card :is(.text-\[10px\],.text-\[11px\]) { font-size: 13px; }

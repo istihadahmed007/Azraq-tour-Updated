@@ -24,6 +24,7 @@ import {
 import { SEOHead } from './SEOHead';
 import { Breadcrumbs } from './Breadcrumbs';
 import { getBreadcrumbSchema, SITE_URL } from '../lib/seo';
+import { PackagesVisaSegmentBar } from './shared/PackagesVisaSegmentBar';
 
 interface VisaViewProps {
   onOpenVisaQuote: (country?: string) => void;
@@ -87,30 +88,11 @@ export const VisaView: React.FC<VisaViewProps> = ({ onOpenVisaQuote, onNavigateT
         ]}
       />
 
-      {/* Visa Center Section Switcher (Keep Tourist & Student Visas Strictly Separate) */}
-      <div className="section-toolbar flex flex-wrap items-center justify-between gap-3 p-2.5 rounded-2xl bg-[#FAF8F5] border border-slate-200/90 shadow-xs">
-        <div className="flex flex-wrap items-center gap-2">
-          <span
-            aria-current="page"
-            className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-xl bg-[#071A33] text-white text-xs sm:text-sm font-semibold shadow-xs"
-          >
-            <FileCheck2 className="w-4 h-4 text-[#17BEBB]" />
-            <span>Travel &amp; Tourist Visas</span>
-          </span>
-          <button
-            type="button"
-            onClick={() => onNavigateToView && onNavigateToView('student-visa')}
-            className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-xl bg-white hover:bg-[#EAF7F8] text-[#071A33] border border-slate-200 hover:border-[#086788]/40 text-xs sm:text-sm font-semibold transition-all cursor-pointer"
-          >
-            <GraduationCap className="w-4 h-4 text-[#086788]" />
-            <span>Student Visa Center</span>
-            <ArrowRight className="w-3.5 h-3.5 text-[#086788]" />
-          </button>
-        </div>
-        <p className="text-xs text-slate-600 px-2">
-          Dedicated international education, university admissions &amp; student visa guidance from Bangladesh.
-        </p>
-      </div>
+      {/* Unified 3-Segment Switcher: Holiday Packages · Tourist Visa · Student Visa */}
+      <PackagesVisaSegmentBar
+        activeSegment="visa"
+        onNavigate={(view, extra) => onNavigateToView && onNavigateToView(view, extra)}
+      />
 
       {/* Page Header */}
       <div className="max-w-3xl space-y-3">
