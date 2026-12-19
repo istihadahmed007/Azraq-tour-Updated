@@ -38,6 +38,7 @@ export interface TripPlanDetails {
 }
 
 export interface Post {
+  officialLink?: string;
   id: string;
   user_id: string;
   location: string;

@@ -25,6 +25,7 @@ export interface CommunityFollow {
 }
 
 export interface CommunityPost {
+  poster?: import('./buddyPublisher').Poster;
   expiresAt?: number;
   id: string;
   authorId: string;
@@ -162,6 +163,7 @@ export interface CommunityReport {
 }
 
 interface TravelBuddiesDbFileSchema {
+  lastEdition?:string;
   profiles: Record<string, CommunityProfile>; // userId -> CommunityProfile
   follows: CommunityFollow[];
   posts: Record<string, CommunityPost>; // postId -> CommunityPost
@@ -193,6 +195,7 @@ export class TravelBuddiesStore {
         const raw = fs.readFileSync(DB_FILE, 'utf-8');
         const parsed = JSON.parse(raw);
         return {
+          lastEdition:parsed.lastEdition,
           profiles: parsed.profiles || {},
           follows: Array.isArray(parsed.follows) ? parsed.follows : [],
           posts: parsed.posts || {},
@@ -376,6 +379,14 @@ export class TravelBuddiesStore {
   public getPost(postId: string): CommunityPost | null {
     const p=this.data.posts[postId];
     return p && (!p.expiresAt || p.expiresAt>Date.now()) ? p : null;
+  }
+
+  public lastEdition(){return this.data.lastEdition || '';}
+  public publishEdition(key:string,post:CommunityPost){
+    if(key<=this.lastEdition())return;
+    this.data.lastEdition=key;
+    if(!this.data.posts[post.id])this.data.posts[post.id]=post;
+    this.saveToDisk();
   }
 
   public createPost(post: CommunityPost): CommunityPost {

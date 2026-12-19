@@ -15,6 +15,7 @@ import { requestsStore, UnifiedRequest, UnifiedRequestType, UnifiedRequestStatus
 import { emailService } from "./server/emailService";
 import { sessionStore } from "./server/sessionStore";
 import sharp, { type Metadata } from "sharp";
+import {startPublisher} from './server/buddyPublisher';
 import { travelBuddiesStore } from "./server/travelBuddiesStore";
 import { createTravelBuddiesRouter } from "./server/travelBuddiesRoutes";
 
@@ -1539,7 +1540,7 @@ app.get(['/api/hotels/places', '/hotels', '/hotel', '/resorts'], async (req, res
 
 // 1. Health check
 app.get(["/api/health", "/healthz"], (req, res) => {
-  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.20", time: new Date().toISOString() });
+  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.21", time: new Date().toISOString() });
 });
 
 // Helper function to build dynamic, tailored, high-detail itineraries when external API tiers are exhausted
@@ -9539,6 +9540,7 @@ async function startServer() {
   }
 
   const server = app.listen(PORT, "0.0.0.0", () => {
+    startPublisher();
     console.log(`AzraqTrips Server running on http://0.0.0.0:${PORT}`);
   });
 

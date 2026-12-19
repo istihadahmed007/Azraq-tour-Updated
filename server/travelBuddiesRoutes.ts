@@ -1,3 +1,4 @@
+import {BOT, renderPoster} from './buddyPublisher';
 import express from 'express';
 import crypto from 'crypto';
 import path from 'path';
@@ -37,6 +38,12 @@ export interface TravelBuddiesRouteOptions {
 
 export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): express.Router {
   const router = express.Router();
+  router.get('/posters/:id.webp',async(req,res)=>{
+    const post=travelBuddiesStore.getPost(req.params.id);
+    if(!post?.poster || post.authorId!==BOT)return res.sendStatus(404);
+    try{res.set('Cache-Control','public, max-age=86400').type('image/webp').send(await renderPoster(post));}
+    catch{res.sendStatus(503)}
+  });
   const { findUserById, findUserByEmail, updateUserAvatar } = options;
 
   const postUploadsDir = path.join(process.cwd(), 'public', 'uploads', 'posts');
@@ -444,6 +451,7 @@ export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): e
       authorId: post.authorId,
       expiresAt:post.expiresAt,
       reaction:callerId ? travelBuddiesStore.getReaction(post.id,callerId):null,
+      officialLink:post.authorId===BOT?post.poster?.href:undefined,
       caption: post.caption,
       mediaUrls: post.mediaUrls,
       destination: post.destination || '',
@@ -1213,6 +1221,7 @@ export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): e
     const caller = (req as any).user as UserLookup;
     const { targetUserId, recipientId, text } = req.body;
     const target = targetUserId || recipientId;
+    if(target===BOT)return res.status(400).json({success:false,error:'This automated account cannot receive messages.'});
 
     if (!target || typeof target !== 'string') {
       return res.status(400).json({ success: false, error: 'Missing target traveler ID.' });

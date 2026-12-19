@@ -51,7 +51,7 @@ export const PostCard: React.FC<PostCardProps> = ({
   const [isHidden, setIsHidden] = useState(false);
 
   const isAuthor = Boolean(user && user.uid === post.user_id);
-  const isAzraqOfficial = post.user_id === 'azraq_official_id' || post.profile?.username === 'azraq_official';
+  const isAzraqOfficial = post.user_id === 'azraq_official_id';
 
   if (isHidden) return null;
 
@@ -220,11 +220,12 @@ export const PostCard: React.FC<PostCardProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <button onClick={()=>onProfile?.(post.user_id)} className="font-bold text-ink">
-                @{post.profile?.username || 'traveler'}
+                {isAzraqOfficial?'Azraq Trips':'@'+(post.profile?.username || 'traveler')}
               </button>
               {(post.profile?.is_verified || isAzraqOfficial) && (
                 <CheckCircle2 className="w-3.5 h-3.5 text-sea shrink-0" />
               )}
+              {isAzraqOfficial && <span className="rounded-full bg-blue-50 text-blue-800 px-2 text-xs font-semibold">Bot</span>}
               {renderTypeBadge()}
             </div>
             <div className="flex items-center gap-2 text-xs text-muted">
@@ -350,7 +351,7 @@ export const PostCard: React.FC<PostCardProps> = ({
 
       {/* Post Media Carousel / Video */}
       {resolvedMediaUrls.length > 0 && (
-        <PostMedia mediaUrls={resolvedMediaUrls} />
+        isAzraqOfficial ? <img src={resolvedMediaUrls[0]} alt={post.caption} width={1120} height={700} className="w-full h-auto"/> : <PostMedia mediaUrls={resolvedMediaUrls} />
       )}
 
       {/* Caption Body */}
@@ -360,6 +361,7 @@ export const PostCard: React.FC<PostCardProps> = ({
         </div>
       )}
 
+      {isAzraqOfficial && post.officialLink && <a className="inline-flex items-center min-h-11 mx-4 text-sm font-semibold text-blue-700" href={post.officialLink} rel="sponsored noopener">{post.officialLink.startsWith('https://flights.')?'Check current fares':post.officialLink.startsWith('https://hotel.')?'Check hotel rates':post.officialLink==='/feed'?'Travel Buddies':'Explore on Azraq Trips'} ↗</a>}
       {/* Interactive Reaction & Engagement Bar */}
       <ReactionBar
         currentReaction={currentReaction}

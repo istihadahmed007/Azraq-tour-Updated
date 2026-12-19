@@ -129,6 +129,7 @@ export async function apiGetFollowing(userId: string): Promise<ApiProfile[]> {
 
 // --- POSTS & FEED ---
 export interface ApiPost {
+  officialLink?: string;
   reaction?: 'like'|'love'|'fire'|'wow'|null;
   expiresAt?:number;
   id: string;

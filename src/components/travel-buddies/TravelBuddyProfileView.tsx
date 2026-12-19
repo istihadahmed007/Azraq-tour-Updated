@@ -389,13 +389,13 @@ export const TravelBuddyProfileView: React.FC<TravelBuddyProfileViewProps> = ({
                     </>
                   )}
                 </button>
-                <button
+                {profile.userId!=='azraq_official_id' && <button
                   onClick={handleStartChat}
                   className="flex items-center gap-1.5 px-4 py-2 bg-sea hover:bg-teal-800 text-white text-xs font-bold rounded-xl transition-all shadow"
                 >
                   <MessageSquare className="w-4 h-4" />
                   Message
-                </button>
+                </button>}
                 <button
                   onClick={() => setShowReportModal(true)}
                   className="p-2 rounded-xl text-muted hover:text-amber-700 hover:bg-teal-50"

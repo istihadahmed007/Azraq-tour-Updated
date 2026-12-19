@@ -17,6 +17,7 @@ import type { Format } from "./CreatePostModal";
 function display(p: ApiPost): Post {
   return {
     id: p.id,
+    officialLink:p.officialLink,
     user_id: p.authorId,
     location: p.destination || "",
     caption: p.caption,
