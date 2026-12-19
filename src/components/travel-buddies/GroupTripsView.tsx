@@ -37,22 +37,23 @@ import {
 import { AVAILABLE_DESTINATIONS, AVAILABLE_TRAVEL_STYLES, AVAILABLE_LANGUAGES } from '../../lib/travelBuddyQueries';
 
 interface GroupTripsViewProps {
+  create?: boolean; destinationFilter?: string; focusTrip?: string;
   onNavigateToUserProfile?: (userId: string) => void;
 }
 
-export const GroupTripsView: React.FC<GroupTripsViewProps> = ({ onNavigateToUserProfile }) => {
+export const GroupTripsView: React.FC<GroupTripsViewProps> = ({ onNavigateToUserProfile, create=false, destinationFilter, focusTrip }) => {
   const { user, isGuest, openAuthModal, showToast } = useAuth();
   const [trips, setTrips] = useState<ApiTrip[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   // Filters
-  const [searchDestination, setSearchDestination] = useState<string>('All');
+  const [searchDestination, setSearchDestination] = useState<string>(destinationFilter || 'All');
   const [searchStyle, setSearchStyle] = useState<string>('All');
   const [searchLanguage, setSearchLanguage] = useState<string>('All');
   const [maxBudget, setMaxBudget] = useState<string>('');
 
   // Modals
-  const [isCreateOpen, setIsCreateOpen] = useState<boolean>(false);
+  const [isCreateOpen, setIsCreateOpen] = useState<boolean>(create);
   const [joiningTrip, setJoiningTrip] = useState<ApiTrip | null>(null);
   const [joinIntro, setJoinIntro] = useState<string>('');
   const [isSubmittingJoin, setIsSubmittingJoin] = useState<boolean>(false);
@@ -78,7 +79,9 @@ export const GroupTripsView: React.FC<GroupTripsViewProps> = ({ onNavigateToUser
   const [meetingNotes, setMeetingNotes] = useState('');
   const [isSubmittingTrip, setIsSubmittingTrip] = useState(false);
 
+  const [failed,setFailed] = useState(false);
   const loadTrips = useCallback(async () => {
+    setFailed(false);
     setIsLoading(true);
     try {
       const data = await apiGetTrips({
@@ -92,6 +95,7 @@ export const GroupTripsView: React.FC<GroupTripsViewProps> = ({ onNavigateToUser
       const uniqueTrips = Array.from(new Map(data.filter((t) => Boolean(t && t.id)).map((t) => [t.id, t])).values());
       setTrips(uniqueTrips);
     } catch {
+      setFailed(true);
       setTrips([]);
     } finally {
       setIsLoading(false);
@@ -236,9 +240,9 @@ export const GroupTripsView: React.FC<GroupTripsViewProps> = ({ onNavigateToUser
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-line">
           <div>
             <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#17BEBB]/20 text-sea border border-[#17BEBB]/30">
-              Verified Companion Trips
+              Community trips
             </span>
-            <h1 className="text-2xl font-bold text-ink mt-2">Find Travel Companions</h1>
+            <h2 className="text-2xl font-bold text-ink mt-2">Find Travel Companions</h2>
             <p className="text-sm text-muted mt-1 max-w-xl">
               Organize group getaways or request to join upcoming trips. Organizer approvals prevent overbooking, and private meeting coordinates stay secure.
             </p>
@@ -319,7 +323,7 @@ export const GroupTripsView: React.FC<GroupTripsViewProps> = ({ onNavigateToUser
       {/* Trips Grid */}
       {isLoading ? (
         <div className="p-16 text-center text-muted text-sm">Searching real upcoming companion trips...</div>
-      ) : trips.length === 0 ? (
+      ) : failed ? (<button onClick={loadTrips} role="alert">Could not load trips. Try again</button>) : trips.length === 0 ? (
         <div className="bg-white border border-line rounded-3xl p-12 text-center flex flex-col items-center">
           <Compass className="w-12 h-12 text-sea/40 mb-3" />
           <h3 className="text-lg font-bold text-ink">No upcoming trips matching your filters</h3>
@@ -327,7 +331,7 @@ export const GroupTripsView: React.FC<GroupTripsViewProps> = ({ onNavigateToUser
             Be the first traveler to post a group trip for these dates or destination!
           </p>
           <button
-            onClick={() => setIsCreateOpen(true)}
+            onClick={() => !user || isGuest ? openAuthModal('login') : setIsCreateOpen(true)}
             className="px-6 py-2.5 bg-sea hover:bg-teal-800 text-white text-sm font-bold rounded-2xl shadow-studio transition-transform active:scale-95"
           >
             Create a Trip
@@ -335,7 +339,7 @@ export const GroupTripsView: React.FC<GroupTripsViewProps> = ({ onNavigateToUser
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {trips.map((trip) => {
+          {[...trips].sort((a,b)=>Number(b.id===focusTrip)-Number(a.id===focusTrip)).map((trip) => {
             const org = trip.organizer;
             const isFull = trip.status === 'full' || trip.availableSpaces <= 0;
             const canManage = trip.isOrganizer;

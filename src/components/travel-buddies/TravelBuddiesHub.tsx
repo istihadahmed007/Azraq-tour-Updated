@@ -1,8 +1,23 @@
-import { recordPartnerEvent } from '../../data/agencyConfig';
-import { HOTEL_SITE } from '../../utils/hotelSearch';
-import { UserAvatar } from '../UserAvatar';
-import '../planner-dashboard.css';
-import React, { useState, useEffect, useCallback } from 'react';
+import { Search } from "lucide-react";
+import {
+  publicBuddies,
+  apiGetFollowing,
+  apiGetMyProfile,
+  apiGetPosts,
+  ApiProfile,
+} from "../../lib/communityApi";
+import {
+  AVAILABLE_DESTINATIONS,
+  AVAILABLE_TRAVEL_STYLES,
+} from "../../lib/travelBuddyQueries";
+import { ALL_DESTINATIONS } from "../../data/destinationsData";
+import { filterPlans, commonPreferences } from "../../lib/buddyDiscovery";
+import "./discovery.css";
+import { recordPartnerEvent } from "../../data/agencyConfig";
+import { HOTEL_SITE } from "../../utils/hotelSearch";
+import { UserAvatar } from "../UserAvatar";
+import "../planner-dashboard.css";
+import React, { useState, useEffect, useCallback } from "react";
 import {
   Compass,
   User,
@@ -23,17 +38,17 @@ import {
   RefreshCw,
   LogOut,
   SlidersHorizontal,
-} from 'lucide-react';
-import { useAuth } from '../../context/AuthContext';
-import { useNavbar } from '../../context/NavbarContext';
-import { SEOHead } from '../SEOHead';
-import { TravelBuddiesFeed } from './TravelBuddiesFeed';
-import { GroupTripsView } from './GroupTripsView';
-import { TravelBuddyMessagesView } from './TravelBuddyMessagesView';
-import { TravelBuddyProfileView } from './TravelBuddyProfileView';
-import { SocialNotificationsView } from './SocialNotificationsView';
-import { CommunityModerationView } from './CommunityModerationView';
-import { CreatePostModal } from './CreatePostModal';
+} from "lucide-react";
+import { useAuth } from "../../context/AuthContext";
+import { useNavbar } from "../../context/NavbarContext";
+import { SEOHead } from "../SEOHead";
+import { TravelBuddiesFeed } from "./TravelBuddiesFeed";
+import { GroupTripsView } from "./GroupTripsView";
+import { TravelBuddyMessagesView } from "./TravelBuddyMessagesView";
+import { TravelBuddyProfileView } from "./TravelBuddyProfileView";
+import { SocialNotificationsView } from "./SocialNotificationsView";
+import { CommunityModerationView } from "./CommunityModerationView";
+import { CreatePostModal } from "./CreatePostModal";
 import {
   apiGetTrips,
   apiGetSavedPosts,
@@ -41,17 +56,21 @@ import {
   apiGetNotifications,
   ApiTrip,
   ApiPost,
-} from '../../lib/communityApi';
-import { PostCard } from './PostCard';
+} from "../../lib/communityApi";
+import { PostCard } from "./PostCard";
 
+const BuddyMap = React.lazy(() => import("./BuddyMap"));
 export type CommunityTab =
-  | 'feed'
-  | 'trips'
-  | 'messages'
-  | 'saved'
-  | 'notifications'
-  | 'profile'
-  | 'moderation';
+  | "discover"
+  | "matches"
+  | "network"
+  | "feed"
+  | "trips"
+  | "messages"
+  | "saved"
+  | "notifications"
+  | "profile"
+  | "moderation";
 
 interface TravelBuddiesHubProps {
   initialTab?: string;
@@ -60,7 +79,7 @@ interface TravelBuddiesHubProps {
 }
 
 export const TravelBuddiesHub: React.FC<TravelBuddiesHubProps> = ({
-  initialTab = 'feed',
+  initialTab = "discover",
   onSelectDestinationByName,
   onNavigateToProfile,
 }) => {
@@ -69,23 +88,37 @@ export const TravelBuddiesHub: React.FC<TravelBuddiesHubProps> = ({
 
   // Normalize legacy tab names
   const normalizedInitialTab: CommunityTab =
-    initialTab === 'stories' ? 'feed' :
-    initialTab === 'profile' ? 'profile' :
-    initialTab === 'trips' ? 'trips' :
-    initialTab === 'messages' ? 'messages' :
-    initialTab === 'notifications' ? 'notifications' :
-    initialTab === 'moderation' ? 'moderation' :
-    'feed';
+    initialTab === "discover" &&
+    !new URLSearchParams(location.search).has("post")
+      ? "discover"
+      : initialTab === "stories"
+        ? "feed"
+        : initialTab === "profile"
+          ? "profile"
+          : initialTab === "trips"
+            ? "trips"
+            : initialTab === "messages"
+              ? "messages"
+              : initialTab === "notifications"
+                ? "notifications"
+                : initialTab === "moderation"
+                  ? "moderation"
+                  : "feed";
 
-  const [activeTab, setActiveTab] = useState<CommunityTab>(normalizedInitialTab);
-  const [selectedProfileUserId, setSelectedProfileUserId] = useState<string | null>(null);
-  const [activeChatId, setActiveChatId] = useState<string | undefined>(undefined);
+  const [activeTab, setActiveTab] =
+    useState<CommunityTab>(normalizedInitialTab);
+  const [selectedProfileUserId, setSelectedProfileUserId] = useState<
+    string | null
+  >(null);
+  const [activeChatId, setActiveChatId] = useState<string | undefined>(
+    undefined,
+  );
 
   // Counters
   const [unreadMessagesCount, setUnreadMessagesCount] = useState<number>(0);
   const [unreadNotifsCount, setUnreadNotifsCount] = useState<number>(0);
 
-  // Right sidebar data
+  // Discovery data
   const [upcomingTrips, setUpcomingTrips] = useState<ApiTrip[]>([]);
   const [isLoadingTrips, setIsLoadingTrips] = useState<boolean>(true);
 
@@ -96,28 +129,21 @@ export const TravelBuddiesHub: React.FC<TravelBuddiesHubProps> = ({
   // Modals
   const [isCreatePostOpen, setIsCreatePostOpen] = useState(false);
 
-  const isAdmin = user?.role === 'admin' || user?.role === 'owner' || user?.isAdmin === true;
+  const isAdmin =
+    user?.role === "admin" || user?.role === "owner" || user?.isAdmin === true;
 
-  // Poll counters and upcoming companion trips
+  // Poll private counters
   const loadSidebarAndStats = useCallback(async () => {
-    try {
-      // 1. Live upcoming trips for right column with stable record ID deduplication
-      const tripsData = await apiGetTrips({ upcomingOnly: true });
-      const uniqueTrips = Array.from(new Map(tripsData.map((t) => [t.id, t])).values());
-      setUpcomingTrips(uniqueTrips.slice(0, 3));
-    } catch {
-      setUpcomingTrips([]);
-    } finally {
-      setIsLoadingTrips(false);
-    }
-
     if (user && !isGuest) {
       try {
         const [convs, notifs] = await Promise.all([
           apiGetConversations(),
           apiGetNotifications(),
         ]);
-        const totalUnreadMsgs = convs.reduce((sum, c) => sum + (c.unreadCount || 0), 0);
+        const totalUnreadMsgs = convs.reduce(
+          (sum, c) => sum + (c.unreadCount || 0),
+          0,
+        );
         setUnreadMessagesCount(totalUnreadMsgs);
         setUnreadNotifsCount(notifs.unreadCount || 0);
       } catch {}
@@ -132,7 +158,7 @@ export const TravelBuddiesHub: React.FC<TravelBuddiesHubProps> = ({
 
   // Load saved posts if tab active
   useEffect(() => {
-    if (activeTab === 'saved') {
+    if (activeTab === "saved") {
       setIsLoadingSaved(true);
       apiGetSavedPosts()
         .then((posts) => setSavedPosts(posts))
@@ -142,593 +168,683 @@ export const TravelBuddiesHub: React.FC<TravelBuddiesHubProps> = ({
 
   const handleStartChatWithUser = (convId: string) => {
     setActiveChatId(convId);
-    setActiveTab('messages');
+    setActiveTab("messages");
     setSelectedProfileUserId(null);
   };
 
-  const handleViewUserProfile = (uid: string) => {
-    setSelectedProfileUserId(uid);
-    setActiveTab('profile');
+  const signed = !!user && !isGuest;
+  const [people, setPeople] = useState<ApiProfile[]>([]);
+  const [mine, setMine] = useState<ApiProfile>();
+  const [stories, setStories] = useState<ApiPost[]>([]);
+  const [failed, setFailed] = useState(false);
+  const [reload, retry] = useState(0);
+  const [city, setCity] = useState("");
+  const [date, setDate] = useState("");
+  const [style, setStyle] = useState("");
+  const [expanded, expand] = useState(false);
+  const [map, showMap] = useState(false);
+  const [trip, setTrip] = useState<ApiTrip>();
+  const [create, setCreate] = useState(false);
+  const [feedKey, refreshFeed] = useState(0);
+  const [previous, remember] = useState<CommunityTab>("discover");
+  const results = React.useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!["discover", "matches", "network"].includes(activeTab)) return;
+    let live = true;
+    setIsLoadingTrips(true);
+    setFailed(false);
+    Promise.all([
+      activeTab === "network" && user
+        ? apiGetFollowing(user.uid)
+        : publicBuddies(),
+      apiGetTrips({ upcomingOnly: true }),
+      signed ? apiGetMyProfile() : undefined,
+      apiGetPosts({ limit: 8 }),
+    ])
+      .then(([profiles, plans, me, posts]) => {
+        if (!live) return;
+        setPeople(
+          profiles.filter(
+            (p) =>
+              p.userId !== user?.uid &&
+              !p.isPrivate &&
+              !p.isBlocked &&
+              !p.hasBlocked,
+          ),
+        );
+        setUpcomingTrips(plans);
+        setMine(me?.profile);
+        setStories(
+          posts.posts.filter(
+            (p) =>
+              p.author &&
+              !p.author.isPrivate &&
+              !p.author.hasBlocked &&
+              !p.author.isBlocked,
+          ),
+        );
+      })
+      .catch(() => {
+        if (live) setFailed(true);
+      })
+      .finally(() => {
+        if (live) setIsLoadingTrips(false);
+      });
+    return () => {
+      live = false;
+    };
+  }, [user?.uid, signed, reload, activeTab]);
+  const go = (tab: CommunityTab, plan?: ApiTrip, creating = false) => {
+    if (!signed && (creating || !["discover", "feed", "trips"].includes(tab)))
+      return openAuthModal("login");
+    setTrip(plan);
+    setCreate(creating);
+    setSelectedProfileUserId(null);
+    setActiveChatId(undefined);
+    setActiveTab(tab);
+    expand(false);
+    window.scrollTo(0, 0);
   };
-
+  const handleViewUserProfile = (id: string) => {
+    remember(activeTab);
+    setCreate(false);
+    setSelectedProfileUserId(id);
+    setActiveTab("profile");
+    window.scrollTo(0, 0);
+  };
+  const plans = filterPlans(upcomingTrips, city, date, style);
+  const searching = !!(city.trim() || date || style);
+  const searchingTrips = !!(city.trim() || date);
+  const profiles = new Map<string, ApiProfile>(
+    people.map((p) => [p.userId, p] as const),
+  );
+  for (const t of plans) {
+    const p = t.organizer;
+    if (
+      p &&
+      p.userId !== user?.uid &&
+      !p.isPrivate &&
+      !p.hasBlocked &&
+      !p.isBlocked
+    )
+      profiles.set(p.userId, p);
+  }
+  const matches = Array.from(profiles.values())
+    .map((p) => ({
+      p,
+      common: commonPreferences(mine, p),
+      plan: plans.find((t) => t.organizerId === p.userId),
+    }))
+    .filter(({ p, common, plan }) =>
+      activeTab === "network"
+        ? p.isFollowing
+        : activeTab === "matches"
+          ? common.length > 0
+          : !!plan ||
+            (!searchingTrips && (!style || p.travelStyles.includes(style))),
+    )
+    .sort((a, b) => b.common.length - a.common.length);
+  const tabs: [CommunityTab, string, typeof Compass, number?][] = [
+    ["discover", "Discover", Compass],
+    ["trips", "Trips", Calendar],
+    ["feed", "Stories", Globe],
+    ["matches", "Matches", Sparkles],
+    ["network", "Network", Users],
+    ["messages", "Messages", MessageSquare, unreadMessagesCount],
+    ["profile", "Profile", User],
+    ["saved", "Saved", Bookmark],
+    ["notifications", "Alerts", Bell, unreadNotifsCount],
+  ];
+  if (isAdmin) tabs.push(["moderation", "Moderation", ShieldAlert]);
+  const discover = activeTab === "discover";
+  const label = tabs.find((t) => t[0] === activeTab)?.[1];
+  const jump = () =>
+    requestAnimationFrame(() =>
+      results.current?.scrollIntoView({ block: "start" }),
+    );
+  const reset = () => {
+    setCity("");
+    setStyle("");
+    setDate("");
+    expand(false);
+  };
+  const newTrip = () => go("trips", undefined, true);
   return (
-    <div className="min-h-screen text-ink">
+    <div className="min-h-screen text-ink bg-[#f5f8fc]">
       <SEOHead
-        title="Travel Buddies — Social Community | Azraq Trips"
-        description="Connect with authentic verified travelers across Bangladesh and the globe. Plan companion trips, share visual travel stories, and coordinate group departures safely."
+        title="Travel Buddies | Azraq Trips"
+        description="Find travel companions, explore upcoming group trips and share stories with other travelers."
       />
-
-      <div className="studio-page studio-social">
-        <header className="studio-title">
-          <div>
-            <div className="studio-label"><Compass size={16}/> AZRAQ TRIPS</div>
-            <h1>Travel Buddies</h1>
-          </div>
-        </header>
-      <nav aria-label="Travel Buddies" className="lg:hidden mb-5 rounded-2xl bg-white backdrop-blur-xl border border-line px-2 py-1.5 flex items-center justify-around shadow-studio">
-        <button
-          onClick={() => {
-            setSelectedProfileUserId(null);
-            setActiveTab('feed');
-          }}
-          className={`flex flex-col items-center justify-center min-w-[56px] min-h-[48px] rounded-xl transition-colors ${
-            activeTab === 'feed' ? 'text-sea' : 'text-muted hover:text-ink'
-          }`}
-        >
-          <Compass className="w-5 h-5" />
-          <span className="text-xs font-semibold mt-0.5">Feed</span>
-        </button>
-
-        <button
-          onClick={() => {
-            setSelectedProfileUserId(null);
-            setActiveTab('trips');
-          }}
-          className={`flex flex-col items-center justify-center min-w-[56px] min-h-[48px] rounded-xl transition-colors ${
-            activeTab === 'trips' ? 'text-sea' : 'text-muted hover:text-ink'
-          }`}
-        >
-          <Users className="w-5 h-5" />
-          <span className="text-xs font-semibold mt-0.5">Trips</span>
-        </button>
-
-        {/* Center Create Action Button */}
-        <button
-          onClick={() => {
-            if (!user || isGuest) {
-              openAuthModal('login');
-            } else {
-              setIsCreatePostOpen(true);
-            }
-          }}
-          className="flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-tr from-sea to-teal-600 text-white shadow-studio shadow-teal-700/10 active:scale-95 transition-transform border-2 border-line"
-          title="Share Story"
-        >
-          <Plus className="w-6 h-6 stroke-[2.5]" />
-        </button>
-
-        <button
-          onClick={() => {
-            if (!user || isGuest) {
-              openAuthModal('login');
-              return;
-            }
-            setSelectedProfileUserId(null);
-            setActiveTab('messages');
-          }}
-          className={`flex flex-col items-center justify-center min-w-[56px] min-h-[48px] rounded-xl relative transition-colors ${
-            activeTab === 'messages' ? 'text-sea' : 'text-muted hover:text-ink'
-          }`}
-        >
-          <MessageSquare className="w-5 h-5" />
-          <span className="text-xs font-semibold mt-0.5">Chat</span>
-          {unreadMessagesCount > 0 && (
-            <span className="absolute top-1 right-2 w-4 h-4 bg-[#17BEBB] text-[#071A33] text-[9px] font-bold rounded-full flex items-center justify-center">
-              {unreadMessagesCount}
-            </span>
-          )}
-        </button>
-
-        <button
-          onClick={() => {
-            if (!user || isGuest) {
-              openAuthModal('login');
-              return;
-            }
-            setSelectedProfileUserId(user.uid);
-            setActiveTab('profile');
-          }}
-          className={`flex flex-col items-center justify-center min-w-[56px] min-h-[48px] rounded-xl relative transition-colors ${
-            activeTab === 'profile' ? 'text-sea' : 'text-muted hover:text-ink'
-          }`}
-        >
-          <User className="w-5 h-5" />
-          <span className="text-xs font-semibold mt-0.5">Profile</span>
-          {unreadNotifsCount > 0 && (
-            <span className="absolute top-1 right-2 w-2 h-2 bg-amber-400 rounded-full" />
-          )}
-        </button>
-      </nav>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* ================================================================= */}
-          {/* LEFT COLUMN: Community Navigation & Safety Guidelines (Desktop)    */}
-          {/* ================================================================= */}
-          <aside className="hidden lg:block lg:col-span-3 sticky top-[calc(var(--navbar-height)+1rem)] space-y-5">
-            {/* Branding Card */}
-            <div className="bg-white border border-line rounded-3xl p-5 shadow-studio backdrop-blur-xl">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-sea to-teal-600 flex items-center justify-center text-white shadow-studio shadow-[#0047BA]/30">
-                  <Compass className="w-6 h-6" />
-                </div>
-                <div>
-                  <h2 className="font-extrabold text-ink text-base leading-tight">Community</h2>
-                  <p className="text-xs text-sea font-semibold">Travel Buddies</p>
-                </div>
+      <div className="studio-page studio-social buddy-hub">
+        {discover ? (
+          <>
+            <header className="buddy-hero">
+              <div className="flex items-center gap-2 font-bold tracking-widest text-xs uppercase">
+                <Compass size={17} /> Travel Buddies
               </div>
-
-              {/* Navigation Items */}
-              <nav className="space-y-1 text-sm font-semibold">
-                <button
-                  onClick={() => {
-                    setSelectedProfileUserId(null);
-                    setActiveTab('feed');
-                  }}
-                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl transition-all ${
-                    activeTab === 'feed'
-                      ? 'bg-sea text-white shadow-studio'
-                      : 'text-muted hover:text-ink hover:bg-teal-50'
-                  }`}
+              <h1>Find your travel buddy</h1>
+              <p>Meet people going your way. Plan your next trip together.</p>
+              <button onClick={newTrip}>
+                <Plus size={18} /> Create a trip
+              </button>
+            </header>
+            <form
+              className="buddy-search"
+              onSubmit={(e) => {
+                e.preventDefault();
+                expand(true);
+                jump();
+              }}
+            >
+              <label>
+                <span>
+                  <MapPin size={16} />
+                  Destination
+                </span>
+                <input
+                  list="buddy-cities"
+                  value={city}
+                  placeholder="Where to?"
+                  onChange={(e) => setCity(e.target.value)}
+                />
+                <datalist id="buddy-cities">
+                  {AVAILABLE_DESTINATIONS.map((s) => (
+                    <option key={s}>{s}</option>
+                  ))}
+                </datalist>
+              </label>
+              <label>
+                <span>
+                  <Calendar size={16} />
+                  Travel date
+                </span>
+                <input
+                  type="date"
+                  value={date}
+                  onChange={(e) => setDate(e.target.value)}
+                />
+              </label>
+              <label>
+                <span>
+                  <Compass size={16} />
+                  Travel style
+                </span>
+                <select
+                  value={style}
+                  onChange={(e) => setStyle(e.target.value)}
                 >
-                  <span className="flex items-center gap-2.5">
-                    <Compass className="w-4 h-4" />
-                    Community Feed
-                  </span>
-                </button>
-
-                <button
-                  onClick={() => {
-                    setSelectedProfileUserId(null);
-                    setActiveTab('trips');
-                  }}
-                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl transition-all ${
-                    activeTab === 'trips'
-                      ? 'bg-sea text-white shadow-studio'
-                      : 'text-muted hover:text-ink hover:bg-teal-50'
-                  }`}
-                >
-                  <span className="flex items-center gap-2.5">
-                    <Users className="w-4 h-4" />
-                    Companion Trips
-                  </span>
-                </button>
-
-                <button
-                  onClick={() => {
-                    if (!user || isGuest) {
-                      openAuthModal('login');
-                      return;
-                    }
-                    setSelectedProfileUserId(null);
-                    setActiveTab('messages');
-                  }}
-                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl transition-all ${
-                    activeTab === 'messages'
-                      ? 'bg-sea text-white shadow-studio'
-                      : 'text-muted hover:text-ink hover:bg-teal-50'
-                  }`}
-                >
-                  <span className="flex items-center gap-2.5">
-                    <MessageSquare className="w-4 h-4" />
-                    Messages
-                  </span>
-                  {unreadMessagesCount > 0 && (
-                    <span className="px-2 py-0.5 rounded-full bg-[#17BEBB] text-[#071A33] text-xs font-bold">
-                      {unreadMessagesCount}
-                    </span>
-                  )}
-                </button>
-
-                <button
-                  onClick={() => {
-                    if (!user || isGuest) {
-                      openAuthModal('login');
-                      return;
-                    }
-                    setSelectedProfileUserId(null);
-                    setActiveTab('saved');
-                  }}
-                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl transition-all ${
-                    activeTab === 'saved'
-                      ? 'bg-sea text-white shadow-studio'
-                      : 'text-muted hover:text-ink hover:bg-teal-50'
-                  }`}
-                >
-                  <span className="flex items-center gap-2.5">
-                    <Bookmark className="w-4 h-4" />
-                    Saved Stories
-                  </span>
-                </button>
-
-                <button
-                  onClick={() => {
-                    if (!user || isGuest) {
-                      openAuthModal('login');
-                      return;
-                    }
-                    setSelectedProfileUserId(null);
-                    setActiveTab('notifications');
-                  }}
-                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl transition-all ${
-                    activeTab === 'notifications'
-                      ? 'bg-sea text-white shadow-studio'
-                      : 'text-muted hover:text-ink hover:bg-teal-50'
-                  }`}
-                >
-                  <span className="flex items-center gap-2.5">
-                    <Bell className="w-4 h-4" />
-                    Notifications
-                  </span>
-                  {unreadNotifsCount > 0 && (
-                    <span className="px-2 py-0.5 rounded-full bg-amber-400 text-black text-xs font-bold">
-                      {unreadNotifsCount}
-                    </span>
-                  )}
-                </button>
-
-                <button
-                  onClick={() => {
-                    if (!user || isGuest) {
-                      openAuthModal('login');
-                      return;
-                    }
-                    setSelectedProfileUserId(user.uid);
-                    setActiveTab('profile');
-                  }}
-                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl transition-all ${
-                    activeTab === 'profile' && (!selectedProfileUserId || selectedProfileUserId === user?.uid)
-                      ? 'bg-sea text-white shadow-studio'
-                      : 'text-muted hover:text-ink hover:bg-teal-50'
-                  }`}
-                >
-                  <span className="flex items-center gap-2.5">
-                    <User className="w-4 h-4" />
-                    My Profile
-                  </span>
-                </button>
-
-                {isAdmin && (
-                  <button
-                    onClick={() => {
-                      setSelectedProfileUserId(null);
-                      setActiveTab('moderation');
-                    }}
-                    className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl transition-all ${
-                      activeTab === 'moderation'
-                        ? 'bg-amber-600 text-white shadow-studio'
-                        : 'text-amber-700 hover:text-amber-700 hover:bg-amber-500/10'
-                    }`}
-                  >
-                    <span className="flex items-center gap-2.5">
-                      <ShieldAlert className="w-4 h-4 text-amber-700" />
-                      Moderation
-                    </span>
-                    <span className="px-1.5 py-0.2 rounded bg-amber-400/20 text-amber-700 text-xs">Admin</span>
-                  </button>
+                  <option value="">Any style</option>
+                  {AVAILABLE_TRAVEL_STYLES.map((s) => (
+                    <option key={s}>{s}</option>
+                  ))}
+                </select>
+              </label>
+              <button className="buddy-action">
+                <Search size={18} />
+                Find buddies
+              </button>
+            </form>
+          </>
+        ) : (
+          <h1 className="text-2xl font-bold">Travel Buddies · {label}</h1>
+        )}
+        <nav className="buddy-nav" aria-label="Travel Buddies">
+          {tabs.map(([key, title, Icon, count]) => (
+            <button
+              key={key}
+              aria-current={key === activeTab ? "page" : undefined}
+              onClick={() => {
+                if (key === "discover") reset();
+                go(key);
+              }}
+            >
+              <Icon size={17} />
+              {title}
+              {!!count && <b>{count}</b>}
+            </button>
+          ))}
+        </nav>
+        <main
+          ref={results}
+          className={
+            "space-y-6 min-w-0 " +
+            (["saved", "feed"].includes(activeTab) ? "max-w-2xl mx-auto" : "")
+          }
+        >
+          {["discover", "network", "matches"].includes(activeTab) &&
+            (failed ? (
+              <div className="buddy-empty" role="alert">
+                Community unavailable.{" "}
+                <button onClick={() => retry(reload + 1)}>Try again</button>
+              </div>
+            ) : isLoadingTrips ? (
+              <div className="buddy-empty" role="status">
+                Finding travelers…
+              </div>
+            ) : (
+              <>
+                {discover && !searching && stories.length > 0 && (
+                  <section>
+                    <h2>Travel stories</h2>
+                    <div className="flex gap-4 overflow-x-auto">
+                      {stories.map((s) => (
+                        <a
+                          href={"/feed?post=" + encodeURIComponent(s.id)}
+                          key={s.id}
+                          className="w-20 shrink-0 text-center text-sm font-semibold"
+                        >
+                          <div className="mx-auto mb-2 rounded-full border-2 border-blue-500 p-1 w-fit">
+                            <UserAvatar
+                              name={s.author.displayName}
+                              photoURL={s.author.avatarUrl}
+                              size="xl"
+                            />
+                          </div>
+                          <div className="truncate">{s.author.displayName}</div>
+                        </a>
+                      ))}
+                    </div>
+                  </section>
                 )}
-              </nav>
-
-              {/* Action Buttons */}
-              <div className="pt-4 border-t border-line mt-4 space-y-2">
+                <section>
+                  <div className="flex justify-between items-center gap-2">
+                    <h2>
+                      {discover
+                        ? searching
+                          ? "Matching travelers"
+                          : "Recommended buddies"
+                        : activeTab === "network"
+                          ? "People you follow"
+                          : "Shared interests"}
+                    </h2>
+                    {discover && searching && (
+                      <button className="buddy-link" onClick={reset}>
+                        Clear filters
+                      </button>
+                    )}
+                    {matches.length > 4 && (
+                      <button
+                        className="buddy-link"
+                        onClick={() => expand(!expanded)}
+                      >
+                        {expanded ? "Show less" : "View all"}
+                      </button>
+                    )}
+                  </div>
+                  {activeTab === "matches" && (
+                    <p className="mb-4">
+                      Based on shared interests, travel styles and languages in
+                      your profiles.
+                    </p>
+                  )}
+                  <div className="buddy-grid">
+                    {matches
+                      .slice(0, expanded ? matches.length : 4)
+                      .map(({ p, plan, common }) => (
+                        <article key={p.userId} className="buddy-card">
+                          <div className="buddy-cover">
+                            {p.coverUrl && (
+                              <img src={p.coverUrl} alt="" loading="lazy" />
+                            )}
+                          </div>
+                          <div className="p-4 -mt-12 relative">
+                            <UserAvatar
+                              photoURL={p.avatarUrl}
+                              name={p.displayName}
+                              size="xl"
+                              className="ring-4 ring-white"
+                            />
+                            <h3 className="font-bold text-lg mt-3 truncate">
+                              {p.displayName}
+                            </h3>
+                            <p>
+                              {plan
+                                ? plan.destination + " · " + plan.startDate
+                                : p.homeCity || "Traveler"}
+                            </p>
+                            <div className="text-sm my-3 text-blue-800">
+                              {common.length
+                                ? "In common · " +
+                                  common.slice(0, 3).join(" · ")
+                                : p.travelStyles.slice(0, 2).join(" · ")}
+                            </div>
+                            <button
+                              className="buddy-link"
+                              onClick={() => handleViewUserProfile(p.userId)}
+                            >
+                              View profile →
+                            </button>
+                          </div>
+                        </article>
+                      ))}
+                  </div>
+                  {!matches.length && (
+                    <div className="buddy-empty">
+                      <Users size={26} />
+                      <strong>
+                        {searching && discover
+                          ? "No travelers match these filters yet."
+                          : activeTab === "network"
+                            ? "You’re not following anyone yet."
+                            : activeTab === "matches"
+                              ? "No shared preferences yet."
+                              : "Meet your next travel companion"}
+                      </strong>
+                      {discover ? (
+                        <>
+                          <p>Add your interests or start a group trip.</p>
+                          <div className="flex gap-4 flex-wrap justify-center">
+                            <button onClick={() => go("profile")}>
+                              My profile →
+                            </button>
+                            <button onClick={newTrip}>Create a trip →</button>
+                          </div>
+                        </>
+                      ) : (
+                        <button
+                          onClick={() =>
+                            go(activeTab === "network" ? "discover" : "profile")
+                          }
+                        >
+                          {activeTab === "network"
+                            ? "Discover travelers"
+                            : "Update your interests"}{" "}
+                          →
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </section>
+                {discover && (
+                  <>
+                    <section className="buddy-strip">
+                      <Sparkles />
+                      <div className="flex-1">
+                        <strong>Who travels like you?</strong>
+                        <p>Compare travel styles, interests and languages.</p>
+                      </div>
+                      <button
+                        className="buddy-action"
+                        onClick={() => go("matches")}
+                      >
+                        Find my matches
+                      </button>
+                    </section>
+                    <section>
+                      <div className="flex justify-between items-center">
+                        <h2>Upcoming trips</h2>
+                        <button
+                          onClick={() => go("trips")}
+                          className="buddy-link"
+                        >
+                          All trips →
+                        </button>
+                      </div>
+                      <div className="buddy-grid">
+                        {plans.slice(0, 4).map((t) => (
+                          <article key={t.id} className="buddy-card">
+                            <img
+                              className="h-32 w-full object-cover"
+                              alt=""
+                              loading="lazy"
+                              src={
+                                ALL_DESTINATIONS.find(
+                                  (d) => d.name === t.destination,
+                                )?.thumbnailUrl ||
+                                "/images/hero/coast-mobile.webp"
+                              }
+                            />
+                            <div className="p-4">
+                              <strong>{t.destination}</strong>
+                              <p>{t.title}</p>
+                              <p>
+                                {t.startDate} – {t.endDate}
+                              </p>
+                              <p>{t.availableSpaces} spots open</p>
+                              <button
+                                className="buddy-link"
+                                onClick={() => go("trips", t)}
+                              >
+                                View trip →
+                              </button>
+                            </div>
+                          </article>
+                        ))}
+                      </div>
+                      {!plans.length && (
+                        <div className="buddy-empty">
+                          No open trips{" "}
+                          {searching ? "match your search" : "yet"}.{" "}
+                          <button onClick={newTrip}>
+                            Start a group trip →
+                          </button>
+                        </div>
+                      )}
+                    </section>
+                    <section className="buddy-card p-5">
+                      <button
+                        className="flex items-center gap-3 font-bold w-full"
+                        aria-expanded={map}
+                        onClick={() => showMap(!map)}
+                      >
+                        <Globe />
+                        Explore destinations{" "}
+                        <span className="ml-auto">{map ? "−" : "+"}</span>
+                      </button>
+                      {map && (
+                        <>
+                          <p className="mb-3">
+                            Blue markers show open trips. Select a destination
+                            to find hosts.
+                          </p>
+                          <React.Suspense fallback="Loading map…">
+                            <BuddyMap
+                              places={filterPlans(
+                                upcomingTrips,
+                                "",
+                                "",
+                                "",
+                              ).map((t) => t.destination)}
+                              select={(s) => {
+                                reset();
+                                setCity(s);
+                                jump();
+                              }}
+                            />
+                          </React.Suspense>
+                        </>
+                      )}
+                    </section>
+                  </>
+                )}
+              </>
+            ))}
+          {/* When Tab is FEED / STORIES */}
+          {activeTab === "feed" && (
+            <div className="space-y-6">
+              {/* Trigger box to write post */}
+              <div className="p-4 bg-white border border-line rounded-3xl shadow-studio flex items-center gap-3">
+                <UserAvatar
+                  photoURL={user?.photoURL}
+                  name={user?.fullName}
+                  size="md"
+                />
                 <button
                   onClick={() => {
                     if (!user || isGuest) {
-                      openAuthModal('login');
+                      openAuthModal("login");
                     } else {
                       setIsCreatePostOpen(true);
                     }
                   }}
-                  className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl bg-sea hover:bg-teal-800 text-white font-bold text-xs shadow-studio shadow-[#0047BA]/30 transition-transform active:scale-95"
+                  className="flex-1 text-left px-4 py-3 rounded-2xl bg-mist hover:bg-teal-50 border border-line text-xs text-muted transition-colors"
+                >
+                  Share your travel story, tips, or scenic photos...
+                </button>
+                <button
+                  onClick={() => {
+                    if (!user || isGuest) {
+                      openAuthModal("login");
+                    } else {
+                      setIsCreatePostOpen(true);
+                    }
+                  }}
+                  className="p-3 rounded-2xl bg-sea text-white hover:bg-teal-800 transition-colors"
+                  title="Upload photo"
                 >
                   <Plus className="w-4 h-4" />
-                  Share Travel Story
-                </button>
-
-                <button
-                  onClick={() => {
-                    setSelectedProfileUserId(null);
-                    setActiveTab('trips');
-                  }}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-2xl bg-mist hover:bg-teal-50 text-ink hover:text-ink text-xs font-semibold border border-line transition-colors"
-                >
-                  <Compass className="w-4 h-4 text-sea" />
-                  Plan a Companion Trip
                 </button>
               </div>
-            </div>
 
-            {/* Safety Reminder Card */}
-            <div className="p-4 bg-gradient-to-br from-white to-white border border-amber-500/20 rounded-3xl text-xs space-y-2">
-              <div className="flex items-center gap-2 text-amber-700 font-bold">
-                <ShieldCheck className="w-4 h-4" />
-                Community Safety Promise
-              </div>
-              <p className="text-muted leading-relaxed text-xs">
-                Always meet new travel companions in busy public places. Azraq Trips never exposes your personal phone number or email address to the public.
-              </p>
-            </div>
-          </aside>
-
-          {/* ================================================================= */}
-          {/* CENTER COLUMN: Main Content Area (Feed, Trips, Messages, Profile) */}
-          {/* ================================================================= */}
-          <main className="min-w-0 lg:col-span-6 space-y-6 min-h-[600px]">
-            {/* When Tab is FEED / STORIES */}
-            {activeTab === 'feed' && (
-              <div className="space-y-6">
-                {/* Trigger box to write post */}
-                <div className="p-4 bg-white border border-line rounded-3xl shadow-studio flex items-center gap-3">
-                  <UserAvatar photoURL={user?.photoURL} name={user?.fullName} size="md" />
-                  <button
-                    onClick={() => {
-                      if (!user || isGuest) {
-                        openAuthModal('login');
-                      } else {
-                        setIsCreatePostOpen(true);
-                      }
-                    }}
-                    className="flex-1 text-left px-4 py-3 rounded-2xl bg-mist hover:bg-teal-50 border border-line text-xs text-muted transition-colors"
-                  >
-                    Share your travel story, tips, or scenic photos...
-                  </button>
-                  <button
-                    onClick={() => {
-                      if (!user || isGuest) {
-                        openAuthModal('login');
-                      } else {
-                        setIsCreatePostOpen(true);
-                      }
-                    }}
-                    className="p-3 rounded-2xl bg-sea text-white hover:bg-teal-800 transition-colors"
-                    title="Upload photo"
-                  >
-                    <Plus className="w-4 h-4" />
-                  </button>
-                </div>
-
-                {/* Feed Component */}
-                <TravelBuddiesFeed
-                  onSelectDestinationByName={onSelectDestinationByName}
-                  onNavigateToProfile={() => setActiveTab('profile')}
-                />
-              </div>
-            )}
-
-            {/* When Tab is COMPANION TRIPS */}
-            {activeTab === 'trips' && (
-              <GroupTripsView onNavigateToUserProfile={handleViewUserProfile} />
-            )}
-
-            {/* When Tab is PRIVATE MESSAGING */}
-            {activeTab === 'messages' && (
-              <TravelBuddyMessagesView
-                initialConversationId={activeChatId}
-                onNavigateToUserProfile={handleViewUserProfile}
+              {/* Feed Component */}
+              <TravelBuddiesFeed
+                key={feedKey}
+                onSelectDestinationByName={onSelectDestinationByName}
+                onNavigateToProfile={() => setActiveTab("profile")}
               />
-            )}
+            </div>
+          )}
 
-            {/* When Tab is SAVED POSTS */}
-            {activeTab === 'saved' && (
-              <div className="bg-white border border-line rounded-3xl p-6 backdrop-blur-xl shadow-studio space-y-4">
-                <div className="flex items-center gap-2 pb-4 border-b border-line">
-                  <Bookmark className="w-5 h-5 text-sea" />
-                  <h2 className="text-lg font-bold text-ink">Private Saved Stories</h2>
-                </div>
+          {/* When Tab is COMPANION TRIPS */}
+          {activeTab === "trips" && (
+            <GroupTripsView
+              create={create}
+              destinationFilter={trip?.destination}
+              focusTrip={trip?.id}
+              onNavigateToUserProfile={handleViewUserProfile}
+            />
+          )}
 
-                {isLoadingSaved ? (
-                  <div className="py-12 text-center text-muted text-xs">Loading saved posts...</div>
-                ) : savedPosts.length === 0 ? (
-                  <div className="py-12 text-center text-muted text-xs flex flex-col items-center">
-                    <Bookmark className="w-8 h-8 text-muted mb-2" />
-                    <p className="font-semibold text-muted">No saved stories yet</p>
-                    <p className="text-muted mt-1 max-w-xs">
-                      Bookmark inspiring itineraries or photography tips from the feed to view them privately here.
-                    </p>
-                  </div>
-                ) : (
-                  <div className="space-y-4">
-                    {savedPosts.map((post) => (
-                      <div key={post.id} className="p-4 bg-mist border border-line rounded-2xl space-y-2">
-                        {post.mediaUrls && post.mediaUrls.length > 0 && (
-                          <img
-                            src={post.mediaUrls[0]}
-                            alt={post.caption}
-                            className="w-full h-44 object-cover rounded-xl border border-line"
-                          />
-                        )}
-                        <p className="text-xs text-ink">{post.caption}</p>
-                        <div className="flex items-center justify-between text-xs text-muted pt-2 border-t border-line">
-                          <span>By @{post.author?.username}</span>
-                          <span>{new Date(post.createdAt).toLocaleDateString()}</span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
+          {/* When Tab is PRIVATE MESSAGING */}
+          {activeTab === "messages" && (
+            <TravelBuddyMessagesView
+              initialConversationId={activeChatId}
+              onNavigateToUserProfile={handleViewUserProfile}
+            />
+          )}
+
+          {/* When Tab is SAVED POSTS */}
+          {activeTab === "saved" && (
+            <div className="bg-white border border-line rounded-3xl p-6 backdrop-blur-xl shadow-studio space-y-4">
+              <div className="flex items-center gap-2 pb-4 border-b border-line">
+                <Bookmark className="w-5 h-5 text-sea" />
+                <h2 className="text-lg font-bold text-ink">
+                  Private Saved Stories
+                </h2>
               </div>
-            )}
 
-            {/* When Tab is NOTIFICATIONS */}
-            {activeTab === 'notifications' && (
-              <SocialNotificationsView onSelectNotificationLink={(url) => {
-                if (url.includes('chat=')) {
-                  const match = url.match(/chat=([^&]+)/);
-                  if (match) handleStartChatWithUser(match[1]);
-                } else if (url.includes('trip=')) {
-                  setActiveTab('trips');
-                } else if (url.includes('user=')) {
-                  const match = url.match(/user=([^&]+)/);
-                  if (match) handleViewUserProfile(match[1]);
-                } else {
-                  setActiveTab('feed');
-                }
-              }} />
-            )}
-
-            {/* When Tab is USER PROFILE */}
-            {activeTab === 'profile' && (
-              <TravelBuddyProfileView
-                userId={selectedProfileUserId || undefined}
-                onStartChat={handleStartChatWithUser}
-                onClose={() => {
-                  setSelectedProfileUserId(null);
-                  setActiveTab('feed');
-                }}
-              />
-            )}
-
-            {/* When Tab is MODERATION (Admin only) */}
-            {activeTab === 'moderation' && isAdmin && (
-              <CommunityModerationView />
-            )}
-          </main>
-
-          {/* ================================================================= */}
-          {/* RIGHT COLUMN: Real Upcoming Companion Trips & Live Handoff (Desktop)*/}
-          {/* ================================================================= */}
-          <aside className="hidden lg:block lg:col-span-3 sticky top-[calc(var(--navbar-height)+1rem)] space-y-5">
-            {/* Quick Traveler Account Status */}
-            <div className="bg-white border border-line rounded-3xl p-5 shadow-studio backdrop-blur-xl">
-              {user && !isGuest ? (
-                <div className="flex items-center gap-3">
-                  <UserAvatar photoURL={user?.photoURL} name={user?.fullName} size="md" />
-                  <div className="min-w-0 flex-1">
-                    <p className="font-bold text-ink text-xs truncate">{user.fullName || 'Traveler'}</p>
-                    <p className="text-xs text-sea truncate">{user.email}</p>
-                  </div>
+              {isLoadingSaved ? (
+                <div className="py-12 text-center text-muted text-xs">
+                  Loading saved posts...
                 </div>
-              ) : (
-                <div className="text-center space-y-2">
-                  <p className="text-xs font-bold text-ink">Join Azraq Travel Community</p>
-                  <p className="text-xs text-muted">
-                    Sign in to publish travel stories, connect with companions, and exchange private messages.
+              ) : savedPosts.length === 0 ? (
+                <div className="py-12 text-center text-muted text-xs flex flex-col items-center">
+                  <Bookmark className="w-8 h-8 text-muted mb-2" />
+                  <p className="font-semibold text-muted">
+                    No saved stories yet
                   </p>
-                  <button
-                    onClick={() => openAuthModal('login')}
-                    className="w-full py-2 bg-sea hover:bg-teal-800 text-white font-bold text-xs rounded-xl shadow-md transition-transform active:scale-95"
-                  >
-                    Sign In / Register
-                  </button>
-                </div>
-              )}
-            </div>
-
-            {/* Upcoming Companion Trips (Genuine Real Database Records) */}
-            <div className="bg-white border border-line rounded-3xl p-5 shadow-studio backdrop-blur-xl space-y-3">
-              <div className="flex items-center justify-between">
-                <h3 className="font-bold text-ink text-xs flex items-center gap-1.5">
-                  <Calendar className="w-4 h-4 text-sea" />
-                  Upcoming Companion Trips
-                </h3>
-                <button
-                  onClick={() => {
-                    setSelectedProfileUserId(null);
-                    setActiveTab('trips');
-                  }}
-                  className="text-xs text-sea hover:underline font-semibold"
-                >
-                  View All
-                </button>
-              </div>
-
-              {isLoadingTrips ? (
-                <div className="py-6 text-center text-muted text-xs">Loading trips...</div>
-              ) : upcomingTrips.length === 0 ? (
-                <div className="py-6 text-center text-muted text-xs">
-                  <p>No upcoming companion trips.</p>
-                  <button
-                    onClick={() => {
-                      setSelectedProfileUserId(null);
-                      setActiveTab('trips');
-                    }}
-                    className="text-sea underline mt-1 block w-full"
-                  >
-                    Organize a trip
-                  </button>
+                  <p className="text-muted mt-1 max-w-xs">
+                    Bookmark inspiring itineraries or photography tips from the
+                    feed to view them privately here.
+                  </p>
                 </div>
               ) : (
-                <div className="space-y-2.5">
-                  {upcomingTrips.map((t) => (
+                <div className="space-y-4">
+                  {savedPosts.map((post) => (
                     <div
-                      key={t.id}
-                      onClick={() => {
-                        setSelectedProfileUserId(null);
-                        setActiveTab('trips');
-                      }}
-                      className="p-3 bg-mist border border-line hover:border-line rounded-2xl cursor-pointer transition-all hover:bg-teal-50 group"
+                      key={post.id}
+                      className="p-4 bg-mist border border-line rounded-2xl space-y-2"
                     >
-                      <div className="flex items-center justify-between text-xs text-sea font-bold">
-                        <span className="truncate">{t.destination}</span>
-                        <span className="text-xs text-emerald-700 font-semibold">
-                          {t.availableSpaces} open spots
+                      {post.mediaUrls && post.mediaUrls.length > 0 && (
+                        <img
+                          src={post.mediaUrls[0]}
+                          alt={post.caption}
+                          className="w-full h-44 object-cover rounded-xl border border-line"
+                        />
+                      )}
+                      <p className="text-xs text-ink">{post.caption}</p>
+                      <div className="flex items-center justify-between text-xs text-muted pt-2 border-t border-line">
+                        <span>By @{post.author?.username}</span>
+                        <span>
+                          {new Date(post.createdAt).toLocaleDateString()}
                         </span>
                       </div>
-                      <h4 className="text-xs font-semibold text-ink truncate mt-1 group-hover:text-sea transition-colors">
-                        {t.title}
-                      </h4>
-                      <p className="text-xs text-muted mt-1">
-                        {new Date(t.startDate).toLocaleDateString([], { month: 'short', day: 'numeric' })}
-                        {t.budgetMax ? ` • ৳${t.budgetMax.toLocaleString()}` : ''}
-                      </p>
                     </div>
                   ))}
                 </div>
               )}
             </div>
+          )}
 
-            {/* Travel Essentials & Flight Quick Handoff (Preserved Core Platform Integration) */}
-            <div className="p-4 bg-gradient-to-br from-white to-white border border-line rounded-3xl text-xs space-y-2.5">
-              <div className="flex items-center gap-1.5 text-ink font-bold">
-                <Globe className="w-4 h-4 text-sea" />
-                Azraq Travel Gateway
-              </div>
-              <p className="text-muted text-xs leading-relaxed">
-                Coordinate flights and hotels for your companion trips directly with verified partner rates:
-              </p>
-              <div className="flex flex-col gap-1.5 pt-1">
-                <a
-                  href="https://flights.azraqtrips.com/?marker=765415&trs=565363&currency=bdt"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between p-2 rounded-xl bg-mist hover:bg-teal-50 text-ink hover:text-ink transition-colors"
-                >
-                  <span>Search Flights (BDT ৳)</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-sea" />
-                </a>
-                <a
-                  href={HOTEL_SITE} onClick={() => recordPartnerEvent('hotel')}
-                  className="flex items-center justify-between p-2 rounded-xl bg-mist hover:bg-teal-50 text-ink hover:text-ink transition-colors"
-                >
-                  <span>Book Hotels</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-sea" />
-                </a>
-              </div>
-            </div>
-          </aside>
-        </div>
+          {/* When Tab is NOTIFICATIONS */}
+          {activeTab === "notifications" && (
+            <SocialNotificationsView
+              onSelectNotificationLink={(url) => {
+                if (url.includes("chat=")) {
+                  const match = url.match(/chat=([^&]+)/);
+                  if (match) handleStartChatWithUser(match[1]);
+                } else if (url.includes("trip=")) {
+                  setActiveTab("trips");
+                } else if (url.includes("user=")) {
+                  const match = url.match(/user=([^&]+)/);
+                  if (match) handleViewUserProfile(match[1]);
+                } else {
+                  setActiveTab("feed");
+                }
+              }}
+            />
+          )}
+
+          {/* When Tab is USER PROFILE */}
+          {activeTab === "profile" && (
+            <TravelBuddyProfileView
+              userId={selectedProfileUserId || undefined}
+              onStartChat={handleStartChatWithUser}
+              onClose={() => {
+                setSelectedProfileUserId(null);
+                setActiveTab(selectedProfileUserId ? previous : "discover");
+              }}
+            />
+          )}
+
+          {/* When Tab is MODERATION (Admin only) */}
+          {activeTab === "moderation" && isAdmin && <CommunityModerationView />}
+
+          <details className="buddy-card p-5">
+            <summary className="cursor-pointer font-bold">
+              Safety & community guidelines
+            </summary>
+            <p className="mt-3">
+              Meet in public first. Keep passport details and private addresses
+              out of posts. Never transfer money to strangers. Report suspicious
+              posts and block unwanted contacts.
+            </p>
+          </details>
+          <div className="flex justify-center gap-5 text-sm font-bold text-blue-800">
+            <a
+              className="py-3"
+              href="https://flights.azraqtrips.com/?marker=765415&trs=565363&currency=bdt"
+            >
+              Search flights ↗
+            </a>
+            <a
+              className="py-3"
+              href={HOTEL_SITE}
+              onClick={() => recordPartnerEvent("hotel")}
+            >
+              Book hotels ↗
+            </a>
+          </div>
+        </main>
       </div>
-
-      {/* ================================================================= */}
-
-      {/* ================================================================= */}
-
-
       {/* Post Creator Modal */}
       <CreatePostModal
         isOpen={isCreatePostOpen}
         onClose={() => setIsCreatePostOpen(false)}
         onPostCreated={() => {
+          refreshFeed((k) => k + 1);
           setIsCreatePostOpen(false);
-          setActiveTab('feed');
+          setActiveTab("feed");
         }}
       />
     </div>

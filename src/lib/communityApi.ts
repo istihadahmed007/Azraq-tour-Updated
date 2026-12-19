@@ -306,6 +306,7 @@ export async function apiGetTrips(params: {
   if (params.upcomingOnly !== undefined) query.set('upcomingOnly', String(params.upcomingOnly));
 
   const res = await request<{ trips: ApiTrip[] }>(`/api/travel-buddies/trips?${query.toString()}`);
+  if (!res.success) throw new Error(res.error || "Trips unavailable");
   return res.data?.trips || [];
 }
 
@@ -525,4 +526,10 @@ export async function apiResolveAdminReport(
     body: JSON.stringify(data),
   });
   return { success: res.success, error: res.error };
+}
+
+export async function publicBuddies() {
+  const result = await request<{profiles: ApiProfile[]}>('/api/travel-buddies/profiles?limit=50');
+  if (!result.success || !result.data) throw new Error('Profiles unavailable');
+  return result.data.profiles.filter(p => !p.isPrivate && !p.isBlocked && !p.hasBlocked);
 }
