@@ -1712,6 +1712,111 @@ export function buildRealisticFallbackItinerary(params: {
   };
 }
 
+interface BilingualAirportEntry {
+  code: string;
+  city: string;
+  bnCity: string;
+  country: string;
+  name: string;
+  isDomestic?: boolean;
+  flightTime?: string;
+  airlines?: string;
+  pattern: RegExp;
+}
+
+const BILINGUAL_AIRPORTS: BilingualAirportEntry[] = [
+  // All 8 Bangladesh Domestic Airports (English + Bangla including possessive forms like রাজশাহীর, ঢাকার)
+  { code: 'DAC', city: 'Dhaka', bnCity: 'ঢাকা', country: 'Bangladesh', name: 'Hazrat Shahjalal International Airport', isDomestic: true, pattern: /\bdhaka\b|\bdac\b|ঢাকা/i },
+  { code: 'RJH', city: 'Rajshahi', bnCity: 'রাজশাহী', country: 'Bangladesh', name: 'Shah Makhdum Airport', isDomestic: true, flightTime: '45–55 mins', airlines: 'Biman Bangladesh, US-Bangla & NOVOAIR', pattern: /\brajshahi\b|\brjh\b|রাজশাহী|রাজশাহি/i },
+  { code: 'CGP', city: 'Chattogram', bnCity: 'চট্টগ্রাম', country: 'Bangladesh', name: 'Shah Amanat International Airport', isDomestic: true, flightTime: '45–55 mins', airlines: 'Biman Bangladesh, US-Bangla, NOVOAIR & Air Astra', pattern: /\bchattogram\b|\bchittagong\b|\bcgp\b|চট্টগ্রাম|চিটাগাং|চিটাগং/i },
+  { code: 'ZYL', city: 'Sylhet', bnCity: 'সিলেট', country: 'Bangladesh', name: 'Osmani International Airport', isDomestic: true, flightTime: '45 mins', airlines: 'Biman Bangladesh, US-Bangla & NOVOAIR', pattern: /\bsylhet\b|\bzyl\b|সিলেট/i },
+  { code: 'CXB', city: "Cox's Bazar", bnCity: 'কক্সবাজার', country: 'Bangladesh', name: "Cox's Bazar Airport", isDomestic: true, flightTime: '55–65 mins', airlines: 'Biman Bangladesh, US-Bangla, NOVOAIR & Air Astra', pattern: /\bcox'?s?\s*bazar\b|\bcxb\b|কক্সবাজার/i },
+  { code: 'JSR', city: 'Jashore', bnCity: 'যশোর', country: 'Bangladesh', name: 'Jashore Airport', isDomestic: true, flightTime: '45 mins', airlines: 'Biman Bangladesh, US-Bangla & NOVOAIR', pattern: /\bjashore\b|\bjessore\b|\bjsr\b|যশোর/i },
+  { code: 'SPD', city: 'Saidpur', bnCity: 'সৈয়দপুর', country: 'Bangladesh', name: 'Saidpur Airport', isDomestic: true, flightTime: '55 mins', airlines: 'Biman Bangladesh, US-Bangla, NOVOAIR & Air Astra', pattern: /\bsaidpur\b|\bspd\b|সৈয়দপুর|সৈয়দপুর|রংপুর/i },
+  { code: 'BZL', city: 'Barishal', bnCity: 'বরিশাল', country: 'Bangladesh', name: 'Barishal Airport', isDomestic: true, flightTime: '40 mins', airlines: 'Biman Bangladesh & US-Bangla', pattern: /\bbarishal\b|\bbarisal\b|\bbzl\b|বরিশাল/i },
+
+  // Regional & International Hubs
+  { code: 'CCU', city: 'Kolkata', bnCity: 'কলকাতা', country: 'India', name: 'Netaji Subhash Chandra Bose International Airport', flightTime: '55 mins', airlines: 'Biman, US-Bangla & IndiGo', pattern: /\bkolkata\b|\bcalcutta\b|\bccu\b|কলকাতা/i },
+  { code: 'DEL', city: 'Delhi', bnCity: 'দিল্লি', country: 'India', name: 'Indira Gandhi International Airport', flightTime: '2h 30m', airlines: 'Biman, Air India & Vistara', pattern: /\bdelhi\b|\bdel\b|দিল্লি/i },
+  { code: 'MAA', city: 'Chennai', bnCity: 'চেন্নাই', country: 'India', name: 'Chennai International Airport', flightTime: '2h 40m', airlines: 'US-Bangla & IndiGo', pattern: /\bchennai\b|\bmaa\b|চেন্নাই/i },
+  { code: 'BOM', city: 'Mumbai', bnCity: 'মুম্বাই', country: 'India', name: 'Chhatrapati Shivaji Maharaj International Airport', flightTime: '3h 15m', airlines: 'IndiGo & Air India', pattern: /\bmumbai\b|\bbom\b|মুম্বাই/i },
+  { code: 'BKK', city: 'Bangkok', bnCity: 'ব্যাংকক', country: 'Thailand', name: 'Suvarnabhumi Airport', flightTime: '2h 30m', airlines: 'Thai Airways, Biman & US-Bangla', pattern: /\bbangkok\b|\bthailand\b|\bbkk\b|ব্যাংকক|থাইল্যান্ড/i },
+  { code: 'HKT', city: 'Phuket', bnCity: 'ফুকেট', country: 'Thailand', name: 'Phuket International Airport', flightTime: '5h 30m (1-stop)', airlines: 'Thai Airways & AirAsia', pattern: /\bphuket\b|\bhkt\b|ফুকেট/i },
+  { code: 'KUL', city: 'Kuala Lumpur', bnCity: 'কুয়ালালামপুর', country: 'Malaysia', name: 'Kuala Lumpur International Airport', flightTime: '4h 00m', airlines: 'Malaysia Airlines, Batik Air, Biman & US-Bangla', pattern: /\bkuala\s*lumpur\b|\bmalaysia\b|\bkul\b|কুয়ালালামপুর|কুয়ালালামপুর|মালয়েশিয়া|মালয়েশিয়া/i },
+  { code: 'SIN', city: 'Singapore', bnCity: 'সিঙ্গাপুর', country: 'Singapore', name: 'Singapore Changi Airport', flightTime: '4h 15m', airlines: 'Singapore Airlines, Biman & US-Bangla', pattern: /\bsingapore\b|\bsin\b|সিঙ্গাপুর/i },
+  { code: 'MLE', city: 'Malé', bnCity: 'মালদ্বীপ', country: 'Maldives', name: 'Velana International Airport', flightTime: '4h 00m', airlines: 'US-Bangla & Maldivian', pattern: /\bmaldives\b|\bmale\b|\bmle\b|মালদ্বীপ/i },
+  { code: 'DPS', city: 'Bali', bnCity: 'বালি', country: 'Indonesia', name: 'Ngurah Rai International Airport', flightTime: '8h 30m (1-stop)', airlines: 'Malaysia Airlines & Singapore Airlines', pattern: /\bbali\b|\bindonesia\b|\bdps\b|বালি|ইন্দোনেশিয়া|ইন্দোনেশিয়া/i },
+  { code: 'KTM', city: 'Kathmandu', bnCity: 'কাঠমান্ডু', country: 'Nepal', name: 'Tribhuvan International Airport', flightTime: '1h 30m', airlines: 'Biman Bangladesh & Himalaya Airlines', pattern: /\bkathmandu\b|\bnepal\b|\bktm\b|কাঠমান্ডু|নেপাল/i },
+  { code: 'CMB', city: 'Colombo', bnCity: 'কলম্বো', country: 'Sri Lanka', name: 'Bandaranaike International Airport', flightTime: '3h 30m', airlines: 'SriLankan Airlines', pattern: /\bcolombo\b|\bsri\s*lanka\b|\bcmb\b|কলম্বো|শ্রীলঙ্কা/i },
+  { code: 'DXB', city: 'Dubai', bnCity: 'দুবাই', country: 'United Arab Emirates', name: 'Dubai International Airport', flightTime: '4h 45m', airlines: 'Emirates, flydubai, Biman & US-Bangla', pattern: /\bdubai\b|\buae\b|\bdxb\b|দুবাই/i },
+  { code: 'AUH', city: 'Abu Dhabi', bnCity: 'আবুধাবি', country: 'United Arab Emirates', name: 'Zayed International Airport', flightTime: '5h 00m', airlines: 'Etihad Airways, Air Arabia & US-Bangla', pattern: /\babu\s*dhabi\b|\bauh\b|আবুধাবি/i },
+  { code: 'SHJ', city: 'Sharjah', bnCity: 'শারজাহ', country: 'United Arab Emirates', name: 'Sharjah International Airport', flightTime: '4h 55m', airlines: 'Air Arabia & US-Bangla', pattern: /\bsharjah\b|\bshj\b|শারজাহ/i },
+  { code: 'DOH', city: 'Doha', bnCity: 'দোহা', country: 'Qatar', name: 'Hamad International Airport', flightTime: '5h 15m', airlines: 'Qatar Airways, Biman & US-Bangla', pattern: /\bdoha\b|\bqatar\b|\bdoh\b|দোহা|কাতার/i },
+  { code: 'JED', city: 'Jeddah', bnCity: 'জেদ্দা', country: 'Saudi Arabia', name: 'King Abdulaziz International Airport', flightTime: '7h 00m', airlines: 'Saudia & Biman Bangladesh', pattern: /\bjeddah\b|\bmakkah\b|\bmecca\b|\bumrah\b|\bjed\b|জেদ্দা|মক্কা|উমরাহ/i },
+  { code: 'MED', city: 'Madinah', bnCity: 'মদিনা', country: 'Saudi Arabia', name: 'Prince Mohammad Bin Abdulaziz Airport', flightTime: '7h 00m', airlines: 'Saudia & Biman Bangladesh', pattern: /\bmadinah\b|\bmedina\b|\bmed\b|মদিনা/i },
+  { code: 'RUH', city: 'Riyadh', bnCity: 'রিয়াদ', country: 'Saudi Arabia', name: 'King Khalid International Airport', flightTime: '6h 15m', airlines: 'Saudia, Biman & flynas', pattern: /\briyadh\b|\bsaudi\b|\bruh\b|রিয়াদ|রিয়াদ|সৌদি/i },
+  { code: 'DMM', city: 'Dammam', bnCity: 'দাম্মাম', country: 'Saudi Arabia', name: 'King Fahd International Airport', flightTime: '5h 50m', airlines: 'Biman & Saudia', pattern: /\bdammam\b|\bdmm\b|দাম্মাম/i },
+  { code: 'MCT', city: 'Muscat', bnCity: 'মাস্কাট', country: 'Oman', name: 'Muscat International Airport', flightTime: '4h 40m', airlines: 'SalamAir, Oman Air & Biman', pattern: /\bmuscat\b|\boman\b|\bmct\b|মাস্কাট|ওমান/i },
+  { code: 'KWI', city: 'Kuwait City', bnCity: 'কুয়েত', country: 'Kuwait', name: 'Kuwait International Airport', flightTime: '5h 50m', airlines: 'Kuwait Airways, Jazeera & Biman', pattern: /\bkuwait\b|\bkwi\b|কুয়েত|কুয়েত/i },
+  { code: 'IST', city: 'Istanbul', bnCity: 'ইস্তাম্বুল', country: 'Türkiye', name: 'Istanbul Airport', flightTime: '8h 15m', airlines: 'Turkish Airlines', pattern: /\bistanbul\b|\bturkey\b|\btürkiye\b|\bist\b|ইস্তাম্বুল|তুরস্ক/i },
+  { code: 'NRT', city: 'Tokyo', bnCity: 'টোকিও', country: 'Japan', name: 'Narita International Airport', flightTime: '7h 00m', airlines: 'Biman Bangladesh & Singapore Airlines', pattern: /\btokyo\b|\bjapan\b|\bnrt\b|\bhnd\b|টোকিও|জাপান/i },
+  { code: 'KIX', city: 'Kyoto / Osaka', bnCity: 'কিয়োটো', country: 'Japan', name: 'Kansai International Airport', flightTime: '10h (1-stop)', airlines: 'Singapore Airlines & Thai Airways', pattern: /\bkyoto\b|\bosaka\b|\bkix\b|কিয়োটো|কিয়োটো/i },
+  { code: 'ICN', city: 'Seoul', bnCity: 'সিউল', country: 'South Korea', name: 'Incheon International Airport', flightTime: '8h (1-stop)', airlines: 'Korean Air & Singapore Airlines', pattern: /\bseoul\b|\bkorea\b|\bicn\b|সিউল|কোরিয়া|কোরিয়া/i },
+  { code: 'CAN', city: 'Guangzhou', bnCity: 'গুয়াংজু', country: 'China', name: 'Guangzhou Baiyun International Airport', flightTime: '3h 40m', airlines: 'China Southern, Biman & US-Bangla', pattern: /\bguangzhou\b|\bchina\b|\bcan\b|গুয়াংজু|চীন|চায়না/i },
+  { code: 'HAN', city: 'Hanoi', bnCity: 'হ্যানয়', country: 'Vietnam', name: 'Noi Bai International Airport', flightTime: '5h 30m (1-stop)', airlines: 'Thai Airways & Malaysia Airlines', pattern: /\bhanoi\b|\bvietnam\b|\bhan\b|ভিয়েতনাম|হ্যানয়/i },
+  { code: 'LHR', city: 'London', bnCity: 'লন্ডন', country: 'United Kingdom', name: 'London Heathrow Airport', flightTime: '10h 45m', airlines: 'Biman Bangladesh, Emirates & Qatar Airways', pattern: /\blondon\b|\buk\b|\blhr\b|লন্ডন/i },
+  { code: 'JFK', city: 'New York', bnCity: 'নিউইয়র্ক', country: 'United States', name: 'John F. Kennedy International Airport', flightTime: '18h (1-stop)', airlines: 'Qatar Airways, Emirates & Turkish Airlines', pattern: /\bnew\s*york\b|\busa\b|\bjfk\b|নিউইয়র্ক|আমেরিকা/i },
+  { code: 'YYZ', city: 'Toronto', bnCity: 'টরন্টো', country: 'Canada', name: 'Toronto Pearson International Airport', flightTime: '16h 30m', airlines: 'Biman Bangladesh, Emirates & Qatar Airways', pattern: /\btoronto\b|\bcanada\b|\byyz\b|টরন্টো|কানাডা/i },
+  { code: 'SYD', city: 'Sydney', bnCity: 'সিডনি', country: 'Australia', name: 'Sydney Airport', flightTime: '13h (1-stop)', airlines: 'Singapore Airlines & Malaysia Airlines', pattern: /\bsydney\b|\baustralia\b|\bsyd\b|সিডনি|অস্ট্রেলিয়া/i },
+];
+
+export function extractOriginDestinationRoute(rawText: string): {
+  origin: BilingualAirportEntry;
+  destination: BilingualAirportEntry | null;
+  hasExplicitRoute: boolean;
+} {
+  const dhaka = BILINGUAL_AIRPORTS[0];
+  const matches: Array<{ airport: BilingualAirportEntry; index: number }> = [];
+
+  for (const airport of BILINGUAL_AIRPORTS) {
+    const m = airport.pattern.exec(rawText);
+    if (m) {
+      matches.push({ airport, index: m.index });
+    }
+  }
+
+  matches.sort((a, b) => a.index - b.index);
+
+  // Deduplicate by airport code
+  const ordered: BilingualAirportEntry[] = [];
+  for (const item of matches) {
+    if (!ordered.some((a) => a.code === item.airport.code)) {
+      ordered.push(item.airport);
+    }
+  }
+
+  if (ordered.length >= 2) {
+    return {
+      origin: ordered[0],
+      destination: ordered[1],
+      hasExplicitRoute: true,
+    };
+  }
+
+  if (ordered.length === 1) {
+    if (ordered[0].code === 'DAC') {
+      return { origin: dhaka, destination: null, hasExplicitRoute: false };
+    }
+    return {
+      origin: dhaka,
+      destination: ordered[0],
+      hasExplicitRoute: true,
+    };
+  }
+
+  return { origin: dhaka, destination: null, hasExplicitRoute: false };
+}
+
 /**
  * Intelligent bilingual-capable travel concierge reply when live Gemini API is unavailable.
  */
@@ -1728,11 +1833,39 @@ export function buildSmartConciergeReply(message: string): {
   const lower = q.toLowerCase();
   const isBangla = /[\u0980-\u09FF]/.test(q);
   const knowledge = matchDestinationKnowledge(q);
+  const route = extractOriginDestinationRoute(q);
 
-  // Check if user specifically asked about visa
+  // Check user intent
   const asksVisa = /visa|ভিসা|embassy|passport|bank statement|solvency|স্টুডেন্ট/i.test(q);
   const asksBudget = /budget|cost|price|koto|taka|bdt|খরচ|বাজেট|কত টাকা/i.test(q);
   const asksFlight = /flight|ticket|air|fly|ফ্লাইট|টিকেট|টিকিট|বিমান/i.test(q);
+
+  // Exact route flight query (handles Dhaka → Rajshahi, Chattogram → Dubai, Rajshahi → Dhaka, etc.!)
+  if (asksFlight && route.destination) {
+    const o = route.origin;
+    const d = route.destination;
+    const isDomesticPair = Boolean(o.isDomestic && d.isDomestic);
+    return {
+      response: isBangla
+        ? `**${o.bnCity} (${o.code}) → ${d.bnCity} (${d.code}) ফ্লাইট রুট রেডি**\n\n` +
+          `• **রুট**: ${o.name} → ${d.name}\n` +
+          (d.flightTime ? `• **সময়কাল**: প্রায় ${d.flightTime}\n` : '') +
+          (d.airlines ? `• **জনপ্রিয় এয়ারলাইনস**: ${d.airlines}\n` : '') +
+          (isDomesticPair ? `• **ডোমেস্টিক টিপস**: বৈধ NID বা পাসপোর্ট সাথে রাখুন এবং ফ্লাইটের ১ ঘণ্টা আগে এয়ারপোর্টে পৌঁছান।` : `• **টিপস**: সেরা ভাড়ার জন্য লাইভ সার্চে তারিখ মিলিয়ে দেখুন।`)
+        : `**${o.city} (${o.code}) → ${d.city} (${d.code}) Flights Ready**\n\n` +
+          `• **Route**: ${o.name} → ${d.name}\n` +
+          (d.flightTime ? `• **Flight Time**: ~${d.flightTime}\n` : '') +
+          (d.airlines ? `• **Popular Airlines**: ${d.airlines}\n` : '') +
+          `• Tap below to compare live BDT fares immediately.`,
+      suggestedAction: {
+        type: 'flight',
+        label: isBangla
+          ? `${o.bnCity} (${o.code}) → ${d.bnCity} (${d.code}) ফ্লাইট দেখুন`
+          : `Search ${o.code} → ${d.code} Flights`,
+        destination: `${d.city}, ${d.country}`,
+      },
+    };
+  }
 
   if (knowledge) {
     const est2Pax5Days = buildRealisticTripBudget({
@@ -1867,34 +2000,16 @@ export function parseVoiceTripSmart(rawInput: string) {
     durationDays = Math.max(1, Math.min(21, parseInt(daysMatch[1], 10)));
   }
 
-  const knowledge = matchDestinationKnowledge(cleanText);
-  let destCity = knowledge ? knowledge.displayName.split(',')[0].trim() : 'Bangkok';
-  let destCountry = knowledge ? knowledge.country : 'Thailand';
-  let destCode = knowledge ? knowledge.airportCode : 'BKK';
-  let destAirportName = knowledge ? knowledge.airportName : 'Suvarnabhumi Airport';
+  const route = extractOriginDestinationRoute(cleanText);
+  const knowledge = matchDestinationKnowledge(route.destination ? route.destination.city : cleanText);
 
-  // Extra airports not in primary 10-hub knowledge list
-  if (!knowledge) {
-    const extraAirports: Array<[RegExp, string, string, string, string]> = [
-      [/doha|qatar|doh|দোহা|কাতার/i, 'Doha', 'Qatar', 'DOH', 'Hamad International Airport'],
-      [/chittagong|chattogram|cgp|চট্টগ্রাম/i, 'Chattogram', 'Bangladesh', 'CGP', 'Shah Amanat International Airport'],
-      [/colombo|sri\s*lanka|cmb|শ্রীলঙ্কা/i, 'Colombo', 'Sri Lanka', 'CMB', 'Bandaranaike International Airport'],
-      [/hanoi|vietnam|han|ভিয়েতনাম/i, 'Hanoi', 'Vietnam', 'HAN', 'Noi Bai International Airport'],
-      [/seoul|korea|icn|সিউল|কোরিয়া/i, 'Seoul', 'South Korea', 'ICN', 'Incheon International Airport'],
-      [/london|uk|lhr|লন্ডন/i, 'London', 'United Kingdom', 'LHR', 'London Heathrow Airport'],
-      [/new york|usa|jfk|নিউইয়র্ক/i, 'New York', 'United States', 'JFK', 'John F. Kennedy International Airport'],
-      [/kashmir|srinagar|sxr|কাশ্মীর/i, 'Srinagar', 'India', 'SXR', 'Sheikh ul-Alam International Airport'],
-    ];
-    for (const [rx, city, country, code, airport] of extraAirports) {
-      if (rx.test(cleanText)) {
-        destCity = city;
-        destCountry = country;
-        destCode = code;
-        destAirportName = airport;
-        break;
-      }
-    }
-  }
+  const originEntry = route.origin;
+  const destEntry = route.destination;
+
+  let destCity = destEntry?.city || (knowledge ? knowledge.displayName.split(',')[0].trim() : 'Bangkok');
+  let destCountry = destEntry?.country || (knowledge ? knowledge.country : 'Thailand');
+  let destCode = destEntry?.code || (knowledge ? knowledge.airportCode : 'BKK');
+  let destAirportName = destEntry?.name || (knowledge ? knowledge.airportName : 'Suvarnabhumi Airport');
 
   let adults = 2;
   let children = 0;
@@ -1978,10 +2093,10 @@ export function parseVoiceTripSmart(rawInput: string) {
       ? `Ready to search ${isOneWay ? 'one-way' : 'round-trip'} ${cabinClass} flights from Dhaka (DAC) to ${destCity} (${destCode}) for ${adults} passenger${adults > 1 ? 's' : ''}.`
       : `Got it! Ready to craft your ${durationDays}-day ${destinationLabel} itinerary for ${adults + children} traveler${adults + children > 1 ? 's' : ''}${parsedBudgetBDT ? ` within ৳${parsedBudgetBDT.toLocaleString('en-IN')}` : ''}.`,
     flightParams: {
-      originCode: 'DAC',
-      originCity: 'Dhaka',
-      originName: 'Hazrat Shahjalal International Airport',
-      originCountry: 'Bangladesh',
+      originCode: originEntry.code,
+      originCity: originEntry.city,
+      originName: originEntry.name,
+      originCountry: originEntry.country,
       destinationCode: destCode,
       destinationCity: destCity,
       destinationName: destAirportName,
@@ -2006,7 +2121,8 @@ export function parseVoiceTripSmart(rawInput: string) {
 export function buildVoiceConciergeTurn(rawInput: string, lang: string = 'en-US') {
   const text = (rawInput || '').trim();
   const isBangla = /[\u0980-\u09FF]/.test(text) || lang.startsWith('bn');
-  const knowledge = matchDestinationKnowledge(text);
+  const route = extractOriginDestinationRoute(text);
+  const knowledge = matchDestinationKnowledge(route.destination ? route.destination.city : text);
   const parsed = parseVoiceTripSmart(text);
   const asksVisa = /visa|ভিসা|embassy|passport/i.test(text);
   const asksFlight = /flight|fly|ticket|airline|ফ্লাইট|টিকেট|টিকিট|বিমান/i.test(text);
@@ -2033,6 +2149,26 @@ export function buildVoiceConciergeTurn(rawInput: string, lang: string = 'en-US'
     };
   }
 
+  // Exact Flight Route Match FIRST (e.g., "ঢাকা থেকে রাজশাহীর ফ্লাইট দেখাও", "Chittagong to Dubai", "Rajshahi to Dhaka")
+  if (asksFlight && route.destination && !asksPlan) {
+    const o = route.origin;
+    const d = route.destination;
+    const isDomesticPair = Boolean(o.isDomestic && d.isDomestic);
+    return {
+      replyText: isBangla
+        ? `${o.bnCity} (${o.code}) থেকে ${d.bnCity} (${d.code}) ফ্লাইট রুট তৈরি আছে।${d.flightTime ? ` সময় লাগে প্রায় ${d.flightTime}` : ''}${d.airlines ? ` এবং ${d.airlines} নিয়মিত ফ্লাইট চালায়।` : '।'} লাইভ ভাড়া দেখতে নিচের বাটনে ট্যাপ করুন।`
+        : `Ready to search ${isDomesticPair ? 'domestic ' : ''}flights from ${o.city} (${o.code}) to ${d.city} (${d.code}).${d.flightTime ? ` Flight time is about ${d.flightTime}.` : ''} Tap below to check live BDT fares.`,
+      action: {
+        type: 'flight' as const,
+        label: isBangla
+          ? `${o.bnCity} (${o.code}) → ${d.bnCity} (${d.code}) ফ্লাইট দেখুন`
+          : `Search ${o.city} (${o.code}) → ${d.city} (${d.code}) Flights`,
+      },
+      parsed,
+    };
+  }
+
+  // Known destination hub (trip plan / budget / visa)
   if (knowledge) {
     const city = knowledge.displayName.split(',')[0].trim();
     const est = buildRealisticTripBudget({
@@ -2042,19 +2178,6 @@ export function buildVoiceConciergeTurn(rawInput: string, lang: string = 'en-US'
       tier: 'economy',
     });
     const perPerson = Math.round(est.recommendedTotalBDT / parsed.travelerCount);
-
-    if (asksFlight && !asksPlan) {
-      return {
-        replyText: isBangla
-          ? `ঢাকা থেকে ${city} (${knowledge.airportCode}) যাওয়ার ফ্লাইট রুট তৈরি আছে। ${parsed.travelerCount} জনের জন্য লাইভ ভাড়া দেখতে নিচের বাটনে ট্যাপ করুন।`
-          : `I found the route from Dhaka to ${city} for ${parsed.travelerCount} traveler${parsed.travelerCount > 1 ? 's' : ''}. ${knowledge.flightFromDhaka}`,
-        action: {
-          type: 'flight' as const,
-          label: isBangla ? `ঢাকা → ${city} ফ্লাইট দেখুন` : `Search Dhaka → ${city} Flights`,
-        },
-        parsed,
-      };
-    }
 
     if (asksVisa) {
       return {
@@ -2072,8 +2195,8 @@ export function buildVoiceConciergeTurn(rawInput: string, lang: string = 'en-US'
     if (asksBudget && !asksPlan) {
       return {
         replyText: isBangla
-          ? `${parsed.durationDays} দিনের ${city} ভ্রমণে জনপ্রতি আনুমানিক ${perPerson.toLocaleString('en-IN')} টাকা এবং ${parsed.travelerCount} জনের মোট প্রায় ${est.recommendedTotalBDT.toLocaleString('en-IN')} টাকা খরচ হবে। চাইলে পুরো প্ল্যান বানিয়ে দিতে পারি।`
-          : `A ${parsed.durationDays}-day ${city} trip from Dhaka costs around ${perPerson.toLocaleString('en-IN')} Taka per person, or ${est.recommendedTotalBDT.toLocaleString('en-IN')} Taka total for ${parsed.travelerCount} travelers including flights and hotel.`,
+          ? `${parsed.durationDays} দিনের ${city} ভ্রমণে জনপ্রতি আনুমানিক ${perPerson.toLocaleString('en-IN')} টাকা এবং ${parsed.travelerCount} জনের মোট প্রায় ${est.recommendedTotalBDT.toLocaleString('en-IN')} টাকা খরচ হবে।`
+          : `A ${parsed.durationDays}-day ${city} trip from Dhaka costs around ${perPerson.toLocaleString('en-IN')} Taka per person, or ${est.recommendedTotalBDT.toLocaleString('en-IN')} Taka total for ${parsed.travelerCount} travelers.`,
         action: {
           type: 'plan' as const,
           label: isBangla ? `${city} ট্রিপ প্ল্যান বানান` : `Build ${parsed.durationDays}-Day ${city} Plan`,
@@ -2084,11 +2207,33 @@ export function buildVoiceConciergeTurn(rawInput: string, lang: string = 'en-US'
 
     return {
       replyText: isBangla
-        ? `${parsed.durationDays} দিনের ${city} ট্রিপের জন্য জনপ্রতি আনুমানিক ${perPerson.toLocaleString('en-IN')} টাকা খরচ হতে পারে। আমি আপনার পুরো দিনভিত্তিক প্ল্যান ও বাজেট তৈরি করতে প্রস্তুত।`
-        : `Great choice! A ${parsed.durationDays}-day ${city} trip for ${parsed.travelerCount} starts around ${est.recommendedTotalBDT.toLocaleString('en-IN')} Taka total. Tap below to open your full day-by-day plan.`,
+        ? `${parsed.durationDays} দিনের ${city} ট্রিপের জন্য জনপ্রতি আনুমানিক ${perPerson.toLocaleString('en-IN')} টাকা খরচ হতে পারে। নিচের বাটনে ট্যাপ করলেই আপনার পুরো প্ল্যান তৈরি হয়ে যাবে।`
+        : `Great choice! A ${parsed.durationDays}-day ${city} trip for ${parsed.travelerCount} starts around ${est.recommendedTotalBDT.toLocaleString('en-IN')} Taka total. Tap below to open your full plan.`,
       action: {
         type: 'plan' as const,
         label: isBangla ? `${parsed.durationDays} দিনের ${city} প্ল্যান খুলুন` : `Open ${parsed.durationDays}-Day ${city} Plan`,
+      },
+      parsed,
+    };
+  }
+
+  // Any other matched airport city even if user didn't say "flight" (e.g., "রাজশাহী যাবো", "Kolkata tour")
+  if (route.destination) {
+    const o = route.origin;
+    const d = route.destination;
+    return {
+      replyText: isBangla
+        ? `${o.bnCity} থেকে ${d.bnCity} (${d.code}) যাওয়ার ফ্লাইট বা ট্রিপ প্ল্যান দুটোই করতে পারবেন। নিচের বাটনে ট্যাপ করে শুরু করুন।`
+        : `I can help with ${o.city} to ${d.city} (${d.code}). Tap below to check live flights or build a plan.`,
+      action: {
+        type: asksPlan ? ('plan' as const) : ('flight' as const),
+        label: asksPlan
+          ? isBangla
+            ? `${d.bnCity} ট্রিপ প্ল্যান বানান`
+            : `Build ${d.city} Plan`
+          : isBangla
+          ? `${o.bnCity} (${o.code}) → ${d.bnCity} (${d.code}) ফ্লাইট দেখুন`
+          : `Search ${o.code} → ${d.code} Flights`,
       },
       parsed,
     };

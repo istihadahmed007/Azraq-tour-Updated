@@ -93,5 +93,25 @@ describe('AI Trip Planner, Budget Math, Unique Imagery & Bilingual Voice Regress
     const bnTurn = buildVoiceConciergeTurn('ঢাকা থেকে ব্যাংকক ফ্লাইট দেখান', 'bn-BD');
     expect(bnTurn.replyText).not.toMatch(/[*•#]/);
     expect(bnTurn.action?.type).toBe('flight');
+
+    // Exact domestic Bangla route: Dhaka -> Rajshahi
+    const rajshahi = buildVoiceConciergeTurn('ঢাকা থেকে রাজশাহীর ফ্লাইট দেখাও', 'bn-BD');
+    expect(rajshahi.replyText).toContain('রাজশাহী');
+    expect(rajshahi.replyText).toContain('RJH');
+    expect(rajshahi.replyText).not.toContain('ব্যাংকক');
+    expect(rajshahi.action?.type).toBe('flight');
+    expect(rajshahi.parsed?.flightParams.originCode).toBe('DAC');
+    expect(rajshahi.parsed?.flightParams.destinationCode).toBe('RJH');
+
+    // Reverse domestic Bangla route: Rajshahi -> Dhaka one-way
+    const reverse = buildVoiceConciergeTurn('রাজশাহী থেকে ঢাকা ওয়ান ওয়ে টিকিট', 'bn-BD');
+    expect(reverse.parsed?.flightParams.originCode).toBe('RJH');
+    expect(reverse.parsed?.flightParams.destinationCode).toBe('DAC');
+    expect(reverse.parsed?.flightParams.tripType).toBe('oneway');
+
+    // Regional departure route: Chattogram -> Dubai
+    const cgpDubai = buildVoiceConciergeTurn('Chittagong to Dubai flight', 'en-US');
+    expect(cgpDubai.parsed?.flightParams.originCode).toBe('CGP');
+    expect(cgpDubai.parsed?.flightParams.destinationCode).toBe('DXB');
   });
 });
