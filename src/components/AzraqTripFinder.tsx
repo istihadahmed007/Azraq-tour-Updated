@@ -335,7 +335,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
       </div>
 
       {/* 2. Main Search Container */}
-      <div className="w-full hero-liquid-glass rounded-2xl sm:rounded-3xl p-4 sm:p-5 lg:p-6 text-[#071A33] relative z-20">
+      <div className="w-full hero-liquid-glass rounded-2xl sm:rounded-3xl p-2.5 sm:p-4 text-[#071A33] relative z-20">
 
         {/* ================= MODE 1: FLIGHTS ================= */}
         {activeTab === 'flights' && (
@@ -391,7 +391,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                             setOpenCabinMenu(false);
                           }}
                           className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer flex items-center justify-between ${
-                            cabinClass === cls ? 'bg-[#071A33] text-white font-semibold' : 'hover:bg-[#FAF8F5] text-slate-700'
+                            cabinClass === cls ? 'bg-[#071A33] text-white font-semibold' : 'hover:bg-mist text-slate-700'
                           }`}
                         >
                           <span>{cls}</span>
@@ -697,7 +697,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                   ) : (
                     <>
                       <span className="whitespace-nowrap">Search Flights</span>
-                      <ArrowRight className="w-5 h-5 text-[#17BEBB] shrink-0" />
+                      <ArrowRight className="w-5 h-5 text-white shrink-0" />
                     </>
                   )}
                 </button>
@@ -781,7 +781,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2 sm:gap-2.5 items-center">
               {/* Destination Country */}
               <div className="sm:col-span-2 lg:col-span-5 relative">
-                <div className="w-full h-[54px] px-3 py-1.5 bg-[#FAF8F5] hover:bg-white rounded-xl border border-[#071A33]/12 focus-within:border-[#086788] flex items-center gap-2 transition-colors">
+                <div className="w-full h-[54px] px-3 py-1.5 bg-mist hover:bg-white rounded-xl border border-[#071A33]/12 focus-within:border-[#086788] flex items-center gap-2 transition-colors">
                   <Package className="w-4 h-4 text-[#086788] shrink-0" />
                   <div className="flex-1 min-w-0">
                     <label className="text-xs font-medium text-slate-600 block">
@@ -801,7 +801,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
 
               {/* Package Type */}
               <div className="sm:col-span-1 lg:col-span-4 relative">
-                <div className="w-full h-[54px] px-3 py-1.5 bg-[#FAF8F5] hover:bg-white rounded-xl border border-[#071A33]/12 focus-within:border-[#086788] flex items-center gap-2 transition-colors">
+                <div className="w-full h-[54px] px-3 py-1.5 bg-mist hover:bg-white rounded-xl border border-[#071A33]/12 focus-within:border-[#086788] flex items-center gap-2 transition-colors">
                   <ShieldCheck className="w-4 h-4 text-[#086788] shrink-0" />
                   <div className="flex-1 min-w-0">
                     <label className="text-xs font-medium text-slate-600 block">
@@ -850,7 +850,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2 sm:gap-2.5 items-center">
               {/* Destination Country */}
               <div className="sm:col-span-2 lg:col-span-5 relative">
-                <div className="w-full h-[54px] px-3 py-1.5 bg-[#FAF8F5] hover:bg-white rounded-xl border border-[#071A33]/12 focus-within:border-[#086788] flex items-center gap-2 transition-colors">
+                <div className="w-full h-[54px] px-3 py-1.5 bg-mist hover:bg-white rounded-xl border border-[#071A33]/12 focus-within:border-[#086788] flex items-center gap-2 transition-colors">
                   <FileCheck2 className="w-4 h-4 text-[#086788] shrink-0" />
                   <div className="flex-1 min-w-0">
                     <label className="text-xs font-medium text-slate-600 block">
@@ -874,7 +874,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
 
               {/* Passport Type */}
               <div className="sm:col-span-1 lg:col-span-4 relative">
-                <div className="w-full h-[54px] px-3 py-1.5 bg-[#FAF8F5] hover:bg-white rounded-xl border border-[#071A33]/12 focus-within:border-[#086788] flex items-center gap-2 transition-colors">
+                <div className="w-full h-[54px] px-3 py-1.5 bg-mist hover:bg-white rounded-xl border border-[#071A33]/12 focus-within:border-[#086788] flex items-center gap-2 transition-colors">
                   <ShieldCheck className="w-4 h-4 text-[#086788] shrink-0" />
                   <div className="flex-1 min-w-0">
                     <label className="text-xs font-medium text-slate-600 block">
@@ -920,7 +920,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2 sm:gap-2.5 items-center">
               {/* Trip Dream & Prompt */}
               <div className="sm:col-span-2 lg:col-span-9 relative">
-                <div className="w-full h-[54px] px-3 py-1.5 bg-[#FAF8F5] hover:bg-white rounded-xl border border-[#071A33]/12 focus-within:border-[#086788] flex items-center gap-2 transition-colors">
+                <div className="w-full h-[54px] px-3 py-1.5 bg-mist hover:bg-white rounded-xl border border-[#071A33]/12 focus-within:border-[#086788] flex items-center gap-2 transition-colors">
                   <Sparkles className="w-4 h-4 text-[#086788] shrink-0" />
                   <div className="flex-1 min-w-0">
                     <label className="text-xs font-medium text-slate-600 block">
@@ -945,7 +945,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                   onClick={() => onNavigateToView('planner', { prompt: plannerPrompt.trim() })}
                   className="w-full h-[54px] px-4 rounded-xl bg-[#071A33] hover:bg-[#086788] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-1.5 cursor-pointer min-h-[44px]"
                 >
-                  <Sparkles className="w-4 h-4 text-[#17BEBB]" />
+                  <Sparkles className="w-4 h-4 text-white" />
                   <span>Plan with AI</span>
                 </button>
               </div>
@@ -967,7 +967,7 @@ export const AzraqTripFinder: React.FC<AzraqTripFinderProps> = ({
                     setPlannerPrompt(idea);
                     onNavigateToView('planner', { destination: idea });
                   }}
-                  className="text-xs px-2.5 py-1 rounded-full bg-[#FAF8F5] hover:bg-[#086788]/10 text-[#071A33] font-medium border border-[#071A33]/12 transition-colors cursor-pointer"
+                  className="text-xs px-2.5 py-1 rounded-full bg-mist hover:bg-[#086788]/10 text-[#071A33] font-medium border border-[#071A33]/12 transition-colors cursor-pointer"
                 >
                   {idea}
                 </button>

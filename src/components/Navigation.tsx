@@ -283,7 +283,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
         icon: <Sparkles className="w-5 h-5" />,
         view: 'ai-planner' as NavView,
         isActive: currentView === 'planner' || currentView === 'ai-planner',
-        isProminent: true,
+
       },
       {
         id: 'profile',
@@ -304,14 +304,10 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
           ref={ref}
           id="main-navigation-header"
           data-scrolled={isScrolled}
-          className={`sticky top-0 left-0 right-0 w-full z-50 transition-all duration-200 backdrop-blur-xl text-[#071A33] border-b overflow-x-clip ${
-            isScrolled
-              ? 'bg-white/80 border-white/80 shadow-[0_8px_28px_rgba(7,26,51,0.08)]'
-              : 'bg-white/62 border-white/65 shadow-[inset_0_-1px_0_rgba(255,255,255,0.65)]'
-          }`}
+          className="sticky top-0 left-0 right-0 w-full z-50 bg-white text-ink border-b border-line overflow-x-clip data-[scrolled=true]:shadow-sm"
         >
           <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-4 lg:px-6 2xl:px-8">
-            <div className="site-toolbar h-16 lg:h-[4.5rem] flex items-center justify-between gap-2 sm:gap-3 xl:gap-4">
+            <div className="site-toolbar h-[72px] lg:h-[4.5rem] flex items-center justify-between gap-2 sm:gap-3 xl:gap-4">
               
               {/* BRAND AREA — Official Azraq Trips Brand Lockup */}
               <button
@@ -632,14 +628,14 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
                     <button
                       type="button"
                       onClick={() => openAuthModal('login')}
-                      className="px-1 sm:px-3 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold text-slate-700 hover:text-[#071A33] transition-colors cursor-pointer shrink-0 whitespace-nowrap flex items-center"
+                      className="px-2 sm:px-3 py-1.5 min-h-[44px] rounded-[14px] text-sm font-semibold bg-sea text-white hover:bg-[#075672] sm:bg-white sm:text-ink sm:hover:bg-mist transition-colors cursor-pointer shrink-0 whitespace-nowrap flex items-center"
                     >
                       Sign In
                     </button>
                     <button
                       type="button"
                       onClick={() => openAuthModal('register')}
-                      className="hidden sm:inline-flex items-center px-3 sm:px-3.5 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold text-white bg-[#071A33] hover:bg-[#086788] border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-all cursor-pointer shrink-0 whitespace-nowrap"
+                      className="hidden sm:inline-flex items-center px-3 sm:px-3.5 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold text-white bg-sea hover:bg-[#075672] border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-all cursor-pointer shrink-0 whitespace-nowrap"
                     >
                       Create Account
                     </button>
@@ -754,43 +750,18 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
                 }}
                 className={`relative flex flex-col items-center justify-center min-h-[48px] min-w-[44px] flex-1 px-0 py-1 rounded-xl transition-all cursor-pointer touch-manipulation select-none ${
                   isActive
-                    ? 'text-[#073B4C] font-bold'
+                    ? 'bg-mist text-sea font-bold'
                     : 'text-slate-500 hover:text-slate-900 font-medium'
                 }`}
                 aria-current={isActive ? 'page' : undefined}
               >
-                {/* Aqua active indicator (#17BEBB) */}
-                {isActive && (
-                  <span
-                    className="absolute -top-2 w-8 h-1 bg-[#17BEBB] rounded-full shadow-[0_0_8px_rgba(23,190,187,0.9)]"
-                    aria-hidden="true"
-                  />
-                )}
-
-                {/* AI Prominent Icon Styling */}
-                {tab.isProminent ? (
-                  <div
-                    className={`w-7 h-7 rounded-full flex items-center justify-center transition-all ${
-                      isActive
-                        ? 'bg-[#17BEBB] text-[#073B4C] shadow-md scale-110'
-                        : 'bg-gradient-to-tr from-[#086788] to-[#17BEBB] text-white shadow-xs'
-                    }`}
-                  >
-                    <Sparkles className="w-4 h-4 animate-pulse" />
-                  </div>
-                ) : (
-                  <div
-                    className={`transition-transform duration-200 ${
-                      isActive ? 'text-[#17BEBB] scale-110' : 'text-slate-500'
-                    }`}
-                  >
-                    {tab.icon}
-                  </div>
-                )}
+                <span className={isActive ? 'text-sea' : 'text-slate-600'}>
+                  {tab.icon}
+                </span>
 
                 <span
                   className={`text-[12px] tracking-tight mt-1 transition-colors ${
-                    isActive ? 'text-[#073B4C] font-extrabold' : 'text-slate-500'
+                    isActive ? 'text-sea font-bold' : 'text-slate-500'
                   }`}
                 >
                   {tab.label}

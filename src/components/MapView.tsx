@@ -4,7 +4,7 @@ import { InteractiveAsiaMap } from './InteractiveAsiaMap';
 import { VisaQuoteModal } from './VisaQuoteModal';
 import { FlightQuoteModal } from './FlightQuoteModal';
 import { AiLocationFinderModal } from './AiLocationFinderModal';
-import { Sparkles, MapPin, Search } from 'lucide-react';
+import { Sparkles, MapPin, Search, BadgeCheck, PlaneTakeoff } from 'lucide-react';
 import { SEOHead } from './SEOHead';
 
 interface MapViewProps {
@@ -63,30 +63,30 @@ export const MapView: React.FC<MapViewProps> = ({
           <button
             type="button"
             onClick={() => handleOpenLocationScout('')}
-            className="px-5 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-sea hover:from-sky-400 hover:to-[#0A58CA] text-white font-bold text-xs sm:text-sm shadow-studio shadow-sky-500/25 hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer min-h-[44px] border border-sky-300/30 focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:outline-none"
+            className="btn-coral-primary"
             aria-label="Find exact coordinates and location using AI"
           >
-            <Sparkles className="w-4 h-4 text-amber-700 animate-pulse" aria-hidden="true" />
+            <Sparkles className="w-[18px] h-[18px]" aria-hidden="true" />
             <span>Find Exact Location AI</span>
           </button>
 
           <button
             type="button"
             onClick={() => setIsVisaModalOpen(true)}
-            className="px-5 py-3 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 font-bold text-xs sm:text-sm shadow-studio shadow-emerald-500/20 hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer min-h-[44px] focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
+            className="btn-ghost-ocean"
             aria-label="Request instant visa quote"
           >
-            <span className="material-symbols-outlined text-base" aria-hidden="true">verified</span>
+            <BadgeCheck size={18} aria-hidden="true" />
             <span>Visa Quote</span>
           </button>
 
           <button
             type="button"
             onClick={() => setIsFlightModalOpen(true)}
-            className="px-5 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-bold text-xs sm:text-sm shadow-studio shadow-amber-500/20 hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer min-h-[44px] focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:outline-none"
+            className="btn-ghost-ocean"
             aria-label="Request custom flight quote"
           >
-            <span className="material-symbols-outlined text-base" aria-hidden="true">flight_takeoff</span>
+            <PlaneTakeoff size={18} aria-hidden="true" />
             <span>Flight Quote</span>
           </button>
         </div>

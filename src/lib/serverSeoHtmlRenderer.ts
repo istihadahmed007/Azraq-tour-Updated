@@ -1219,6 +1219,25 @@ export function renderSeoPage(pathname: string, htmlTemplate: string): SeoRender
     };
   }
 
+  if (cleanPath === '/map' || cleanPath === '/search') {
+    const search = cleanPath === '/search';
+    const title = search
+      ? 'Search Destinations, Trips and Travel Guides | Azraq Trips'
+      : 'Interactive Asia Map and Destination Guide | Azraq Trips';
+    const description = search
+      ? 'Search Azraq Trips for destinations, holiday packages and practical travel guides. Compare trip ideas and find useful resources for your next journey from Dhaka.'
+      : 'Explore Asian destinations on an interactive map, compare places to visit and discover practical travel guides to help plan your next journey from Bangladesh.';
+    return {
+      statusCode: 200,
+      html: injectSeo(htmlTemplate, {
+        title, description, canonical: SITE_URL + cleanPath,
+        ogImage: DEFAULT_OG_IMAGE, ogType: 'website', noindex: search,
+        schemas: [getOrganizationSchema()],
+        bodySnippet: `<main><h1>${title}</h1><p>${description}</p></main>`,
+      }),
+    };
+  }
+
   // Fallback 404 for unknown public URLs
   return render404Page(cleanPath, htmlTemplate);
 }

@@ -6,6 +6,11 @@ import {renderSeoPage} from '../lib/serverSeoHtmlRenderer';
 
 const read = (file:string) => readFileSync(file,'utf8');
 describe('Public booking handoffs', () => {
+  it.each(['/map', '/search?q=Dhaka'])('serves %s on direct navigation', path => {
+    const page = renderSeoPage(path, read('index.html'));
+    expect(page.statusCode).toBe(200);
+    expect(page.html).not.toContain('Page Not Found (404)');
+  });
   it('keeps the route, project and partner marker on a return search', () => {
     const url = new URL(buildWhiteLabelSearchUrl({origin:'DAC',destination:'BKK',departDate:'2027-01-02',returnDate:'2027-01-09',tripType:'round', adults:1}));
     expect(url.origin).toBe('https://flights.azraqtrips.com');

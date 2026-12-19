@@ -9,11 +9,26 @@
   --color-muted: #496176;
   --color-line: #d9e4e8;
   --color-mist: #f4f9fa;
-  --color-sea: #006e71;
+  --color-sea: #086788;
+  --radius-2xl: 16px;
+  --radius-3xl: 18px;
   --shadow-studio: 0 8px 32px #16395508;
 }
 @layer base {
-  :root { color-scheme: light; }
+  :root {
+    color-scheme: light;
+    --surface-radius: 16px;
+    --action-radius: 14px;
+    --surface-padding: 16px;
+    --surface-shadow: 0 2px 6px rgb(16 41 65 / 5%), 0 8px 24px rgb(16 41 65 / 4%);
+  }
+  @media (min-width: 1024px) {
+    :root {
+      --surface-radius: 18px;
+      --action-radius: 12px;
+      --surface-padding: 24px;
+    }
+  }
   :where(input, textarea, button, select) { font-family: inherit; }
 
   :root {
@@ -264,7 +279,7 @@
   font-weight: 600;
   min-height: 44px;
   padding: 10px 20px;
-  border-radius: 10px;
+  border-radius: var(--action-radius);
   background-color: #086788;
   color: #FFFFFF !important;
   display: inline-flex;
@@ -295,7 +310,7 @@
   font-weight: 600;
   min-height: 44px;
   padding: 10px 20px;
-  border-radius: 10px;
+  border-radius: var(--action-radius);
   background-color: #071A33;
   color: #FFFFFF !important;
   display: inline-flex;
@@ -325,7 +340,7 @@
   font-weight: 500;
   min-height: 44px;
   padding: 10px 18px;
-  border-radius: 10px;
+  border-radius: var(--action-radius);
   background-color: #FFFFFF;
   color: #071A33;
   border: 1px solid rgba(7, 26, 51, 0.14);
@@ -539,7 +554,7 @@
 .profile-card, .profile-card-subtle {
   background: white;
   border: 1px solid var(--color-line);
-  border-radius: 22px;
+  border-radius: var(--surface-radius);
   box-shadow: var(--shadow-studio);
 }
 .profile-card-subtle, .profile-btn-secondary { background: var(--color-mist); color: var(--color-ink); }
@@ -645,26 +660,13 @@ html, body, #root {
     --text-xs: .875rem;
     --text-sm: .9375rem;
     --panel-edge: 1px solid rgb(255 255 255 / 85%);
-    --panel-depth: 0 2px 5px #12375406, 0 12px 32px -12px #143c5b29;
   }
   body {
     background: radial-gradient(ellipse at 85% 0, #c5ecee, transparent 55%),
       linear-gradient(130deg,#e0edf9,#f2f7fb 60%,#e3f3f4);
     background-attachment: fixed;
   }
-  #main-navigation-header {
-    width: min(calc(100% - 32px), 1660px);
-    margin-inline: auto;
-    top: 12px;
-    border: var(--panel-edge);
-    border-radius: 24px;
-    background: linear-gradient(110deg, #ffffffbf, #edfaff94 54%, #ffffffba);
-    backdrop-filter: blur(22px) saturate(155%);
-    -webkit-backdrop-filter: blur(22px) saturate(155%);
-    box-shadow: inset 0 1px #ffffff91, 0 8px 32px #07294519;
-    overflow: visible;
-  }
-  #main-navigation-header[data-scrolled="true"] { background: rgb(247 252 255 / 82%); }
+  #main-navigation-header { overflow: visible; }
   #main-navigation-header > div:first-child { max-width: none; padding-inline: clamp(14px, 1.4vw, 26px); }
   .site-toolbar { height: 80px; gap: 10px; }
   .site-toolbar > button > span {
@@ -689,10 +691,10 @@ html, body, #root {
     height: 19px;
     color: #075e76;
   }
-  .site-links > :is(button,a):hover { background: #ffffffa6; }
+  .site-links > :is(button,a):hover { background: #f1f7fa; }
   .site-links > [aria-current="page"] {
     color: #004f58;
-    background: #ffffffcf;
+    background: #eaf5fa;
     border: var(--panel-edge);
     box-shadow: 0 3px 12px #0a39451a;
   }
@@ -715,16 +717,16 @@ html, body, #root {
   }
   #main-content :is(.catalog-card,.ocean-card,.glass-card,.profile-card,.studio-card,.liquid-glass,
     .rounded-2xl.bg-white.border,.rounded-3xl.bg-white.border,.rounded-2xl.bg-white\/75.overflow-hidden):not(button,a,input,select) {
-    background-color: rgb(255 255 255 / 94%);
-    border-color: #ffffffed;
-    border-radius: 22px;
-    box-shadow: var(--panel-depth);
+    background-color: white;
+    border-color: var(--color-line);
+    border-radius: var(--surface-radius);
+    box-shadow: var(--surface-shadow);
   }
   #main-content :is(.catalog-card,.ocean-card,.group.rounded-2xl.border):hover {
     box-shadow: 0 14px 34px -12px #083e6242;
     border-color: #87cdcf;
   }
-  #main-content .catalog-card { background: #ffffffed; }
+
   .catalog-card .h-52 { height: clamp(220px,16vw,268px); }
   .catalog-card .p-5:not(.pt-3), .ocean-card.p-5 { padding: 24px; }
   .catalog-card .mx-5 { margin-inline: 24px; }
@@ -777,7 +779,7 @@ html, body, #root {
   #main-content .section-toolbar {
     background: rgb(249 253 255 / 66%);
     border: var(--panel-edge);
-    box-shadow: var(--panel-depth);
+    box-shadow: var(--surface-shadow);
     backdrop-filter: blur(20px) saturate(145%);
     -webkit-backdrop-filter: blur(20px) saturate(145%);
   }
@@ -806,4 +808,74 @@ html, body, #root {
   src: url('/fonts/dm-sans-latin.woff2') format('woff2');
   font-weight: 100 1000;
   font-display: swap;
+}
+
+/* Shared storefront surfaces. Keep image overlays and compact controls independent. */
+:where(.catalog-card, .ocean-card, .glass-card, .profile-card, .hero-liquid-glass),
+:is(article,section,div,form).bg-white.border:is(.rounded-2xl,.rounded-3xl):not(.absolute,.fixed,.sticky) {
+  border-radius: var(--surface-radius);
+  border-color: var(--color-line);
+  box-shadow: var(--surface-shadow);
+}
+:is(.catalog-card,.ocean-card) > .p-5:not(.pt-3),
+:is(section,article,form).bg-white.border:is(.rounded-2xl,.rounded-3xl):is(.p-5,.p-6,.p-8) {
+  padding: var(--surface-padding);
+}
+.grid:has(> :is(.catalog-card,.ocean-card,.glass-card,article.bg-white,.group.bg-white.border)) {
+  gap: var(--surface-padding);
+}
+/* Only full-size actions receive the primary treatment, never menu options or pills. */
+#main-content :is(button,a).text-white:is(.bg-sea,.bg-\[\#086788\],.bg-\[\#071A33\],.bg-teal-800,.bg-blue-700,.bg-blue-600,.bg-sky-600,.bg-\[\#073B4C\]):is(.rounded-xl,.rounded-2xl,.rounded-3xl,.min-h-11,.min-h-\[44px\]):not([aria-pressed],[role="tab"],[aria-selected],.absolute,.fixed,.rounded-full) {
+  min-height: 44px;
+  border-radius: var(--action-radius);
+  font-weight: 650;
+  gap: 8px;
+  &:not(:disabled) { background-color: var(--color-sea); }
+  @media (hover:hover) {
+    &:not(:disabled):hover { background-color: #075672; }
+  }
+}
+:is(.profile-btn-primary,.profile-btn-secondary,.buddy-action,.studio-primary) {
+  min-height: 44px;
+  border-radius: var(--action-radius);
+}
+#main-content :is(button,input,select,textarea).bg-\[\#FAF8F5\] {
+  background-color: var(--color-mist);
+  min-height: 44px;
+}
+.hero-liquid-glass button.rounded-lg { min-height: 44px; }
+:is(button,a,nav,label) svg.lucide { stroke-width: 1.75; }
+:is(.site-toolbar,.finder-tabs,.catalog-actions) :is(button,a) svg.lucide:not(.lucide-chevron-down) {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+#main-navigation-header .site-toolbar > button > span {
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+#main-navigation-header .site-tools > button { min-width: 44px; min-height: 44px; }
+@media (max-width: 380px) {
+  .site-toolbar { gap: 2px; }
+  .site-toolbar picture img { width: clamp(105px,34vw,129px); }
+}
+
+/* Keep ligature icons available even when Google Fonts is unreachable. */
+@font-face {
+  font-family: 'Material Symbols Outlined';
+  src: url('/fonts/material-symbols.woff') format('woff');
+  font-display: block;
+}
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: 400;
+  font-style: normal;
+  font-feature-settings: 'liga';
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  direction: ltr;
 }

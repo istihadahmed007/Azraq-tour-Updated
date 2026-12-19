@@ -1,6 +1,6 @@
 .buddy-hub {
-  --blue: #0758d4;
-  --color-sea: #0758d4;
+  --blue: var(--color-sea);
+
   --color-ink: #071a33;
   --color-muted: #485c73;
 }
@@ -63,7 +63,7 @@
   background: #fffffff5;
   border: 1px solid #dee7f1;
   box-shadow: 0 8px 28px #1239690b;
-  border-radius: 22px;
+  border-radius: var(--surface-radius);
   overflow: hidden;
 }
 .buddy-search {
@@ -163,7 +163,7 @@
 .buddy-strip {
   gap: 16px;
   padding: 22px;
-  border-radius: 22px;
+  border-radius: var(--surface-radius);
   background: linear-gradient(115deg, #dcecff, #e3f8f9);
   flex-wrap: wrap;
   color: #153b73;
@@ -184,7 +184,7 @@
       linear-gradient(0deg, #021939fa, #092745ad 52%, transparent),
       url(/images/hero/buddies.webp);
     background-position: 91% center;
-    border-radius: 22px;
+    border-radius: var(--surface-radius);
   }
   .buddy-hub .buddy-hero p {
     font-size: 14px;
@@ -275,7 +275,7 @@
 .tb-welcome button {
   padding: 0 16px;
   font-weight: 700;
-  background: #0758d4;
+  background: var(--color-sea);
   border-radius: 14px;
   color: white;
 }
@@ -307,9 +307,9 @@
 .tb-focus {
   background: #fff;
   border: 1px solid #dfe8f2;
-  border-radius: 22px;
+  border-radius: var(--surface-radius);
   padding: 16px;
-  box-shadow: 0 5px 24px #12254808;
+  box-shadow: var(--surface-shadow);
 }
 .tb-rail {
   padding: 10px;
@@ -391,7 +391,7 @@
   border: 3px solid #2484f0;
   border-radius: 50%;
   background: #e8f6ff;
-  color: #0758d4;
+  color: var(--color-sea);
 }
 .tb-stories button:first-child span {
   border-style: dashed;
@@ -524,7 +524,7 @@
     position: absolute;
     top: 0;
     right: 2px;
-    background: #0758d4;
+    background: var(--color-sea);
     color: white;
     border-radius: 9px;
     padding: 1px 4px;
