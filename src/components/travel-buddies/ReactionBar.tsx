@@ -1,3 +1,4 @@
+import {Bookmark,MessageCircle,Share2} from 'lucide-react';
 import React, { useState } from 'react';
 import { ReactionType } from '../../lib/types';
 import { Heart, Flame, Sparkles, ThumbsUp } from 'lucide-react';
@@ -10,7 +11,7 @@ interface ReactionBarProps {
   isSaved?: boolean;
   onReact: (type: ReactionType) => void;
   onOpenComments: () => void;
-  onToggleSave: () => void;
+  onToggleSave?: () => void;
   onShare: () => void;
 }
 
@@ -128,9 +129,7 @@ export const ReactionBar: React.FC<ReactionBarProps> = ({
           onClick={onOpenComments}
           className="flex items-center gap-1.5 text-muted hover:text-sea transition-colors group cursor-pointer"
         >
-          <span className="material-symbols-outlined text-[22px] group-hover:scale-110 transition-transform">
-            chat_bubble
-          </span>
+          <MessageCircle size={21} aria-label="Comments"/>
           <span className="text-xs font-bold text-muted group-hover:text-muted">
             {commentsCount}
           </span>
@@ -142,26 +141,11 @@ export const ReactionBar: React.FC<ReactionBarProps> = ({
           className="flex items-center gap-1.5 text-muted hover:text-emerald-700 transition-colors group cursor-pointer"
           title="Share on WhatsApp or copy link"
         >
-          <span className="material-symbols-outlined text-[22px] group-hover:scale-110 transition-transform">
-            share
-          </span>
+          <Share2 size={21} aria-label="Share"/>
         </button>
       </div>
 
-      {/* Right Bookmark / Save Button */}
-      <button
-        onClick={onToggleSave}
-        className="text-muted hover:text-amber-700 transition-colors cursor-pointer"
-        title={isSaved ? 'Remove from saved' : 'Save post to collection'}
-      >
-        <span
-          className={`material-symbols-outlined text-[22px] ${
-            isSaved ? 'text-amber-700 fill-current' : ''
-          }`}
-        >
-          {isSaved ? 'bookmark_added' : 'bookmark'}
-        </span>
-      </button>
+      {onToggleSave&&<button aria-label={isSaved?'Remove bookmark':'Save post'} onClick={onToggleSave}><Bookmark size={21} fill={isSaved?'currentColor':'none'}/></button>}
     </div>
   );
 };

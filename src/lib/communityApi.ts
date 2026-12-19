@@ -129,6 +129,8 @@ export async function apiGetFollowing(userId: string): Promise<ApiProfile[]> {
 
 // --- POSTS & FEED ---
 export interface ApiPost {
+  reaction?: 'like'|'love'|'fire'|'wow'|null;
+  expiresAt?:number;
   id: string;
   authorId: string;
   caption: string;
@@ -144,12 +146,14 @@ export interface ApiPost {
 }
 
 export async function apiGetPosts(params: {
-  feed?: 'explore' | 'following';
+  feed?: 'explore' | 'following' | 'stories' | 'reels';
+  tag?:string;
   cursor?: string;
   limit?: number;
   authorId?: string;
 }): Promise<{ posts: ApiPost[]; nextCursor?: string; error?: string }> {
   const query = new URLSearchParams();
+  if (params.tag) query.set('tag',params.tag);
   if (params.feed) query.set('feed', params.feed);
   if (params.cursor) query.set('cursor', params.cursor);
   if (params.limit) query.set('limit', String(params.limit));
@@ -161,6 +165,7 @@ export async function apiGetPosts(params: {
 }
 
 export async function apiCreatePost(data: {
+  temporary?:boolean;
   caption: string;
   mediaUrls: string[];
   destination?: string;
@@ -193,9 +198,9 @@ export async function apiDeletePost(id: string): Promise<{ success: boolean; err
   return { success: res.success, error: res.error };
 }
 
-export async function apiToggleLike(id: string): Promise<{ success: boolean; liked?: boolean; likesCount?: number; error?: string }> {
+export async function apiToggleLike(id: string,reaction?:string): Promise<{ success: boolean; liked?: boolean; likesCount?: number; error?: string }> {
   const res = await request<{ liked: boolean; likesCount: number }>(`/api/travel-buddies/posts/${id}/like`, {
-    method: 'POST',
+    method: 'POST',body:JSON.stringify({reaction}),
   });
   if (!res.success) return { success: false, error: res.error };
   return { success: true, liked: res.data?.liked, likesCount: res.data?.likesCount };
@@ -211,6 +216,7 @@ export async function apiToggleSave(id: string): Promise<{ success: boolean; sav
 
 export async function apiGetSavedPosts(): Promise<ApiPost[]> {
   const res = await request<{ posts: ApiPost[] }>('/api/travel-buddies/saved-posts');
+  if(!res.success)throw new Error(res.error);
   return res.data?.posts || [];
 }
 

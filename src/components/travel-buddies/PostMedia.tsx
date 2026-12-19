@@ -13,6 +13,16 @@ export const PostMedia: React.FC<PostMediaProps> = ({ mediaUrls }) => {
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
+  React.useEffect(()=>{
+    const node=videoRef.current;
+    if(!node)return;
+    const observer=new IntersectionObserver(([entry])=>{
+      if(entry.intersectionRatio>=0.6)node.play().catch(()=>setIsPlaying(false));
+      else node.pause();
+    },{threshold:[0,0.6]});
+    observer.observe(node);
+    return ()=>observer.disconnect();
+  },[currentIndex]);
   if (!mediaUrls || mediaUrls.length === 0) return null;
 
   const currentUrl = mediaUrls[currentIndex];
@@ -68,7 +78,7 @@ export const PostMedia: React.FC<PostMediaProps> = ({ mediaUrls }) => {
           <video
             ref={videoRef}
             src={getOptimizedMediaUrl(currentUrl, { format: 'mp4', quality: 80 })}
-            autoPlay
+            preload="metadata" onPlay={()=>setIsPlaying(true)} onPause={()=>setIsPlaying(false)}
             loop
             muted={isMuted}
             playsInline

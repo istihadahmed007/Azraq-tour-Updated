@@ -1,3 +1,4 @@
+import {createPortal} from 'react-dom';
 import React from 'react';
 import { Post } from '../../lib/types';
 import { X, Copy, Share2, Check } from 'lucide-react';
@@ -15,14 +16,14 @@ export const ShareMenu: React.FC<ShareMenuProps> = ({ post, isOpen, onClose }) =
 
   if (!isOpen) return null;
 
-  const shareUrl = window.location.href;
-  const whatsappText = `🌍 *Azraq Tour • Travel Buddies*\n\n"${post.caption}"\n\n📍 *Location:* ${post.location}\n👤 *Traveler:* @${post.profile?.username || 'traveler'}\n\n👉 *View full journey & book packages:* ${shareUrl}`;
+  const shareUrl = window.location.origin+'/feed?post='+encodeURIComponent(post.id);
+  const whatsappText = `🌍 *Azraq Trips • Travel Buddies*\n\n"${post.caption}"\n\n📍 *Location:* ${post.location}\n👤 *Traveler:* @${post.profile?.username || 'traveler'}\n\n👉 *View post:* ${shareUrl}`;
 
   const handleNativeShare = async () => {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: `Azraq Tour Travel Buddies • ${post.location}`,
+          title: `Azraq Trips Travel Buddies • ${post.location}`,
           text: post.caption,
           url: shareUrl,
         });
@@ -52,8 +53,8 @@ export const ShareMenu: React.FC<ShareMenuProps> = ({ post, isOpen, onClose }) =
     }, 1200);
   };
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-end md:items-center justify-center bg-black/70 backdrop-blur-sm animate-in fade-in duration-150">
+  return createPortal(
+    <div className="fixed inset-0 z-[10010] flex items-end md:items-center justify-center bg-black/70 backdrop-blur-sm animate-in fade-in duration-150">
       <div className="absolute inset-0" onClick={onClose} />
 
       <div className="relative w-full max-w-sm bg-white border border-line rounded-t-3xl md:rounded-3xl p-5 shadow-studio z-10 space-y-4">
@@ -118,6 +119,6 @@ export const ShareMenu: React.FC<ShareMenuProps> = ({ post, isOpen, onClose }) =
           </button>
         </div>
       </div>
-    </div>
+    </div>, document.body
   );
 };

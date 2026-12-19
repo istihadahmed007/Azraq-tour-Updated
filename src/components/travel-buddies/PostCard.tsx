@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Post, ReactionType } from '../../lib/types';
 import { useAuth } from '../../context/AuthContext';
-import { togglePostReaction, toggleSavePost } from '../../lib/queries';
+import {apiToggleLike,apiToggleSave} from '../../lib/communityApi';
 import { PostMedia } from './PostMedia';
 import { ReactionBar } from './ReactionBar';
 import { ShareMenu } from './ShareMenu';
@@ -17,6 +17,7 @@ import {
 import { apiSubmitReport, apiDeletePost } from '../../lib/communityApi';
 
 interface PostCardProps {
+  onProfile?:(id:string)=>void; temporary?:boolean;
   post: Post;
   onHashtagClick?: (tag: string) => void;
   onDeletePost?: (postId: string) => void;
@@ -25,7 +26,7 @@ interface PostCardProps {
 
 export const PostCard: React.FC<PostCardProps> = ({
   post,
-  onHashtagClick,
+  onHashtagClick,onProfile,temporary,
   onDeletePost,
   onOpenComments,
 }) => {
@@ -72,12 +73,10 @@ export const PostCard: React.FC<PostCardProps> = ({
     setLikesCount((c) => Math.max(0, c + delta));
 
     try {
-      await togglePostReaction({
-        postId: post.id,
-        userId: user.uid,
-        reactionType: type,
-        currentReaction: prevReaction,
-      });
+      const res=await apiToggleLike(post.id,type);
+      if(!res.success)throw Error(res.error);
+      setLikesCount(res.likesCount??prevCount);
+      setCurrentReaction(res.liked?type:null);
     } catch (err) {
       // Rollback on failure
       setCurrentReaction(prevReaction);
@@ -94,21 +93,20 @@ export const PostCard: React.FC<PostCardProps> = ({
 
     const prevSaved = isSaved;
     setIsSaved(!prevSaved);
-    showToast(!prevSaved ? 'Post saved to your collection!' : 'Removed from saved collection.', 'info');
+
 
     try {
-      await toggleSavePost({
-        postId: post.id,
-        userId: user.uid,
-        isCurrentlySaved: prevSaved,
-      });
+      const res=await apiToggleSave(post.id);
+      if(!res.success)throw Error(res.error);
+      setIsSaved(!!res.saved);
+      showToast(res.saved?'Post saved':'Bookmark removed','info');
     } catch (err) {
-      setIsSaved(prevSaved);
+      setIsSaved(prevSaved);showToast('Could not update bookmark','error');
     }
   };
 
   const handleCopyLink = () => {
-    const postUrl = `${window.location.origin}/travel-buddies?post=${post.id}`;
+    const postUrl = `${window.location.origin}/feed?post=${post.id}`;
     navigator.clipboard.writeText(postUrl);
     setShowMenu(false);
     showToast('Shareable post link copied to clipboard!', 'success');
@@ -221,9 +219,9 @@ export const PostCard: React.FC<PostCardProps> = ({
 
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs md:text-sm font-bold text-ink">
+              <button onClick={()=>onProfile?.(post.user_id)} className="font-bold text-ink">
                 @{post.profile?.username || 'traveler'}
-              </span>
+              </button>
               {(post.profile?.is_verified || isAzraqOfficial) && (
                 <CheckCircle2 className="w-3.5 h-3.5 text-sea shrink-0" />
               )}
@@ -370,7 +368,7 @@ export const PostCard: React.FC<PostCardProps> = ({
         isSaved={isSaved}
         onReact={handleReact}
         onOpenComments={() => onOpenComments && onOpenComments(post)}
-        onToggleSave={handleToggleSave}
+        onToggleSave={temporary?undefined:handleToggleSave}
         onShare={() => setIsShareOpen(true)}
       />
 

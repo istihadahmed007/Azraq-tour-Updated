@@ -25,6 +25,7 @@ export interface CommunityFollow {
 }
 
 export interface CommunityPost {
+  expiresAt?: number;
   id: string;
   authorId: string;
   caption: string;
@@ -37,6 +38,7 @@ export interface CommunityPost {
 }
 
 export interface CommunityLike {
+  reaction?: string;
   postId: string;
   userId: string;
   createdAt: string;
@@ -372,7 +374,8 @@ export class TravelBuddiesStore {
   // POSTS
   // --------------------------------------------------------------------------
   public getPost(postId: string): CommunityPost | null {
-    return this.data.posts[postId] || null;
+    const p=this.data.posts[postId];
+    return p && (!p.expiresAt || p.expiresAt>Date.now()) ? p : null;
   }
 
   public createPost(post: CommunityPost): CommunityPost {
@@ -403,19 +406,27 @@ export class TravelBuddiesStore {
   }
 
   public getPostsFeed(options: {
-    type: 'explore' | 'following';
+    type: 'explore' | 'following' | 'stories' | 'reels';
+    tag?: string;
     currentUserId?: string;
     authorId?: string;
     limit?: number;
     cursor?: string;
   }): { posts: CommunityPost[]; nextCursor?: string } {
     const limit = options.limit || 15;
-    let list = Object.values(this.data.posts);
+    const now=Date.now();
+    let list = Object.values(this.data.posts).filter(p=>{
+      if(p.authorId!==options.currentUserId && this.data.profiles[p.authorId]?.isPrivate)return false;
+      if(options.type==='stories') return !!p.expiresAt && p.expiresAt>now;
+      if(p.expiresAt)return false;
+      return options.type!=='reels'||p.mediaUrls?.some(url=>url.endsWith('.mp4'));
+    });
+    if(options.tag)list=list.filter(p=>p.caption.toLowerCase().includes(options.tag!.toLowerCase()));
 
     // Filter blocked users
     if (options.currentUserId) {
       const blockedIds = new Set(this.getBlockedUserIds(options.currentUserId));
-      list = list.filter((p) => !blockedIds.has(p.authorId));
+      list = list.filter((p) => !blockedIds.has(p.authorId) && !this.isBlocked(p.authorId,options.currentUserId!));
     }
 
     if (options.authorId) {
@@ -449,19 +460,27 @@ export class TravelBuddiesStore {
     return this.data.likes.some((l) => l.postId === postId && l.userId === userId);
   }
 
-  public toggleLike(postId: string, userId: string): { isLiked: boolean; count: number } {
+  public getReaction(postId:string,userId:string){
+    const like=this.data.likes.find(l=>l.postId===postId && l.userId===userId);
+    return like ? like.reaction || 'like' : null;
+  }
+
+  public toggleLike(postId: string, userId: string, reaction?:string): { isLiked: boolean; count: number } {
     const post = this.data.posts[postId];
     if (!post) return { isLiked: false, count: 0 };
 
     const idx = this.data.likes.findIndex((l) => l.postId === postId && l.userId === userId);
     let isLiked = false;
 
-    if (idx !== -1) {
+    if(idx!==-1 && reaction && (this.data.likes[idx].reaction||'like')!==reaction){
+      this.data.likes[idx].reaction=reaction;
+      isLiked=true;
+    } else if (idx !== -1) {
       this.data.likes.splice(idx, 1);
       post.likesCount = Math.max(0, post.likesCount - 1);
       isLiked = false;
     } else {
-      this.data.likes.push({ postId, userId, createdAt: new Date().toISOString() });
+      this.data.likes.push({ postId, userId, reaction, createdAt: new Date().toISOString() });
       post.likesCount += 1;
       isLiked = true;
     }
@@ -545,7 +564,7 @@ export class TravelBuddiesStore {
     );
     const list: CommunityPost[] = [];
     for (const post of Object.values(this.data.posts)) {
-      if (savedIds.has(post.id)) {
+      if (!post.expiresAt && savedIds.has(post.id) && (post.authorId===userId || !this.data.profiles[post.authorId]?.isPrivate) && !this.isBlocked(post.authorId,userId) && !this.isBlocked(userId,post.authorId)) {
         list.push(post);
       }
     }

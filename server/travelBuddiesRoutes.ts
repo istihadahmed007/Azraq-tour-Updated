@@ -200,7 +200,7 @@ export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): e
         return res.status(400).json({ success: false, error: 'Missing or invalid dataUrl.' });
       }
 
-      const matches = dataUrl.match(/^data:([A-Za-z-+\/]+);base64,(.+)$/);
+      const matches = dataUrl.match(/^data:([A-Za-z0-9-+\/]+);base64,(.+)$/);
       if (!matches || matches.length !== 3) {
         return res.status(400).json({ success: false, error: 'Invalid dataUrl format. Must be base64 data URL.' });
       }
@@ -210,9 +210,16 @@ export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): e
       const buffer = Buffer.from(base64Data, 'base64');
 
       if (buffer.length > 10 * 1024 * 1024) {
-        return res.status(400).json({ success: false, error: 'Image exceeds 10MB maximum limit.' });
+        return res.status(400).json({ success: false, error: 'Media exceeds 10MB maximum limit.' });
       }
 
+      if(mimeType==='video/mp4'){
+        if(buffer.length<32 || buffer.toString('ascii',4,8)!=='ftyp' || !['isom','iso2','mp41','mp42','avc1','M4V ','iso5','iso6'].includes(buffer.toString('ascii',8,12)) || !buffer.includes(Buffer.from('moov')) || !buffer.includes(Buffer.from('mdat')))
+          return res.status(400).json({success:false,error:'Please upload a supported MP4 video.'});
+        const name='clip_'+crypto.randomBytes(16).toString('hex')+'.mp4';
+        await fs.promises.writeFile(path.join(postUploadsDir,name),buffer);
+        return res.json({success:true,url:'/uploads/posts/'+name,sizeBytes:buffer.length});
+      }
       const allowedMimes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/heic'];
       if (!allowedMimes.includes(mimeType)) {
         return res.status(400).json({ success: false, error: 'Only JPG, PNG, and WebP images are permitted.' });
@@ -221,7 +228,7 @@ export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): e
       const processedBuffer = await sharp(buffer)
         .rotate()
         .resize(1920, 1920, { fit: 'inside', withoutEnlargement: true })
-        .withMetadata({ orientation: undefined })
+
         .jpeg({ quality: 85, progressive: true })
         .toBuffer();
 
@@ -435,6 +442,8 @@ export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): e
     return {
       id: post.id,
       authorId: post.authorId,
+      expiresAt:post.expiresAt,
+      reaction:callerId ? travelBuddiesStore.getReaction(post.id,callerId):null,
       caption: post.caption,
       mediaUrls: post.mediaUrls,
       destination: post.destination || '',
@@ -460,7 +469,7 @@ export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): e
 
   router.get('/posts', (req: express.Request, res: express.Response) => {
     const caller = getCallerUser(req);
-    const feedType = (req.query.feed as 'explore' | 'following') || 'explore';
+    const feedType = (req.query.feed as 'explore' | 'following' | 'stories' | 'reels') || 'explore';
     const cursor = (req.query.cursor as string) || undefined;
     const limit = Math.min(Math.max(parseInt(req.query.limit as string) || 10, 1), 50);
     const authorId = (req.query.authorId as string) || undefined;
@@ -474,6 +483,7 @@ export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): e
 
     const { posts, nextCursor } = travelBuddiesStore.getPostsFeed({
       type: feedType,
+      tag: typeof req.query.tag==="string"?req.query.tag.slice(0,100):undefined,
       currentUserId: caller?.uid,
       authorId,
       cursor,
@@ -497,15 +507,17 @@ export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): e
 
     const cleanCaption = (caption && typeof caption === 'string') ? caption.trim().slice(0, 2500) : '';
     const cleanMedia = Array.isArray(mediaUrls)
-      ? mediaUrls.filter((u) => typeof u === 'string' && u.startsWith('/uploads/posts/')).slice(0, 10)
+      ? mediaUrls.filter((u) => typeof u === 'string' && /^\/uploads\/posts\/[A-Za-z0-9_-]+\.(?:jpg|jpeg|png|webp|mp4)$/i.test(u)).slice(0, 10)
       : [];
 
+    if(!cleanCaption && !cleanMedia.length)return res.status(400).json({success:false,error:'Add media or a caption.'});
     ensureCommunityProfile(caller);
 
     const now = new Date().toISOString();
     const newPost: CommunityPost = {
       id: `post_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`,
       authorId: caller.uid,
+      ...(req.body.temporary===true ? {expiresAt:Date.now()+86400000}:{}),
       caption: cleanCaption,
       mediaUrls: cleanMedia,
       destination: (destination && typeof destination === 'string') ? destination.trim().slice(0, 60) : undefined,
@@ -530,7 +542,7 @@ export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): e
       return res.status(404).json({ success: false, error: 'Post not found.' });
     }
 
-    if (caller && travelBuddiesStore.isBlocked(post.authorId, caller.uid)) {
+    if ((caller?.uid!==post.authorId && travelBuddiesStore.getProfile(post.authorId)?.isPrivate) || (caller && (travelBuddiesStore.isBlocked(post.authorId,caller.uid)||travelBuddiesStore.isBlocked(caller.uid,post.authorId)))) {
       return res.status(403).json({ success: false, error: 'Cannot view posts from this user.' });
     }
 
@@ -585,7 +597,8 @@ export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): e
       return res.status(404).json({ success: false, error: 'Post not found.' });
     }
 
-    const result = travelBuddiesStore.toggleLike(post.id, caller.uid);
+    const reaction=['like','love','fire','wow'].includes(req.body?.reaction)?req.body.reaction:undefined;
+    const result = travelBuddiesStore.toggleLike(post.id, caller.uid,reaction);
 
     if (result.isLiked && post.authorId !== caller.uid) {
       const callerProfile = ensureCommunityProfile(caller);

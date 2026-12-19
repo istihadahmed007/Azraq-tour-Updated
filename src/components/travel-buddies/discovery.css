@@ -248,3 +248,323 @@
     flex-basis: 100%;
   }
 }
+
+.tb-title,
+.tb-title button,
+.tb-rail button,
+.tb-side button,
+.tb-compose button,
+.tb-compose > div,
+.tb-switch,
+.tb-stories,
+.tb-focus > button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tb-title {
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.tb-title h1 {
+  font-size: clamp(23px, 3vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+.tb-title button,
+.tb-welcome button {
+  padding: 0 16px;
+  font-weight: 700;
+  background: #0758d4;
+  border-radius: 14px;
+  color: white;
+}
+.tb-layout {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 2.6fr) minmax(
+      216px,
+      1.15fr
+    );
+  gap: 22px;
+  align-items: start;
+}
+.tb-center,
+.tb-side,
+.tb-rail {
+  min-width: 0;
+}
+.tb-side,
+.tb-rail {
+  position: sticky;
+  top: calc(var(--navbar-height, 96px) + 16px);
+}
+.tb-rail,
+.tb-side section,
+.tb-stories,
+.tb-compose,
+.tb-welcome,
+.tb-switch,
+.tb-focus {
+  background: #fff;
+  border: 1px solid #dfe8f2;
+  border-radius: 22px;
+  padding: 16px;
+  box-shadow: 0 5px 24px #12254808;
+}
+.tb-rail {
+  padding: 10px;
+}
+.tb-rail button,
+.tb-side button {
+  font-weight: 650;
+  font-size: 15px;
+  width: 100%;
+  padding: 0 12px;
+  border-radius: 12px;
+  color: #344a67;
+}
+.tb-rail button[aria-current],
+.tb-rail button:hover,
+.tb-side button:hover,
+.tb-switch button[aria-pressed="true"] {
+  background: #eaf3ff;
+  color: #065ccd;
+}
+.tb-rail button span,
+.tb-side button span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.tb-rail .tb-me {
+  padding: 12px;
+  border-bottom: 1px solid #edf1f6;
+  margin-bottom: 6px;
+}
+.tb-side section + section {
+  margin-top: 16px;
+}
+.tb-side h2 {
+  font-size: 17px;
+  font-weight: 750;
+  margin-bottom: 8px;
+}
+.tb-side button {
+  padding: 0;
+  font-size: 14px;
+  color: #1156ae;
+}
+.tb-side section:last-child,
+.tb-welcome {
+  background:
+    linear-gradient(90deg, #061b35ee, #08214066),
+    url(/images/hero/buddies.webp) center/cover;
+  color: white;
+}
+.tb-side section:last-child button {
+  color: white;
+}
+.tb-side section:last-child button:hover {
+  background: #ffffff21;
+}
+.tb-stream {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 15px;
+}
+.tb-stories {
+  gap: 18px;
+  overflow-x: auto;
+}
+.tb-stories button {
+  flex: none;
+  width: 74px;
+  font-size: 13px;
+  font-weight: 650;
+}
+.tb-stories button span:first-child {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 5px;
+  border: 3px solid #2484f0;
+  border-radius: 50%;
+  background: #e8f6ff;
+  color: #0758d4;
+}
+.tb-stories button:first-child span {
+  border-style: dashed;
+}
+.tb-stories p {
+  color: #50627a;
+}
+.tb-compose {
+  padding-bottom: 7px;
+}
+.tb-compose > button {
+  width: 100%;
+  text-align: left;
+}
+.tb-compose > button span:last-child {
+  flex: 1;
+  padding: 12px 17px;
+  background: #f2f6fb;
+  border-radius: 30px;
+  color: #485d78;
+}
+.tb-compose > div {
+  margin-top: 14px;
+  padding-top: 6px;
+  border-top: 1px solid #e2ebf5;
+}
+.tb-compose > div button,
+.tb-switch button {
+  flex: 1;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 650;
+  border-radius: 12px;
+}
+.tb-compose > div button:hover {
+  background: #f4f7fb;
+}
+.tb-switch {
+  padding: 5px;
+  border-radius: 16px;
+}
+.tb-welcome {
+  padding: 40px 6%;
+  background-position: 72% 52%;
+}
+.tb-welcome h2 {
+  font-size: 23px;
+  font-weight: 750;
+}
+.tb-welcome p {
+  max-width: 320px;
+  margin: 6px 0 18px;
+  color: white;
+}
+.tb-welcome button {
+  background: white;
+  color: #0b417a;
+}
+.tb-dialog {
+  position: fixed;
+  margin: auto;
+  width: min(92%, 510px);
+  max-height: 85dvh;
+  overflow: auto;
+  padding: 24px;
+  color: #0c2542;
+  background: white;
+  border-radius: 24px;
+}
+.tb-dialog::backdrop {
+  background: #03183299;
+  backdrop-filter: blur(5px);
+}
+.tb-dialog button {
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.tb-dialog textarea,
+.tb-dialog input:not([type="file"]) {
+  padding: 12px;
+  border: 1px solid #d3e0f0;
+  border-radius: 12px;
+  width: 100%;
+}
+.tb-reels {
+  height: 76dvh;
+  overflow: auto;
+  scroll-snap-type: y proximity;
+}
+.tb-reels article {
+  scroll-snap-align: start;
+  margin-bottom: 16px;
+}
+.tb-reels article > div:has(video) {
+  aspect-ratio: auto;
+  height: 51dvh;
+}
+.tb-reels video {
+  object-fit: contain;
+}
+@media (max-width: 1060px) {
+  .tb-layout {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+  .tb-side {
+    grid-column: 2;
+    position: static;
+  }
+}
+@media (max-width: 800px) {
+  .tb-layout {
+    display: block;
+  }
+  .tb-rail {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 5px;
+    margin-bottom: 14px;
+  }
+  .tb-rail button {
+    padding: 6px 0;
+    flex-direction: column;
+    gap: 3px;
+    font-size: clamp(10px, 2.85vw, 13px);
+    position: relative;
+  }
+  .tb-rail b {
+    position: absolute;
+    top: 0;
+    right: 2px;
+    background: #0758d4;
+    color: white;
+    border-radius: 9px;
+    padding: 1px 4px;
+  }
+  .tb-rail .tb-me {
+    display: none;
+  }
+  .tb-side {
+    margin-top: 16px;
+  }
+  .tb-title button {
+    gap: 4px;
+    font-size: 14px;
+    padding: 0 10px;
+  }
+  .tb-stories,
+  .tb-compose {
+    padding: 12px;
+  }
+  .tb-compose > div {
+    gap: 2px;
+  }
+  .tb-compose > div button {
+    gap: 4px;
+    font-size: 13px;
+  }
+  .tb-compose svg {
+    width: 18px;
+  }
+  .tb-compose > button span:last-child {
+    font-size: 14px;
+  }
+  .tb-welcome {
+    background-image:
+      linear-gradient(90deg, #031a34ee, #051f4199),
+      url(/images/hero/buddies.webp);
+  }
+}
+.tb-side section:last-child{background:linear-gradient(125deg,#092e59,#075b87);color:white}
+.tb-focus{scroll-margin:120px 0}
+.tb-stream article{overflow-wrap:anywhere}
+.tb-stream article>div:first-child>div:first-child{min-width:0}
+.tb-stream article>div:first-child button{max-width:100%;overflow-wrap:anywhere}

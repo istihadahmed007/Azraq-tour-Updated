@@ -180,6 +180,27 @@ describe('Travel Buddies Community Social Platform End-to-End Test Suite', () =>
   // 3. SOCIAL FEED: POSTS, LIKES, COMMENTS, SAVES, FOLLOWS
   // =========================================================================
   describe('Social Feed & Engagement', () => {
+    it('separates 24-hour stories, preserves reaction changes and stops serving expired posts', async()=>{
+      const root=baseUrl+'/api/travel-buddies/posts';
+      const send=async(url:string,body:object)=> (await fetch(url,{method:'POST',headers:{Authorization:'Bearer '+userAToken,'Content-Type':'application/json'},body:JSON.stringify(body)})).json();
+      const {post}=await send(root,{temporary:true,caption:'A moment'});
+      expect(post.expiresAt-Date.parse(post.createdAt)).toBeCloseTo(86400000,-2);
+      const ids=async (feed:string)=>(await (await fetch(root+'?feed='+feed)).json()).posts.map((p:any)=>p.id);
+      expect(await ids('stories')).toContain(post.id);
+      expect(await ids('explore')).not.toContain(post.id);
+      const url=root+'/'+post.id;
+      await send(url+'/like',{reaction:'love'});
+      expect((await send(url+'/like',{reaction:'fire'})).likesCount).toBe(1);
+      expect(travelBuddiesStore.getReaction(post.id,userAId)).toBe('fire');
+      travelBuddiesStore.updatePost(post.id,{expiresAt:Date.now()-1});
+      expect((await fetch(url)).status).toBe(404);
+      expect(await ids('stories')).not.toContain(post.id);
+      travelBuddiesStore.deletePost(post.id);
+    });
+    it('rejects invalid MP4 content',async()=>{
+      const r=await fetch(baseUrl+'/api/travel-buddies/upload',{method:'POST',headers:{Authorization:'Bearer '+userAToken,'Content-Type':'application/json'},body:JSON.stringify({dataUrl:'data:video/mp4;base64,SGVsbG8='})});
+      expect(r.status).toBe(400);
+    });
     it('allows User A to publish a travel story with destination', async () => {
       const postRes = await fetch(`${baseUrl}/api/travel-buddies/posts`, {
         method: 'POST',

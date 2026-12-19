@@ -518,13 +518,13 @@ export const TravelBuddyProfileView: React.FC<TravelBuddyProfileViewProps> = ({
                 {posts.map((post) => (
                   <div key={post.id} className="bg-mist border border-line rounded-2xl p-4">
                     {post.mediaUrls && post.mediaUrls.length > 0 && (
-                      <img
+                      post.mediaUrls[0].endsWith('.mp4')?<video controls playsInline src={post.mediaUrls[0]} className='max-h-72 w-full'/>:<img
                         src={post.mediaUrls[0]}
                         alt={post.caption}
                         className="w-full h-44 object-cover rounded-xl mb-3 border border-line"
                       />
                     )}
-                    <p className="text-xs text-ink line-clamp-2">{post.caption}</p>
+                    <p className="text-xs text-ink line-clamp-2"><a href={"/feed?post="+encodeURIComponent(post.id)}>{post.caption || "View post"} →</a></p>
                     <div className="flex items-center justify-between text-xs text-muted mt-3 pt-2 border-t border-line">
                       <span>{new Date(post.createdAt).toLocaleDateString()}</span>
                       <span>{post.likesCount} Likes • {post.commentsCount} Comments</span>

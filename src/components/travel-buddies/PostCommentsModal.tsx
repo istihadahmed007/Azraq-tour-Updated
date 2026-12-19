@@ -295,11 +295,11 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
         {/* =================================================================== */}
         {hasPhotos && (
           <div className="hidden md:flex md:w-1/2 bg-black/90 items-center justify-center relative overflow-hidden border-r border-white/10 select-none">
-            <img
+            {mediaUrls[currentPhotoIndex].endsWith('.mp4')?<video controls playsInline src={mediaUrls[currentPhotoIndex]} className='max-h-72 w-full'/>:<img
               src={mediaUrls[currentPhotoIndex]}
               alt={`Photo ${currentPhotoIndex + 1}`}
               className="max-h-full max-w-full object-contain"
-            />
+            />}
 
             {/* Multiple photos navigation arrows */}
             {mediaUrls.length > 1 && (
