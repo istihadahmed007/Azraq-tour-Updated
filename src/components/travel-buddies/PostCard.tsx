@@ -42,13 +42,35 @@ export const PostCard: React.FC<PostCardProps> = ({
 
   // Sync with incoming post changes
   useEffect(() => {
+    setCurrentReaction(post.user_reaction || null);
+    setLikesCount(post.likes_count || 0);
     setCommentsCount(post.comments_count || 0);
-  }, [post.comments_count]);
+    setIsSaved(post.is_saved || false);
+  }, [post.id, post.user_reaction, post.likes_count, post.comments_count, post.is_saved]);
 
   // Modals
   const [isShareOpen, setIsShareOpen] = useState(false);
   const [showMenu, setShowMenu] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
+  const menuRef = React.useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!showMenu) return;
+    const handleOutside = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setShowMenu(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowMenu(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleEsc);
+    };
+  }, [showMenu]);
 
   const isAuthor = Boolean(user && user.uid === post.user_id);
   const isAzraqOfficial = post.user_id === 'azraq_official_id';
@@ -241,8 +263,10 @@ export const PostCard: React.FC<PostCardProps> = ({
         </div>
 
         {/* Three Dot Options Menu */}
-        <div className="relative">
+        <div className="relative" ref={menuRef}>
           <button
+            type="button"
+            aria-label="Post options"
             onClick={() => setShowMenu((v) => !v)}
             className="w-8 h-8 rounded-full hover:bg-teal-50 flex items-center justify-center text-muted hover:text-ink transition-colors cursor-pointer"
           >

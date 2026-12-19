@@ -1,4 +1,5 @@
 import {BOT, renderPoster} from './buddyPublisher';
+import {seedCommunityTravelers} from './communityTravelersSeed';
 import express from 'express';
 import crypto from 'crypto';
 import path from 'path';
@@ -39,8 +40,18 @@ export interface TravelBuddiesRouteOptions {
 
 export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): express.Router {
   const router = express.Router();
+  let communitySeeded = false;
   router.use((req,res,next) => {
     travelBuddiesStore.refresh();
+    if (!communitySeeded && process.env.NODE_ENV !== 'test') {
+      communitySeeded = true;
+      try {
+        seedCommunityTravelers(travelBuddiesStore);
+      } catch (seedErr) {
+        communitySeeded = false;
+        console.warn('[Travel Buddies] Community traveler seed warning:', seedErr);
+      }
+    }
     res.set('Cache-Control','private, no-store');
     next();
   });
@@ -352,15 +363,16 @@ export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): e
     const suspended = options.suspendedIds?.();
     const profiles = travelBuddiesStore.suggestedProfiles(viewer, BOT)
       .filter(p => !suspended?.has(p.userId));
+    const pageSize = 6;
     // Keep the newest traveler visible while giving older profiles turns on page one.
-    if (profiles.length > 4) {
+    if (profiles.length > pageSize) {
       const turn = Math.floor(Date.now() / 60000) % (profiles.length - 1);
       const rotated = profiles.splice(1, turn);
       profiles.push(...rotated);
     }
     const offset = Math.max(0, Number.parseInt(String(req.query.offset), 10) || 0);
     const start = offset < profiles.length ? offset : 0;
-    const page = profiles.slice(start, start + 4);
+    const page = profiles.slice(start, start + pageSize);
     res.json({success:true, profiles:page.map(p => sanitizeProfile(p,viewer)),
       nextOffset:start + page.length < profiles.length ? start + page.length : 0});
   });
@@ -370,7 +382,10 @@ export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): e
     const search = (req.query.search as string) || undefined;
     const limit = Math.min(Math.max(parseInt(req.query.limit as string) || 20, 1), 50);
 
-    const profiles = travelBuddiesStore.listPublicProfiles(limit, search);
+    const profiles = travelBuddiesStore
+      .listPublicProfiles(limit + 1, search)
+      .filter((p) => p.userId !== BOT)
+      .slice(0, limit);
     res.json({
       success: true,
       profiles: profiles.map((p) => sanitizeProfile(p, caller?.uid)),
@@ -427,7 +442,7 @@ export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): e
       'follow',
       'New Follower',
       `${callerProfile.displayName} started following your travel stories.`,
-      `/travel-buddies?user=${caller.uid}`
+      `/feed?user=${caller.uid}`
     );
 
     res.json({ success: true, isFollowing: true });
@@ -640,7 +655,7 @@ export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): e
         'like',
         'Post Liked',
         `${callerProfile.displayName} liked your travel story.`,
-        `/travel-buddies?post=${post.id}`
+        `/feed?post=${post.id}`
       );
     }
 
@@ -721,7 +736,7 @@ export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): e
         'comment',
         'New Reply',
         `${callerProfile.displayName} replied: "${cleanText.slice(0, 60)}${cleanText.length > 60 ? '...' : ''}"`,
-        `/travel-buddies?post=${post.id}`
+        `/feed?post=${post.id}`
       );
     } else if (post.authorId !== caller.uid) {
       notifyUser(
@@ -730,7 +745,7 @@ export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): e
         'comment',
         'New Comment',
         `${callerProfile.displayName} commented: "${cleanText.slice(0, 60)}${cleanText.length > 60 ? '...' : ''}"`,
-        `/travel-buddies?post=${post.id}`
+        `/feed?post=${post.id}`
       );
     }
 
@@ -845,9 +860,13 @@ export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): e
     const isOrganizer = callerId ? trip.organizerId === callerId : false;
 
     let userRequestStatus: string = 'none';
+    let userRequestId: string | undefined = undefined;
     if (callerId) {
       const myReq = travelBuddiesStore.getTripRequestsForTrip(trip.id).find((r) => r.applicantId === callerId);
-      if (myReq) userRequestStatus = myReq.status;
+      if (myReq) {
+        userRequestStatus = myReq.status;
+        userRequestId = myReq.id;
+      }
     }
 
     const canSeeMeetingNotes = isOrganizer || isApproved;
@@ -881,6 +900,7 @@ export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): e
       isOrganizer,
       isApproved,
       userRequestStatus,
+      userRequestId,
       organizer: organizer ? sanitizeProfile(organizer, callerId) : null,
       approvedTravelers: approvedProfiles,
     };
@@ -1086,7 +1106,7 @@ export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): e
       'trip_request',
       'Join Trip Request',
       `${callerProfile.displayName} requested to join your trip to ${trip.destination}.`,
-      `/travel-buddies?trip=${trip.id}`
+      `/feed?trip=${trip.id}`
     );
 
     res.status(201).json({
@@ -1154,7 +1174,7 @@ export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): e
       action === 'accept'
         ? `${organizerProfile.displayName} accepted your request to join the trip to ${trip.destination}! 🎉`
         : `${organizerProfile.displayName} was unable to accept your request for ${trip.destination}.`,
-      `/travel-buddies?trip=${trip.id}`
+      `/feed?trip=${trip.id}`
     );
 
     const updatedTrip = travelBuddiesStore.getTrip(request.tripId);
@@ -1351,7 +1371,7 @@ export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): e
         'message',
         'New Message',
         `${callerProfile.displayName}: ${cleanText.slice(0, 50)}${cleanText.length > 50 ? '...' : ''}`,
-        `/travel-buddies?chat=${conv.id}`
+        `/feed?chat=${conv.id}`
       );
     }
 

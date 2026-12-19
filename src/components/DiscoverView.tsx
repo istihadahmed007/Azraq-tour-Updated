@@ -1,9 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { Destination, TourPackage } from '../types';
 import { useAuth } from '../context/AuthContext';
 import { usePackages } from '../context/PackageContext';
 import { FlightSearchParams } from './AzraqTripFinder';
-import { VoiceTripModal, StructuredVoiceTripData } from './VoiceTripModal';
+import type { StructuredVoiceTripData } from './VoiceTripModal';
+
+const VoiceTripModal = lazy(() => import('./VoiceTripModal').then((m) => ({ default: m.VoiceTripModal })));
 import { SEOHead } from './SEOHead';
 import { getOrganizationSchema } from '../lib/seo';
 import { PartnerQuickLinks } from './PartnerQuickLinks';
@@ -227,19 +229,23 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
       </div>
 
       {/* Voice Trip Modal */}
-      <VoiceTripModal
-        isOpen={isVoiceModalOpen}
-        onClose={() => setIsVoiceModalOpen(false)}
-        onConfirmPlan={handleConfirmVoicePlan}
-        onSearchFlights={(params) => {
-          if (onSearchFlights) {
-            onSearchFlights(params);
-          } else {
-            window.location.replace('https://flights.azraqtrips.com/?marker=765415&trs=565363&currency=bdt');
-          }
-        }}
-        initialTranscript={voiceInitialTranscript}
-      />
+      {isVoiceModalOpen && (
+        <Suspense fallback={null}>
+          <VoiceTripModal
+            isOpen={isVoiceModalOpen}
+            onClose={() => setIsVoiceModalOpen(false)}
+            onConfirmPlan={handleConfirmVoicePlan}
+            onSearchFlights={(params) => {
+              if (onSearchFlights) {
+                onSearchFlights(params);
+              } else {
+                window.location.replace('https://flights.azraqtrips.com/?marker=765415&trs=565363&currency=bdt');
+              }
+            }}
+            initialTranscript={voiceInitialTranscript}
+          />
+        </Suspense>
+      )}
     </article>
   );
 };

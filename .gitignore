@@ -24,4 +24,5 @@ coverage/
 # User uploaded content
 public/uploads/*
 !public/uploads/.gitkeep
+uploads/
 student_uploads/

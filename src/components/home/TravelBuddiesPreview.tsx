@@ -111,8 +111,8 @@ export const TravelBuddiesPreview: React.FC<TravelBuddiesPreviewProps> = ({
                   <h3 className="text-sm font-semibold text-[#071A33] truncate font-inter">
                     {buddy.displayName}
                   </h3>
-                  <span className="text-xs text-[#086788] font-medium bg-white border border-[#071A33]/10 px-2 py-0.5 rounded-full inline-block mt-0.5">
-                    Registered Member
+                  <span className="text-xs text-[#086788] font-medium bg-white border border-[#071A33]/10 px-2 py-0.5 rounded-full inline-block mt-0.5 truncate max-w-full">
+                    {buddy.homeLocation || 'Bangladesh'}
                   </span>
                 </div>
               </div>

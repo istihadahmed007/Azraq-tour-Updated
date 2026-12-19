@@ -224,7 +224,7 @@ function parseUrlToRoute(): RouteState {
   if (pathname === '/planner' || pathname === '/trip-planner') {
     return { view: 'planner' };
   }
-  if (pathname === '/buddies' || pathname === '/feed' || pathname === '/community') {
+  if (pathname === '/buddies' || pathname === '/feed' || pathname === '/community' || pathname === '/travel-buddies') {
     return { view: 'feed' };
   }
   if (pathname === '/about' || pathname === '/about-us') {
@@ -461,7 +461,7 @@ function AppContent() {
     } else if (view.startsWith('visa-')) {
       targetView = 'visa-detail';
       targetSlug = view.replace('visa-', '');
-    } else if (view === 'buddies' || view === 'community') {
+    } else if (view === 'buddies' || view === 'community' || view === 'travel-buddies') {
       targetView = 'feed';
     } else if (view === 'ai-planner' || view === 'ai-travel-planner') {
       targetView = 'ai-planner';

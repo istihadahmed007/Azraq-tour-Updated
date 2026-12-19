@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import {
   Bell,
   Check,
@@ -7,112 +7,120 @@ import {
   MessageSquare,
   UserPlus,
   Compass,
-  Users,
-  Clock,
-  Sparkles,
+  XCircle,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import {
-  fetchSocialNotifications,
-  markNotificationAsRead,
-  markAllNotificationsAsRead,
-} from '../../lib/travelBuddyQueries';
-import { SocialNotification } from '../../types';
+  apiGetNotifications,
+  apiMarkNotificationRead,
+  apiMarkAllNotificationsRead,
+  type ApiNotification,
+} from '../../lib/communityApi';
 
 interface SocialNotificationsViewProps {
+  onSelectNotificationLink?: (url: string) => void;
   onNavigateTab?: (tab: string) => void;
+  onUnreadChange?: (unreadCount: number) => void;
 }
 
 export const SocialNotificationsView: React.FC<SocialNotificationsViewProps> = ({
+  onSelectNotificationLink,
   onNavigateTab,
+  onUnreadChange,
 }) => {
   const { user, isGuest, openAuthModal, showToast } = useAuth();
-  const [notifications, setNotifications] = useState<SocialNotification[]>([]);
+  const [notifications, setNotifications] = useState<ApiNotification[]>([]);
   const [unreadCount, setUnreadCount] = useState<number>(0);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
-  const loadNotifications = async () => {
-    if (!user) {
+  const loadNotifications = useCallback(async () => {
+    if (!user || isGuest) {
       setNotifications([]);
       setUnreadCount(0);
+      onUnreadChange?.(0);
       setIsLoading(false);
       return;
     }
 
     setIsLoading(true);
     try {
-      const res = await fetchSocialNotifications(user.uid);
+      const res = await apiGetNotifications();
       setNotifications(res.notifications);
       setUnreadCount(res.unreadCount);
+      onUnreadChange?.(res.unreadCount);
     } catch {
       setNotifications([]);
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [user, isGuest, onUnreadChange]);
 
   useEffect(() => {
     loadNotifications();
-  }, [user]);
+  }, [loadNotifications]);
 
-  const handleMarkAsRead = async (notification: SocialNotification) => {
-    if (!user || notification.is_read) return;
+  const handleMarkAsRead = async (notification: ApiNotification) => {
+    if (!user || notification.isRead) return;
 
-    // Optimistic update
+    const nextUnread = Math.max(0, unreadCount - 1);
     setNotifications((prev) =>
-      prev.map((n) => (n.id === notification.id ? { ...n, is_read: true } : n))
+      prev.map((n) => (n.id === notification.id ? { ...n, isRead: true } : n))
     );
-    setUnreadCount((c) => Math.max(0, c - 1));
+    setUnreadCount(nextUnread);
+    onUnreadChange?.(nextUnread);
 
     try {
-      await markNotificationAsRead(notification.id, user.uid);
+      await apiMarkNotificationRead(notification.id);
     } catch {}
   };
 
   const handleMarkAllAsRead = async () => {
     if (!user || unreadCount === 0) return;
 
-    setNotifications((prev) => prev.map((n) => ({ ...n, is_read: true })));
+    setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
     setUnreadCount(0);
+    onUnreadChange?.(0);
 
     try {
-      await markAllNotificationsAsRead(user.uid);
+      await apiMarkAllNotificationsRead();
       showToast('All notifications marked as read.', 'info');
     } catch {}
   };
 
   const getIconForType = (type: string) => {
     switch (type) {
+      case 'follow':
       case 'buddy_request':
         return <UserPlus className="w-4 h-4 text-sea" />;
+      case 'trip_accepted':
       case 'buddy_accepted':
         return <Check className="w-4 h-4 text-emerald-700" />;
+      case 'trip_declined':
+        return <XCircle className="w-4 h-4 text-rose-700" />;
       case 'like':
         return <Heart className="w-4 h-4 text-rose-700 fill-rose-400" />;
       case 'comment':
+      case 'message':
         return <MessageSquare className="w-4 h-4 text-indigo-700" />;
+      case 'trip_request':
       case 'trip_join':
         return <Compass className="w-4 h-4 text-amber-700" />;
-      case 'community_invite':
-        return <Users className="w-4 h-4 text-sea" />;
       default:
         return <Bell className="w-4 h-4 text-sea" />;
     }
   };
 
   const formatTime = (isoString: string) => {
-    try {
-      const diffMs = Date.now() - new Date(isoString).getTime();
-      const mins = Math.floor(diffMs / 60000);
-      if (mins < 1) return 'Just now';
-      if (mins < 60) return `${mins}m ago`;
-      const hrs = Math.floor(mins / 60);
-      if (hrs < 24) return `${hrs}h ago`;
-      const days = Math.floor(hrs / 24);
-      return `${days}d ago`;
-    } catch {
-      return '';
-    }
+    const parsed = new Date(isoString).getTime();
+    if (!isoString || Number.isNaN(parsed)) return '';
+    const diffMs = Math.max(0, Date.now() - parsed);
+    const mins = Math.floor(diffMs / 60000);
+    if (mins < 1) return 'Just now';
+    if (mins < 60) return `${mins}m ago`;
+    const hrs = Math.floor(mins / 60);
+    if (hrs < 24) return `${hrs}h ago`;
+    const days = Math.floor(hrs / 24);
+    return `${days}d ago`;
   };
 
   if (isGuest || !user) {
@@ -125,11 +133,12 @@ export const SocialNotificationsView: React.FC<SocialNotificationsViewProps> = (
           Sign In to View Notifications
         </h3>
         <p className="text-xs text-muted max-w-sm mx-auto mb-5">
-          Get real-time updates when fellow travelers connect with you, react to your stories, or join your trips.
+          Get updates when fellow travelers follow you, comment on your stories, message you, or respond to your trip requests.
         </p>
         <button
+          type="button"
           onClick={() => openAuthModal('login')}
-          className="px-5 py-2 rounded-xl bg-sky-500 hover:bg-teal-800 text-slate-950 font-bold text-xs transition-colors cursor-pointer"
+          className="px-5 py-2.5 min-h-[44px] rounded-xl bg-sea hover:bg-teal-800 text-white font-bold text-xs transition-colors cursor-pointer"
         >
           Sign In / Register
         </button>
@@ -145,7 +154,7 @@ export const SocialNotificationsView: React.FC<SocialNotificationsViewProps> = (
           <Bell className="w-5 h-5 text-sea" />
           <h2 className="text-base font-bold text-ink">Social Notifications</h2>
           {unreadCount > 0 && (
-            <span className="px-2 py-0.5 rounded-full bg-sky-500 text-slate-950 text-xs font-bold">
+            <span className="px-2 py-0.5 rounded-full bg-sea text-white text-xs font-bold">
               {unreadCount} new
             </span>
           )}
@@ -153,8 +162,9 @@ export const SocialNotificationsView: React.FC<SocialNotificationsViewProps> = (
 
         {unreadCount > 0 && (
           <button
+            type="button"
             onClick={handleMarkAllAsRead}
-            className="text-xs font-semibold text-sea hover:text-sea flex items-center gap-1 transition-colors cursor-pointer"
+            className="text-xs font-semibold text-sea hover:underline flex items-center gap-1 transition-colors cursor-pointer min-h-[44px] px-2"
           >
             <CheckCheck className="w-3.5 h-3.5" />
             Mark all read
@@ -181,41 +191,34 @@ export const SocialNotificationsView: React.FC<SocialNotificationsViewProps> = (
             You're all caught up!
           </h3>
           <p className="text-xs text-muted">
-            No unread notifications at the moment.
+            No notifications at the moment.
           </p>
         </div>
       ) : (
         <div className="space-y-2">
           {notifications.map((notif) => (
-            <div
+            <button
+              type="button"
               key={notif.id}
               onClick={() => {
                 handleMarkAsRead(notif);
-                if (notif.action_url && onNavigateTab) {
-                  onNavigateTab(notif.action_url);
+                if (notif.linkUrl) {
+                  if (onSelectNotificationLink) {
+                    onSelectNotificationLink(notif.linkUrl);
+                  } else if (onNavigateTab) {
+                    onNavigateTab(notif.linkUrl);
+                  }
                 }
               }}
-              className={`p-4 rounded-2xl border transition-all flex items-start gap-3 cursor-pointer ${
-                notif.is_read
-                  ? 'bg-white border-line hover:bg-white'
-                  : 'bg-white border-sky-500/30 hover:border-sky-500/60 shadow-md'
+              className={`w-full text-left p-4 rounded-2xl border transition-all flex items-start gap-3 cursor-pointer ${
+                notif.isRead
+                  ? 'bg-white border-line hover:bg-mist/40'
+                  : 'bg-sky-50/40 border-sky-500/30 hover:border-sky-500/60 shadow-sm'
               }`}
             >
-              {/* Actor Avatar / Icon */}
-              <div className="relative shrink-0">
-                <img
-                  src={
-                    notif.actor_avatar ||
-                    `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(
-                      notif.actor_name || 'Traveler'
-                    )}`
-                  }
-                  alt={notif.actor_name || 'User'}
-                  className="w-10 h-10 rounded-full object-cover border border-line bg-mist"
-                />
-                <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-mist border border-line flex items-center justify-center">
-                  {getIconForType(notif.type)}
-                </div>
+              {/* Icon Badge */}
+              <div className="w-10 h-10 rounded-full bg-mist border border-line flex items-center justify-center shrink-0">
+                {getIconForType(notif.type)}
               </div>
 
               {/* Message */}
@@ -225,7 +228,7 @@ export const SocialNotificationsView: React.FC<SocialNotificationsViewProps> = (
                     {notif.title}
                   </h4>
                   <span className="text-xs text-muted whitespace-nowrap">
-                    {formatTime(notif.created_at)}
+                    {formatTime(notif.createdAt)}
                   </span>
                 </div>
                 <p className="text-xs text-muted mt-0.5 line-clamp-2">
@@ -234,10 +237,10 @@ export const SocialNotificationsView: React.FC<SocialNotificationsViewProps> = (
               </div>
 
               {/* Unread Dot */}
-              {!notif.is_read && (
-                <div className="w-2 h-2 rounded-full bg-sky-400 shrink-0 mt-2" />
+              {!notif.isRead && (
+                <div className="w-2.5 h-2.5 rounded-full bg-sea shrink-0 mt-1.5" />
               )}
-            </div>
+            </button>
           ))}
         </div>
       )}

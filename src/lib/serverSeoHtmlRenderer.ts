@@ -1165,7 +1165,7 @@ export function renderSeoPage(pathname: string, htmlTemplate: string): SeoRender
   }
 
   // 18. Trip Planner Workspace Page
-  if (['/feed', '/buddies', '/community'].includes(cleanPath)) {
+  if (['/feed', '/buddies', '/community', '/travel-buddies'].includes(cleanPath)) {
     const title = 'Travel Buddies – Find Travel Companions | Azraq Trips';
     const description = 'Meet travelers from Bangladesh, share destination tips and travel stories, and explore upcoming group trips with the Azraq Trips Travel Buddies community.';
     return {

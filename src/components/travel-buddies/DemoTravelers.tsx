@@ -1,59 +1,112 @@
-import React, { useRef, useState } from "react";
-import { MapPin, X } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { MapPin, Compass, Globe, X } from "lucide-react";
+import { COMMUNITY_TRAVELERS, type CommunityTravelerSeed } from "../../data/communityTravelers";
+import { UserAvatar } from "../UserAvatar";
 
-// Fictional, read-only examples. Never send these IDs to member APIs.
-const travelers = [
-  { id: "demo-nila", name: "Nila Ahmed", city: "Dhaka", place: "Sreemangal", interest: "Photography", bio: "I like slow train rides, early walks through tea gardens and taking portraits in natural light." },
-  { id: "demo-rafi", name: "Rafi Hasan", city: "Chattogram", place: "Bandarban", interest: "Hiking", bio: "A light backpack, a hill trail and a flask of tea are my idea of a perfect weekend." },
-  { id: "demo-tasnim", name: "Tasnim Noor", city: "Sylhet", place: "Cox’s Bazar", interest: "Beach trips", bio: "I plan my coastal trips around morning walks on the beach and a fresh seafood lunch." },
-  { id: "demo-sami", name: "Sami Rahman", city: "Barishal", place: "Tanguar Haor", interest: "River journeys", bio: "I sketch boats and riverside markets. My travel notebook always has room for another sunrise." },
-  { id: "demo-megha", name: "Megha Das", city: "Rajshahi", place: "Sonargaon", interest: "Heritage", bio: "I spend weekends exploring old streets, terracotta buildings and the stories behind local crafts." },
-  { id: "demo-fahim", name: "Fahim Islam", city: "Khulna", place: "Lawachara", interest: "Birdwatching", bio: "I carry binoculars on every forest walk and keep a list of the birds I hear along the way." },
-];
-
-function Portrait({ index, large = false }: { index: number; large?: boolean }) {
-  return <span aria-hidden="true" className="block shrink-0 rounded-full bg-mist ring-1 ring-black/5"
-    style={{
-      width: large ? 112 : 40, height: large ? 112 : 40,
-      backgroundImage: "url(/images/buddy-demos.webp)", backgroundSize: "300% 200%",
-      backgroundPosition: (index % 3) * 50 + "% " + Math.floor(index / 3) * 100 + "%",
-    }} />;
+interface DemoTravelersProps {
+  items?: CommunityTravelerSeed[];
+  onSelectProfile?: (userId: string) => void;
 }
 
-function DemoBadge() {
-  return <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-800">
-    <span aria-hidden="true" className="size-2 rounded-full bg-emerald-500" />AI profile
-  </span>;
-}
-
-export function DemoTravelers() {
-  const dialog = useRef<HTMLDialogElement>(null);
+export function DemoTravelers({ items, onSelectProfile }: DemoTravelersProps) {
+  const list = items && items.length > 0 ? items : COMMUNITY_TRAVELERS.slice(0, 6);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const [index, select] = useState(0);
-  const current = travelers[index];
+  const current = list[index] || list[0];
+
+  // Safari fallback for light-dismiss when native closedby="any" is unsupported
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog || "closedBy" in HTMLDialogElement.prototype) return;
+
+    const handleBackdropClick = (event: MouseEvent) => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      const inside =
+        rect.top <= event.clientY &&
+        event.clientY <= rect.top + rect.height &&
+        rect.left <= event.clientX &&
+        event.clientX <= rect.left + rect.width;
+      if (!inside) dialog.close();
+    };
+
+    dialog.addEventListener("click", handleBackdropClick);
+    return () => dialog.removeEventListener("click", handleBackdropClick);
+  }, []);
+
+  if (!current) return null;
+
   return (
     <>
-      {travelers.map((p, i) => (
-        <button key={p.id} type="button" aria-haspopup="dialog"
-          onClick={() => { select(i); dialog.current?.showModal(); }}
-          className="min-w-0 flex items-center gap-2 p-2 rounded-xl bg-mist hover:bg-sky-100 text-left">
-          <Portrait index={i} />
-          <span className="min-w-0 flex flex-col">
-            <span className="text-sm font-semibold leading-tight break-words">{p.name}</span>
-            <DemoBadge />
-          </span>
+      {list.map((p, i) => {
+        const shortCity = p.homeCity.split(",")[0].trim();
+        return (
+          <button
+            key={p.userId}
+            type="button"
+            aria-haspopup={onSelectProfile ? undefined : "dialog"}
+            onClick={() => {
+              if (onSelectProfile) {
+                onSelectProfile(p.userId);
+              } else {
+                select(i);
+                dialogRef.current?.showModal();
+              }
+            }}
+            className="min-w-0 min-h-11 flex items-center gap-2.5 p-2 rounded-xl bg-mist hover:bg-sky-100 text-left transition-colors"
+          >
+            <UserAvatar name={p.displayName} photoURL={p.avatarUrl} size="sm" />
+            <span className="min-w-0 flex flex-col">
+              <span className="text-sm font-semibold leading-tight truncate text-ink">
+                {p.displayName}
+              </span>
+              <span className="text-xs text-muted truncate">
+                {shortCity} · {p.favoritePlace}
+              </span>
+            </span>
+          </button>
+        );
+      })}
+      <dialog
+        ref={dialogRef}
+        {...({ closedby: "any" } as any)}
+        className="tb-dialog text-center"
+        aria-labelledby="community-traveler-title"
+      >
+        <button
+          type="button"
+          aria-label="Close traveler profile"
+          className="absolute top-2 right-2 grid place-items-center"
+          onClick={() => dialogRef.current?.close()}
+        >
+          <X size={20} />
         </button>
-      ))}
-      <dialog ref={dialog} className="tb-dialog text-center" aria-labelledby="demo-traveler">
-        <button type="button" aria-label="Close AI profile" className="absolute top-2 right-2 grid place-items-center"
-          onClick={() => dialog.current?.close()}><X size={20} /></button>
         <div className="flex flex-col items-center gap-2">
-          <Portrait index={index} large />
-          <DemoBadge />
-          <h2 id="demo-traveler" className="text-xl font-bold">{current.name}</h2>
-          <p className="flex items-center gap-1 text-sm text-slate-600"><MapPin size={16} />{current.city}, Bangladesh</p>
-          <p className="text-sm leading-relaxed my-2">{current.bio}</p>
-          <div className="bg-mist rounded-xl p-3 w-full text-sm font-medium">{current.interest} · {current.place}</div>
-          <p className="text-xs text-slate-600 mt-2">Fictional profile with an AI-generated portrait.</p>
+          <UserAvatar
+            name={current.displayName}
+            photoURL={current.avatarUrl}
+            size="2xl"
+            className="ring-2 ring-line shadow-sm"
+          />
+          <h2 id="community-traveler-title" className="text-xl font-bold text-ink mt-1">
+            {current.displayName}
+          </h2>
+          <p className="text-xs font-semibold text-sea">@{current.username}</p>
+          <p className="flex items-center gap-1 text-sm text-slate-600">
+            <MapPin size={15} />
+            {current.homeCity}
+          </p>
+          <p className="text-sm leading-relaxed my-2 text-ink">{current.bio}</p>
+          <div className="bg-mist rounded-xl p-3 w-full text-xs text-left space-y-2">
+            <div className="flex items-center gap-1.5 font-semibold text-ink">
+              <Compass size={14} className="text-sea shrink-0" />
+              <span>{current.travelStyles.join(" · ")}</span>
+            </div>
+            <div className="flex items-center gap-1.5 text-muted">
+              <Globe size={14} className="text-sea shrink-0" />
+              <span>Visited: {current.destinationsVisited.join(", ")}</span>
+            </div>
+          </div>
         </div>
       </dialog>
     </>

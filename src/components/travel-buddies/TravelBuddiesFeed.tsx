@@ -83,7 +83,7 @@ export const TravelBuddiesFeed: React.FC<Props> = ({
     refresh();
     const timer = setInterval(refresh, 60000);
     if (link)
-      apiGetPost(encodeURIComponent(link)).then((r) => {
+      apiGetPost(link).then((r) => {
         if(live){focus(r.post);markMissing(!r.post)}
       });
     return () => {

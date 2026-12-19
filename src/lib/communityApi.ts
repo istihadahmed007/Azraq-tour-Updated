@@ -180,7 +180,7 @@ export async function apiCreatePost(data: {
 }
 
 export async function apiGetPost(id: string): Promise<{ success: boolean; post?: ApiPost; error?: string }> {
-  const res = await request<{ post: ApiPost }>(`/api/travel-buddies/posts/${id}`);
+  const res = await request<{ post: ApiPost }>(`/api/travel-buddies/posts/${encodeURIComponent(id)}`);
   if (!res.success) return { success: false, error: res.error };
   return { success: true, post: res.data?.post };
 }
@@ -293,8 +293,9 @@ export interface ApiTrip {
   updatedAt: string;
   isOrganizer: boolean;
   isApproved: boolean;
-  userRequestStatus: 'none' | 'pending' | 'accepted' | 'declined';
-  organizer: ApiProfile;
+  userRequestStatus: 'none' | 'pending' | 'accepted' | 'declined' | 'withdrawn';
+  userRequestId?: string;
+  organizer: ApiProfile | null;
   approvedTravelers: ApiProfile[];
 }
 

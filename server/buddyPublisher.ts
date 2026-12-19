@@ -1,4 +1,5 @@
 import { travelBuddiesStore, type CommunityPost } from "./travelBuddiesStore";
+import { seedCommunityTravelers } from "./communityTravelersSeed";
 import sharp from "sharp";
 import path from "node:path";
 export const BOT = "azraq_official_id";
@@ -316,6 +317,7 @@ export function startPublisher() {
     busy = true;
     try {
       travelBuddiesStore.refresh();
+      seedCommunityTravelers(travelBuddiesStore);
       await publish();
     } catch {
       console.warn("[Travel Buddies] Official publication unavailable");

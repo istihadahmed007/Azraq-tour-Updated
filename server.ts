@@ -6014,7 +6014,7 @@ app.use("/api/travel-buddies", travelBuddiesRouter);
 // AZRAQ TRIPS — TRAVEL BUDDIES SOCIAL SYSTEM (Convex/Real Database Endpoints)
 // ============================================================================
 
-const BUDDY_DB_FILE = path.join(DATA_DIR, ".travel_buddies_db.json");
+const BUDDY_DB_FILE = path.join(DATA_DIR, ".travel_buddies_legacy_db.json");
 
 interface TravelBuddiesDbSchema {
   buddyProfiles: Record<string, any>;

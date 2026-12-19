@@ -49,22 +49,42 @@ export const TravelBuddyMessagesView: React.FC<TravelBuddyMessagesViewProps> = (
   const [reportDetails, setReportDetails] = useState('');
 
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
+  const hasAutoSelectedRef = useRef(false);
+
+  useEffect(() => {
+    if (initialConversationId) {
+      setActiveConvId(initialConversationId);
+    }
+  }, [initialConversationId]);
 
   const loadConversations = useCallback(async () => {
     try {
       const list = await apiGetConversations();
       setConversations(list);
-      if (!activeConvId && list.length > 0) {
-        // default select first active conversation
-        const firstActive = list.find((c) => c.status === 'active') || list[0];
-        setActiveConvId(firstActive.id);
+      const targetId = initialConversationId;
+      if (targetId) {
+        const matched = list.find((c) => c.id === targetId);
+        if (matched && matched.status === 'request') {
+          setActiveTab('requests');
+        }
+      }
+      if (!hasAutoSelectedRef.current && !targetId && list.length > 0) {
+        hasAutoSelectedRef.current = true;
+        // Auto-select first conversation on desktop only so mobile back navigation works cleanly
+        if (typeof window !== 'undefined' && window.innerWidth >= 1024) {
+          const firstActive = list.find((c) => c.status === 'active') || list[0];
+          setActiveConvId(firstActive.id);
+          if (firstActive.status === 'request') {
+            setActiveTab('requests');
+          }
+        }
       }
     } catch {
       setConversations([]);
     } finally {
       setIsLoadingConvs(false);
     }
-  }, [activeConvId]);
+  }, [initialConversationId]);
 
   const loadMessages = useCallback(async (convId: string) => {
     setIsLoadingMessages(true);

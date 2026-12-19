@@ -16,6 +16,7 @@ import {
   MatchedTravelBuddy,
   BuddyRequestStatus,
 } from '../types';
+import { COMMUNITY_TRAVELERS } from '../data/communityTravelers';
 
 // Storage keys for offline resilience and local dev caching
 const LOCAL_PROFILES_KEY = 'azraq_travel_buddy_profiles_cache';
@@ -301,8 +302,56 @@ export function filterBuddyProfiles(
 // TRAVEL BUDDIES & SOCIAL PERSISTENCE API FUNCTIONS
 // ----------------------------------------------------
 
+function normalizeBuddyProfile(raw: any): TravelBuddyProfile | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const id = raw.id || raw.userId;
+  if (!id || id === 'azraq_official_id') return null;
+  const destinations = Array.isArray(raw.destinations) && raw.destinations.length > 0
+    ? raw.destinations
+    : Array.isArray(raw.destinationsVisited) && raw.destinationsVisited.length > 0
+      ? raw.destinationsVisited
+      : [];
+  return {
+    id,
+    displayName: raw.displayName || raw.username || 'Traveler',
+    avatarUrl: raw.avatarUrl || '',
+    homeLocation: raw.homeLocation || raw.homeCity || 'Bangladesh',
+    bio: raw.bio || '',
+    destinations,
+    travelStyles: Array.isArray(raw.travelStyles) ? raw.travelStyles : [],
+    languages: Array.isArray(raw.languages) && raw.languages.length > 0 ? raw.languages : ['Bangla', 'English'],
+    travelStart: raw.travelStart,
+    travelEnd: raw.travelEnd,
+    groupSize: typeof raw.groupSize === 'number' ? raw.groupSize : 2,
+    contactPreference: raw.contactPreference || 'In-app only',
+    visibility: raw.visibility || (raw.isPrivate ? 'private' : 'public'),
+    isActive: raw.isActive !== false && !raw.isPrivate,
+    createdAt: raw.createdAt || new Date().toISOString(),
+    updatedAt: raw.updatedAt || raw.createdAt || new Date().toISOString(),
+  };
+}
+
+function getCommunityFallbackBuddies(): TravelBuddyProfile[] {
+  return COMMUNITY_TRAVELERS.map((t) => ({
+    id: t.userId,
+    displayName: t.displayName,
+    avatarUrl: t.avatarUrl,
+    homeLocation: t.homeCity,
+    bio: t.bio,
+    destinations: t.destinationsVisited,
+    travelStyles: t.travelStyles,
+    languages: t.languages,
+    groupSize: 2,
+    contactPreference: 'In-app only',
+    visibility: 'public',
+    isActive: true,
+    createdAt: t.createdAt,
+    updatedAt: t.createdAt,
+  }));
+}
+
 /**
- * Fetch all active public buddy profiles with real database users only
+ * Fetch all active public buddy profiles from the canonical community API
  */
 export async function fetchBuddyProfiles(): Promise<TravelBuddyProfile[]> {
   try {
@@ -314,10 +363,15 @@ export async function fetchBuddyProfiles(): Promise<TravelBuddyProfile[]> {
     if (res.ok) {
       const data = await res.json();
       if (Array.isArray(data.profiles)) {
-        try {
-          localStorage.setItem(LOCAL_PROFILES_KEY, JSON.stringify(data.profiles));
-        } catch {}
-        return data.profiles;
+        const normalized = data.profiles
+          .map(normalizeBuddyProfile)
+          .filter((p: TravelBuddyProfile | null): p is TravelBuddyProfile => Boolean(p));
+        if (normalized.length > 0) {
+          try {
+            localStorage.setItem(LOCAL_PROFILES_KEY, JSON.stringify(normalized));
+          } catch {}
+          return normalized;
+        }
       }
     }
   } catch (err) {
@@ -332,11 +386,8 @@ export async function fetchBuddyProfiles(): Promise<TravelBuddyProfile[]> {
 
     const remoteProfiles: TravelBuddyProfile[] = [];
     snapshot.forEach((docSnap) => {
-      const data = docSnap.data() as TravelBuddyProfile;
-      remoteProfiles.push({
-        ...data,
-        id: docSnap.id,
-      });
+      const normalized = normalizeBuddyProfile({ ...docSnap.data(), id: docSnap.id });
+      if (normalized) remoteProfiles.push(normalized);
     });
 
     if (remoteProfiles.length > 0) {
@@ -351,11 +402,11 @@ export async function fetchBuddyProfiles(): Promise<TravelBuddyProfile[]> {
     const cached = localStorage.getItem(LOCAL_PROFILES_KEY);
     if (cached) {
       const parsed = JSON.parse(cached);
-      if (Array.isArray(parsed)) return parsed;
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
     }
   } catch {}
 
-  return [];
+  return getCommunityFallbackBuddies();
 }
 
 /**

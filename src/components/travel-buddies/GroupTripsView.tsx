@@ -46,6 +46,15 @@ export const GroupTripsView: React.FC<GroupTripsViewProps> = ({ onNavigateToUser
   const [trips, setTrips] = useState<ApiTrip[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
+  // Local YYYY-MM-DD for date inputs (avoids UTC off-by-one in Asia/Dhaka)
+  const localToday = (() => {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  })();
+
   // Filters
   const [searchDestination, setSearchDestination] = useState<string>(destinationFilter || 'All');
   const [searchStyle, setSearchStyle] = useState<string>('All');
@@ -54,6 +63,18 @@ export const GroupTripsView: React.FC<GroupTripsViewProps> = ({ onNavigateToUser
 
   // Modals
   const [isCreateOpen, setIsCreateOpen] = useState<boolean>(create);
+
+  useEffect(() => {
+    if (destinationFilter) {
+      setSearchDestination(destinationFilter);
+    }
+  }, [destinationFilter]);
+
+  useEffect(() => {
+    if (create) {
+      setIsCreateOpen(true);
+    }
+  }, [create]);
   const [joiningTrip, setJoiningTrip] = useState<ApiTrip | null>(null);
   const [joinIntro, setJoinIntro] = useState<string>('');
   const [isSubmittingJoin, setIsSubmittingJoin] = useState<boolean>(false);
@@ -133,15 +154,23 @@ export const GroupTripsView: React.FC<GroupTripsViewProps> = ({ onNavigateToUser
   };
 
   const handleWithdrawRequest = async (trip: ApiTrip) => {
-    // User request is withdrawn
     if (!user) return;
     try {
-      const reqs = await apiGetTripRequests(trip.id);
-      const myReq = reqs.find((r) => r.applicantId === user.uid);
-      if (myReq) {
-        await apiWithdrawTripRequest(myReq.id);
+      let requestId = trip.userRequestId;
+      if (!requestId) {
+        const reqs = await apiGetTripRequests(trip.id);
+        requestId = reqs.find((r) => r.applicantId === user.uid)?.id;
+      }
+      if (!requestId) {
+        showToast('Could not locate your pending join request.', 'error');
+        return;
+      }
+      const res = await apiWithdrawTripRequest(requestId);
+      if (res.success) {
         showToast('Request withdrawn.', 'info');
         loadTrips();
+      } else {
+        showToast(res.error || 'Failed to withdraw request', 'error');
       }
     } catch {
       showToast('Failed to withdraw request', 'error');
@@ -385,9 +414,9 @@ export const GroupTripsView: React.FC<GroupTripsViewProps> = ({ onNavigateToUser
                     {(trip.budgetMin || trip.budgetMax) && (
                       <span className="flex items-center gap-1 text-emerald-700 font-semibold">
                         <DollarSign className="w-3.5 h-3.5" />
-                        {trip.budgetMin ? `৳${trip.budgetMin.toLocaleString()}` : ''}
+                        {trip.budgetMin ? `${trip.currency === 'USD' ? '$' : '৳'}${trip.budgetMin.toLocaleString()}` : ''}
                         {trip.budgetMin && trip.budgetMax ? ' – ' : ''}
-                        {trip.budgetMax ? `৳${trip.budgetMax.toLocaleString()}` : ''} {trip.currency}
+                        {trip.budgetMax ? `${trip.currency === 'USD' ? '$' : '৳'}${trip.budgetMax.toLocaleString()}` : ''} {trip.currency}
                       </span>
                     )}
 
@@ -527,7 +556,7 @@ export const GroupTripsView: React.FC<GroupTripsViewProps> = ({ onNavigateToUser
 
             <div className="bg-mist p-3 rounded-2xl mb-4 text-xs text-muted space-y-1">
               <p><strong>Destination:</strong> {joiningTrip.destination}</p>
-              <p><strong>Organizer:</strong> {joiningTrip.organizer.displayName}</p>
+              <p><strong>Organizer:</strong> {joiningTrip.organizer?.displayName || 'Trip Organizer'}</p>
               <p><strong>Departure:</strong> {new Date(joiningTrip.startDate).toLocaleDateString()}</p>
             </div>
 
@@ -695,7 +724,7 @@ export const GroupTripsView: React.FC<GroupTripsViewProps> = ({ onNavigateToUser
                     type="date"
                     required
                     value={startDate}
-                    min={new Date().toISOString().slice(0, 10)}
+                    min={localToday}
                     onChange={(e) => setStartDate(e.target.value)}
                     className="w-full bg-mist border border-line rounded-xl px-3 py-2 text-sm text-ink focus:outline-none focus:border-[#17BEBB]"
                   />
@@ -706,7 +735,7 @@ export const GroupTripsView: React.FC<GroupTripsViewProps> = ({ onNavigateToUser
                     type="date"
                     required
                     value={endDate}
-                    min={startDate || new Date().toISOString().slice(0, 10)}
+                    min={startDate || localToday}
                     onChange={(e) => setEndDate(e.target.value)}
                     className="w-full bg-mist border border-line rounded-xl px-3 py-2 text-sm text-ink focus:outline-none focus:border-[#17BEBB]"
                   />

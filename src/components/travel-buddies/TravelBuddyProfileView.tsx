@@ -1,4 +1,5 @@
 import { UserAvatar } from '../UserAvatar';
+import { COMMUNITY_TRAVELERS } from '../../data/communityTravelers';
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   User,
@@ -15,6 +16,7 @@ import {
   Globe,
   Tag,
   AlertTriangle,
+  UserX,
   X,
   Camera,
   Check,
@@ -45,12 +47,14 @@ import { AVAILABLE_DESTINATIONS, AVAILABLE_TRAVEL_STYLES, AVAILABLE_LANGUAGES } 
 interface TravelBuddyProfileViewProps {
   userId?: string; // If undefined, views current user's profile
   onStartChat?: (convId: string) => void;
+  onSelectProfile?: (userId: string) => void;
   onClose?: () => void;
 }
 
 export const TravelBuddyProfileView: React.FC<TravelBuddyProfileViewProps> = ({
   userId,
   onStartChat,
+  onSelectProfile,
   onClose,
 }) => {
   const { user, isGuest, openAuthModal, showToast, updateUserProfile } = useAuth();
@@ -125,6 +129,32 @@ export const TravelBuddyProfileView: React.FC<TravelBuddyProfileViewProps> = ({
           setEditStyles(res.profile.travelStyles || []);
           setEditDestinations(res.profile.destinationsVisited || []);
           setEditIsPrivate(res.profile.isPrivate || false);
+        }
+      } else if (!isMe && userId) {
+        const localMatch = COMMUNITY_TRAVELERS.find((t) => t.userId === userId || t.username === userId);
+        if (localMatch) {
+          setProfile({
+            userId: localMatch.userId,
+            username: localMatch.username,
+            displayName: localMatch.displayName,
+            avatarUrl: localMatch.avatarUrl,
+            coverUrl: localMatch.coverUrl,
+            bio: localMatch.bio,
+            homeCity: localMatch.homeCity,
+            languages: localMatch.languages,
+            travelInterests: localMatch.travelInterests,
+            travelStyles: localMatch.travelStyles,
+            destinationsVisited: localMatch.destinationsVisited,
+            isPrivate: false,
+            createdAt: localMatch.createdAt,
+            followersCount: 0,
+            followingCount: 0,
+            isFollowing: false,
+          });
+          setPosts([]);
+          setTrips([]);
+        } else {
+          setProfile(null);
         }
       }
     } catch {
@@ -340,12 +370,12 @@ export const TravelBuddyProfileView: React.FC<TravelBuddyProfileViewProps> = ({
 
       {/* Profile Header Card */}
       <div className="px-6 pb-6 pt-0 relative">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 -mt-16 sm:-mt-20 mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 -mt-12 sm:-mt-14 mb-6">
           {/* Avatar & Identifiers */}
           <div className="flex items-end gap-4">
             <UserAvatar size="2xl" name={profile.displayName} photoURL={profile.avatarUrl}
-              className="border-4 border-line shadow-studio" />
-            <div className="mb-2">
+              className="border-4 border-white shadow-studio shrink-0" />
+            <div className="pt-12 sm:pt-14 pb-1">
               <h1 className="text-2xl font-bold text-ink leading-tight flex items-center gap-2">
                 {profile.displayName}
               </h1>
@@ -392,6 +422,7 @@ export const TravelBuddyProfileView: React.FC<TravelBuddyProfileViewProps> = ({
                   )}
                 </button>
                 {profile.userId!=='azraq_official_id' && <button
+                  type="button"
                   onClick={handleStartChat}
                   className="flex items-center gap-1.5 px-4 py-2 bg-sea hover:bg-teal-800 text-white text-xs font-bold rounded-xl transition-all shadow"
                 >
@@ -399,12 +430,31 @@ export const TravelBuddyProfileView: React.FC<TravelBuddyProfileViewProps> = ({
                   Message
                 </button>}
                 <button
+                  type="button"
                   onClick={() => setShowReportModal(true)}
                   className="p-2 rounded-xl text-muted hover:text-amber-700 hover:bg-teal-50"
                   title="Report user"
+                  aria-label="Report user"
                 >
                   <AlertTriangle className="w-4 h-4" />
                 </button>
+                {profile.userId !== 'azraq_official_id' && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!user || isGuest) {
+                        openAuthModal('login');
+                        return;
+                      }
+                      setShowBlockModal(true);
+                    }}
+                    className="p-2 rounded-xl text-muted hover:text-red-700 hover:bg-teal-50"
+                    title="Block user"
+                    aria-label="Block user"
+                  >
+                    <UserX className="w-4 h-4" />
+                  </button>
+                )}
               </>
             )}
           </div>
@@ -766,19 +816,55 @@ export const TravelBuddyProfileView: React.FC<TravelBuddyProfileViewProps> = ({
                 <p className="text-center py-6 text-muted text-xs">No travelers found.</p>
               ) : (
                 (followersModal || followingModal || []).map((u) => (
-                  <div key={u.userId} className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-teal-50">
-                    <img
-                      src={u.avatarUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(u.displayName)}&background=0047BA&color=fff`}
-                      alt={u.displayName}
-                      className="w-8 h-8 rounded-full object-cover border border-line"
-                    />
+                  <button
+                    type="button"
+                    key={u.userId}
+                    onClick={() => {
+                      setFollowersModal(null);
+                      setFollowingModal(null);
+                      if (onSelectProfile) onSelectProfile(u.userId);
+                    }}
+                    className="w-full text-left flex items-center gap-2.5 p-2 rounded-xl hover:bg-teal-50 transition-colors cursor-pointer"
+                  >
+                    <UserAvatar name={u.displayName} photoURL={u.avatarUrl} size="sm" />
                     <div className="min-w-0 flex-1">
                       <p className="text-xs font-bold text-ink truncate">{u.displayName}</p>
                       <p className="text-xs text-muted truncate">@{u.username}</p>
                     </div>
-                  </div>
+                  </button>
                 ))
               )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Block User Confirmation Modal */}
+      {showBlockModal && (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white border border-line rounded-3xl max-w-md w-full p-6 shadow-studio">
+            <h3 className="text-lg font-bold text-ink mb-2 flex items-center gap-2">
+              <UserX className="w-5 h-5 text-red-700" />
+              Block @{profile.username}?
+            </h3>
+            <p className="text-xs text-muted mb-5 leading-relaxed">
+              They will no longer be able to follow you, view your stories, or send you messages on Azraq Trips.
+            </p>
+            <div className="flex justify-end gap-3">
+              <button
+                type="button"
+                onClick={() => setShowBlockModal(false)}
+                className="px-4 py-2 text-sm rounded-xl text-muted hover:text-ink bg-mist"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleBlockUser}
+                className="px-5 py-2 text-sm rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold"
+              >
+                Block Traveler
+              </button>
             </div>
           </div>
         </div>

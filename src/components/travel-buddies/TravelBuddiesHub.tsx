@@ -11,6 +11,7 @@ import {
   AVAILABLE_TRAVEL_STYLES,
 } from "../../lib/travelBuddyQueries";
 import { ALL_DESTINATIONS } from "../../data/destinationsData";
+import { COMMUNITY_TRAVELERS } from "../../data/communityTravelers";
 import { filterPlans, commonPreferences } from "../../lib/buddyDiscovery";
 import "./discovery.css";
 
@@ -86,32 +87,46 @@ export const TravelBuddiesHub: React.FC<TravelBuddiesHubProps> = ({
   const { user, isGuest, openAuthModal, logout, showToast } = useAuth();
   const { navbarHeight } = useNavbar();
 
-  // Normalize legacy tab names
+  // Normalize legacy tab names & URL deep links (?user=, ?trip=, ?chat=, ?post=)
+  const initialQuery = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : new URLSearchParams();
+  const initialUserParam = initialQuery.get("user");
+  const initialTripParam = initialQuery.get("trip");
+  const initialChatParam = initialQuery.get("chat");
+  const hasPostParam = initialQuery.has("post");
+
   const normalizedInitialTab: CommunityTab =
-    initialTab === "discover" &&
-    !new URLSearchParams(location.search).has("post")
-      ? "discover"
-      : initialTab === "stories"
-        ? "feed"
-        : initialTab === "profile"
-          ? "profile"
-          : initialTab === "trips"
-            ? "trips"
-            : initialTab === "messages"
-              ? "messages"
-              : initialTab === "notifications"
-                ? "notifications"
-                : initialTab === "moderation"
-                  ? "moderation"
-                  : "feed";
+    initialUserParam
+      ? "profile"
+      : initialChatParam
+        ? "messages"
+        : initialTripParam
+          ? "trips"
+          : initialTab === "discover" && !hasPostParam
+            ? "discover"
+            : initialTab === "stories"
+              ? "feed"
+              : initialTab === "profile"
+                ? "profile"
+                : initialTab === "trips"
+                  ? "trips"
+                  : initialTab === "messages"
+                    ? "messages"
+                    : initialTab === "notifications"
+                      ? "notifications"
+                      : initialTab === "moderation"
+                        ? "moderation"
+                        : "feed";
 
   const [activeTab, setActiveTab] =
     useState<CommunityTab>(normalizedInitialTab);
   const [selectedProfileUserId, setSelectedProfileUserId] = useState<
     string | null
-  >(null);
+  >(initialUserParam);
   const [activeChatId, setActiveChatId] = useState<string | undefined>(
-    undefined,
+    initialChatParam || undefined,
+  );
+  const [focusedTripId, setFocusedTripId] = useState<string | undefined>(
+    initialTripParam || undefined,
   );
 
   // Counters
@@ -192,15 +207,38 @@ export const TravelBuddiesHub: React.FC<TravelBuddiesHubProps> = ({
     ])
       .then(([profiles, plans, me]) => {
         if (!live) return;
-        setPeople(
-          profiles.filter(
-            (p) =>
-              p.userId !== user?.uid &&
-              !p.isPrivate &&
-              !p.isBlocked &&
-              !p.hasBlocked,
-          ),
+        const eligible = profiles.filter(
+          (p) =>
+            p.userId !== user?.uid &&
+            p.userId !== "azraq_official_id" &&
+            !p.isPrivate &&
+            !p.isBlocked &&
+            !p.hasBlocked,
         );
+        if (activeTab !== "network" && eligible.length === 0) {
+          setPeople(
+            COMMUNITY_TRAVELERS.map((t) => ({
+              userId: t.userId,
+              username: t.username,
+              displayName: t.displayName,
+              avatarUrl: t.avatarUrl,
+              coverUrl: t.coverUrl,
+              bio: t.bio,
+              homeCity: t.homeCity,
+              languages: t.languages,
+              travelInterests: t.travelInterests,
+              travelStyles: t.travelStyles,
+              destinationsVisited: t.destinationsVisited,
+              isPrivate: false,
+              createdAt: t.createdAt,
+              followersCount: 0,
+              followingCount: 0,
+              isFollowing: false,
+            })),
+          );
+        } else {
+          setPeople(eligible);
+        }
         setUpcomingTrips(plans);
         setMine(me?.profile);
       })
@@ -221,6 +259,7 @@ export const TravelBuddiesHub: React.FC<TravelBuddiesHubProps> = ({
     )
       return openAuthModal("login");
     setTrip(plan);
+    setFocusedTripId(plan?.id);
     setCreate(creating);
     setSelectedProfileUserId(null);
     setActiveChatId(undefined);
@@ -664,7 +703,7 @@ export const TravelBuddiesHub: React.FC<TravelBuddiesHubProps> = ({
               <GroupTripsView
                 create={create}
                 destinationFilter={trip?.destination}
-                focusTrip={trip?.id}
+                focusTrip={trip?.id || focusedTripId}
                 onNavigateToUserProfile={handleViewUserProfile}
               />
             )}
@@ -680,15 +719,27 @@ export const TravelBuddiesHub: React.FC<TravelBuddiesHubProps> = ({
             {/* When Tab is NOTIFICATIONS */}
             {activeTab === "notifications" && (
               <SocialNotificationsView
+                onUnreadChange={setUnreadNotifsCount}
                 onSelectNotificationLink={(url) => {
                   if (url.includes("chat=")) {
                     const match = url.match(/chat=([^&]+)/);
-                    if (match) handleStartChatWithUser(match[1]);
+                    if (match) handleStartChatWithUser(decodeURIComponent(match[1]));
                   } else if (url.includes("trip=")) {
+                    const match = url.match(/trip=([^&]+)/);
+                    setFocusedTripId(match ? decodeURIComponent(match[1]) : undefined);
                     setActiveTab("trips");
                   } else if (url.includes("user=")) {
                     const match = url.match(/user=([^&]+)/);
-                    if (match) handleViewUserProfile(match[1]);
+                    if (match) handleViewUserProfile(decodeURIComponent(match[1]));
+                  } else if (url.includes("post=")) {
+                    const match = url.match(/post=([^&]+)/);
+                    if (match && typeof window !== "undefined") {
+                      const nextUrl = new URL(window.location.href);
+                      nextUrl.searchParams.set("post", decodeURIComponent(match[1]));
+                      window.history.replaceState(window.history.state, "", nextUrl);
+                      refreshFeed((k) => k + 1);
+                    }
+                    setActiveTab("feed");
                   } else {
                     setActiveTab("feed");
                   }
@@ -701,6 +752,7 @@ export const TravelBuddiesHub: React.FC<TravelBuddiesHubProps> = ({
               <TravelBuddyProfileView
                 userId={selectedProfileUserId || undefined}
                 onStartChat={handleStartChatWithUser}
+                onSelectProfile={handleViewUserProfile}
                 onClose={() => {
                   setSelectedProfileUserId(null);
                   setActiveTab(selectedProfileUserId ? previous : "discover");

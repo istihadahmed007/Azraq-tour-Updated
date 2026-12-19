@@ -257,7 +257,7 @@ export class TravelBuddiesStore {
   }
 
   public saveToDisk() {
-    const tmp = DB_FILE + '.tmp.' + process.pid + '.' + Date.now();
+    const tmp = DB_FILE + '.tmp.' + process.pid + '.' + Date.now() + '.' + Math.random().toString(36).slice(2, 8);
     try {
       fs.mkdirSync(path.dirname(DB_FILE), {recursive:true});
       fs.writeFileSync(tmp, JSON.stringify(this.data), {flag:'wx', mode:0o600});
