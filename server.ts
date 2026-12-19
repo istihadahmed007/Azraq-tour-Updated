@@ -1506,7 +1506,7 @@ app.get('/api/hotels/places', async (req, res) => {
   if (++bucket.count > 60) return res.status(429).json([]);
   try {
     const params = new URLSearchParams({query, language:'en'});
-    const response = await fetch('https://azraqtrips.nuitee.link/v1/places/search?' + params,
+    const response = await fetch('https://hotel.azraqtrips.com/v1/places/search?' + params,
       {redirect:'error', signal:AbortSignal.timeout(6000)});
     if (!response.ok) throw new Error();
     const {predictions} = await response.json();
@@ -1521,7 +1521,7 @@ app.get('/api/hotels/places', async (req, res) => {
 
 // 1. Health check
 app.get(["/api/health", "/healthz"], (req, res) => {
-  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.15", time: new Date().toISOString() });
+  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.16", time: new Date().toISOString() });
 });
 
 // Helper function to build dynamic, tailored, high-detail itineraries when external API tiers are exhausted

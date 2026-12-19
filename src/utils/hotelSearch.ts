@@ -39,7 +39,7 @@ export function readHotelQuery(query: string, today: string): HotelSearch | unde
   return { city, checkIn, checkOut, guests, rooms };
 }
 
-export const HOTEL_SITE = 'https://azraqtrips.nuitee.link/';
+export const HOTEL_SITE = 'https://hotel.azraqtrips.com/';
 
 export function hotelBookingUrl(placeId: string, stay: HotelSearch, today: string) {
   if (!/^[\w-]{10,250}$/.test(placeId) || !readHotelQuery(hotelQuery(stay), today)) return;
