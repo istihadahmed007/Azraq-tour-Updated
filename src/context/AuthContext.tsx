@@ -418,10 +418,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     async (credentialToken: string): Promise<{ success: boolean; error?: string }> => {
       try {
         setIsLoading(true);
-        const apiRes = await safeFetchJson('/api/auth/google', {
+        const android = credentialToken.startsWith('android:');
+        const apiRes = await safeFetchJson(android ? '/api/auth/android-code' : '/api/auth/google', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ idToken: credentialToken, credential: credentialToken }),
+          body: JSON.stringify(android ? {code:credentialToken.slice(8)} : { idToken: credentialToken, credential: credentialToken }),
         });
 
         if (!apiRes.ok || !apiRes.data?.user || !apiRes.data?.token) {

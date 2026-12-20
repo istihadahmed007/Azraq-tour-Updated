@@ -269,10 +269,10 @@ export const Footer: React.FC<FooterProps> = ({
               <img src="/icons/icon-192.png?v=08c" alt="" width="56" height="56" loading="lazy" className="h-14 w-14 shrink-0 rounded-2xl bg-white shadow-sm" />
               <div>
                 <h3 className="text-lg font-bold leading-tight text-[#071A33]">Azraq Trips for Android</h3>
-                <p className="mt-1 text-sm text-slate-600">Android 8.0+ · v1.0.0 · 113 KB</p>
+                <p className="mt-1 text-sm text-slate-600">Android 8.0+ · v1.1.0 · 113 KB</p>
               </div>
             </div>
-            <a href="/downloads/AzraqTrips-1.0.0.apk" download="AzraqTrips-1.0.0.apk"
+            <a href="/downloads/AzraqTrips-1.1.0.apk" download="AzraqTrips-1.1.0.apk"
               className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#075985] px-5 py-3 text-sm font-bold !text-white transition-colors hover:bg-[#0c4a6e] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-700">
               <Download size={19} aria-hidden="true" />
               Download APK

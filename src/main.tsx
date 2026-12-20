@@ -1,3 +1,4 @@
+import { BrowserGoogle } from './components/AndroidGoogle';
 import {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
@@ -48,11 +49,11 @@ if (typeof window !== 'undefined') {
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    {new URLSearchParams(location.search).get("android-login")==="1" ? <BrowserGoogle/> : <App />}
   </StrictMode>,
 );
 
-initNexus();
+if (!location.search.includes("android-login")) initNexus();
 
 // Register Service Worker for PWA
 if ('serviceWorker' in navigator) {

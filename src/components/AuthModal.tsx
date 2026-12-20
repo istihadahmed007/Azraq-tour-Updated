@@ -1,4 +1,5 @@
-import { androidWebView } from '../lib/androidWebView';
+import {AndroidGoogle} from "./AndroidGoogle";
+import { nativeAndroid, androidWebView } from '../lib/androidWebView';
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useAuth } from '../context/AuthContext';
@@ -689,7 +690,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   </p>
                 </div>
 
-                {androidWebView ? (
+                {nativeAndroid ? <AndroidGoogle/> : androidWebView ? (
                   <p className="rounded-xl bg-sky-50 p-3 text-sm text-sky-950">
                     Use email in the Android app. For Google sign-in, open www.azraqtrips.com in Chrome.
                   </p>
@@ -900,7 +901,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   </p>
                 </div>
 
-                {androidWebView ? (
+                {nativeAndroid ? <AndroidGoogle/> : androidWebView ? (
                   <p className="rounded-xl bg-sky-50 p-3 text-sm text-sky-950">
                     Use email in the Android app. For Google sign-in, open www.azraqtrips.com in Chrome.
                   </p>
@@ -1045,7 +1046,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   </p>
                 </div>
 
-                {androidWebView ? (
+                {nativeAndroid ? <AndroidGoogle/> : androidWebView ? (
                   <p className="rounded-xl bg-sky-50 p-3 text-sm text-sky-950">
                     Use email in the Android app. For Google sign-in, open www.azraqtrips.com in Chrome.
                   </p>

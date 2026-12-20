@@ -1,3 +1,5 @@
+import {issueAndroidCode,takeAndroidCode} from "./server/androidCodes";
+import firebaseProject from "./firebase-applet-config.json";
 import { localVoice, voiceFailure, voiceWav } from './server/voiceAudio';
 import { HOTEL_SITE, hotelBookingUrl, readHotelQuery } from './src/utils/hotelSearch';
 import "dotenv/config";
@@ -1024,6 +1026,14 @@ app.post("/api/auth/verify-email-otp", (req, res) => {
 });
 
 // 7. Google One-Click Auth Endpoint
+app.post("/api/auth/android-code", (req,res) => {
+  res.set("Cache-Control","no-store");
+  const email = takeAndroidCode(req.body?.code);
+  const user = email && usersStore.get(email);
+  if (!user || user.isSuspended) return res.status(401).json({error:"Invalid or expired code. Sign in with Google again."});
+  return res.json({success:true,user:sanitizeUserPayload(user),token:issueSessionToken(user)});
+});
+
 app.post("/api/auth/google", async (req, res) => {
   try {
     const idToken = req.body?.idToken || req.body?.credential || req.body?.token;
@@ -1044,7 +1054,7 @@ app.post("/api/auth/google", async (req, res) => {
       );
       if (tokenInfoRes.ok) {
         const tokenInfo: any = await tokenInfoRes.json();
-        if (tokenInfo.email && (tokenInfo.email_verified === "true" || tokenInfo.email_verified === true)) {
+        if (tokenInfo.aud === firebaseProject.oAuthClientId && tokenInfo.email && (tokenInfo.email_verified === "true" || tokenInfo.email_verified === true)) {
           tokenEmail = tokenInfo.email.trim().toLowerCase();
           tokenName = tokenInfo.name || tokenEmail.split("@")[0].replace(/[._]/g, " ");
           tokenPicture = tokenInfo.picture || "";
@@ -1121,6 +1131,9 @@ app.post("/api/auth/google", async (req, res) => {
       }
     }
 
+    res.set("Cache-Control","no-store");
+    if (existingUser.isSuspended) return res.status(403).json({error:"Account suspended."});
+    if (req.body.androidHandoff === true) return res.json({code:issueAndroidCode(normalizedEmail)});
     const token = issueSessionToken(existingUser);
 
     res.json({
@@ -1588,7 +1601,7 @@ app.get(['/api/hotels/places', '/hotels', '/hotel', '/resorts'], async (req, res
 
 // 1. Health check
 app.get(["/api/health", "/healthz"], (req, res) => {
-  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.32", time: new Date().toISOString() });
+  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.33", time: new Date().toISOString() });
 });
 
 // Helper function to build dynamic, tailored, high-detail itineraries when external API tiers are exhausted
@@ -9516,6 +9529,10 @@ async function startServer() {
       }
     }
   } else {
+    app.get("/downloads/AzraqTrips-1.1.0.apk", (_req,res) => {
+      res.type("application/vnd.android.package-archive");
+      res.download(path.join(distPath,"downloads","AzraqTrips-1.1.0.apk"));
+    });
     app.get("/downloads/AzraqTrips-1.0.0.apk", (_req, res) => {
       res.type("application/vnd.android.package-archive");
       res.download(path.join(distPath, "downloads", "AzraqTrips-1.0.0.apk"));

@@ -1,4 +1,4 @@
-import { androidWebView } from '../lib/androidWebView';
+import { nativeAndroid, androidWebView } from '../lib/androidWebView';
 import { deviceSpeech } from '../lib/deviceSpeech';
 import React, { useState, useEffect, useRef } from 'react';
 import {
@@ -234,11 +234,35 @@ export const VoiceTripModal: React.FC<VoiceTripModalProps> = ({
     }
   };
 
+  const [phoneSpeech, setPhoneSpeech] = useState(nativeAndroid);
+  useEffect(() => {
+    if (!nativeAndroid || !isOpen) return;
+    function receive(ev: Event) {
+      const { text, unavailable } = (ev as CustomEvent).detail;
+      if (unavailable) {
+        setPhoneSpeech(false);
+        setNotice(bn ? 'ফোনের ভয়েস সার্ভিস নেই। ডিভাইস মাইক ব্যবহার করুন।' : 'Phone speech unavailable. Try Device mic.');
+      } else if (typeof text === 'string' && text.trim()) {
+        setTypedInput(prev => [prev, text.trim()].filter(Boolean).join(' '));
+        setNotice(bn ? 'লেখা দেখে পাঠান।' : 'Review your message below and press Send.');
+        requestAnimationFrame(() => document.getElementById('voice-text-fallback-input')?.scrollIntoView({block:'nearest'}));
+      } else setNotice(bn ? 'আবার চেষ্টা করুন।' : 'Try speaking again.');
+    }
+    window.addEventListener('azraq-dictation', receive);
+    return () => window.removeEventListener('azraq-dictation', receive);
+  }, [isOpen,bn]);
+
   const handleOrbTap = async () => {
     if (isThinking) return;
 
     if (isSpeaking) {
       stopSpeaking();
+      return;
+    }
+
+    if (phoneSpeech && !isListening) {
+      setNotice('');
+      window.location.assign(bn ? 'azraqvoice://bn' : 'azraqvoice://en');
       return;
     }
 
@@ -601,7 +625,11 @@ export const VoiceTripModal: React.FC<VoiceTripModalProps> = ({
 
           {/* Crisp Single Status Line */}
           <p className="text-sm font-semibold text-[#111322] mt-1">{converting ? (bn ? 'কথা থেকে লেখা তৈরি হচ্ছে…' : 'Converting speech to text…') : deviceMode && isListening ? (bn ? 'শেষ করতে আবার চাপুন' : 'Tap again to finish') : statusText}</p>
-          {androidWebView ? (
+          {nativeAndroid && <button type="button" className="mt-1 min-h-11 rounded-xl px-3 text-sm font-semibold text-sky-900 bg-sky-50"
+            disabled={isListening || isThinking || isSpeaking} onClick={() => {setPhoneSpeech(!phoneSpeech); setNotice('');}}>
+            {phoneSpeech ? (bn ? 'বিকল্প ডিভাইস মাইক · ৬৫ এমবি' : 'Try Device mic · 65 MB') : (bn ? 'ফোনের ভয়েস সার্ভিস' : 'Use phone speech')}
+          </button>}
+          {phoneSpeech ? null : androidWebView ? (
             <p className="mt-2 text-sm text-sky-900" id="android-mic-note">
               {bn ? 'ডিভাইস মাইক · প্রথমবার প্রায় ৬৫ এমবি। কথা শেষ হলে আবার চাপুন।' : 'Device mic · ~65 MB first use. Tap again to finish.'}
             </p>
