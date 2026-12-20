@@ -89,11 +89,17 @@ describe('Azraq Account Profile Picture Upload & Persistence Suite', () => {
     expect(data.url.length).toBeGreaterThan(0);
 
     if (data.url.startsWith('/uploads/')) {
-      const { avatarDir, communityDir } = await import('../../server/communityStorage');
+      const { avatarDir, communityDir, postUploadsDir } = await import('../../server/communityStorage');
       const fs = await import('node:fs');
       const path = await import('node:path');
       expect(avatarDir).toBe(path.join(communityDir, 'uploads', 'avatars'));
       const stored = fs.readFileSync(path.join(avatarDir, path.basename(data.url)));
+      expect(data.url).toMatch(/^\/uploads\/posts\/avatar_/);
+      const media = path.join(postUploadsDir, path.basename(data.url));
+      expect(fs.readFileSync(media)).toEqual(stored);
+      const legacy = await fetch(baseUrl + data.url.replace('/posts/', '/') + '?t=123');
+      expect(Buffer.from(await legacy.arrayBuffer())).toEqual(stored);
+      fs.unlinkSync(media);
       const img = await fetch(baseUrl + data.url);
       expect(img.headers.get('content-type')).toBe('image/jpeg');
       expect(Buffer.from(await img.arrayBuffer()).equals(stored)).toBe(true);

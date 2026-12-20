@@ -69,9 +69,12 @@ const PORT = Number(process.env.PORT) || 3000;
 
 prepareAccountStorage();
 function removeLocalAvatar(uid: string, url?: string) {
-  if (!url?.startsWith(`/uploads/avatar_${uid}_`) || !/^\/uploads\/avatar_[\w-]+\.jpg$/.test(url)) return;
-  for (const directory of [avatarDir, uploadsDir]) {
-    try { fs.rmSync(path.join(directory, path.basename(url)), {force:true}); }
+  const pathname = url?.split(/[?#]/, 1)[0];
+  if (!pathname || !/^\/uploads\/(?:posts\/)?avatar_[\w-]+\.jpg$/.test(pathname)) return;
+  const name = path.basename(pathname);
+  if (!name.startsWith(`avatar_${uid}_`) || !/^\d+\.jpg$/.test(name.slice(uid.length + 8))) return;
+  for (const directory of [avatarDir, uploadsDir, postUploadsDir]) {
+    try { fs.rmSync(path.join(directory, name), {force:true}); }
     catch { console.warn("Could not remove previous avatar"); }
   }
 }
@@ -116,6 +119,20 @@ app.use("/uploads/posts", express.static(postUploadsDir, {
     res.setHeader("Content-Security-Policy", "sandbox; default-src 'none'; frame-ancestors 'self'");
   },
 }));
+// Serve exact avatar names from either generation of storage after a release swap.
+app.get(['/uploads/:name', '/uploads/posts/:name'], (req, res, next) => {
+  const name = req.params.name;
+  if (!/^avatar_[\w-]+_\d+\.jpg$/.test(name)) return next();
+  for (const dir of [postUploadsDir, avatarDir, uploadsDir]) {
+    const file = path.join(dir, name);
+    if (fs.existsSync(file)) {
+      res.setHeader("Content-Security-Policy", "sandbox; default-src 'none'");
+      return res.sendFile(file);
+    }
+  }
+  res.setHeader("Cache-Control", "no-store");
+  return res.sendStatus(404);
+});
 // Keep previously uploaded media reachable at the original URLs.
 app.use("/uploads", express.static(avatarDir, {
   index: false,
@@ -1571,7 +1588,7 @@ app.get(['/api/hotels/places', '/hotels', '/hotel', '/resorts'], async (req, res
 
 // 1. Health check
 app.get(["/api/health", "/healthz"], (req, res) => {
-  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.29", time: new Date().toISOString() });
+  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.30", time: new Date().toISOString() });
 });
 
 // Helper function to build dynamic, tailored, high-detail itineraries when external API tiers are exhausted
@@ -8119,6 +8136,7 @@ app.post("/api/upload/avatar", requireAuth, async (req, res) => {
     if (remove === true) {
       const userRecord = usersStore.get(authUser.email.toLowerCase());
       if (userRecord) {
+        removeLocalAvatar(authUser.uid, userRecord.photoURL);
         userRecord.photoURL = "";
         userRecord.updatedAt = new Date().toISOString();
         usersStore.set(userRecord.email.toLowerCase(), userRecord);
@@ -8246,8 +8264,16 @@ app.post("/api/upload/avatar", requireAuth, async (req, res) => {
     // The URL stays compatible with both old and new avatar storage.
     if (!finalUrl) {
       const filename = `avatar_${authUser.uid}_${Date.now()}.jpg`;
-      fs.writeFileSync(path.join(avatarDir, filename), optimizedBuffer, {flag:"wx"});
-      finalUrl = `/uploads/${filename}`;
+      // Use the same media storage and public path as working cover photos.
+      const mediaPath = path.join(postUploadsDir, filename);
+      fs.writeFileSync(mediaPath, optimizedBuffer, {flag:"wx"});
+      try {
+        fs.copyFileSync(mediaPath, path.join(avatarDir, filename), fs.constants.COPYFILE_EXCL);
+      } catch (error) {
+        fs.rmSync(mediaPath, {force:true});
+        throw error;
+      }
+      finalUrl = `/uploads/posts/${filename}`;
     }
 
     const userRecord = usersStore.get(authUser.email.toLowerCase());
