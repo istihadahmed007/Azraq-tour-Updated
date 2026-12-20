@@ -1,3 +1,4 @@
+import {readVoiceResponse} from '../lib/voiceResponse';
 import { nativeAndroid, androidWebView } from '../lib/androidWebView';
 import { deviceSpeech } from '../lib/deviceSpeech';
 import React, { useState, useEffect, useRef } from 'react';
@@ -176,6 +177,7 @@ export const VoiceTripModal: React.FC<VoiceTripModalProps> = ({
     setBlocked(false);
     setLimited(false);
     setAiAction(null);
+    setAiReply('');
     setIsThinking(true);
     if (clean) setLastHeard(clean);
 
@@ -183,7 +185,7 @@ export const VoiceTripModal: React.FC<VoiceTripModalProps> = ({
       const res = await fetch('/api/ai/voice-turn', {
         signal: controller.signal,
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/x-ndjson' },
         body: JSON.stringify({
           text: clean,
           audioBase64: opts.audioBase64,
@@ -194,7 +196,9 @@ export const VoiceTripModal: React.FC<VoiceTripModalProps> = ({
         }),
       });
 
-      const data = await res.json();
+      const data = await readVoiceResponse(res, text => {
+        if (!controller.signal.aborted) setAiReply(text);
+      });
       if (controller.signal.aborted) return;
       if (!res.ok) throw new Error('Voice unavailable');
       setLimited(Boolean(data.fallback));
@@ -424,6 +428,8 @@ export const VoiceTripModal: React.FC<VoiceTripModalProps> = ({
       ? selectedLang === 'bn-BD'
         ? 'শুনছি...'
         : 'Listening...'
+      : orbState === 'thinking' && aiReply && !converting
+      ? (bn ? 'উত্তর প্রস্তুত' : 'Answer ready')
       : orbState === 'thinking'
       ? selectedLang === 'bn-BD'
         ? 'ভাবছি...'
@@ -657,6 +663,12 @@ export const VoiceTripModal: React.FC<VoiceTripModalProps> = ({
           )}
 
           {/* Clean Short AI Reply + Single Optional Action */}
+          {aiReply && isThinking && !converting && (
+            <div role="status" className="mt-4 rounded-2xl bg-sky-50 p-4 text-left text-sm text-slate-900">
+              <p>{aiReply}</p>
+              <p className="mt-2 text-xs text-sky-800">{bn ? 'অডিও তৈরি হচ্ছে…' : 'Preparing audio…'}</p>
+            </div>
+          )}
           {aiReply && !isThinking && (
             <div className="mt-4 w-full rounded-[20px] bg-[#f4f9fc] border border-[#d8e5ed] p-4 text-left space-y-3 animate-fadeIn">
               <p className="text-sm text-[#111322] leading-relaxed font-medium">

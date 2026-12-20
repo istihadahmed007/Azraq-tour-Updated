@@ -1601,7 +1601,7 @@ app.get(['/api/hotels/places', '/hotels', '/hotel', '/resorts'], async (req, res
 
 // 1. Health check
 app.get(["/api/health", "/healthz"], (req, res) => {
-  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.34", time: new Date().toISOString() });
+  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.35", time: new Date().toISOString() });
 });
 
 // Helper function to build dynamic, tailored, high-detail itineraries when external API tiers are exhausted
@@ -2461,14 +2461,14 @@ Output strictly valid JSON matching the schema:
 });
 
 const speechModel = process.env.GEMINI_TTS_MODEL?.trim() || "gemini-2.5-flash-preview-tts";
-async function synthesizeGeminiVoiceWav(text: string) {
+async function synthesizeGeminiVoiceWav(text: string, signal: AbortSignal) {
   const response = await getGenAI().models.generateContent({
     model: speechModel,
     contents: [{ role: "user", parts: [{ text: "Read this aloud naturally: " + text.slice(0,480) }] }],
     config: {
       responseModalities: ["AUDIO"],
       speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } },
-      abortSignal: AbortSignal.timeout(10000),
+      abortSignal: signal,
     },
   });
   const audio = response.candidates?.[0]?.content?.parts?.find(part => part.inlineData?.data)?.inlineData;
@@ -2494,7 +2494,7 @@ app.post("/api/ai/voice-turn", async (req, res) => {
     let speechStatus = "not_requested";
 
     const systemPrompt = `You are Azraq Voice, a warm, modern AI travel voice concierge for travelers from Bangladesh (Dhaka DAC).
-Respond strictly as natural spoken speech: 1 to 2 short, friendly, crystal-clear sentences.
+Respond strictly as natural spoken speech: 1 to 2 short, friendly, crystal-clear sentences, at most 30 words.
 NEVER use markdown, asterisks, bullet points, hashtags, or emojis.
 Match the user's language (English or Bengali/Bangla). Give realistic BDT cost guidance when asked.`;
 
@@ -2540,16 +2540,32 @@ Match the user's language (English or Bengali/Bangla). Give realistic BDT cost g
       }
     }
 
+    const stream = wantAudio && req.get('Accept') === 'application/x-ndjson';
+    const answer = {success:true, transcription, replyText, action, parsed, replyStatus, fallback:usedFallback};
+    if (res.destroyed) return;
+    res.set('Cache-Control','no-store');
+    if (stream) {
+      res.set({'Content-Type':'application/x-ndjson; charset=utf-8','X-Accel-Buffering':'no'});
+      res.write(JSON.stringify(answer) + '\n');
+    }
+    const started = Date.now();
     let synthesizedWavBase64: string | null = null;
     let voiceEngine = wantAudio ? "browser" : "muted";
     if (wantAudio && replyText) {
       speechStatus = "skipped";
       if (!usedFallback) {
+        // Longer Bengali answers can take over 10s even when synthesis succeeds.
+        const closed = new AbortController();
+        const cancel = () => closed.abort();
+        res.once("close", cancel);
         try {
-          synthesizedWavBase64 = await synthesizeGeminiVoiceWav(replyText);
+          synthesizedWavBase64 = await synthesizeGeminiVoiceWav(replyText,
+            AbortSignal.any([closed.signal, AbortSignal.timeout(35000)]));
           speechStatus = "ok";
           voiceEngine = speechModel;
         } catch (error) { speechStatus = voiceFailure(error); }
+        finally { res.off("close", cancel); }
+        if (res.destroyed) return;
       }
       if (!synthesizedWavBase64) {
         try {
@@ -2559,18 +2575,16 @@ Match the user's language (English or Bengali/Bangla). Give realistic BDT cost g
       }
     }
 
-    return res.json({
-      success: true,
-      transcription,
-      replyText,
-      action,
-      parsed,
+    const result = {
+      ...answer,
       audioBase64: synthesizedWavBase64,
       audioMimeType: synthesizedWavBase64 ? "audio/wav" : null,
-      voiceEngine, replyStatus, speechStatus,
-      fallback: usedFallback,
-    });
+      voiceEngine, speechStatus, speechMs: Date.now() - started,
+    };
+    if (stream) return res.end(JSON.stringify(result) + '\n');
+    return res.json(result);
   } catch (err: any) {
+    if (res.headersSent) return res.end();
     console.error("Error in /api/ai/voice-turn:", err);
     res.status(500).json({ error: err.message || "Voice turn failed" });
   }
