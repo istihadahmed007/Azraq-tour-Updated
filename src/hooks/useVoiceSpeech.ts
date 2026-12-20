@@ -583,6 +583,8 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
     interimRef.current = '';
     setInterimTranscript('');
 
+    // Ignore late end callbacks after a manual stop or a closed modal.
+    if (recognitionRef.current && capturedCombined) completedTurnRef.current = true;
     // 1. Stop SpeechRecognition
     if (recognitionRef.current) {
       try {
@@ -658,7 +660,7 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
     setIsSpeaking(false);
   }, []);
 
-  // Play studio neural audio (e.g. Gemini 3.8 Flash-Lite TTS WAV) cleanly
+  // Play the server-generated WAV.
   const playAudioBase64 = useCallback(
     async (base64: string, mimeType: string = 'audio/wav'): Promise<boolean> => {
       if (typeof window === 'undefined' || !base64) return false;
@@ -717,7 +719,7 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
           if (preferred) {
             utterance.voice = preferred;
           } else if (isBanglaText) {
-            // Avoid reading Bangla script with an English robotic voice
+            setError('বাংলা ভয়েস পাওয়া যায়নি। ডিভাইসে বাংলা ভয়েস চালু করুন।');
             setIsSpeaking(false);
             return;
           }

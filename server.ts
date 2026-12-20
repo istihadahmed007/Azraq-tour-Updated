@@ -1,3 +1,4 @@
+import { localVoice, voiceFailure, voiceWav } from './server/voiceAudio';
 import { HOTEL_SITE, hotelBookingUrl, readHotelQuery } from './src/utils/hotelSearch';
 import "dotenv/config";
 import { accountFile, avatarDir, communityDir, prepareAccountStorage } from "./server/communityStorage";
@@ -1570,7 +1571,7 @@ app.get(['/api/hotels/places', '/hotels', '/hotel', '/resorts'], async (req, res
 
 // 1. Health check
 app.get(["/api/health", "/healthz"], (req, res) => {
-  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.27", time: new Date().toISOString() });
+  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.28", time: new Date().toISOString() });
 });
 
 // Helper function to build dynamic, tailored, high-detail itineraries when external API tiers are exhausted
@@ -2429,60 +2430,21 @@ Output strictly valid JSON matching the schema:
   }
 });
 
-// 3c. Unified Modern AI Voice Turn (Spoken reply + Gemini 3.8 Flash-Lite TTS neural audio when API key is active)
-async function synthesizeGeminiVoiceWav(spokenText: string, voiceName: string = "Sulafat"): Promise<string | null> {
-  const apiKey = process.env.GEMINI_API_KEY?.trim() || process.env.GOOGLE_API_KEY?.trim();
-  if (!apiKey || !spokenText.trim()) return null;
-
-  try {
-    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": apiKey,
-      },
-      signal: AbortSignal.timeout(12000),
-      body: JSON.stringify({
-        model: "gemini-3.8-flash-lite-tts",
-        input: [
-          {
-            type: "user_input",
-            content: [
-              {
-                type: "text",
-                text: spokenText.slice(0, 480),
-                annotations: [
-                  {
-                    type: "speech_metadata",
-                    style: "warm, friendly, natural travel concierge",
-                  },
-                ],
-              },
-            ],
-          },
-        ],
-        response_format: { type: "audio" },
-        generation_config: {
-          speech_config: [{ voice: voiceName }],
-        },
-      }),
-    });
-
-    if (!response.ok) return null;
-    const data: any = await response.json();
-    const steps = Array.isArray(data?.steps) ? data.steps : [];
-    for (let i = steps.length - 1; i >= 0; i--) {
-      const content = Array.isArray(steps[i]?.content) ? steps[i].content : [];
-      for (const item of content) {
-        if (item?.type === "audio" && typeof item?.data === "string" && item.data.length > 100) {
-          return item.data;
-        }
-      }
-    }
-    return null;
-  } catch {
-    return null;
-  }
+const speechModel = process.env.GEMINI_TTS_MODEL?.trim() || "gemini-2.5-flash-preview-tts";
+async function synthesizeGeminiVoiceWav(text: string) {
+  const response = await getGenAI().models.generateContent({
+    model: speechModel,
+    contents: [{ role: "user", parts: [{ text: "Read this aloud naturally: " + text.slice(0,480) }] }],
+    config: {
+      responseModalities: ["AUDIO"],
+      speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } },
+      abortSignal: AbortSignal.timeout(10000),
+    },
+  });
+  const audio = response.candidates?.[0]?.content?.parts?.find(part => part.inlineData?.data)?.inlineData;
+  if (!audio?.data || !/^audio\/(l16|pcm)/i.test(audio.mimeType || "")) throw Error("No PCM audio");
+  const rate = Number(audio.mimeType?.match(/rate=(\d+)/)?.[1] || 24000);
+  return voiceWav(Buffer.from(audio.data, "base64"), rate);
 }
 
 app.post("/api/ai/voice-turn", async (req, res) => {
@@ -2498,6 +2460,8 @@ app.post("/api/ai/voice-turn", async (req, res) => {
     let action: { type: "plan" | "flight" | "visa"; label: string } | null = null;
     let parsed: any = null;
     let usedFallback = false;
+    let replyStatus = "ok";
+    let speechStatus = "not_requested";
 
     const systemPrompt = `You are Azraq Voice, a warm, modern AI travel voice concierge for travelers from Bangladesh (Dhaka DAC).
 Respond strictly as natural spoken speech: 1 to 2 short, friendly, crystal-clear sentences.
@@ -2506,8 +2470,8 @@ Match the user's language (English or Bengali/Bangla). Give realistic BDT cost g
 
     try {
       const contents: any[] = [...chatHistory(history)];
-      if (audioBase64) {
-        const audioMime = mimeType || "audio/webm";
+      if (audioBase64 && !cleanText) {
+        const audioMime = String(mimeType || "audio/webm").split(";")[0];
         const cleanB64 = String(audioBase64).replace(/^data:[^;]+;base64,/, "");
         contents.push({
           role: "user",
@@ -2531,17 +2495,38 @@ Match the user's language (English or Bengali/Bangla). Give realistic BDT cost g
       const localHint = buildVoiceConciergeTurn(cleanText || replyText, lang);
       action = localHint.action;
       parsed = localHint.parsed;
-    } catch {
+    } catch (error) {
+      replyStatus = voiceFailure(error);
       usedFallback = true;
-      const localTurn = buildVoiceConciergeTurn(cleanText, lang);
-      replyText = localTurn.replyText;
-      action = localTurn.action;
-      parsed = localTurn.parsed;
+      if (cleanText) {
+        const localTurn = buildVoiceConciergeTurn(cleanText, lang);
+        replyText = localTurn.replyText;
+        action = localTurn.action;
+        parsed = localTurn.parsed;
+      } else {
+        replyText = lang === "bn-BD"
+          ? "রেকর্ডিংটি বোঝা যায়নি। অনুগ্রহ করে প্রশ্নটি লিখুন।"
+          : "I couldn't process the recording. Please type your question.";
+      }
     }
 
     let synthesizedWavBase64: string | null = null;
-    if (wantAudio && !usedFallback && replyText) {
-      synthesizedWavBase64 = await synthesizeGeminiVoiceWav(replyText, "Sulafat");
+    let voiceEngine = wantAudio ? "browser" : "muted";
+    if (wantAudio && replyText) {
+      speechStatus = "skipped";
+      if (!usedFallback) {
+        try {
+          synthesizedWavBase64 = await synthesizeGeminiVoiceWav(replyText);
+          speechStatus = "ok";
+          voiceEngine = speechModel;
+        } catch (error) { speechStatus = voiceFailure(error); }
+      }
+      if (!synthesizedWavBase64) {
+        try {
+          synthesizedWavBase64 = await localVoice(replyText);
+          if (synthesizedWavBase64) voiceEngine = "local";
+        } catch { console.warn("Local speech unavailable"); }
+      }
     }
 
     return res.json({
@@ -2552,7 +2537,7 @@ Match the user's language (English or Bengali/Bangla). Give realistic BDT cost g
       parsed,
       audioBase64: synthesizedWavBase64,
       audioMimeType: synthesizedWavBase64 ? "audio/wav" : null,
-      voiceEngine: synthesizedWavBase64 ? "gemini-3.8-flash-lite-tts" : "browser",
+      voiceEngine, replyStatus, speechStatus,
       fallback: usedFallback,
     });
   } catch (err: any) {

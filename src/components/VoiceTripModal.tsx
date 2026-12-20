@@ -101,6 +101,15 @@ export const VoiceTripModal: React.FC<VoiceTripModalProps> = ({
   const [parsedTrip, setParsedTrip] = useState<StructuredVoiceTripData | null>(null);
   const [isThinking, setIsThinking] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
+  const muted = useRef(false);
+  const turn = useRef<AbortController | null>(null);
+  const [audio, setAudio] = useState('');
+  const [limited, setLimited] = useState(false);
+  const [blocked, setBlocked] = useState(false);
+  const replay = async (wav: string) => {
+    const played = await playAudioBase64(wav, 'audio/wav');
+    setBlocked(!played);
+  };
 
   const historyRef = useRef<Array<{ role: 'user' | 'model'; message: string }>>([]);
 
@@ -121,6 +130,8 @@ export const VoiceTripModal: React.FC<VoiceTripModalProps> = ({
   // Reset cleanly on open/close
   useEffect(() => {
     if (isOpen) {
+      setAudio('');
+      setIsThinking(false);
       setTypedInput('');
       setLastHeard('');
       setAiReply('');
@@ -135,6 +146,10 @@ export const VoiceTripModal: React.FC<VoiceTripModalProps> = ({
       stopListening();
       stopSpeaking();
     }
+    return () => {
+      turn.current?.abort();
+      turn.current = null;
+    };
   }, [isOpen, initialTranscript]);
 
   const runVoiceTurn = async (opts: {
@@ -146,11 +161,19 @@ export const VoiceTripModal: React.FC<VoiceTripModalProps> = ({
     if (!clean && !opts.audioBase64) return;
 
     stopSpeaking();
+    turn.current?.abort();
+    const controller = new AbortController();
+    turn.current = controller;
+    setAudio('');
+    setBlocked(false);
+    setLimited(false);
+    setAiAction(null);
     setIsThinking(true);
     if (clean) setLastHeard(clean);
 
     try {
       const res = await fetch('/api/ai/voice-turn', {
+        signal: controller.signal,
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -159,11 +182,15 @@ export const VoiceTripModal: React.FC<VoiceTripModalProps> = ({
           mimeType: opts.mimeType,
           lang: selectedLang,
           history: historyRef.current.slice(-6),
-          wantAudio: !isMuted,
+          wantAudio: !muted.current,
         }),
       });
 
       const data = await res.json();
+      if (controller.signal.aborted) return;
+      if (!res.ok) throw new Error('Voice unavailable');
+      setLimited(Boolean(data.fallback));
+      setAudio(data.audioBase64 || '');
       const reply =
         data?.replyText ||
         (selectedLang === 'bn-BD'
@@ -183,25 +210,19 @@ export const VoiceTripModal: React.FC<VoiceTripModalProps> = ({
         { role: 'model', message: reply },
       ];
 
-      if (!isMuted) {
-        if (data?.audioBase64) {
-          const played = await playAudioBase64(
-            data.audioBase64,
-            data.audioMimeType || 'audio/wav'
-          );
-          if (!played) speakText(reply, selectedLang);
-        } else {
-          speakText(reply, selectedLang);
-        }
+      if (!muted.current) {
+        if (data.audioBase64) await replay(data.audioBase64);
+        else speakText(reply, selectedLang);
       }
     } catch {
+      if (controller.signal.aborted) return;
       setAiReply(
         selectedLang === 'bn-BD'
           ? 'নেটওয়ার্ক সমস্যা হয়েছে, অনুগ্রহ করে আবার চেষ্টা করুন।'
           : 'Connection hiccup — please tap the orb and try again.'
       );
     } finally {
-      setIsThinking(false);
+      if (!controller.signal.aborted) setIsThinking(false);
     }
   };
 
@@ -416,7 +437,8 @@ export const VoiceTripModal: React.FC<VoiceTripModalProps> = ({
               type="button"
               onClick={() => {
                 if (!isMuted) stopSpeaking();
-                setIsMuted((m) => !m);
+                muted.current = !isMuted;
+                setIsMuted(!isMuted);
               }}
               aria-label={isMuted ? 'Unmute voice' : 'Mute voice'}
               className="w-8 h-8 rounded-full bg-[#eef5f9] hover:bg-[#e1eff6] text-[#071A33] flex items-center justify-center transition-colors cursor-pointer"
@@ -560,6 +582,18 @@ export const VoiceTripModal: React.FC<VoiceTripModalProps> = ({
                 {aiReply}
               </p>
 
+              {limited && <p className="text-xs text-slate-600">
+                {selectedLang === 'bn-BD' ? 'সীমিত সেবা · স্বয়ংক্রিয় উত্তর' : 'Limited service · offline reply'}
+              </p>}
+              {audio && !isMuted && !isListening && (
+                <button type="button" className="flex items-center gap-2 min-h-11 px-3 rounded-xl bg-white text-sea font-semibold text-sm"
+                  onClick={() => isSpeaking ? stopSpeaking() : replay(audio)}>
+                  <Volume2 size={18} />
+                  {selectedLang === 'bn-BD'
+                    ? (isSpeaking ? 'থামান' : blocked ? 'শুনতে ট্যাপ করুন' : 'আবার শুনুন')
+                    : (isSpeaking ? 'Stop audio' : blocked ? 'Tap to listen' : 'Replay answer')}
+                </button>
+              )}
               {aiAction && parsedTrip && (
                 <button
                   type="button"
