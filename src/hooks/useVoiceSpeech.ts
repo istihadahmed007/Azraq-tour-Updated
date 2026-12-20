@@ -72,6 +72,7 @@ export interface UseVoiceSpeechReturn {
   startListening: (options?: {
     lang?: string;
     singleTurn?: boolean;
+    recorderOnly?: boolean;
     onComplete?: (payload: VoiceAudioPayload) => void;
   }) => Promise<boolean>;
   stopListening: () => Promise<VoiceAudioPayload>;
@@ -116,6 +117,7 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
   const langRef = useRef<string>('en-US');
   const audioContextRef = useRef<AudioContext | null>(null);
   const analyserRef = useRef<AnalyserNode | null>(null);
+  const captureId = useRef(0);
   const microphoneStreamRef = useRef<MediaStream | null>(null);
   const animationFrameRef = useRef<number | null>(null);
   const playbackAudioRef = useRef<HTMLAudioElement | null>(null);
@@ -327,11 +329,13 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
     async (options?: {
       lang?: string;
       singleTurn?: boolean;
+      recorderOnly?: boolean;
       onComplete?: (payload: VoiceAudioPayload) => void;
     }): Promise<boolean> => {
       if (typeof window === 'undefined') return false;
       if (isStartingRef.current || isExplicitlyListeningRef.current) return true;
 
+      const attempt = ++captureId.current;
       isStartingRef.current = true;
       completedTurnRef.current = false;
       singleTurnModeRef.current = Boolean(options?.singleTurn);
@@ -357,7 +361,7 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
       try {
         setMicInitState('requesting');
 
-        if (SpeechRecognitionConstructor) {
+        if (SpeechRecognitionConstructor && !options?.recorderOnly) {
           if (recognitionRef.current) {
             try {
               recognitionRef.current.abort();
@@ -372,6 +376,7 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
           recognition.maxAlternatives = 1;
 
           recognition.onstart = () => {
+            if (attempt !== captureId.current) return;
             setAudioStreamActive(true);
             setHasMicPermission(true);
             setMicInitState('listening');
@@ -381,6 +386,7 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
           };
 
           recognition.onresult = (event: SpeechRecognitionEvent) => {
+            if (attempt !== captureId.current) return;
             // Reconstruct full transcript deterministically from event.results to avoid duplicate words
             let finalText = '';
             let interimText = '';
@@ -406,6 +412,7 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
           };
 
           recognition.onerror = (event: SpeechRecognitionErrorEvent) => {
+            if (attempt !== captureId.current) return;
             addEventLog('onerror', `Code: ${event.error}`, event.message, event.error !== 'no-speech');
             if (event.error === 'aborted') {
               return;
@@ -429,13 +436,14 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
               setMicInitState('denied');
               setError('Microphone permission blocked. Allow mic access in your browser bar or type below.');
             } else if (event.error === 'network') {
-              setError('Voice recognition could not connect. Type your message below.');
+              setError(targetLang === 'bn-BD' ? 'ব্রাউজার কথা ধরতে পারেনি। ডিভাইস মাইক চালু করে দেখুন।' : 'Browser speech failed. Try Device mic or type below.');
             } else if (event.error === 'audio-capture') {
-              setError('No microphone found. Check your mic or type below.');
+              setError(targetLang === 'bn-BD' ? 'ব্রাউজার কথা ধরতে পারেনি। ডিভাইস মাইক চালু করে দেখুন।' : 'Browser speech failed. Try Device mic or type below.');
             }
           };
 
           recognition.onend = () => {
+            if (attempt !== captureId.current) return;
             if (singleTurnModeRef.current) {
               isExplicitlyListeningRef.current = false;
               setIsListening(false);
@@ -488,7 +496,7 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
         }
 
         // Fallback path when Web Speech API is unavailable: direct MediaRecorder audio capture
-        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        if (navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== "undefined") {
           const stream = await navigator.mediaDevices.getUserMedia({
             audio: {
               echoCancellation: true,
@@ -496,6 +504,10 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
               autoGainControl: true,
             },
           });
+          if (attempt !== captureId.current) {
+            stream.getTracks().forEach(track => track.stop());
+            return false;
+          }
           microphoneStreamRef.current = stream;
           setAudioStreamActive(true);
           setHasMicPermission(true);
@@ -505,7 +517,7 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
             setMicDeviceName(tracks[0].label);
           }
 
-          startAudioVisualizer(stream);
+
 
           let mime = 'audio/webm';
           if (typeof MediaRecorder !== 'undefined') {
@@ -527,11 +539,12 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
               }
             };
             mediaRecorderRef.current = recorder;
-            recorder.start(250);
+            recorder.start();
             addEventLog('recording', 'Audio recorder started', `MIME: ${mime}`);
           }
 
           isExplicitlyListeningRef.current = true;
+          startAudioVisualizer(stream);
           setIsListening(true);
           setSpeechEngineState('active');
           setMicInitState('listening');
@@ -565,6 +578,7 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
 
   // Stop listening and finalize audio/transcript payload (preserving any interim speech!)
   const stopListening = useCallback(async (): Promise<VoiceAudioPayload> => {
+    captureId.current++;
     isExplicitlyListeningRef.current = false;
     isStartingRef.current = false;
     setIsListening(false);
@@ -595,7 +609,7 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
 
     // 2. Stop MediaRecorder and extract recorded audio
     let audioBase64: string | undefined = undefined;
-    const mime = recordedMimeType || 'audio/webm';
+    const mime = mediaRecorderRef.current?.mimeType || recordedMimeType || 'audio/webm';
 
     if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
       try {
@@ -744,6 +758,7 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
   // Cleanup on unmount
   useEffect(() => {
     return () => {
+      captureId.current++;
       isExplicitlyListeningRef.current = false;
       isStartingRef.current = false;
       if (recognitionRef.current) {

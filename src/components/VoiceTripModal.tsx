@@ -1,3 +1,4 @@
+import { deviceSpeech } from '../lib/deviceSpeech';
 import React, { useState, useEffect, useRef } from 'react';
 import {
   Mic,
@@ -101,6 +102,10 @@ export const VoiceTripModal: React.FC<VoiceTripModalProps> = ({
   const [parsedTrip, setParsedTrip] = useState<StructuredVoiceTripData | null>(null);
   const [isThinking, setIsThinking] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
+  const [deviceMode, setDeviceMode] = useState(false);
+  const [converting, setConverting] = useState(false);
+  const [notice, setNotice] = useState('');
+  const bn = selectedLang === 'bn-BD';
   const muted = useRef(false);
   const turn = useRef<AbortController | null>(null);
   const [audio, setAudio] = useState('');
@@ -130,6 +135,8 @@ export const VoiceTripModal: React.FC<VoiceTripModalProps> = ({
   // Reset cleanly on open/close
   useEffect(() => {
     if (isOpen) {
+      setNotice('');
+      setConverting(false);
       setAudio('');
       setIsThinking(false);
       setTypedInput('');
@@ -235,6 +242,32 @@ export const VoiceTripModal: React.FC<VoiceTripModalProps> = ({
     }
 
     if (isListening) {
+      if (deviceMode) {
+        turn.current?.abort();
+        const controller = new AbortController();
+        turn.current = controller;
+        setConverting(true);
+        setIsThinking(true);
+        try {
+          const { audioBase64 } = await stopListening();
+          if (controller.signal.aborted) return;
+          const text = audioBase64 ? await deviceSpeech(audioBase64, selectedLang, controller.signal) : '';
+          if (controller.signal.aborted) return;
+          if (text) {
+            setTypedInput(prev => [prev, text].filter(Boolean).join(' '));
+            setNotice(bn ? 'লেখা দেখে পাঠান।' : 'Review your message below and press Send.');
+            requestAnimationFrame(() => document.getElementById('voice-text-fallback-input')?.scrollIntoView({block:'nearest'}));
+          } else setNotice(bn ? 'কথা শোনা যায়নি। আবার বলুন।' : 'No speech detected. Try again.');
+        } catch {
+          if (!controller.signal.aborted) setNotice(bn ? 'কথা থেকে লেখা তৈরি হয়নি। টাইপ করুন।' : 'Device transcription failed. Try typing instead.');
+        } finally {
+          if (!controller.signal.aborted) {
+            setIsThinking(false);
+            setConverting(false);
+          }
+        }
+        return;
+      }
       const payload = await stopListening();
       if (payload.transcript || payload.audioBase64) {
         runVoiceTurn({
@@ -247,7 +280,9 @@ export const VoiceTripModal: React.FC<VoiceTripModalProps> = ({
     }
 
     resetTranscript();
+    setNotice('');
     await startListening({
+      recorderOnly: deviceMode,
       lang: selectedLang,
       singleTurn: true,
       onComplete: (payload) => {
@@ -261,6 +296,12 @@ export const VoiceTripModal: React.FC<VoiceTripModalProps> = ({
       },
     });
   };
+
+  useEffect(() => {
+    if (!isOpen || !deviceMode || !isListening) return;
+    const timer = window.setTimeout(handleOrbTap, 30000);
+    return () => window.clearTimeout(timer);
+  }, [isOpen, deviceMode, isListening]);
 
   const resolveAirport = (
     code: string,
@@ -388,7 +429,7 @@ export const VoiceTripModal: React.FC<VoiceTripModalProps> = ({
       {/* One Simple, Minimal Dynamic AI Voice Card */}
       <div
         id="voice-trip-modal-container"
-        className="w-full max-w-[430px] rounded-[30px] bg-white/95 backdrop-blur-2xl border border-white shadow-[0_28px_72px_-16px_rgba(7,26,51,0.34),0_0_0_1px_rgba(7,26,51,0.06)] overflow-hidden flex flex-col"
+        className="w-full max-w-[430px] rounded-[30px] bg-white/95 backdrop-blur-2xl border border-white shadow-[0_28px_72px_-16px_rgba(7,26,51,0.34),0_0_0_1px_rgba(7,26,51,0.06)] max-h-[90dvh] overflow-y-auto overscroll-contain flex flex-col"
       >
         {/* Minimal Header */}
         <div className="px-5 pt-4 pb-2 flex items-center justify-between">
@@ -558,7 +599,14 @@ export const VoiceTripModal: React.FC<VoiceTripModalProps> = ({
           </div>
 
           {/* Crisp Single Status Line */}
-          <p className="text-sm font-semibold text-[#111322] mt-1">{statusText}</p>
+          <p className="text-sm font-semibold text-[#111322] mt-1">{converting ? (bn ? 'কথা থেকে লেখা তৈরি হচ্ছে…' : 'Converting speech to text…') : deviceMode && isListening ? (bn ? 'শেষ করতে আবার চাপুন' : 'Tap again to finish') : statusText}</p>
+          <button id="voice-device-mode" type="button" aria-pressed={deviceMode}
+            disabled={isThinking || isSpeaking || isListening}
+            onClick={() => {setDeviceMode(!deviceMode); setNotice(''); resetTranscript();}}
+            className="mt-2 rounded-full px-4 min-h-11 text-sm font-semibold bg-sky-50 text-sky-900 aria-pressed:bg-sky-800 aria-pressed:text-white">
+            {deviceMode ? (bn ? '✓ ডিভাইস মাইক চালু' : '✓ Device mic on') : (bn ? 'ডিভাইস মাইক · প্রথমবার ৬৫ এমবি' : 'Device mic · ~65 MB first use')}
+          </button>
+          {notice && <p role="status" className="text-sm text-sky-900">{notice}</p>}
 
           {/* Subtle Live Spoken Caption */}
           {liveCaption && (
@@ -617,7 +665,8 @@ export const VoiceTripModal: React.FC<VoiceTripModalProps> = ({
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            if (typedInput.trim() && !isThinking) {
+            if (typedInput.trim() && !isThinking && !isListening) {
+              setNotice('');
               const q = typedInput.trim();
               setTypedInput('');
               runVoiceTurn({ text: q });
@@ -639,7 +688,7 @@ export const VoiceTripModal: React.FC<VoiceTripModalProps> = ({
           />
           <button
             type="submit"
-            disabled={!typedInput.trim() || isThinking}
+            disabled={!typedInput.trim() || isThinking || isListening}
             aria-label="Send"
             className="w-11 h-11 rounded-full bg-[#086788] hover:bg-[#054d69] disabled:bg-slate-200 disabled:text-slate-400 text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
           >

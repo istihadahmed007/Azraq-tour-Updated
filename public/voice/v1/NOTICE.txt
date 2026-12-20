@@ -1,0 +1,5 @@
+Optional, on-device transcription. No runtime files are loaded on normal page visits.
+Transformers.js 3.7.6 (Apache 2.0) and bundled ONNX Runtime Web (MIT)
+https://www.npmjs.com/package/@huggingface/transformers/v/3.7.6
+OpenAI Whisper tiny multilingual, quantized ONNX conversion (MIT)
+https://huggingface.co/Xenova/whisper-tiny/tree/5332fcc35e32a33b86612b9a57a89be7906102b1
