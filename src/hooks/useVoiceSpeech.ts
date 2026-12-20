@@ -1,3 +1,4 @@
+import { androidWebView } from '../lib/androidWebView';
 import { useState, useEffect, useRef, useCallback } from 'react';
 
 // SpeechRecognition type declarations for browser compatibility
@@ -565,7 +566,9 @@ export function useVoiceSpeech(): UseVoiceSpeechReturn {
         if (err?.name === 'NotAllowedError' || err?.name === 'PermissionDeniedError') {
           setHasMicPermission(false);
           setMicInitState('denied');
-          setError('Microphone access was denied. Allow mic permissions in your browser or type your message below.');
+          setError(androidWebView
+            ? (targetLang === 'bn-BD' ? 'ফোনের সেটিংস → অ্যাপস → Azraq Trips → অনুমতি → মাইক্রোফোন চালু করুন।' : 'Allow the microphone in Settings → Apps → Azraq Trips → Permissions.')
+            : 'Microphone access was denied. Allow mic permissions in your browser or type your message below.');
         } else {
           setMicInitState('error');
           setError('Could not access microphone. You can type your request or tap a suggestion below.');

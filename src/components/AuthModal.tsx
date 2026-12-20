@@ -1,3 +1,4 @@
+import { androidWebView } from '../lib/androidWebView';
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useAuth } from '../context/AuthContext';
@@ -688,6 +689,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   </p>
                 </div>
 
+                {androidWebView ? (
+                  <p className="rounded-xl bg-sky-50 p-3 text-sm text-sky-950">
+                    Use email in the Android app. For Google sign-in, open www.azraqtrips.com in Chrome.
+                  </p>
+                ) : <>
                 {/* 1-Click Google Sign-In */}
                 <button
                   type="button"
@@ -727,6 +733,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     Or with email OTP
                   </span>
                 </div>
+                </>}
 
                 {/* Email Form */}
                 <form onSubmit={handleSendEmailOtp} className="space-y-4">
@@ -893,6 +900,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   </p>
                 </div>
 
+                {androidWebView ? (
+                  <p className="rounded-xl bg-sky-50 p-3 text-sm text-sky-950">
+                    Use email in the Android app. For Google sign-in, open www.azraqtrips.com in Chrome.
+                  </p>
+                ) : <>
                 {/* 1-Click Google Sign-In */}
                 <button
                   type="button"
@@ -932,6 +944,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     Or with email & password
                   </span>
                 </div>
+                </>}
 
                 <form onSubmit={handlePasswordLoginSubmit} className="space-y-4">
                   <div className="space-y-1.5">
@@ -1032,6 +1045,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   </p>
                 </div>
 
+                {androidWebView ? (
+                  <p className="rounded-xl bg-sky-50 p-3 text-sm text-sky-950">
+                    Use email in the Android app. For Google sign-in, open www.azraqtrips.com in Chrome.
+                  </p>
+                ) : <>
                 {/* 1-Click Google Sign-Up */}
                 <button
                   type="button"
@@ -1071,6 +1089,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     Or register with email
                   </span>
                 </div>
+                </>}
 
                 <form onSubmit={handleRegisterSubmit} className="space-y-3">
                   <div className="space-y-1">

@@ -1,3 +1,4 @@
+import { androidWebView } from '../lib/androidWebView';
 import { deviceSpeech } from '../lib/deviceSpeech';
 import React, { useState, useEffect, useRef } from 'react';
 import {
@@ -102,7 +103,7 @@ export const VoiceTripModal: React.FC<VoiceTripModalProps> = ({
   const [parsedTrip, setParsedTrip] = useState<StructuredVoiceTripData | null>(null);
   const [isThinking, setIsThinking] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
-  const [deviceMode, setDeviceMode] = useState(false);
+  const [deviceMode, setDeviceMode] = useState(androidWebView);
   const [converting, setConverting] = useState(false);
   const [notice, setNotice] = useState('');
   const bn = selectedLang === 'bn-BD';
@@ -600,12 +601,16 @@ export const VoiceTripModal: React.FC<VoiceTripModalProps> = ({
 
           {/* Crisp Single Status Line */}
           <p className="text-sm font-semibold text-[#111322] mt-1">{converting ? (bn ? 'কথা থেকে লেখা তৈরি হচ্ছে…' : 'Converting speech to text…') : deviceMode && isListening ? (bn ? 'শেষ করতে আবার চাপুন' : 'Tap again to finish') : statusText}</p>
-          <button id="voice-device-mode" type="button" aria-pressed={deviceMode}
+          {androidWebView ? (
+            <p className="mt-2 text-sm text-sky-900" id="android-mic-note">
+              {bn ? 'ডিভাইস মাইক · প্রথমবার প্রায় ৬৫ এমবি। কথা শেষ হলে আবার চাপুন।' : 'Device mic · ~65 MB first use. Tap again to finish.'}
+            </p>
+          ) : <button id="voice-device-mode" type="button" aria-pressed={deviceMode}
             disabled={isThinking || isSpeaking || isListening}
             onClick={() => {setDeviceMode(!deviceMode); setNotice(''); resetTranscript();}}
             className="mt-2 rounded-full px-4 min-h-11 text-sm font-semibold bg-sky-50 text-sky-900 aria-pressed:bg-sky-800 aria-pressed:text-white">
             {deviceMode ? (bn ? '✓ ডিভাইস মাইক চালু' : '✓ Device mic on') : (bn ? 'ডিভাইস মাইক · প্রথমবার ৬৫ এমবি' : 'Device mic · ~65 MB first use')}
-          </button>
+          </button>}
           {notice && <p role="status" className="text-sm text-sky-900">{notice}</p>}
 
           {/* Subtle Live Spoken Caption */}
