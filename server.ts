@@ -1588,7 +1588,7 @@ app.get(['/api/hotels/places', '/hotels', '/hotel', '/resorts'], async (req, res
 
 // 1. Health check
 app.get(["/api/health", "/healthz"], (req, res) => {
-  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.30", time: new Date().toISOString() });
+  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.31", time: new Date().toISOString() });
 });
 
 // Helper function to build dynamic, tailored, high-detail itineraries when external API tiers are exhausted
@@ -9516,6 +9516,10 @@ async function startServer() {
       }
     }
   } else {
+    app.get("/downloads/AzraqTrips-1.0.0.apk", (_req, res) => {
+      res.type("application/vnd.android.package-archive");
+      res.download(path.join(distPath, "downloads", "AzraqTrips-1.0.0.apk"));
+    });
     // Production static serving with SEO injection
     app.use(express.static(distPath, { index: false }));
     app.get("*", (req, res) => {

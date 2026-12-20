@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MapPin, Phone, Mail, MessageSquare, ArrowRight, ShieldCheck, X, ExternalLink } from 'lucide-react';
+import { Download, MapPin, Phone, Mail, MessageSquare, ArrowRight, ShieldCheck, X, ExternalLink } from 'lucide-react';
 import { NavView } from '../types';
 import { AZRAQ_AGENCY_CONFIG } from '../data/agencyConfig';
 import { AzraqLogo } from './AzraqLogo';
@@ -263,6 +263,21 @@ export const Footer: React.FC<FooterProps> = ({
               </ul>
             </div>
           </div>
+
+          <section aria-label="Azraq Trips Android app" className="my-8 flex flex-col gap-5 rounded-2xl border border-sky-100 bg-sky-50 p-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+            <div className="flex items-center gap-4">
+              <img src="/icons/icon-192.png?v=08c" alt="" width="56" height="56" loading="lazy" className="h-14 w-14 shrink-0 rounded-2xl bg-white shadow-sm" />
+              <div>
+                <h3 className="text-lg font-bold leading-tight text-[#071A33]">Azraq Trips for Android</h3>
+                <p className="mt-1 text-sm text-slate-600">Android 8.0+ · v1.0.0 · 113 KB</p>
+              </div>
+            </div>
+            <a href="/downloads/AzraqTrips-1.0.0.apk" download="AzraqTrips-1.0.0.apk"
+              className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#075985] px-5 py-3 text-sm font-bold !text-white transition-colors hover:bg-[#0c4a6e] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-700">
+              <Download size={19} aria-hidden="true" />
+              Download APK
+            </a>
+          </section>
 
           <PartnerQuickLinks placement="footer" title="Travel partner links" dark showFlightAlternative />
 
