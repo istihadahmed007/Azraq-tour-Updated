@@ -111,6 +111,7 @@ export const ProfileSetupWizard: React.FC<ProfileSetupWizardProps> = ({ onFinish
   const [phoneNumber, setPhoneNumber] = useState(user?.phone?.replace(/^\+\d+\s*/, '') || '');
   const [homeLocation, setHomeLocation] = useState(user?.homeLocation || 'Dhaka, Bangladesh');
   const [bio, setBio] = useState(user?.bio || 'Travel enthusiast exploring the world with Azraq Trips.');
+  const [avatarChosen, setAvatarChosen] = useState(false);
   const [selectedAvatarSeed, setSelectedAvatarSeed] = useState(
     user?.email ? user.email.split('@')[0] : 'Tanvir'
   );
@@ -168,7 +169,7 @@ export const ProfileSetupWizard: React.FC<ProfileSetupWizardProps> = ({ onFinish
         phone: fullPhone,
         homeLocation: homeLocation.trim(),
         bio: bio.trim(),
-        photoURL,
+        ...(avatarChosen && step === 1 ? {photoURL} : {}),
         travelPreferences: selectedStyles,
         languages: selectedLanguages,
         isProfileComplete: true,
@@ -267,7 +268,7 @@ export const ProfileSetupWizard: React.FC<ProfileSetupWizardProps> = ({ onFinish
                       <button
                         key={seed}
                         type="button"
-                        onClick={() => setSelectedAvatarSeed(seed)}
+                        onClick={() => { setSelectedAvatarSeed(seed); setAvatarChosen(true); }}
                         className={`relative w-12 h-12 rounded-full border-2 p-0.5 transition-all shrink-0 cursor-pointer ${
                           isSelected
                             ? 'border-[#FF6B5A] ring-2 ring-[#FF6B5A]/30 scale-105 shadow-md bg-white'

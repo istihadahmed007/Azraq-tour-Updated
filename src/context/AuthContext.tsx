@@ -49,6 +49,7 @@ interface AuthContextType {
   sendPasswordReset: (email: string) => Promise<{ success: boolean; message?: string; error?: string }>;
   verifyEmailWithCode: (code: string, targetEmail?: string) => Promise<{ success: boolean; message?: string; error?: string }>;
   resendVerification: (targetEmail?: string) => Promise<{ success: boolean; message?: string; error?: string }>;
+  acceptSavedAvatar: (uid: string, photoURL: string) => void;
   updateUserProfile: (details: Partial<User>) => Promise<{ success: boolean; message?: string; error?: string }>;
   saveOnboardingPreferences: (
     homeLocation: string,
@@ -1025,6 +1026,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         sendPasswordReset,
         verifyEmailWithCode,
         resendVerification,
+        acceptSavedAvatar: (uid, photoURL) => {
+          if (!user || user.uid !== uid) return;
+          saveUserSession({...user, photoURL});
+          if (db && auth.currentUser?.email === user.email) {
+            updateDoc(doc(db, 'users', uid), {photoURL}).catch(() => {});
+          }
+        },
         updateUserProfile,
         saveOnboardingPreferences,
         logout,

@@ -41,10 +41,12 @@ export const UserAvatar: React.FC<UserAvatarProps> = ({
   className = '',
   alt,
 }) => {
+  const [retry, setRetry] = useState(false);
   const [imageError, setImageError] = useState(false);
 
   useEffect(() => {
     setImageError(false);
+    setRetry(false);
   }, [photoURL]);
 
   const initials = getInitials(name, email);
@@ -60,9 +62,12 @@ export const UserAvatar: React.FC<UserAvatarProps> = ({
   if (hasPhoto) {
     return (
       <img
-        src={photoURL!}
+        src={retry && photoURL?.startsWith('/uploads/') ? photoURL.split('?')[0] + '?retry=1' : photoURL!}
         alt={alt || name || 'User profile'}
-        onError={() => setImageError(true)}
+        onError={() => {
+          if (!retry && photoURL?.startsWith('/uploads/')) setRetry(true);
+          else setImageError(true);
+        }}
         className={`${sizeClass} rounded-full object-cover shrink-0 select-none ${className}`}
         loading="lazy"
       />

@@ -303,6 +303,10 @@ export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): e
 
     const existing = ensureCommunityProfile(caller);
 
+    if (typeof avatarUrl === 'string' && /^\/uploads\/(?:posts\/)?avatar_/.test(avatarUrl.trim()) &&
+        avatarUrl.trim().split('?')[0] !== existing.avatarUrl?.split('?')[0]) {
+      return res.status(409).json({success:false,error:'Photo changed. Refresh your profile.'});
+    }
     let cleanUsername = existing.username;
     if (username && typeof username === 'string') {
       const candidate = username.trim().toLowerCase();

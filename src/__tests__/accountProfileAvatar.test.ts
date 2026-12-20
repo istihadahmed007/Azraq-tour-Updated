@@ -116,6 +116,38 @@ describe('Azraq Account Profile Picture Upload & Persistence Suite', () => {
     expect(meData.user.photoURL).toBe(data.url);
   });
 
+  it('keeps the replacement image after editing, reopening, and receiving stale profile updates', async () => {
+    const headers = {'Content-Type':'application/json', Authorization:`Bearer ${testUserToken}`};
+    const me = baseUrl + '/api/travel-buddies/profiles/me';
+    const before = (await (await fetch(me,{headers})).json()).profile;
+    const upload = await fetch(baseUrl + '/api/upload/avatar', {
+      method:'POST', headers, body:JSON.stringify({file:SAMPLE_PNG_BASE64}),
+    });
+    expect(upload.status).toBe(200);
+    const {photoURL} = await upload.json();
+    expect(photoURL).not.toBe(before.avatarUrl);
+    if (before.avatarUrl.startsWith('/uploads/')) {
+      const late = await fetch(baseUrl+'/api/auth/update-profile',{
+        method:'POST',headers,body:JSON.stringify({photoURL:before.avatarUrl+'?t=123'}),
+      });
+      expect(late.status).toBe(409);
+      const stale = await fetch(me,{method:'PUT',headers,body:JSON.stringify({avatarUrl:before.avatarUrl})});
+      expect(stale.status).toBe(409);
+    }
+    const edit = await fetch(me,{method:'PUT',headers,body:JSON.stringify({bio:'Updated after upload'})});
+    expect(edit.status).toBe(200);
+    const account = await (await fetch(baseUrl+'/api/auth/me',{headers})).json();
+    expect(account.user.photoURL).toBe(photoURL);
+    for (const url of [me,baseUrl+'/api/travel-buddies/profiles/'+before.userId]) {
+      const refreshed = await (await fetch(url,{headers:url===me?headers:{}})).json();
+      expect(refreshed.profile.avatarUrl).toBe(photoURL);
+    }
+    if (photoURL.startsWith('/uploads/')) {
+      const img = await fetch(baseUrl+photoURL);
+      expect(img.headers.get('content-type')).toBe('image/jpeg');
+    }
+  });
+
   it('allows authenticated traveler to remove avatar picture and reset via DELETE', async () => {
     const delRes = await fetch(`${baseUrl}/api/upload/avatar`, {
       method: 'DELETE',

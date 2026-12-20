@@ -1363,6 +1363,12 @@ app.post("/api/auth/update-profile", requireAuth, (req, res) => {
       return res.status(404).json({ error: "User not found." });
     }
 
+    // Local files are assigned only by the upload endpoint. Delayed profile
+    // updates must never replace a newer avatar with a deleted filename.
+    if (typeof photoURL === 'string' && /^\/uploads\/(?:posts\/)?avatar_/.test(photoURL) &&
+        photoURL.split('?')[0] !== user.photoURL?.split('?')[0]) {
+      return res.status(409).json({error:'Photo changed. Refresh your profile.'});
+    }
     if (fullName !== undefined) user.fullName = fullName.trim();
     if (phone !== undefined) user.phone = phone.trim();
     if (country !== undefined) user.country = country.trim();
@@ -1379,6 +1385,7 @@ app.post("/api/auth/update-profile", requireAuth, (req, res) => {
 
     // Sync to Travel Buddies social community profile if present
     try {
+      travelBuddiesStore.refresh();
       const buddy = travelBuddiesStore.getProfile(user.uid);
       if (buddy) {
         travelBuddiesStore.upsertProfile({
@@ -1601,7 +1608,7 @@ app.get(['/api/hotels/places', '/hotels', '/hotel', '/resorts'], async (req, res
 
 // 1. Health check
 app.get(["/api/health", "/healthz"], (req, res) => {
-  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.35", time: new Date().toISOString() });
+  res.set("Cache-Control", "no-store").json({ status: "ok", release: "1.7.36", time: new Date().toISOString() });
 });
 
 // Helper function to build dynamic, tailored, high-detail itineraries when external API tiers are exhausted

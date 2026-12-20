@@ -1,3 +1,4 @@
+import {verifyPhoto} from '../lib/confirmAvatar';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { authService } from '../services/authService';
@@ -33,7 +34,7 @@ export const ProfilePictureModal: React.FC<ProfilePictureModalProps> = ({
   onClose,
   onSuccess,
 }) => {
-  const { user, updateUserProfile, showToast } = useAuth();
+  const { user, acceptSavedAvatar, showToast } = useAuth();
 
   // File & image preview state
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -354,9 +355,9 @@ export const ProfilePictureModal: React.FC<ProfilePictureModalProps> = ({
         throw new Error(data.error || 'Failed to upload profile picture.');
       }
 
-      // Add cache buster timestamp to ensure immediate visual refresh
-      const rawUrl = data.url || data.secure_url || data.photoURL;
-      const newPhotoURL = rawUrl.includes('?') ? `${rawUrl}&t=${Date.now()}` : `${rawUrl}?t=${Date.now()}`;
+      const newPhotoURL = data.photoURL;
+      if (!newPhotoURL || data.user?.uid !== user.uid) throw new Error('Could not confirm your photo.');
+      await verifyPhoto(newPhotoURL);
 
       // 3. Update Firebase Auth user profile if available
       if (auth.currentUser) {
@@ -377,9 +378,7 @@ export const ProfilePictureModal: React.FC<ProfilePictureModalProps> = ({
       }
 
       // 5. Update AuthContext state and persistence
-      await updateUserProfile({
-        photoURL: newPhotoURL,
-      });
+      acceptSavedAvatar(user.uid, newPhotoURL);
 
       showToast('Profile photo updated successfully!', 'success');
       if (onSuccess) onSuccess(newPhotoURL);
@@ -405,14 +404,12 @@ export const ProfilePictureModal: React.FC<ProfilePictureModalProps> = ({
 
     try {
       const token = authService.getSessionToken() || localStorage.getItem('azraq_tours_session_token');
-      if (token) {
-        await fetch('/api/upload/avatar', {
-          method: 'DELETE',
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }).catch(() => {});
-      }
+      if (!token) throw new Error('Sign in again to remove the photo.');
+      const removed = await fetch('/api/upload/avatar', {
+        method: 'DELETE', headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!removed.ok) throw new Error('Could not remove your photo.');
+      if ((await removed.json()).photoURL !== '') throw new Error('Photo removal was not confirmed.');
 
       // Update Firebase Auth user
       if (auth.currentUser) {
@@ -433,9 +430,7 @@ export const ProfilePictureModal: React.FC<ProfilePictureModalProps> = ({
       } catch {}
 
       // Update AuthContext state
-      await updateUserProfile({
-        photoURL: '',
-      });
+      acceptSavedAvatar(user.uid, '');
 
       setSelectedFile(null);
       setRawImageSrc(null);

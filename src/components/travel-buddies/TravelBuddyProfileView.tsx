@@ -1,3 +1,4 @@
+import {confirmAvatar} from '../../lib/confirmAvatar';
 import { UserAvatar } from '../UserAvatar';
 import { COMMUNITY_TRAVELERS } from '../../data/communityTravelers';
 import React, { useState, useEffect, useCallback } from 'react';
@@ -57,7 +58,7 @@ export const TravelBuddyProfileView: React.FC<TravelBuddyProfileViewProps> = ({
   onSelectProfile,
   onClose,
 }) => {
-  const { user, isGuest, openAuthModal, showToast, updateUserProfile } = useAuth();
+  const { user, isGuest, openAuthModal, showToast, acceptSavedAvatar } = useAuth();
   const isMe = !userId || (user && user.uid === userId);
 
   const [profile, setProfile] = useState<ApiProfile | null>(null);
@@ -245,10 +246,10 @@ export const TravelBuddyProfileView: React.FC<TravelBuddyProfileViewProps> = ({
         }
         finalUrl = uploadData.photoURL || uploadData.url || uploadData.secure_url;
         if (!finalUrl) throw new Error('Avatar upload was not confirmed.');
-        setProfile(prev => prev ? {...prev, avatarUrl: finalUrl} : prev);
-        if (updateUserProfile) {
-          await updateUserProfile({ photoURL: finalUrl });
-        }
+        if (!user || uploadData.user?.uid !== user.uid) throw new Error('Sign in again to confirm the photo.');
+        const saved = await confirmAvatar(user.uid, finalUrl);
+        setProfile(saved);
+        acceptSavedAvatar(user.uid, finalUrl);
       } else {
         const res = await apiUploadPostMedia(dataUrl);
         if (!res.success || !res.url) {
@@ -638,7 +639,11 @@ export const TravelBuddyProfileView: React.FC<TravelBuddyProfileViewProps> = ({
                       type="file"
                       accept="image/*"
                       className="hidden"
-                      onChange={(e) => e.target.files && handleImageUpload(e.target.files[0], 'avatar')}
+                      onChange={(e) => {
+                        const file = e.currentTarget.files?.[0];
+                        e.currentTarget.value = '';
+                        if (file) handleImageUpload(file, 'avatar');
+                      }}
                     />
                   </label>
                 </div>
