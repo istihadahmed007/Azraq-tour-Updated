@@ -1,3 +1,4 @@
+import { planningNotes, pageKey } from './lib/travelPageCopy';
 import type { StructuredVoiceTripData } from './components/VoiceTripModal';
 import { AdminAccess } from './components/AdminAccess';
 import { HOTEL_SITE, readHotelQuery, hotelQuery, type HotelSearch } from './utils/hotelSearch';
@@ -355,6 +356,7 @@ function AppContent() {
   const shouldReduceMotion = useReducedMotion();
   const [routeState, setRouteState] = useState<RouteState>(() => parseUrlToRoute());
 
+  const notes = typeof window !== 'undefined' ? planningNotes[pageKey(window.location.pathname)] : undefined;
   const currentView = routeState.view;
   const currentSlug = routeState.slug;
 
@@ -936,6 +938,12 @@ function AppContent() {
         </Suspense>
       </motion.div>
 
+      {notes && (
+        <section className="relative mx-auto my-10 max-w-4xl rounded-2xl bg-slate-950 px-6 py-8 text-slate-100">
+          <h2 className="text-2xl font-bold">{notes[0]}</h2>
+          {notes.slice(1).map(text => <p className="mt-4 leading-7" key={text}>{text}</p>)}
+        </section>
+      )}
       {/* Global Travel Agency Footer */}
       <Footer
         onNavigate={handleNavigate}

@@ -9393,6 +9393,10 @@ app.post("/api/flights/revalidate-price", async (req, res) => {
 
 // Health check endpoints for deployment rollouts & container probes
 
+app.get('/travel-guides/bali-indonesia-travel-guide', (_req, res) => {
+  res.redirect(301, '/travel-guides/bali-travel-guide');
+});
+
 // 301 Permanent Redirect for /flights and /flight to https://flights.azraqtrips.com/
 app.get(["/flights", "/flight", "/flights/", "/flight/", "/flights/*", "/flight/*"], (req, res) => {
   const queryIndex = req.url.indexOf("?");

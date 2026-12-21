@@ -1,3 +1,4 @@
+import { metadata, pageKey } from '../lib/travelPageCopy';
 import { useEffect } from 'react';
 import {
   SITE_URL,
@@ -16,7 +17,8 @@ export function useSEO(config: SEOConfig = {}) {
     if (typeof document === 'undefined') return;
 
     // 1. Update Title
-    const finalTitle = buildPageTitle(config.title);
+    const entry = config.noindex ? undefined : metadata[pageKey(window.location.pathname)];
+    const finalTitle = entry?.[0] || buildPageTitle(config.title);
     document.title = finalTitle;
 
     // Helper to get or create meta tag by attribute
@@ -31,7 +33,7 @@ export function useSEO(config: SEOConfig = {}) {
     };
 
     // 2. Meta Description
-    const description = config.description || DEFAULT_DESCRIPTION;
+    const description = entry?.[1] || config.description || DEFAULT_DESCRIPTION;
     setMetaTag('name', 'description', description);
 
     // 3. Meta Keywords

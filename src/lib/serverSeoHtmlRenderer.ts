@@ -1,3 +1,4 @@
+import { metadata, planningNotes, pageKey } from './travelPageCopy';
 import { ALL_DESTINATIONS, findDestinationBySlug } from '../data/destinationsData';
 import { TRAVEL_GUIDES } from '../data/travelGuidesData';
 import { CURATED_ITINERARIES } from '../data/itinerariesData';
@@ -1289,6 +1290,15 @@ interface InjectSeoParams {
 }
 
 function injectSeo(template: string, params: InjectSeoParams): string {
+  const path = pageKey(new URL(params.canonical, SITE_URL).pathname);
+  const entry = metadata[path];
+  if (entry && !params.noindex) params = { ...params, title: entry[0], description: entry[1] };
+  const notes = planningNotes[path];
+  if (notes && params.bodySnippet && !params.noindex) {
+    const [heading, ...paragraphs] = notes;
+    params.bodySnippet += '<section><h2>' + escapeHtml(heading) + '</h2>' +
+      paragraphs.map(p => '<p>' + escapeHtml(p) + '</p>').join('') + '</section>';
+  }
   const robotsDirective = params.noindex
     ? '<meta name="robots" content="noindex, nofollow" />'
     : '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />';
@@ -1332,10 +1342,8 @@ function injectSeo(template: string, params: InjectSeoParams): string {
 
   // Clean out default title and canonical from template
   result = result.replace(/<title>.*?<\/title>/is, '');
-  result = result.replace(/<link rel="canonical".*?\/>/is, '');
-  result = result.replace(/<meta name="description".*?\/>/is, '');
-  result = result.replace(/<meta property="og:.*?".*?\/>/gis, '');
-  result = result.replace(/<meta name="twitter:.*?".*?\/>/gis, '');
+  result = result.replace(/<link\b[^>]*\brel=["']canonical["'][^>]*>/gi, '');
+  result = result.replace(/<meta\b[^>]*\b(?:name|property)=["'](?:description|robots|og:[^"']+|twitter:[^"']+)["'][^>]*>/gi, '');
   result = result.replace(/<script type="application\/ld\+json">.*?<\/script>/gis, '');
 
   result = result.replace('</head>', `${metaHead}\n</head>`);

@@ -2,6 +2,11 @@
   "version": 2,
   "redirects": [
     {
+      "source": "/travel-guides/bali-indonesia-travel-guide",
+      "destination": "/travel-guides/bali-travel-guide",
+      "permanent": true
+    },
+    {
       "source": "/flights",
       "destination": "https://flights.azraqtrips.com/?marker=765415&trs=565363&currency=bdt",
       "permanent": true
@@ -28,8 +33,61 @@
       "destination": "/api"
     },
     {
+      "source": "/about",
+      "destination": "/seo-pages/about.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/seo-pages/contact.html"
+    },
+    {
+      "source": "/ai-travel-planner",
+      "destination": "/seo-pages/ai-travel-planner.html"
+    },
+    {
+      "source": "/destinations",
+      "destination": "/seo-pages/destinations.html"
+    },
+    {
+      "source": "/destinations/kuala-lumpur",
+      "destination": "/seo-pages/destinations/kuala-lumpur.html"
+    },
+    {
+      "source": "/itineraries",
+      "destination": "/seo-pages/itineraries.html"
+    },
+    {
+      "source": "/packages",
+      "destination": "/seo-pages/packages.html"
+    },
+    {
+      "source": "/travel-guides",
+      "destination": "/seo-pages/travel-guides.html"
+    },
+    {
+      "source": "/visa",
+      "destination": "/seo-pages/visa.html"
+    },
+    {
+      "source": "/travel-guides/bali-travel-guide",
+      "destination": "/seo-pages/travel-guides/bali-travel-guide.html"
+    },
+    {
+      "source": "/travel-guides/malaysia-travel-guide",
+      "destination": "/seo-pages/travel-guides/malaysia-travel-guide.html"
+    },
+    {
+      "source": "/travel-guides/singapore-travel-guide",
+      "destination": "/seo-pages/travel-guides/singapore-travel-guide.html"
+    },
+    {
+      "source": "/travel-guides/thailand-travel-guide",
+      "destination": "/seo-pages/travel-guides/thailand-travel-guide.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
-  ]
+  ],
+  "buildCommand": "npm run build && npx --no-install tsx scripts/render-public-pages.ts"
 }
