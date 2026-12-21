@@ -62,14 +62,16 @@ export const planningNotes: Record<string, string[]> = {
     "What to compare before booking from Dhaka",
     "Start with the dates you can leave and the date you must be back. An overnight flight may use up the first day of a short holiday. Compare arrival times alongside fares and check how you will reach your hotel if you land after the last bus or train.",
     "Add checked baggage, airport transfers and taxes to the fare. For a family, compare the total for everyone travelling. A cheaper ticket with separate baggage charges can cost more than a fare that includes a bag for each passenger.",
-    "Check passport validity, transit rules and visa processing times before paying for a ticket that cannot be changed. If you book separate flights, allow time to collect luggage, clear immigration and check in again."
+    "Check passport validity, transit rules and visa processing times before paying for a ticket that cannot be changed. If you book separate flights, allow time to collect luggage, clear immigration and check in again.",
+    "If a fare looks unusually low, check which airport the flight uses. Some cities have more than one. Compare the cost of reaching your hotel from each airport, especially after midnight. Save the airline reference separately from the agency reference so you can retrieve your reservation at check-in."
   ],
   "/about": [
     "How to use Azraq Trips to plan a holiday",
     "Travel planning often starts with a price. A useful comparison also needs a route, travel dates and a clear list of what the price covers. On Azraq Trips you can explore destinations, sketch a daily itinerary and compare flight and hotel options from Bangladesh.",
     "Use the trip planner for an initial estimate in BDT. Check the dates against actual flight schedules, then review the time needed for transfers. A plan that looks comfortable on a map can become rushed when the airport is far from your hotel.",
     "For a package enquiry, share the number of adults, the ages of children and your preferred room arrangements. Ask for the hotel name, meal plan, baggage allowance and cancellation terms in writing. Confirm who handles changes and whether any local taxes must be paid on arrival.",
-    "Visa guides help you prepare questions and documents. The relevant embassy or immigration authority makes the final decision. Check its current entry rules before committing to nonrefundable travel."
+    "Visa guides help you prepare questions and documents. The relevant embassy or immigration authority makes the final decision. Check its current entry rules before committing to nonrefundable travel.",
+    "For example, compare two itineraries by counting full days at the destination. A late arrival and an early return can leave just one full day on a three-day trip."
   ],
   "/contact": [
     "What to include in your enquiry",
@@ -91,7 +93,8 @@ export const planningNotes: Record<string, string[]> = {
     "Turn an itinerary into a workable schedule",
     "Enter the dates and times you expect to arrive and depart. For a late arrival, reserve the first evening for the airport transfer and check-in. Group nearby sights together so that a change in traffic does not disrupt the entire day.",
     "Decide whether your BDT budget covers everyone or just one traveller. List international flights, rooms and visa costs first. Divide the remaining amount by the number of days to estimate what you can spend on meals, local transport and admission tickets.",
-    "Check opening days, the last return train and any advance booking requirements with the operator. Save a spare afternoon for weather delays or an activity you want to repeat."
+    "Check opening days, the last return train and any advance booking requirements with the operator. Save a spare afternoon for weather delays or an activity you want to repeat.",
+    "For a city break, use one neighbourhood as a base each day. Put any prepaid entry slot first and keep nearby free attractions as flexible stops."
   ],
   "/destinations/kuala-lumpur": [
     "Getting around Kuala Lumpur",

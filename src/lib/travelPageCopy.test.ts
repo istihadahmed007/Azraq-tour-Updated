@@ -10,6 +10,7 @@ describe('Audited public pages', () => {
     const [title, description] = metadata[path];
     const { statusCode, html } = renderSeoPage(path, template);
     expect(statusCode).toBe(200);
+    if (path === '/') expect(html.match(/<h1\b/gi)).toHaveLength(1);
     expect(title.length).toBeGreaterThanOrEqual(50);
     expect(title.length).toBeLessThanOrEqual(60);
     expect(description.length).toBeGreaterThanOrEqual(150);
