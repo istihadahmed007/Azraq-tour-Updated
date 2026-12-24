@@ -266,11 +266,19 @@ export const AiLocationFinderModal: React.FC<AiLocationFinderModalProps> = ({
         popupAnchor: [0, -20],
       });
 
+      const escapeHtml = (value?: string) =>
+        String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+
       const marker = L.marker([lat, lng], { icon: customPinIcon }).addTo(map);
       marker.bindPopup(`
         <div class="p-2 text-slate-900 font-sans max-w-[200px]">
-          <p class="font-bold text-xs text-[#0759B8]">${locationResult.name}</p>
-          <p class="text-[11px] text-slate-600 line-clamp-2">${locationResult.formattedAddress}</p>
+          <p class="font-bold text-xs text-[#0759B8]">${escapeHtml(locationResult.name)}</p>
+          <p class="text-[11px] text-slate-600 line-clamp-2">${escapeHtml(locationResult.formattedAddress)}</p>
           <p class="text-[10px] text-emerald-600 font-mono mt-1 font-semibold">${lat.toFixed(5)}°, ${lng.toFixed(5)}°</p>
         </div>
       `);

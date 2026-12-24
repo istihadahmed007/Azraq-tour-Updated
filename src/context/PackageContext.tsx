@@ -314,6 +314,13 @@ export const PackageProvider: React.FC<{ children: React.ReactNode }> = ({ child
     searchQuery,
   ]);
 
+  const getAuthHeaders = (includeJson = true): Record<string, string> => {
+    const headers: Record<string, string> = includeJson ? { 'Content-Type': 'application/json' } : {};
+    const token = typeof window !== 'undefined' ? localStorage.getItem('azraq_tours_session_token') : null;
+    if (token) headers.Authorization = `Bearer ${token}`;
+    return headers;
+  };
+
   // Actions
   const savePackages = async (newPackages: TourPackage[]) => {
     setIsLoading(true);
@@ -328,7 +335,7 @@ export const PackageProvider: React.FC<{ children: React.ReactNode }> = ({ child
       // Save to server API
       await fetch('/api/packages/save', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAuthHeaders(true),
         body: JSON.stringify({ packages: newPackages }),
       });
     } catch (e) {
@@ -343,7 +350,7 @@ export const PackageProvider: React.FC<{ children: React.ReactNode }> = ({ child
     try {
       await fetch(`/api/packages/${updated.id}`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAuthHeaders(true),
         body: JSON.stringify(updated),
       });
     } catch (e) {
@@ -356,6 +363,7 @@ export const PackageProvider: React.FC<{ children: React.ReactNode }> = ({ child
     try {
       await fetch(`/api/packages/${id}`, {
         method: 'DELETE',
+        headers: getAuthHeaders(false),
       });
     } catch (e) {
       console.error('Error deleting package:', e);

@@ -387,11 +387,13 @@ export const InteractiveAsiaMap: React.FC<InteractiveAsiaMapProps> = ({
         });
 
         const marker = L.marker([item.lat, item.lng], { icon: stopIcon });
+        const fallbackMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+          `${item.spot.name} ${itinerary?.destination || ''}`
+        )}`;
         const mapsUrl =
-          item.spot.googleMapsUrl ||
-          `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-            `${item.spot.name} ${itinerary?.destination || ''}`
-          )}`;
+          typeof item.spot.googleMapsUrl === 'string' && /^https?:\/\//i.test(item.spot.googleMapsUrl.trim())
+            ? item.spot.googleMapsUrl.trim()
+            : fallbackMapsUrl;
 
         const popupHtml = `
           <div style="width:265px;font-family:'DM Sans',sans-serif;color:#071A33;">

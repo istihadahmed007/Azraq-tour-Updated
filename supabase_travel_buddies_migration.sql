@@ -232,35 +232,84 @@ ALTER TABLE public.reports ENABLE ROW LEVEL SECURITY;
 
 -- Profiles: Public Read, Self Update/Insert
 CREATE POLICY "Public profiles are viewable by all" ON public.profiles FOR SELECT USING (true);
-CREATE POLICY "Users can update own profile" ON public.profiles FOR UPDATE USING (auth.uid() = id);
+CREATE POLICY "Users can update own profile" ON public.profiles FOR UPDATE USING (auth.uid() = id) WITH CHECK (auth.uid() = id);
 CREATE POLICY "Users can insert own profile" ON public.profiles FOR INSERT WITH CHECK (auth.uid() = id);
+
+-- Follows: Public Read, Self Follow/Unfollow
+CREATE POLICY "Follows viewable by everyone" ON public.follows FOR SELECT USING (true);
+CREATE POLICY "Users can follow others" ON public.follows FOR INSERT WITH CHECK (auth.uid() = follower_id AND follower_id <> following_id);
+CREATE POLICY "Users can unfollow others" ON public.follows FOR DELETE USING (auth.uid() = follower_id);
 
 -- Posts: Public Read, Auth Insert/Update/Delete own
 CREATE POLICY "Posts viewable by everyone" ON public.posts FOR SELECT USING (true);
 CREATE POLICY "Users can create posts" ON public.posts FOR INSERT WITH CHECK (auth.uid() = author_id);
-CREATE POLICY "Users can update own posts" ON public.posts FOR UPDATE USING (auth.uid() = author_id);
+CREATE POLICY "Users can update own posts" ON public.posts FOR UPDATE USING (auth.uid() = author_id) WITH CHECK (auth.uid() = author_id);
 CREATE POLICY "Users can delete own posts" ON public.posts FOR DELETE USING (auth.uid() = author_id);
 
--- Trips: Public Read (meeting_notes handled at app level), Organizer Edit
+-- Likes: Public Read, Self Insert/Delete
+CREATE POLICY "Likes viewable by everyone" ON public.likes FOR SELECT USING (true);
+CREATE POLICY "Users can like posts" ON public.likes FOR INSERT WITH CHECK (auth.uid() = user_id);
+CREATE POLICY "Users can unlike posts" ON public.likes FOR DELETE USING (auth.uid() = user_id);
+
+-- Comments: Public Read, Author Insert/Update/Delete
+CREATE POLICY "Comments viewable by everyone" ON public.comments FOR SELECT USING (true);
+CREATE POLICY "Users can create comments" ON public.comments FOR INSERT WITH CHECK (auth.uid() = author_id);
+CREATE POLICY "Users can update own comments" ON public.comments FOR UPDATE USING (auth.uid() = author_id) WITH CHECK (auth.uid() = author_id);
+CREATE POLICY "Users can delete own comments" ON public.comments FOR DELETE USING (
+    auth.uid() = author_id OR
+    EXISTS (SELECT 1 FROM public.posts p WHERE p.id = comments.post_id AND p.author_id = auth.uid())
+);
+
+-- Trips: Public Read (meeting_notes handled at app level), Organizer Edit/Delete
 CREATE POLICY "Trips viewable by everyone" ON public.trips FOR SELECT USING (true);
 CREATE POLICY "Users can create trips" ON public.trips FOR INSERT WITH CHECK (auth.uid() = organizer_id);
-CREATE POLICY "Organizers can update trips" ON public.trips FOR UPDATE USING (auth.uid() = organizer_id);
+CREATE POLICY "Organizers can update trips" ON public.trips FOR UPDATE USING (auth.uid() = organizer_id) WITH CHECK (auth.uid() = organizer_id);
+CREATE POLICY "Organizers can delete trips" ON public.trips FOR DELETE USING (auth.uid() = organizer_id);
+
+-- Trip Join Requests: Applicant or Trip Organizer Only
+CREATE POLICY "Applicant or organizer can view trip requests" ON public.trip_requests FOR SELECT USING (
+    auth.uid() = applicant_id OR
+    EXISTS (SELECT 1 FROM public.trips t WHERE t.id = trip_requests.trip_id AND t.organizer_id = auth.uid())
+);
+CREATE POLICY "Users can submit trip requests" ON public.trip_requests FOR INSERT WITH CHECK (
+    auth.uid() = applicant_id AND status = 'pending'
+);
+CREATE POLICY "Organizer or applicant can update trip requests" ON public.trip_requests FOR UPDATE USING (
+    auth.uid() = applicant_id OR
+    EXISTS (SELECT 1 FROM public.trips t WHERE t.id = trip_requests.trip_id AND t.organizer_id = auth.uid())
+);
 
 -- Saved Posts: Private
 CREATE POLICY "Users can view own saved posts" ON public.saved_posts FOR SELECT USING (auth.uid() = user_id);
 CREATE POLICY "Users can save posts" ON public.saved_posts FOR INSERT WITH CHECK (auth.uid() = user_id);
 CREATE POLICY "Users can unsave posts" ON public.saved_posts FOR DELETE USING (auth.uid() = user_id);
 
--- Conversations & Messages: Participants Only
+-- Conversations & Messages: Participants Only (Strict Membership Check on Insert/Update)
 CREATE POLICY "Participants can view conversations" ON public.conversations FOR SELECT USING (auth.uid() = ANY(participants));
+CREATE POLICY "Participants can create conversations" ON public.conversations FOR INSERT WITH CHECK (
+    auth.uid() = requested_by AND auth.uid() = ANY(participants)
+);
+CREATE POLICY "Participants can update conversations" ON public.conversations FOR UPDATE USING (auth.uid() = ANY(participants)) WITH CHECK (auth.uid() = ANY(participants));
 CREATE POLICY "Participants can view messages" ON public.messages FOR SELECT USING (
     EXISTS (SELECT 1 FROM public.conversations c WHERE c.id = messages.conversation_id AND auth.uid() = ANY(c.participants))
 );
-CREATE POLICY "Send message in conversation" ON public.messages FOR INSERT WITH CHECK (auth.uid() = sender_id);
+CREATE POLICY "Send message in conversation" ON public.messages FOR INSERT WITH CHECK (
+    auth.uid() = sender_id AND
+    EXISTS (SELECT 1 FROM public.conversations c WHERE c.id = messages.conversation_id AND auth.uid() = ANY(c.participants))
+);
+
+-- Blocks: Blocker Only
+CREATE POLICY "Users can view own blocks" ON public.blocks FOR SELECT USING (auth.uid() = blocker_id);
+CREATE POLICY "Users can block others" ON public.blocks FOR INSERT WITH CHECK (auth.uid() = blocker_id AND blocker_id <> blocked_id);
+CREATE POLICY "Users can unblock others" ON public.blocks FOR DELETE USING (auth.uid() = blocker_id);
 
 -- Notifications: Recipient Only
 CREATE POLICY "Users can view own notifications" ON public.notifications FOR SELECT USING (auth.uid() = recipient_id);
-CREATE POLICY "Users can update own notifications" ON public.notifications FOR UPDATE USING (auth.uid() = recipient_id);
+CREATE POLICY "Users can update own notifications" ON public.notifications FOR UPDATE USING (auth.uid() = recipient_id) WITH CHECK (auth.uid() = recipient_id);
+
+-- Moderation Reports: Reporter can create & view own reports
+CREATE POLICY "Users can submit reports" ON public.reports FOR INSERT WITH CHECK (auth.uid() = reporter_id AND status = 'pending');
+CREATE POLICY "Users can view own reports" ON public.reports FOR SELECT USING (auth.uid() = reporter_id);
 
 -- Replication
 ALTER PUBLICATION supabase_realtime ADD TABLE public.posts;

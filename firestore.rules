@@ -1,8 +1,80 @@
 rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model (Azraq Trips)
+// ===============================================================
+//
+// Collection: admins
+// Document ID: {adminId} (Firebase Auth UID)
+// Access: Read by owner or admin; client writes strictly forbidden (Admin SDK / Console only).
+//
+// Collection: users
+// Document ID: {userId} (Firebase Auth UID)
+// Access: Strict PII isolation — read/create/update by owner or admin; delete by admin only.
+// Fields:
+//   - uid: string (required, immutable, == userId)
+//   - email: string (required, valid email, <= 254)
+//   - fullName: string (optional, <= 120)
+//   - phone: string (optional, <= 30)
+//   - country, nationality, homeLocation: string (optional, <= 120)
+//   - preferredLanguage, preferredCurrency, travelStyle: string (optional, <= 80)
+//   - photoURL: string (optional, valid http(s)/relative URL or empty, <= 2048)
+//   - bio: string (optional, <= 1000)
+//   - languages, travelStyles, travelInterests, travelPreferences, preferredDestinations: list (optional, <= 30)
+//   - savedDestinationIds: list (optional, <= 100)
+//   - emailVerified, phoneVerified, isProfileComplete: bool (optional)
+//   - provider: string (optional, in ['email', 'google', 'apple', 'facebook'])
+//   - createdAt: timestamp or ISO string (optional, immutable on update)
+//   - updatedAt: timestamp or ISO string (optional)
+//   - role: string (optional, in ['user', 'admin', 'owner']; non-admins may only set 'user' on create and never modify on update)
+//   - isAdmin: bool (optional; non-admins may only set false on create and never modify on update)
+//   - isSuspended: bool (optional; admin-only)
+//
+// Collection: quotes
+// Document ID: {quoteId}
+// Access: Public create (validated, initial status only, no admin fields); read by owner (UID or verified email) or admin; update/delete by admin only.
+// Fields:
+//   - id, type, userId, userEmail, email, customerName, phone, customerPhone, preferredContactMethod, status, createdAt, updatedAt
+//   - Flight/Visa/Package inquiry fields (strictly type- and size-bounded)
+//   - Admin-only fields (forbidden on non-admin create): staffNote, internalNotes, quotedPrice, visaFee, flightOptions, assignedStaff, assignedStaffId, isArchived, acknowledgmentSent
+//
+// Collection: requests
+// Document ID: {requestId}
+// Access: Public create (validated, status == 'NEW', no admin/system fields); read by owner (UID or verified email) or admin; update/delete by admin only.
+// Fields:
+//   - id, request_id, user_id, request_type, customer_name, customer_email, customer_phone, subject, destination, origin, travel_date, return_date, passengers, message, metadata, status, priority, created_at, updated_at, user_agent
+//   - Admin/system-only fields (forbidden on non-admin create): admin_notes, assigned_to, email_notification_status, email_sent_at, email_error, client_ip
+//
+// Collection: feed_posts
+// Document ID: {postId}
+// Access: Public read; authenticated create (authorId == auth.uid); update by author/admin OR authenticated engagement-only update (hasOnly likes/likedBy/commentsList/commentsCount/bookmarkedBy); delete by author/admin.
+// Fields:
+//   - id, authorId (required, immutable), user_id (optional, immutable, == authorId), authorEmail (optional, immutable)
+//   - authorName (required, <= 120), caption (required, <= 5000)
+//   - authorAvatar, photoURL, imageUrl (optional URLs, <= 2048), media_urls (optional list <= 10)
+//   - location, badgeLabel, timeAgo, hashtags, likes, likes_count, commentsCount, comments_count, isLiked, isBookmarked, aiVerified, is_approved, commentsList, likedBy, bookmarkedBy, profile, createdAt, createdDate, created_at, updatedAt
+//
+// Collection: buddy_profiles
+// Document ID: {userId} (Firebase Auth UID)
+// Access: Active profiles publicly readable (inactive readable by owner/admin); create/update/delete by owner or admin (no PII or privilege fields).
+//
+// Collection: travel_buddies_profiles
+// Document ID: {userId} (Firebase Auth UID)
+// Access: Public read; create/update/delete by owner or admin (no PII or privilege fields).
+//
+// Collection: buddy_requests
+// Document ID: {requestId}
+// Access: Read by sender, receiver, or admin; create by sender (status == 'pending', senderId != receiverId); update with strict immutability and status transition checks; delete by sender or admin.
+//
+// Document: test/connection
+// Access: Public read for Firestore connectivity probe; writes strictly forbidden.
+// ===============================================================
+
 service cloud.firestore {
   match /databases/{database}/documents {
+
     // ----------------------------------------------------
-    // Helper Functions
+    // Core Auth & Identity Helper Functions
     // ----------------------------------------------------
     function isAuthenticated() {
       return request.auth != null;
@@ -12,85 +84,561 @@ service cloud.firestore {
       return isAuthenticated() && request.auth.uid == userId;
     }
 
+    function isVerifiedEmail() {
+      return isAuthenticated() &&
+        request.auth.token.email is string &&
+        request.auth.token.email_verified == true;
+    }
+
     function isAdmin() {
       return isAuthenticated() && (
         request.auth.token.admin == true ||
-        request.auth.token.email == 'istihadahmed1163@gmail.com' ||
+        (
+          request.auth.token.email == 'istihadahmed1163@gmail.com' &&
+          request.auth.token.email_verified == true
+        ) ||
         exists(/databases/$(database)/documents/admins/$(request.auth.uid))
       );
     }
 
     // ----------------------------------------------------
-    // 1. Users Collection: STRICT PII ISOLATION
-    // Only the authenticated account owner or admin can read/write.
+    // Common Validation Helper Functions
+    // ----------------------------------------------------
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isNonEmptyString(val, maxLen) {
+      return val is string && val.size() > 0 && val.size() <= maxLen;
+    }
+
+    function isOptionalString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isOptionalBool(data, field) {
+      return !(field in data) || data[field] is bool;
+    }
+
+    function isOptionalNumber(data, field, minVal, maxVal) {
+      return !(field in data) || (
+        data[field] is number &&
+        data[field] >= minVal &&
+        data[field] <= maxVal
+      );
+    }
+
+    function isOptionalList(data, field, maxSize) {
+      return !(field in data) || (data[field] is list && data[field].size() <= maxSize);
+    }
+
+    function isOptionalMap(data, field, maxKeys) {
+      return !(field in data) || (data[field] is map && data[field].keys().size() <= maxKeys);
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() >= 5 &&
+        email.size() <= 254 &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function isValidUrlOrEmpty(val, maxLen) {
+      return val is string &&
+        val.size() <= maxLen &&
+        (val == '' || val.matches("^https?://.*") || val.matches("^/.*"));
+    }
+
+    function isOptionalUrl(data, field, maxLen) {
+      return !(field in data) || isValidUrlOrEmpty(data[field], maxLen);
+    }
+
+    function isValidTimestampOrIso(val) {
+      return val is timestamp || (val is string && val.size() <= 64);
+    }
+
+    function isOptionalTimestampOrIso(data, field) {
+      return !(field in data) || isValidTimestampOrIso(data[field]);
+    }
+
+    // ----------------------------------------------------
+    // Domain Validators (Used on BOTH create and update)
+    // ----------------------------------------------------
+
+    function isValidUser(data, userId) {
+      return hasOnlyAllowedFields(data, [
+          'uid', 'fullName', 'email', 'phone', 'country', 'nationality',
+          'preferredLanguage', 'preferredCurrency', 'travelStyle', 'travelStyles',
+          'travelInterests', 'preferredDestinations', 'photoURL', 'bio', 'languages',
+          'emailVerified', 'phoneVerified', 'provider', 'createdAt', 'updatedAt',
+          'homeLocation', 'travelPreferences', 'savedDestinationIds',
+          'isProfileComplete', 'role', 'isAdmin', 'isSuspended'
+        ]) &&
+        hasRequiredFields(data, ['uid', 'email']) &&
+        data.uid is string && data.uid == userId &&
+        isValidEmail(data.email) &&
+        isOptionalString(data, 'fullName', 120) &&
+        isOptionalString(data, 'phone', 30) &&
+        isOptionalString(data, 'country', 100) &&
+        isOptionalString(data, 'nationality', 100) &&
+        isOptionalString(data, 'homeLocation', 120) &&
+        isOptionalString(data, 'preferredLanguage', 50) &&
+        isOptionalString(data, 'preferredCurrency', 10) &&
+        isOptionalString(data, 'travelStyle', 80) &&
+        isOptionalUrl(data, 'photoURL', 2048) &&
+        isOptionalString(data, 'bio', 1000) &&
+        isOptionalList(data, 'languages', 20) &&
+        isOptionalList(data, 'travelStyles', 20) &&
+        isOptionalList(data, 'travelInterests', 30) &&
+        isOptionalList(data, 'travelPreferences', 30) &&
+        isOptionalList(data, 'preferredDestinations', 30) &&
+        isOptionalList(data, 'savedDestinationIds', 100) &&
+        isOptionalBool(data, 'emailVerified') &&
+        isOptionalBool(data, 'phoneVerified') &&
+        isOptionalBool(data, 'isProfileComplete') &&
+        isOptionalBool(data, 'isAdmin') &&
+        isOptionalBool(data, 'isSuspended') &&
+        (!('provider' in data) || data.provider in ['email', 'google', 'apple', 'facebook']) &&
+        (!('role' in data) || data.role in ['user', 'admin', 'owner']) &&
+        isOptionalTimestampOrIso(data, 'createdAt') &&
+        isOptionalTimestampOrIso(data, 'updatedAt');
+    }
+
+    function isValidQuote(data) {
+      return hasOnlyAllowedFields(data, [
+          'id', 'type', 'userId', 'userEmail', 'email', 'customerName', 'phone',
+          'customerPhone', 'preferredContactMethod', 'status', 'createdAt', 'updatedAt',
+          // Flight inquiry fields
+          'tripType', 'from', 'to', 'departureDate', 'returnDate', 'adults',
+          'children', 'infants', 'cabinClass', 'preferredAirline', 'flexibleDate',
+          'additionalRequirements',
+          // Visa inquiry fields
+          'destinationCountry', 'visaType', 'intendedTravelDate', 'applicantsCount',
+          'applicantNationality', 'passportValidity', 'previousVisa', 'previousRefusal',
+          'currentResidence', 'requiredService', 'additionalInfo', 'studentAssessment',
+          // Package / custom inquiry fields
+          'destination', 'package_id', 'package_name', 'travelDate',
+          'specialRequirements', 'message',
+          // Admin-managed fields
+          'staffNote', 'internalNotes', 'quotedPrice', 'visaFee', 'flightOptions',
+          'assignedStaff', 'assignedStaffId', 'isArchived', 'acknowledgmentSent'
+        ]) &&
+        (
+          ('userEmail' in data && isValidEmail(data.userEmail)) ||
+          ('email' in data && isValidEmail(data.email))
+        ) &&
+        (!('userEmail' in data) || isValidEmail(data.userEmail)) &&
+        (!('email' in data) || isValidEmail(data.email)) &&
+        isOptionalString(data, 'id', 100) &&
+        isOptionalString(data, 'userId', 128) &&
+        (!('type' in data) || data.type in ['flight', 'visa', 'package', 'hotel', 'custom']) &&
+        isOptionalString(data, 'customerName', 120) &&
+        isOptionalString(data, 'phone', 30) &&
+        isOptionalString(data, 'customerPhone', 30) &&
+        (!('preferredContactMethod' in data) || data.preferredContactMethod in ['WhatsApp', 'Email', 'Phone Call']) &&
+        isOptionalString(data, 'status', 40) &&
+        isOptionalTimestampOrIso(data, 'createdAt') &&
+        isOptionalTimestampOrIso(data, 'updatedAt') &&
+        // Flight fields
+        (!('tripType' in data) || data.tripType in ['One Way', 'Round Trip', 'Multi-City']) &&
+        isOptionalString(data, 'from', 120) &&
+        isOptionalString(data, 'to', 120) &&
+        isOptionalString(data, 'departureDate', 64) &&
+        isOptionalString(data, 'returnDate', 64) &&
+        isOptionalNumber(data, 'adults', 0, 100) &&
+        isOptionalNumber(data, 'children', 0, 100) &&
+        isOptionalNumber(data, 'infants', 0, 50) &&
+        (!('cabinClass' in data) || data.cabinClass in ['Economy', 'Premium Economy', 'Business', 'First']) &&
+        isOptionalString(data, 'preferredAirline', 100) &&
+        (!('flexibleDate' in data) || data.flexibleDate in ['Yes', 'No']) &&
+        isOptionalString(data, 'additionalRequirements', 2000) &&
+        // Visa fields
+        isOptionalString(data, 'destinationCountry', 120) &&
+        (!('visaType' in data) || data.visaType in ['Tourist', 'Business', 'Student', 'Transit', 'Medical', 'Other']) &&
+        isOptionalString(data, 'intendedTravelDate', 64) &&
+        isOptionalNumber(data, 'applicantsCount', 1, 100) &&
+        isOptionalString(data, 'applicantNationality', 100) &&
+        isOptionalString(data, 'passportValidity', 64) &&
+        (!('previousVisa' in data) || data.previousVisa in ['Yes', 'No']) &&
+        (!('previousRefusal' in data) || data.previousRefusal in ['Yes', 'No']) &&
+        isOptionalString(data, 'currentResidence', 120) &&
+        (!('requiredService' in data) || data.requiredService in ['Visa Processing', 'Consultation', 'Document Assistance', 'Full Package']) &&
+        isOptionalString(data, 'additionalInfo', 2000) &&
+        isOptionalMap(data, 'studentAssessment', 30) &&
+        // Package fields
+        isOptionalString(data, 'destination', 150) &&
+        isOptionalString(data, 'package_id', 100) &&
+        isOptionalString(data, 'package_name', 200) &&
+        isOptionalString(data, 'travelDate', 64) &&
+        isOptionalString(data, 'specialRequirements', 2000) &&
+        isOptionalString(data, 'message', 3000) &&
+        // Admin fields
+        isOptionalString(data, 'staffNote', 2000) &&
+        isOptionalList(data, 'internalNotes', 100) &&
+        isOptionalString(data, 'quotedPrice', 100) &&
+        isOptionalString(data, 'visaFee', 100) &&
+        isOptionalString(data, 'flightOptions', 3000) &&
+        isOptionalString(data, 'assignedStaff', 120) &&
+        isOptionalString(data, 'assignedStaffId', 128) &&
+        isOptionalBool(data, 'isArchived') &&
+        isOptionalBool(data, 'acknowledgmentSent');
+    }
+
+    function isValidQuoteClientCreate(data) {
+      return isValidQuote(data) &&
+        !data.keys().hasAny([
+          'staffNote', 'internalNotes', 'quotedPrice', 'visaFee', 'flightOptions',
+          'assignedStaff', 'assignedStaffId', 'isArchived', 'acknowledgmentSent'
+        ]) &&
+        (!('status' in data) || data.status in ['New', 'Pending', 'pending', 'NEW']) &&
+        (!('userId' in data) || (isAuthenticated() && data.userId == request.auth.uid));
+    }
+
+    function isValidUnifiedRequest(data) {
+      return hasOnlyAllowedFields(data, [
+          'id', 'request_id', 'user_id', 'request_type', 'customer_name',
+          'customer_email', 'customer_phone', 'subject', 'destination', 'origin',
+          'travel_date', 'return_date', 'passengers', 'message', 'metadata',
+          'status', 'priority', 'assigned_to', 'created_at', 'updated_at',
+          'email_notification_status', 'email_sent_at', 'email_error',
+          'admin_notes', 'client_ip', 'user_agent'
+        ]) &&
+        hasRequiredFields(data, ['customer_name', 'customer_email', 'status']) &&
+        isNonEmptyString(data.customer_name, 120) &&
+        isValidEmail(data.customer_email) &&
+        data.status in ['NEW', 'CONTACTED', 'PROCESSING', 'WAITING_FOR_CUSTOMER', 'COMPLETED', 'CANCELLED'] &&
+        isOptionalString(data, 'id', 100) &&
+        isOptionalString(data, 'request_id', 64) &&
+        isOptionalString(data, 'user_id', 128) &&
+        (!('request_type' in data) || data.request_type in ['flight', 'visa', 'student_visa', 'package', 'hotel', 'ai_planner', 'contact', 'custom']) &&
+        isOptionalString(data, 'customer_phone', 30) &&
+        isOptionalString(data, 'subject', 200) &&
+        isOptionalString(data, 'destination', 150) &&
+        isOptionalString(data, 'origin', 150) &&
+        isOptionalString(data, 'travel_date', 64) &&
+        isOptionalString(data, 'return_date', 64) &&
+        isOptionalNumber(data, 'passengers', 0, 500) &&
+        isOptionalString(data, 'message', 5000) &&
+        isOptionalMap(data, 'metadata', 30) &&
+        (!('priority' in data) || data.priority in ['LOW', 'NORMAL', 'HIGH', 'URGENT']) &&
+        isOptionalString(data, 'assigned_to', 120) &&
+        isOptionalTimestampOrIso(data, 'created_at') &&
+        isOptionalTimestampOrIso(data, 'updated_at') &&
+        (!('email_notification_status' in data) || data.email_notification_status in ['PENDING', 'SENT', 'FAILED']) &&
+        isOptionalTimestampOrIso(data, 'email_sent_at') &&
+        isOptionalString(data, 'email_error', 500) &&
+        isOptionalList(data, 'admin_notes', 100) &&
+        isOptionalString(data, 'client_ip', 64) &&
+        isOptionalString(data, 'user_agent', 512);
+    }
+
+    function isValidUnifiedRequestClientCreate(data) {
+      return isValidUnifiedRequest(data) &&
+        data.status == 'NEW' &&
+        !data.keys().hasAny([
+          'admin_notes', 'assigned_to', 'email_notification_status',
+          'email_sent_at', 'email_error', 'client_ip'
+        ]) &&
+        (!('priority' in data) || data.priority in ['LOW', 'NORMAL']) &&
+        (!('user_id' in data) || (isAuthenticated() && data.user_id == request.auth.uid));
+    }
+
+    function isValidFeedPost(data) {
+      return hasOnlyAllowedFields(data, [
+          'id', 'authorId', 'user_id', 'authorEmail', 'authorName', 'authorAvatar',
+          'photoURL', 'location', 'badgeLabel', 'imageUrl', 'media_urls', 'likes',
+          'likes_count', 'commentsCount', 'comments_count', 'caption', 'hashtags',
+          'timeAgo', 'isLiked', 'isBookmarked', 'aiVerified', 'is_approved',
+          'commentsList', 'likedBy', 'bookmarkedBy', 'createdAt', 'createdDate',
+          'created_at', 'updatedAt', 'profile'
+        ]) &&
+        hasRequiredFields(data, ['id', 'authorId', 'authorName', 'caption']) &&
+        isNonEmptyString(data.id, 128) &&
+        isNonEmptyString(data.authorId, 128) &&
+        (!('user_id' in data) || data.user_id == data.authorId) &&
+        isNonEmptyString(data.authorName, 120) &&
+        isNonEmptyString(data.caption, 5000) &&
+        isOptionalString(data, 'authorEmail', 254) &&
+        isOptionalUrl(data, 'authorAvatar', 2048) &&
+        isOptionalUrl(data, 'photoURL', 2048) &&
+        isOptionalUrl(data, 'imageUrl', 2048) &&
+        isOptionalString(data, 'location', 200) &&
+        isOptionalString(data, 'badgeLabel', 80) &&
+        isOptionalString(data, 'timeAgo', 50) &&
+        isOptionalNumber(data, 'likes', 0, 1000000) &&
+        isOptionalNumber(data, 'likes_count', 0, 1000000) &&
+        isOptionalNumber(data, 'commentsCount', 0, 100000) &&
+        isOptionalNumber(data, 'comments_count', 0, 100000) &&
+        isOptionalBool(data, 'isLiked') &&
+        isOptionalBool(data, 'isBookmarked') &&
+        isOptionalBool(data, 'aiVerified') &&
+        isOptionalBool(data, 'is_approved') &&
+        isOptionalList(data, 'hashtags', 30) &&
+        isOptionalList(data, 'media_urls', 10) &&
+        isOptionalList(data, 'likedBy', 5000) &&
+        isOptionalList(data, 'bookmarkedBy', 5000) &&
+        isOptionalList(data, 'commentsList', 500) &&
+        isOptionalMap(data, 'profile', 15) &&
+        isOptionalTimestampOrIso(data, 'createdAt') &&
+        isOptionalTimestampOrIso(data, 'createdDate') &&
+        isOptionalTimestampOrIso(data, 'created_at') &&
+        isOptionalTimestampOrIso(data, 'updatedAt');
+    }
+
+    function isValidCommentItem(comment) {
+      return comment is map &&
+        comment.keys().hasOnly(['id', 'author', 'avatar', 'text', 'timeAgo']) &&
+        comment.keys().hasAll(['id', 'author', 'text']) &&
+        isNonEmptyString(comment.id, 100) &&
+        isNonEmptyString(comment.author, 120) &&
+        isNonEmptyString(comment.text, 1000) &&
+        isOptionalUrl(comment, 'avatar', 2048) &&
+        isOptionalString(comment, 'timeAgo', 50);
+    }
+
+    function isPostAuthor() {
+      return isAuthenticated() && (
+        resource.data.authorId == request.auth.uid ||
+        (
+          isVerifiedEmail() &&
+          'authorEmail' in resource.data &&
+          resource.data.authorEmail == request.auth.token.email
+        )
+      );
+    }
+
+    function isValidPostEngagementUpdate() {
+      let changed = request.resource.data.diff(resource.data).affectedKeys();
+      let oldLikes = ('likes' in resource.data && resource.data.likes is number) ? resource.data.likes : 0;
+      let oldLikedBySize = ('likedBy' in resource.data && resource.data.likedBy is list) ? resource.data.likedBy.size() : 0;
+      let oldBookmarkedBySize = ('bookmarkedBy' in resource.data && resource.data.bookmarkedBy is list) ? resource.data.bookmarkedBy.size() : 0;
+      let oldCommentsSize = ('commentsList' in resource.data && resource.data.commentsList is list) ? resource.data.commentsList.size() : 0;
+
+      return changed.size() > 0 &&
+        // Strictly allow ONLY engagement fields — never caption, authorId, imageUrl, etc.
+        changed.hasOnly(['likes', 'likedBy', 'commentsList', 'commentsCount', 'bookmarkedBy']) &&
+        (!changed.hasAny(['likes']) || ('likes' in request.resource.data && math.abs(request.resource.data.likes - oldLikes) <= 1)) &&
+        (!changed.hasAny(['likedBy']) || ('likedBy' in request.resource.data && math.abs(request.resource.data.likedBy.size() - oldLikedBySize) <= 2)) &&
+        (!changed.hasAny(['bookmarkedBy']) || ('bookmarkedBy' in request.resource.data && math.abs(request.resource.data.bookmarkedBy.size() - oldBookmarkedBySize) <= 2)) &&
+        (
+          !changed.hasAny(['commentsList', 'commentsCount']) || (
+            'commentsList' in request.resource.data &&
+            'commentsCount' in request.resource.data &&
+            request.resource.data.commentsList.size() == oldCommentsSize + 1 &&
+            request.resource.data.commentsCount == request.resource.data.commentsList.size() &&
+            isValidCommentItem(request.resource.data.commentsList[request.resource.data.commentsList.size() - 1])
+          )
+        );
+    }
+
+    // Shared validator for public Travel Buddy profiles (strictly excludes PII & privilege fields)
+    function isValidBuddyProfileFields(data, userId) {
+      return hasOnlyAllowedFields(data, [
+          'id', 'userId', 'displayName', 'username', 'avatarUrl', 'coverUrl',
+          'homeLocation', 'homeCity', 'bio', 'destinations', 'destinationsVisited',
+          'travelStyles', 'languages', 'travelStart', 'travelEnd', 'groupSize',
+          'contactPreference', 'visibility', 'isActive', 'isPrivate',
+          'createdAt', 'updatedAt'
+        ]) &&
+        (!('id' in data) || (data.id is string && data.id == userId)) &&
+        (!('userId' in data) || (data.userId is string && data.userId == userId)) &&
+        isOptionalString(data, 'displayName', 60) &&
+        isOptionalString(data, 'username', 60) &&
+        isOptionalUrl(data, 'avatarUrl', 2048) &&
+        isOptionalUrl(data, 'coverUrl', 2048) &&
+        isOptionalString(data, 'homeLocation', 120) &&
+        isOptionalString(data, 'homeCity', 120) &&
+        isOptionalString(data, 'bio', 500) &&
+        isOptionalList(data, 'destinations', 30) &&
+        isOptionalList(data, 'destinationsVisited', 50) &&
+        isOptionalList(data, 'travelStyles', 20) &&
+        isOptionalList(data, 'languages', 20) &&
+        isOptionalString(data, 'travelStart', 64) &&
+        isOptionalString(data, 'travelEnd', 64) &&
+        isOptionalNumber(data, 'groupSize', 1, 50) &&
+        (!('contactPreference' in data) || data.contactPreference in ['WhatsApp', 'Email', 'In-app only']) &&
+        (!('visibility' in data) || data.visibility in ['public', 'matches', 'connections_only', 'private']) &&
+        isOptionalBool(data, 'isActive') &&
+        isOptionalBool(data, 'isPrivate') &&
+        isOptionalTimestampOrIso(data, 'createdAt') &&
+        isOptionalTimestampOrIso(data, 'updatedAt');
+    }
+
+    function isValidBuddyProfile(data, userId) {
+      return isValidBuddyProfileFields(data, userId) &&
+        hasRequiredFields(data, ['id', 'displayName']) &&
+        isNonEmptyString(data.displayName, 60);
+    }
+
+    function isValidBuddyRequest(data) {
+      return hasOnlyAllowedFields(data, [
+          'id', 'senderId', 'receiverId', 'senderProfile', 'receiverProfile',
+          'message', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields(data, ['senderId', 'receiverId', 'status']) &&
+        isNonEmptyString(data.senderId, 128) &&
+        isNonEmptyString(data.receiverId, 128) &&
+        data.senderId != data.receiverId &&
+        data.status in ['pending', 'accepted', 'declined', 'cancelled'] &&
+        isOptionalString(data, 'id', 256) &&
+        isOptionalString(data, 'message', 1000) &&
+        isOptionalMap(data, 'senderProfile', 20) &&
+        isOptionalMap(data, 'receiverProfile', 20) &&
+        isOptionalTimestampOrIso(data, 'createdAt') &&
+        isOptionalTimestampOrIso(data, 'updatedAt');
+    }
+
+    // ----------------------------------------------------
+    // 0. Admins Registry: READ OWNER/ADMIN, CLIENT WRITE FORBIDDEN
+    // ----------------------------------------------------
+    match /admins/{adminId} {
+      allow read: if isOwner(adminId) || isAdmin();
+      allow write: if false;
+    }
+
+    // ----------------------------------------------------
+    // 1. Users Collection: STRICT PII ISOLATION & ANTI-ESCALATION
     // ----------------------------------------------------
     match /users/{userId} {
       allow read: if isOwner(userId) || isAdmin();
-      allow create: if isOwner(userId) || isAdmin();
-      allow update: if isOwner(userId) || isAdmin();
+
+      allow create: if isValidUser(request.resource.data, userId) && (
+        isAdmin() ||
+        (
+          isOwner(userId) &&
+          (!('role' in request.resource.data) || request.resource.data.role == 'user') &&
+          (!('isAdmin' in request.resource.data) || request.resource.data.isAdmin == false) &&
+          !('isSuspended' in request.resource.data) &&
+          !('admin' in request.resource.data)
+        )
+      );
+
+      allow update: if isValidUser(request.resource.data, userId) && (
+        (
+          isAdmin() &&
+          areImmutableFieldsUnchanged(['uid', 'createdAt'])
+        ) ||
+        (
+          isOwner(userId) &&
+          areImmutableFieldsUnchanged(['uid', 'createdAt', 'role', 'isAdmin', 'isSuspended', 'admin'])
+        )
+      );
+
       allow delete: if isAdmin();
     }
 
     // ----------------------------------------------------
-    // 2. Travel Quotes Collection: OWNER & ADMIN RESTRICTED
-    // Anyone can submit a quote request.
-    // ONLY the quote's requester (by email/UID) or an Admin can read or manage it.
+    // 2. Travel Quotes Collection: VALIDATED SUBMIT, ADMIN MANAGE ONLY
     // ----------------------------------------------------
     match /quotes/{quoteId} {
-      allow create: if true;
+      allow create: if isValidQuoteClientCreate(request.resource.data) ||
+        (isAdmin() && isValidQuote(request.resource.data));
+
       allow read: if isAuthenticated() && (
-        resource.data.userEmail == request.auth.token.email ||
-        resource.data.userId == request.auth.uid ||
-        isAdmin()
+        isAdmin() ||
+        ('userId' in resource.data && resource.data.userId == request.auth.uid) ||
+        (isVerifiedEmail() && 'userEmail' in resource.data && resource.data.userEmail == request.auth.token.email) ||
+        (isVerifiedEmail() && 'email' in resource.data && resource.data.email == request.auth.token.email)
       );
-      allow update, delete: if isAuthenticated() && (
-        resource.data.userEmail == request.auth.token.email ||
-        resource.data.userId == request.auth.uid ||
-        isAdmin()
-      );
+
+      allow update: if isAdmin() &&
+        isValidQuote(request.resource.data) &&
+        areImmutableFieldsUnchanged(['id', 'createdAt', 'userId']);
+
+      allow delete: if isAdmin();
     }
 
     // ----------------------------------------------------
-    // 2b. Unified Requests & CRM Requests: OWNER & ADMIN RESTRICTED
-    // Anyone can submit a travel or consultation request.
-    // ONLY the request's owner or an Admin can read or manage it.
+    // 2b. Unified Requests & CRM Requests: VALIDATED SUBMIT, ADMIN MANAGE ONLY
     // ----------------------------------------------------
     match /requests/{requestId} {
-      allow create: if true;
+      allow create: if isValidUnifiedRequestClientCreate(request.resource.data) ||
+        (isAdmin() && isValidUnifiedRequest(request.resource.data));
+
       allow read: if isAuthenticated() && (
-        resource.data.customer_email == request.auth.token.email ||
-        resource.data.user_id == request.auth.uid ||
-        isAdmin()
+        isAdmin() ||
+        ('user_id' in resource.data && resource.data.user_id == request.auth.uid) ||
+        (isVerifiedEmail() && 'customer_email' in resource.data && resource.data.customer_email == request.auth.token.email)
       );
-      allow update, delete: if isAdmin();
+
+      allow update: if isAdmin() &&
+        isValidUnifiedRequest(request.resource.data) &&
+        areImmutableFieldsUnchanged(['id', 'request_id', 'created_at', 'user_id']);
+
+      allow delete: if isAdmin();
     }
 
     // ----------------------------------------------------
-    // 3. Community Feed Posts: Public Read, Author/Admin Write
+    // 3. Community Feed Posts: Public Read, Author/Admin Write, Strict Engagement-Only Update
     // ----------------------------------------------------
     match /feed_posts/{postId} {
       allow read: if true;
-      allow create: if isAuthenticated();
-      allow update: if isAuthenticated() && (
-        resource.data.authorId == request.auth.uid ||
-        resource.data.authorEmail == request.auth.token.email ||
-        isAdmin() ||
-        // Allow liking / bookmarking counters by authenticated users
-        request.resource.data.diff(resource.data).affectedKeys().hasAny(['likes', 'likedBy', 'isLiked', 'commentsList', 'commentsCount', 'bookmarkedBy'])
-      );
-      allow delete: if isAuthenticated() && (
-        resource.data.authorId == request.auth.uid ||
-        resource.data.authorEmail == request.auth.token.email ||
-        isAdmin()
-      );
+
+      allow create: if isAuthenticated() &&
+        isValidFeedPost(request.resource.data) &&
+        request.resource.data.authorId == request.auth.uid &&
+        (
+          !('authorEmail' in request.resource.data) ||
+          request.resource.data.authorEmail == '' ||
+          (
+            request.auth.token.email is string &&
+            request.resource.data.authorEmail.lower() == request.auth.token.email.lower()
+          )
+        ) &&
+        (!('likes' in request.resource.data) || request.resource.data.likes <= 1) &&
+        (!('commentsCount' in request.resource.data) || request.resource.data.commentsCount == 0) &&
+        (!('commentsList' in request.resource.data) || request.resource.data.commentsList.size() == 0);
+
+      allow update: if isAuthenticated() &&
+        isValidFeedPost(request.resource.data) &&
+        areImmutableFieldsUnchanged(['id', 'authorId', 'user_id', 'authorEmail', 'createdAt', 'createdDate', 'created_at']) &&
+        (
+          isPostAuthor() ||
+          isAdmin() ||
+          isValidPostEngagementUpdate()
+        );
+
+      allow delete: if isPostAuthor() || isAdmin();
     }
 
     // ----------------------------------------------------
-    // 4. Travel Buddy Public Profiles: Public Read, Owner Write
+    // 4. Travel Buddy Public Profiles: Active Public Read, Owner/Admin Write
     // ----------------------------------------------------
     match /buddy_profiles/{userId} {
+      allow read: if isOwner(userId) || isAdmin() || resource.data.isActive == true;
+
+      allow create: if (isOwner(userId) || isAdmin()) &&
+        isValidBuddyProfile(request.resource.data, userId);
+
+      allow update: if (isOwner(userId) || isAdmin()) &&
+        isValidBuddyProfile(request.resource.data, userId) &&
+        areImmutableFieldsUnchanged(['id', 'userId', 'createdAt']);
+
+      allow delete: if isOwner(userId) || isAdmin();
+    }
+
+    // ----------------------------------------------------
+    // 4b. Travel Buddies Profiles (Avatar & Public Profile Sync)
+    // ----------------------------------------------------
+    match /travel_buddies_profiles/{userId} {
       allow read: if true;
-      allow create, update, delete: if isOwner(userId) || isAdmin();
+
+      allow create: if (isOwner(userId) || isAdmin()) &&
+        isValidBuddyProfileFields(request.resource.data, userId);
+
+      allow update: if (isOwner(userId) || isAdmin()) &&
+        isValidBuddyProfileFields(request.resource.data, userId) &&
+        areImmutableFieldsUnchanged(['id', 'userId', 'createdAt']);
+
+      allow delete: if isOwner(userId) || isAdmin();
     }
 
     // ----------------------------------------------------
@@ -102,12 +650,33 @@ service cloud.firestore {
         resource.data.receiverId == request.auth.uid ||
         isAdmin()
       );
-      allow create: if isAuthenticated() && request.resource.data.senderId == request.auth.uid;
-      allow update: if isAuthenticated() && (
-        resource.data.senderId == request.auth.uid ||
-        resource.data.receiverId == request.auth.uid ||
-        isAdmin()
-      );
+
+      allow create: if isAuthenticated() &&
+        isValidBuddyRequest(request.resource.data) &&
+        request.resource.data.senderId == request.auth.uid &&
+        request.resource.data.status == 'pending';
+
+      allow update: if isAuthenticated() &&
+        isValidBuddyRequest(request.resource.data) &&
+        areImmutableFieldsUnchanged(['id', 'senderId', 'receiverId', 'createdAt']) &&
+        (
+          isAdmin() ||
+          (
+            // Receiver may accept or decline a pending request
+            resource.data.receiverId == request.auth.uid &&
+            resource.data.status == 'pending' &&
+            request.resource.data.status in ['accepted', 'declined'] &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt', 'receiverProfile'])
+          ) ||
+          (
+            // Sender may only cancel their own pending request (never self-accept)
+            resource.data.senderId == request.auth.uid &&
+            resource.data.status == 'pending' &&
+            request.resource.data.status == 'cancelled' &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+
       allow delete: if isAuthenticated() && (
         resource.data.senderId == request.auth.uid ||
         isAdmin()
@@ -115,10 +684,11 @@ service cloud.firestore {
     }
 
     // ----------------------------------------------------
-    // 6. Test & Connection Checks
+    // 6. Test & Connection Check (Single Document Only)
     // ----------------------------------------------------
-    match /test/{docId} {
+    match /test/connection {
       allow read: if true;
+      allow write: if false;
     }
 
     // ----------------------------------------------------

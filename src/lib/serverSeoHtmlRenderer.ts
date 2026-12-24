@@ -51,10 +51,11 @@ export function renderSeoPage(pathname: string, htmlTemplate: string): SeoRender
     cleanPath.startsWith('/api');
 
   if (isPrivate) {
+    const safeCanonicalPath = escapeHtml(cleanPath);
     const metaHead = `
     <title>AzraqTrips – Portal</title>
     <meta name="robots" content="noindex, nofollow" />
-    <link rel="canonical" href="${SITE_URL}${cleanPath}" />
+    <link rel="canonical" href="${SITE_URL}${safeCanonicalPath}" />
     `;
     const replaced = htmlTemplate
       .replace(/<title>.*?<\/title>/is, '')
@@ -1034,9 +1035,9 @@ export function renderSeoPage(pathname: string, htmlTemplate: string): SeoRender
 
   // 14. Contact Page
   if (cleanPath === '/contact') {
-    const title = 'Contact AzraqTrips – Dhaka Office & 24/7 WhatsApp Desk';
+    const title = 'Contact AzraqTrips – Bangladesh Travel Desk & 24/7 WhatsApp Support';
     const description =
-      'Get in touch with AzraqTrips for custom flight quotes, visa processing assistance, or itinerary support. Office in Banani / Gulshan, Dhaka. WhatsApp: +8801851172032.';
+      'Get in touch with AzraqTrips for custom flight quotes, visa processing assistance, or itinerary support in Bangladesh. WhatsApp: +8801851172032.';
     const canonical = `${SITE_URL}/contact`;
 
     return {
@@ -1057,9 +1058,9 @@ export function renderSeoPage(pathname: string, htmlTemplate: string): SeoRender
         bodySnippet: `
           <main class="min-h-screen bg-slate-900 text-white p-6 md:p-12 max-w-4xl mx-auto">
             <h1 class="text-3xl sm:text-5xl font-black text-white mb-4">Contact AzraqTrips</h1>
-            <p class="text-slate-200 text-lg leading-relaxed mb-6">Our travel advisors are available 24/7 via WhatsApp and at our Dhaka operations desk.</p>
+            <p class="text-slate-200 text-lg leading-relaxed mb-6">Our travel advisors are available 24/7 via WhatsApp and through our Bangladesh operations desk.</p>
             <div class="p-6 rounded-2xl bg-slate-800 border border-slate-700 space-y-3">
-              <p>📍 <strong>Address:</strong> Road 11, Block D, Banani / Gulshan-2, Dhaka 1212, Bangladesh</p>
+              <p>📍 <strong>Address:</strong> Bangladesh</p>
               <p>📞 <strong>Phone & WhatsApp:</strong> +8801851172032</p>
               <p>✉️ <strong>Email:</strong> info@azraqtrips.com</p>
             </div>
@@ -1305,22 +1306,26 @@ function injectSeo(template: string, params: InjectSeoParams): string {
 
   const jsonLdScripts = params.schemas
     .filter(Boolean)
-    .map((s) => `<script type="application/ld+json">\n${JSON.stringify(s, null, 2)}\n</script>`)
+    .map((s) => `<script type="application/ld+json">\n${JSON.stringify(s, null, 2).replace(/</g, '\\u003c')}\n</script>`)
     .join('\n');
+
+  const safeCanonical = escapeHtml(params.canonical);
+  const safeOgImage = escapeHtml(params.ogImage);
+  const safeOgType = escapeHtml(params.ogType);
 
   const metaHead = `
     <title>${escapeHtml(params.title)}</title>
     <meta name="description" content="${escapeHtml(params.description)}" />
-    <link rel="canonical" href="${params.canonical}" />
+    <link rel="canonical" href="${safeCanonical}" />
     ${robotsDirective}
     
     <!-- Open Graph -->
     <meta property="og:site_name" content="${SITE_NAME}" />
     <meta property="og:title" content="${escapeHtml(params.title)}" />
     <meta property="og:description" content="${escapeHtml(params.description)}" />
-    <meta property="og:url" content="${params.canonical}" />
-    <meta property="og:type" content="${params.ogType}" />
-    <meta property="og:image" content="${params.ogImage}" />
+    <meta property="og:url" content="${safeCanonical}" />
+    <meta property="og:type" content="${safeOgType}" />
+    <meta property="og:image" content="${safeOgImage}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="en_US" />
@@ -1329,10 +1334,10 @@ function injectSeo(template: string, params: InjectSeoParams): string {
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(params.title)}" />
     <meta name="twitter:description" content="${escapeHtml(params.description)}" />
-    <meta name="twitter:image" content="${params.ogImage}" />
+    <meta name="twitter:image" content="${safeOgImage}" />
 
-    ${params.publishedTime ? `<meta property="article:published_time" content="${params.publishedTime}" />` : ''}
-    ${params.modifiedTime ? `<meta property="article:modified_time" content="${params.modifiedTime}" />` : ''}
+    ${params.publishedTime ? `<meta property="article:published_time" content="${escapeHtml(params.publishedTime)}" />` : ''}
+    ${params.modifiedTime ? `<meta property="article:modified_time" content="${escapeHtml(params.modifiedTime)}" />` : ''}
     ${params.author ? `<meta name="author" content="${escapeHtml(params.author)}" />` : ''}
 
     ${jsonLdScripts}

@@ -505,14 +505,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <div className="w-5 h-5 rounded-full bg-[#17BEBB]/20 flex items-center justify-center shrink-0 mt-0.5">
                   <Check className="w-3 h-3 text-[#17BEBB]" />
                 </div>
-                <span>Dedicated Banani concierge assistance</span>
+                <span>Dedicated Bangladesh concierge assistance</span>
               </div>
             </div>
           </div>
 
           {/* Bottom Footer Note */}
           <div className="relative z-10 pt-4 border-t border-white/10 text-[11px] text-slate-400 font-inter">
-            Licensed Travel Agency Desk • Banani, Dhaka
+            Licensed Travel Agency Desk • Bangladesh
           </div>
         </div>
 

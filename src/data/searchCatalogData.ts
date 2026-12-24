@@ -158,11 +158,11 @@ export const SEARCHABLE_PRODUCT_CATALOG: ProductCatalogEntry[] = [
   {
     id: 'page-contact',
     title: 'Azraq Tour 24/7 WhatsApp & Office Support',
-    description: 'Contact licensed Azraq travel consultants directly via WhatsApp, phone (+8801711223344), or visit our Banani Dhaka office.',
+    description: 'Contact licensed Azraq travel consultants directly via WhatsApp or phone (+880 1851-172032) anywhere in Bangladesh.',
     type: 'page',
     url: 'contact',
     category: 'Support',
-    keywords: ['contact', 'support', 'help', 'whatsapp', 'phone', 'office', 'banani', 'dhaka', 'customer care', 'consultant'],
+    keywords: ['contact', 'support', 'help', 'whatsapp', 'phone', 'office', 'bangladesh', 'customer care', 'consultant'],
     actionLabel: 'Contact Support',
   },
 

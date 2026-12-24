@@ -123,6 +123,13 @@ class GeminiPdfService {
     }
   }
 
+  private getAuthHeaders(): Record<string, string> {
+    const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+    const token = typeof window !== 'undefined' ? localStorage.getItem('azraq_tours_session_token') : null;
+    if (token) headers.Authorization = `Bearer ${token}`;
+    return headers;
+  }
+
   /**
    * Parse base64 PDF string directly using Gemini API endpoint
    */
@@ -130,7 +137,7 @@ class GeminiPdfService {
     try {
       const response = await fetch('/api/pdf/extract', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: this.getAuthHeaders(),
         body: JSON.stringify({ pdfBase64, fileName }),
       });
 
@@ -171,7 +178,7 @@ class GeminiPdfService {
     try {
       const response = await fetch('/api/pdf/extract', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: this.getAuthHeaders(),
         body: JSON.stringify({ pdfText, fileName }),
       });
 

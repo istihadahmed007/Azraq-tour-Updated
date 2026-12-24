@@ -285,6 +285,22 @@ export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): e
     });
   });
 
+  function isSafeProfileUrl(url: unknown): boolean {
+    if (typeof url !== 'string') return false;
+    const trimmed = url.trim();
+    if (!trimmed) return true;
+    if (trimmed.length > 2048) return false;
+    if (/^\/(?:uploads|images|icons|apple-touch-icon\.png|favicon)/.test(trimmed) && !trimmed.includes('..')) {
+      return true;
+    }
+    try {
+      const parsed = new URL(trimmed);
+      return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+    } catch {
+      return false;
+    }
+  }
+
   router.put('/profiles/me', requireAuth, (req: express.Request, res: express.Response) => {
     const caller = (req as any).user as UserLookup;
     const {
@@ -300,6 +316,13 @@ export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): e
       destinationsVisited,
       isPrivate,
     } = req.body;
+
+    if (avatarUrl !== undefined && !isSafeProfileUrl(avatarUrl)) {
+      return res.status(400).json({ success: false, error: 'Invalid avatar URL.' });
+    }
+    if (coverUrl !== undefined && !isSafeProfileUrl(coverUrl)) {
+      return res.status(400).json({ success: false, error: 'Invalid cover URL.' });
+    }
 
     const existing = ensureCommunityProfile(caller);
 

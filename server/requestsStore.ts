@@ -211,7 +211,7 @@ class RequestsStore {
       metadata: data.metadata || {},
       status: 'NEW',
       priority: data.priority || 'NORMAL',
-      assigned_to: data.assignedTo || 'Unassigned (Banani Desk)',
+      assigned_to: data.assignedTo || 'Unassigned (Bangladesh Desk)',
       created_at: now,
       updated_at: now,
       email_notification_status: 'PENDING',

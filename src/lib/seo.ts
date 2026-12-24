@@ -50,20 +50,12 @@ export function getOrganizationSchema() {
     logo: `${SITE_URL}/icons/icon-512.png`,
     image: DEFAULT_OG_IMAGE,
     description:
-      'AzraqTrips is an AI-powered travel platform and travel services agency based in Dhaka, Bangladesh, providing personalized itineraries, visa assistance, and flight solutions.',
+      'AzraqTrips is an AI-powered travel platform and travel services agency based in Bangladesh, providing personalized itineraries, visa assistance, and flight solutions.',
     telephone: '+8801851172032',
     email: 'info@azraqtrips.com',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Road 11, Block D, Banani / Gulshan-2',
-      addressLocality: 'Dhaka',
-      postalCode: '1212',
       addressCountry: 'BD',
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 23.7925,
-      longitude: 90.4078,
     },
     areaServed: {
       '@type': 'Country',

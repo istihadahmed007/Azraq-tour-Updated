@@ -284,7 +284,7 @@ export class EmailService {
           <tr>
             <td style="background-color: #f8fafc; padding: 20px 32px; border-top: 1px solid #e2e8f0; text-align: center;">
               <div style="font-size: 12px; color: #64748b; font-weight: 500;">
-                Azraq Trips & Tours Concierge • House 42, Road 11, Banani, Dhaka, Bangladesh
+                Azraq Trips & Tours Concierge • Bangladesh
               </div>
               <div style="font-size: 11px; color: #94a3b8; margin-top: 4px;">
                 Direct Desk: +880 1851-172032 • support@azraqtrips.com • www.azraqtrips.com
@@ -408,7 +408,7 @@ export class EmailService {
           <tr>
             <td style="background-color: #f8fafc; padding: 20px 32px; border-top: 1px solid #e2e8f0; text-align: center;">
               <div style="font-size: 12px; color: #64748b; font-weight: 500;">
-                Azraq Trips & Tours Concierge • Dhaka, Bangladesh
+                Azraq Trips & Tours Concierge • Bangladesh
               </div>
               <div style="font-size: 11px; color: #94a3b8; margin-top: 4px;">
                 Direct Desk: +880 1851-172032 • support@azraqtrips.com • <a href="${appUrl}" style="color: #0D6EFD; text-decoration: none;">www.azraqtrips.com</a>
@@ -745,14 +745,25 @@ export class EmailService {
       return this.sendAuthOtpEmail(recipient, verificationToken);
     }
 
-    // Magic link fallback
-    const loginUrl = params.url || `${process.env.APP_URL || 'https://www.azraqtrips.com'}/auth`;
+    // Magic link fallback (strictly validate http/https URL & escape HTML)
+    const fallbackUrl = `${process.env.APP_URL || 'https://www.azraqtrips.com'}/auth`;
+    let safeLoginUrl = fallbackUrl;
+    if (typeof params.url === 'string' && params.url.trim()) {
+      try {
+        const parsed = new URL(params.url.trim());
+        if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+          safeLoginUrl = parsed.toString();
+        }
+      } catch {
+        safeLoginUrl = fallbackUrl;
+      }
+    }
     const subject = 'Sign in to Azraq Trips';
     const html = `
       <div style="font-family: sans-serif; padding: 24px; color: #0f172a;">
         <h2>Sign in to Azraq Trips</h2>
         <p>Click the secure link below to sign in:</p>
-        <p><a href="${loginUrl}" style="background-color: #0D6EFD; color: #ffffff; padding: 12px 24px; border-radius: 8px; text-decoration: none; display: inline-block;">Sign In to Azraq Trips</a></p>
+        <p><a href="${this.escapeHtml(safeLoginUrl)}" style="background-color: #0D6EFD; color: #ffffff; padding: 12px 24px; border-radius: 8px; text-decoration: none; display: inline-block;">Sign In to Azraq Trips</a></p>
         <p style="font-size: 12px; color: #64748b;">If you did not request this email, you can ignore it.</p>
       </div>
     `;

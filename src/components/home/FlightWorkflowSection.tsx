@@ -40,7 +40,7 @@ export const FlightWorkflowSection: React.FC<FlightWorkflowSectionProps> = ({
           From flight comparison to issued e-ticket
         </h2>
         <p className="text-xs sm:text-sm text-slate-600 font-inter">
-          Pair live partner flight inventory with direct Banani desk support whenever you need manual assistance.
+          Pair live partner flight inventory with direct Bangladesh desk support whenever you need manual assistance.
         </p>
       </div>
 

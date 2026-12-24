@@ -235,8 +235,8 @@ export const ContactView: React.FC = () => {
               <div className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-[#086788] shrink-0 mt-1" aria-hidden="true" />
                 <div>
-                  <p className="font-semibold text-[#071A33]">Head Office</p>
-                  <p className="text-slate-600 text-xs mt-0.5">Dhaka, Bangladesh</p>
+                  <p className="font-semibold text-[#071A33]">Location</p>
+                  <p className="text-slate-600 text-xs mt-0.5">Bangladesh</p>
                 </div>
               </div>
 

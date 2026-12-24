@@ -94,13 +94,18 @@ try {
 }
 
 app.disable("x-powered-by");
-app.use((_req, res, next) => {
-  res.set({
+app.use((req, res, next) => {
+  const headers: Record<string, string> = {
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "X-Frame-Options": "SAMEORIGIN",
+    "Permissions-Policy": "camera=(), microphone=(self), geolocation=(self), payment=()",
     "Content-Security-Policy": "frame-ancestors 'self'; object-src 'none'; base-uri 'self'",
-  });
+  };
+  if (req.secure || req.headers["x-forwarded-proto"] === "https") {
+    headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains";
+  }
+  res.set(headers);
   next();
 });
 app.use("/api", (_req, res, next) => {
@@ -247,6 +252,34 @@ function chatHistory(history: unknown) {
 
 }
 
+// --- Secure Cryptographic & Validation Helpers ---
+function safeEqual(a?: string, b?: string): boolean {
+  if (typeof a !== "string" || typeof b !== "string") return false;
+  const hashA = crypto.createHash("sha256").update(a).digest();
+  const hashB = crypto.createHash("sha256").update(b).digest();
+  return crypto.timingSafeEqual(hashA, hashB);
+}
+
+function generateSecureOtp(): string {
+  return crypto.randomInt(100000, 1000000).toString();
+}
+
+function isSafeImageUrl(url: unknown): boolean {
+  if (typeof url !== "string") return false;
+  const trimmed = url.trim();
+  if (!trimmed) return true;
+  if (trimmed.length > 2048) return false;
+  if (/^\/(?:uploads|images|icons|apple-touch-icon\.png|favicon)/.test(trimmed) && !trimmed.includes("..")) {
+    return true;
+  }
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === "https:" || parsed.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
 // --- Secure Password Hashing Helpers ---
 function hashPassword(password: string, salt?: string): { hash: string; salt: string } {
   const generatedSalt = salt || crypto.randomBytes(16).toString("hex");
@@ -256,12 +289,12 @@ function hashPassword(password: string, salt?: string): { hash: string; salt: st
 
 function verifyPassword(password: string, storedHash?: string, salt?: string): boolean {
   if (!storedHash) return false;
-  // If user is legacy with plain password, check direct equality first
+  // If user is legacy with plain password, check timing-safe equality first
   if (!salt) {
-    return password === storedHash;
+    return safeEqual(password, storedHash);
   }
   const { hash } = hashPassword(password, salt);
-  return hash === storedHash;
+  return safeEqual(hash, storedHash);
 }
 
 // --- System Security Settings Store ---
@@ -291,6 +324,7 @@ interface ServerUser {
   emailVerified: boolean;
   emailVerificationCode?: string;
   emailCodeExpiry?: number;
+  emailVerificationAttempts?: number;
   emailOtpCode?: string;
   emailOtpExpiry?: number;
   emailOtpAttempts?: number;
@@ -311,6 +345,7 @@ interface ServerUser {
   role?: 'admin' | 'user' | 'owner';
   resetToken?: string;
   resetTokenExpiry?: number;
+  resetFailedAttempts?: number;
 }
 
 const DB_FILE = path.join(communityDir, accountFile);
@@ -378,8 +413,13 @@ function sanitizeUserPayload(user: ServerUser) {
     passwordSalt,
     resetToken,
     resetTokenExpiry,
+    resetFailedAttempts,
     emailVerificationCode,
     emailCodeExpiry,
+    emailVerificationAttempts,
+    emailOtpCode,
+    emailOtpExpiry,
+    emailOtpAttempts,
     phoneOtpCode,
     phoneOtpExpiry,
     otpFailedAttempts,
@@ -558,19 +598,23 @@ app.post("/api/auth/register", (req, res) => {
     // Secure salt + PBKDF2 password hashing
     const { hash, salt } = hashPassword(password);
 
-    // Generate 6-digit email verification code & 6-digit phone OTP
-    const emailVerificationCode = Math.floor(100000 + Math.random() * 900000).toString();
-    const phoneOtpCode = Math.floor(100000 + Math.random() * 900000).toString();
+    // Generate cryptographically random 6-digit email verification code & 6-digit phone OTP
+    const emailVerificationCode = generateSecureOtp();
+    const phoneOtpCode = generateSecureOtp();
+    const safePhotoURL =
+      typeof photoURL === "string" && photoURL.trim() && isSafeImageUrl(photoURL)
+        ? photoURL.trim()
+        : `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(fullName)}`;
 
     const newUser: ServerUser = {
-      uid: `usr_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
+      uid: `usr_${Date.now()}_${crypto.randomBytes(4).toString("hex")}`,
       fullName: fullName.trim(),
       email: normalizedEmail,
       phone: normalizedPhone,
       country: country.trim(),
       passwordHash: hash,
       passwordSalt: salt,
-      photoURL: photoURL || `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(fullName)}`,
+      photoURL: safePhotoURL,
       bio: `Hello! I am ${fullName.trim()}, excited to discover amazing travel destinations.`,
       languages: ["English"],
       emailVerified: false, // Must be verified via genuine code delivery
@@ -712,14 +756,31 @@ app.post("/api/auth/verify-email-code", (req, res) => {
       return res.json({ success: true, message: "Email is already verified!", user: sanitizeUserPayload(user) });
     }
 
+    if ((user.emailVerificationAttempts || 0) >= 5) {
+      return res.status(429).json({
+        error: "Maximum verification attempts exceeded. Please request a new verification code.",
+      });
+    }
+
+    if (user.emailCodeExpiry && Date.now() > user.emailCodeExpiry) {
+      return res.status(400).json({ error: "Verification code has expired. Please request a new code." });
+    }
+
     const cleanCode = code.toString().trim();
-    if (!user.emailVerificationCode || user.emailVerificationCode !== cleanCode) {
+    if (!user.emailVerificationCode || !safeEqual(user.emailVerificationCode, cleanCode)) {
+      user.emailVerificationAttempts = (user.emailVerificationAttempts || 0) + 1;
+      if (user.emailVerificationAttempts >= 5) {
+        delete user.emailVerificationCode;
+        delete user.emailCodeExpiry;
+      }
+      saveUsersToDisk();
       return res.status(400).json({ error: "Invalid verification code. Please check your email and try again." });
     }
 
     user.emailVerified = true;
     delete user.emailVerificationCode;
     delete user.emailCodeExpiry;
+    user.emailVerificationAttempts = 0;
     user.updatedAt = new Date().toISOString();
 
     usersStore.set(user.email, user);
@@ -757,9 +818,10 @@ app.post("/api/auth/resend-email-verification", async (req, res) => {
       });
     }
 
-    const newCode = Math.floor(100000 + Math.random() * 900000).toString();
+    const newCode = generateSecureOtp();
     user.emailVerificationCode = newCode;
     user.emailCodeExpiry = Date.now() + 24 * 60 * 60 * 1000;
+    user.emailVerificationAttempts = 0;
     usersStore.set(user.email, user);
     saveUsersToDisk();
 
@@ -802,7 +864,7 @@ app.post("/api/auth/send-phone-otp", (req, res) => {
       });
     }
 
-    const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
+    const otpCode = generateSecureOtp();
     user.phoneOtpCode = otpCode;
     user.phoneOtpExpiry = Date.now() + 5 * 60 * 1000; // 5 mins
     user.otpFailedAttempts = 0;
@@ -849,7 +911,7 @@ app.post("/api/auth/verify-phone-otp", (req, res) => {
       return res.status(400).json({ error: "OTP code has expired. Please request a new OTP code." });
     }
 
-    if (!user.phoneOtpCode || user.phoneOtpCode !== otp.toString().trim()) {
+    if (!user.phoneOtpCode || !safeEqual(user.phoneOtpCode, otp.toString().trim())) {
       user.otpFailedAttempts = (user.otpFailedAttempts || 0) + 1;
       saveUsersToDisk();
       const remaining = 3 - user.otpFailedAttempts;
@@ -931,7 +993,7 @@ app.post(["/api/auth/send-email-otp", "/api/auth/send_otp", "/api/auth/send-otp"
       };
     }
 
-    const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
+    const otpCode = generateSecureOtp();
     user.emailOtpCode = otpCode;
     user.emailOtpExpiry = Date.now() + 10 * 60 * 1000; // 10 mins
     user.emailOtpAttempts = 0;
@@ -989,7 +1051,7 @@ app.post("/api/auth/verify-email-otp", (req, res) => {
     }
 
     const cleanOtp = otp.toString().trim();
-    if (!user.emailOtpCode || user.emailOtpCode !== cleanOtp) {
+    if (!user.emailOtpCode || !safeEqual(user.emailOtpCode, cleanOtp)) {
       user.emailOtpAttempts = (user.emailOtpAttempts || 0) + 1;
       saveUsersToDisk();
       const remaining = 5 - user.emailOtpAttempts;
@@ -1054,7 +1116,9 @@ app.post("/api/auth/google", async (req, res) => {
       );
       if (tokenInfoRes.ok) {
         const tokenInfo: any = await tokenInfoRes.json();
-        if (tokenInfo.aud === firebaseProject.oAuthClientId && tokenInfo.email && (tokenInfo.email_verified === "true" || tokenInfo.email_verified === true)) {
+        const expectedAud = (process.env.GOOGLE_CLIENT_ID || process.env.VITE_GOOGLE_CLIENT_ID || firebaseProject.oAuthClientId || "").trim();
+        const audValid = Boolean(expectedAud && tokenInfo.aud && safeEqual(String(tokenInfo.aud), expectedAud));
+        if (audValid && tokenInfo.email && (tokenInfo.email_verified === "true" || tokenInfo.email_verified === true)) {
           tokenEmail = tokenInfo.email.trim().toLowerCase();
           tokenName = tokenInfo.name || tokenEmail.split("@")[0].replace(/[._]/g, " ");
           tokenPicture = tokenInfo.picture || "";
@@ -1169,10 +1233,11 @@ app.post("/api/auth/forgot-password", async (req, res) => {
       });
     }
 
-    // Generate 6-digit code valid for 15 minutes
-    const resetCode = Math.floor(100000 + Math.random() * 900000).toString();
+    // Generate cryptographically secure 6-digit code valid for 15 minutes
+    const resetCode = generateSecureOtp();
     user.resetToken = resetCode;
     user.resetTokenExpiry = Date.now() + 15 * 60 * 1000; // 15 minutes
+    user.resetFailedAttempts = 0;
     usersStore.set(user.email, user);
     saveUsersToDisk();
 
@@ -1216,12 +1281,27 @@ app.post("/api/auth/reset-password", (req, res) => {
       return res.status(400).json({ error: "User account not found." });
     }
 
-    if (!user.resetToken || user.resetToken !== resetCode.toString().trim()) {
-      return res.status(400).json({ error: "Invalid reset code. Please check your code and try again." });
+    if ((user.resetFailedAttempts || 0) >= 5) {
+      return res.status(429).json({
+        error: "Maximum reset code attempts exceeded. Please request a new password reset code.",
+      });
     }
 
     if (user.resetTokenExpiry && Date.now() > user.resetTokenExpiry) {
+      delete user.resetToken;
+      delete user.resetTokenExpiry;
+      saveUsersToDisk();
       return res.status(400).json({ error: "Reset code has expired. Please request a new password reset." });
+    }
+
+    if (!user.resetToken || !safeEqual(user.resetToken, resetCode.toString().trim())) {
+      user.resetFailedAttempts = (user.resetFailedAttempts || 0) + 1;
+      if (user.resetFailedAttempts >= 5) {
+        delete user.resetToken;
+        delete user.resetTokenExpiry;
+      }
+      saveUsersToDisk();
+      return res.status(400).json({ error: "Invalid reset code. Please check your code and try again." });
     }
 
     // Hash new password securely
@@ -1230,6 +1310,7 @@ app.post("/api/auth/reset-password", (req, res) => {
     user.passwordSalt = salt;
     delete user.resetToken;
     delete user.resetTokenExpiry;
+    user.resetFailedAttempts = 0;
     user.failedLoginAttempts = 0;
     delete user.lockoutUntil;
     user.updatedAt = new Date().toISOString();
@@ -1278,17 +1359,11 @@ app.post("/api/auth/bootstrap-owner", (req, res) => {
   try {
     const { email, password, fullName, phone, bootstrapToken } = req.body;
 
-    const expectedToken = process.env.ADMIN_BOOTSTRAP_TOKEN;
-    const hasAnyAdmin = Array.from(usersStore.values()).some(
-      (u) => u.role === "admin" || u.role === "owner" || u.isAdmin
-    );
-
-    if (hasAnyAdmin) {
-      if (!expectedToken || bootstrapToken !== expectedToken) {
-        return res.status(403).json({
-          error: "Administrator accounts already exist. Bootstrap requires a valid ADMIN_BOOTSTRAP_TOKEN environment secret.",
-        });
-      }
+    const expectedToken = (process.env.ADMIN_BOOTSTRAP_TOKEN || "").trim();
+    if (!expectedToken || typeof bootstrapToken !== "string" || !safeEqual(bootstrapToken.trim(), expectedToken)) {
+      return res.status(403).json({
+        error: "Administrator bootstrap requires a valid ADMIN_BOOTSTRAP_TOKEN environment secret.",
+      });
     }
 
     if (!email || !password) {
@@ -1376,7 +1451,12 @@ app.post("/api/auth/update-profile", requireAuth, (req, res) => {
     if (languages !== undefined) user.languages = Array.isArray(languages) ? languages : [languages];
     if (homeLocation !== undefined) user.homeLocation = homeLocation;
     if (travelPreferences !== undefined) user.travelPreferences = travelPreferences;
-    if (photoURL !== undefined) user.photoURL = photoURL;
+    if (photoURL !== undefined) {
+      if (!isSafeImageUrl(photoURL)) {
+        return res.status(400).json({ error: "Invalid profile photo URL." });
+      }
+      user.photoURL = String(photoURL).trim();
+    }
     user.updatedAt = new Date().toISOString();
     user.isProfileComplete = true;
 
@@ -1516,15 +1596,29 @@ app.patch("/api/admin/users/:uid/status", requireAdmin, (req, res) => {
       return res.status(404).json({ error: "User not found." });
     }
 
-    if (isSuspended !== undefined) {
-      targetUser.isSuspended = isSuspended;
-      if (isSuspended) sessionStore.revokeAllUserSessions(targetUser.uid);
+    const actorUser = (req as any).user as ServerUser;
+    if (targetUser.role === "owner" && actorUser.role !== "owner") {
+      return res.status(403).json({ error: "Forbidden: Only an owner can modify another owner account." });
     }
-    if (emailVerified !== undefined) targetUser.emailVerified = emailVerified;
-    if (phoneVerified !== undefined) targetUser.phoneVerified = phoneVerified;
+
+    if (isSuspended !== undefined) {
+      if (targetUser.uid === actorUser.uid && isSuspended) {
+        return res.status(400).json({ error: "You cannot suspend your own administrator account." });
+      }
+      targetUser.isSuspended = Boolean(isSuspended);
+      if (targetUser.isSuspended) sessionStore.revokeAllUserSessions(targetUser.uid);
+    }
+    if (emailVerified !== undefined) targetUser.emailVerified = Boolean(emailVerified);
+    if (phoneVerified !== undefined) targetUser.phoneVerified = Boolean(phoneVerified);
     if (role !== undefined) {
+      if (!["user", "admin", "owner"].includes(role)) {
+        return res.status(400).json({ error: "Invalid role specified. Must be 'user', 'admin', or 'owner'." });
+      }
+      if (role === "owner" && actorUser.role !== "owner") {
+        return res.status(403).json({ error: "Forbidden: Only an owner can assign the owner role." });
+      }
       targetUser.role = role;
-      targetUser.isAdmin = role === 'admin' || role === 'owner';
+      targetUser.isAdmin = role === "admin" || role === "owner";
     }
     targetUser.updatedAt = new Date().toISOString();
 
@@ -5199,7 +5293,7 @@ app.get("/api/student-visa/documents/:docId", (req, res) => {
     const authUser = getAuthenticatedUser(req);
     const isAdmin = !!(authUser && (authUser.isAdmin || authUser.role === "admin" || authUser.role === "owner"));
     const providedSecret = String(req.headers["x-upload-token"] || req.query.token || "").trim();
-    const isSecretMatch = providedSecret.length > 0 && providedSecret === record.accessSecret;
+    const isSecretMatch = providedSecret.length > 0 && safeEqual(providedSecret, record.accessSecret);
     const isUploaderOwner = !!(
       authUser &&
       ((record.uploaderEmail && authUser.email.toLowerCase() === record.uploaderEmail.toLowerCase()) ||
@@ -5218,10 +5312,11 @@ app.get("/api/student-visa/documents/:docId", (req, res) => {
       return res.status(404).json({ success: false, error: "Document file missing from storage." });
     }
 
+    const safeDownloadName = record.originalFileName.replace(/["\\\r\n]/g, "_").slice(0, 120);
     res.setHeader("Content-Type", record.mimeType);
-    res.setHeader("Content-Security-Policy", "default-src 'none'");
+    res.setHeader("Content-Security-Policy", "sandbox; default-src 'none'");
     res.setHeader("X-Content-Type-Options", "nosniff");
-    res.setHeader("Content-Disposition", `attachment; filename="${record.originalFileName}"`);
+    res.setHeader("Content-Disposition", `attachment; filename="${safeDownloadName}"`);
     return res.sendFile(diskPath);
   } catch (err: any) {
     console.error("[StudentDocs] Fetch error:", err);
@@ -6293,9 +6388,8 @@ app.get("/api/travel-buddies/profiles/:id", (req, res) => {
 // 3. SAVE / UPDATE MY BUDDY PROFILE
 app.post("/api/travel-buddies/profiles", requireAuth, (req, res) => {
   try {
-    const authUser = getAuthenticatedUser(req);
+    const authUser = (req as any).user as ServerUser;
     const {
-      id,
       displayName,
       avatarUrl,
       homeLocation,
@@ -6311,9 +6405,9 @@ app.post("/api/travel-buddies/profiles", requireAuth, (req, res) => {
       isActive,
     } = req.body;
 
-    const targetId = authUser ? authUser.uid : id;
-    if (!targetId) {
-      return res.status(401).json({ error: "Authentication or valid user ID required." });
+    const targetId = authUser.uid;
+    if (avatarUrl !== undefined && !isSafeImageUrl(avatarUrl)) {
+      return res.status(400).json({ error: "Invalid avatar URL." });
     }
 
     const now = new Date().toISOString();
@@ -6384,9 +6478,9 @@ app.get("/api/travel-buddies/requests", requireAuth, (req, res) => {
 // 5. BUDDY REQUESTS — SEND REQUEST
 app.post("/api/travel-buddies/requests", requireAuth, (req, res) => {
   try {
-    const authUser = getAuthenticatedUser(req);
-    const { senderId, receiverId, message, senderProfile, receiverProfile } = req.body;
-    const finalSenderId = authUser ? authUser.uid : senderId;
+    const authUser = (req as any).user as ServerUser;
+    const { receiverId, message, senderProfile, receiverProfile } = req.body;
+    const finalSenderId = authUser.uid;
 
     if (!finalSenderId || !receiverId) {
       return res.status(400).json({ error: "Sender and receiver IDs are required." });
@@ -6452,11 +6546,16 @@ app.post("/api/travel-buddies/requests/:id/respond", requireAuth, (req, res) => 
   try {
     const { id } = req.params;
     const { status } = req.body;
-    const authUser = getAuthenticatedUser(req);
+    const authUser = (req as any).user as ServerUser;
 
     const existing = travelBuddiesDb.buddyRequests[id];
     if (!existing) {
       return res.status(404).json({ error: "Request not found." });
+    }
+
+    const isAdmin = authUser.role === "admin" || authUser.role === "owner" || authUser.isAdmin === true;
+    if (existing.receiverId !== authUser.uid && !isAdmin) {
+      return res.status(403).json({ error: "Forbidden: Only the recipient can respond to this request." });
     }
 
     if (!["accepted", "declined"].includes(status)) {
@@ -6505,9 +6604,15 @@ app.post("/api/travel-buddies/requests/:id/respond", requireAuth, (req, res) => 
 app.delete("/api/travel-buddies/requests/:id", requireAuth, (req, res) => {
   try {
     const { id } = req.params;
+    const authUser = (req as any).user as ServerUser;
     const existing = travelBuddiesDb.buddyRequests[id];
     if (!existing) {
       return res.status(404).json({ error: "Request not found." });
+    }
+
+    const isAdmin = authUser.role === "admin" || authUser.role === "owner" || authUser.isAdmin === true;
+    if (existing.senderId !== authUser.uid && existing.receiverId !== authUser.uid && !isAdmin) {
+      return res.status(403).json({ error: "Forbidden: You are not authorized to cancel this request." });
     }
 
     existing.status = "cancelled";
@@ -7732,10 +7837,10 @@ app.post("/api/packages/save", requireAdmin, (req, res) => {
 });
 
 // 4. Update Single Package Status (Publish / Unpublish / Delete)
-app.patch("/api/packages/:id", (req, res) => {
+app.patch("/api/packages/:id", requireAdmin, (req, res) => {
   try {
     const { id } = req.params;
-    const updates = req.body;
+    const { id: _ignoreId, ...updates } = req.body || {};
 
     const index = packagesStore.findIndex((p) => p.id === id);
     if (index === -1) {
@@ -7745,6 +7850,7 @@ app.patch("/api/packages/:id", (req, res) => {
     packagesStore[index] = {
       ...packagesStore[index],
       ...updates,
+      id: packagesStore[index].id,
       updated_at: new Date().toISOString(),
     };
 
@@ -7905,8 +8011,8 @@ app.get("/api/quotes/:id", (req, res) => {
   }
 });
 
-// 6. AI PDF Tour Package Extraction Endpoint (Gemini PDF Parser)
-app.post("/api/pdf/extract", async (req, res) => {
+// 6. AI PDF Tour Package Extraction Endpoint (Gemini PDF Parser - Admin Only)
+app.post("/api/pdf/extract", requireAdmin, async (req, res) => {
   try {
     const { pdfText, fileName, pdfBase64 } = req.body;
 
@@ -8449,17 +8555,24 @@ app.post(["/api/cloudinary/upload", "/api/upload/image"], requireAdmin, async (r
       let base64Data = mediaSource;
       let extension = "jpg";
 
-      const matches = mediaSource.match(/^data:([A-Za-z-+\/]+);base64,(.+)$/);
+      const matches = mediaSource.match(/^data:([A-Za-z0-9.+-]+\/[A-Za-z0-9.+-]+);base64,(.+)$/);
       if (matches && matches.length === 3) {
-        const mime = matches[1];
+        const mime = matches[1].toLowerCase();
         base64Data = matches[2];
-        if (mime.includes("png")) extension = "png";
-        else if (mime.includes("webp")) extension = "webp";
-        else if (mime.includes("gif")) extension = "gif";
-        else if (mime.includes("mp4")) extension = "mp4";
+        if (mime === "image/png") extension = "png";
+        else if (mime === "image/webp") extension = "webp";
+        else if (mime === "image/gif") extension = "gif";
+        else if (mime === "image/jpeg" || mime === "image/jpg") extension = "jpg";
+        else if (mime === "video/mp4") extension = "mp4";
+        else {
+          return res.status(400).json({ error: "Unsupported media type. Only JPG, PNG, WebP, GIF, and MP4 are allowed." });
+        }
       }
 
       const fileBuffer = Buffer.from(base64Data, "base64");
+      if (fileBuffer.length === 0 || fileBuffer.length > 15 * 1024 * 1024) {
+        return res.status(400).json({ error: "Uploaded file must be non-empty and under 15 MB." });
+      }
       const filename = `media_${Date.now()}_${crypto.randomBytes(4).toString("hex")}.${extension}`;
       const filePath = path.join(uploadsDir, filename);
 
@@ -8716,7 +8829,7 @@ app.post("/api/blog/posts", requireAdmin, (req, res) => {
 });
 
 // 4. Update Blog Post (Admin)
-app.patch("/api/blog/posts/:id", (req, res) => {
+app.patch("/api/blog/posts/:id", requireAdmin, (req, res) => {
   try {
     const { id } = req.params;
     const index = blogPostsStore.findIndex((p) => p.id === id);
@@ -8724,9 +8837,11 @@ app.patch("/api/blog/posts/:id", (req, res) => {
       return res.status(404).json({ error: "Post not found." });
     }
 
+    const { id: _ignoreId, ...updates } = req.body || {};
     blogPostsStore[index] = {
       ...blogPostsStore[index],
-      ...req.body,
+      ...updates,
+      id: blogPostsStore[index].id,
       updatedAt: new Date().toISOString(),
     };
     saveBlogPostsToDisk();

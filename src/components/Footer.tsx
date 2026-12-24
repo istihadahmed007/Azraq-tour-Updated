@@ -60,7 +60,7 @@ export const Footer: React.FC<FooterProps> = ({
               <div className="pt-2 space-y-2 text-xs text-muted">
                 <div className="flex items-center gap-2.5">
                   <MapPin className="w-4 h-4 text-sea shrink-0" />
-                  <span>Banani, Dhaka 1213, Bangladesh</span>
+                  <span>Bangladesh</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Phone className="w-4 h-4 text-sea shrink-0" />
@@ -297,7 +297,7 @@ export const Footer: React.FC<FooterProps> = ({
             <div className="flex items-center gap-4 text-xs text-muted">
               <span>Licensed Travel Agency Desk</span>
               <span>•</span>
-              <span>Dhaka, Bangladesh</span>
+              <span>Bangladesh</span>
               <span>•</span>
               <button
                 onClick={() => setActiveLegalModal('affiliate')}
@@ -332,7 +332,7 @@ export const Footer: React.FC<FooterProps> = ({
                   </div>
                   <div>
                     <p className="font-bold text-slate-800">How do I request a customized holiday package?</p>
-                    <p>Click "Trip Planner" in the navigation bar or contact our Banani desk directly via WhatsApp.</p>
+                    <p>Click "Trip Planner" in the navigation bar or contact our Bangladesh travel desk directly via WhatsApp.</p>
                   </div>
                   <div>
                     <p className="font-bold text-slate-800">What documents are required for Asian tourist visas?</p>

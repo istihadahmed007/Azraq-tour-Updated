@@ -99,7 +99,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigateToContact, onOpe
               <span>Location</span>
             </div>
             <p className="text-sm text-slate-200">
-              Dhaka, Bangladesh
+              Bangladesh
             </p>
           </div>
 

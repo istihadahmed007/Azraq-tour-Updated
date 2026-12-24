@@ -5,8 +5,8 @@ export const WhyAzraqSection: React.FC = () => {
   const credentials = [
     {
       icon: <MapPin className="w-5 h-5 text-[#086788]" strokeWidth={1.5} />,
-      title: 'Physical Desk in Dhaka',
-      desc: 'Visit our Banani office for in-person consultations, passport document verification, and group trip planning.',
+      title: 'Dedicated Desk in Bangladesh',
+      desc: 'Connect with our Bangladesh travel desk for consultations, passport document verification, and group trip planning.',
     },
     {
       icon: <Headphones className="w-5 h-5 text-[#086788]" strokeWidth={1.5} />,

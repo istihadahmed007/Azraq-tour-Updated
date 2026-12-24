@@ -20,7 +20,7 @@ export const TrustStrip: React.FC = () => {
     },
     {
       icon: <Headphones className="w-5 h-5 text-[#086788]" strokeWidth={1.5} />,
-      title: 'Banani Support Desk',
+      title: 'Bangladesh Support Desk',
       desc: 'Human confirmation on WhatsApp',
     },
   ];

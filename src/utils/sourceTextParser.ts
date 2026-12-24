@@ -121,10 +121,14 @@ export async function importSourceTextPackagesToDb(
   logs.push(`Starting automated import for ${packagesToImport.length} source tour packages...`);
 
   try {
-    // Save packages via server API
+    // Save packages via server API (include admin session token when available)
+    const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+    const token = typeof window !== 'undefined' ? localStorage.getItem('azraq_tours_session_token') : null;
+    if (token) headers.Authorization = `Bearer ${token}`;
+
     const res = await fetch('/api/packages/save', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers,
       body: JSON.stringify({ packages: packagesToImport }),
     });
 

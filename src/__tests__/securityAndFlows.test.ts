@@ -6,6 +6,7 @@ import { AddressInfo } from 'net';
 import app, { usersStore, requestsStore, quotesStore } from '../../server';
 import { sessionStore } from '../../server/sessionStore';
 import { buildWhiteLabelSearchUrl } from '../data/flightsData';
+import { renderSeoPage } from '../lib/serverSeoHtmlRenderer';
 
 describe('Security & Business Flow Regression Suite', () => {
   let server: Server;
@@ -145,6 +146,7 @@ describe('Security & Business Flow Regression Suite', () => {
         if (idToken === 'valid_mock_google_token') {
           return new Response(
             JSON.stringify({
+              aud: '147626677042-45rbqobtfag2cv0mjapknbanh7ojj4r8.apps.googleusercontent.com',
               email: 'google_verified_traveler@example.com',
               email_verified: 'true',
               name: 'Google Verified Traveler',
@@ -277,7 +279,10 @@ describe('Security & Business Flow Regression Suite', () => {
       { method: 'PATCH', path: '/api/admin/requests/test-auth-id', body: { status: 'PROCESSING' } },
       { method: 'GET', path: '/api/quotes/admin' },
       { method: 'POST', path: '/api/packages/save', body: { title: 'Test Package' } },
+      { method: 'PATCH', path: '/api/packages/pkg_test_1', body: { status: 'draft' } },
       { method: 'POST', path: '/api/blog/posts', body: { title: 'Test Post' } },
+      { method: 'PATCH', path: '/api/blog/posts/post_test_1', body: { title: 'Tampered' } },
+      { method: 'POST', path: '/api/pdf/extract', body: { pdfText: 'Sample text' } },
       { method: 'POST', path: '/api/cloudinary/sign', body: {} },
       { method: 'POST', path: '/api/cloudinary/upload', body: { file: 'data:image/png;base64,...' } },
     ];
@@ -759,6 +764,112 @@ describe('Security & Business Flow Regression Suite', () => {
       expect(location).toContain('trs=565363');
       expect(location).toContain('currency=bdt');
       expect(location).toContain('https://flights.azraqtrips.com');
+    });
+  });
+
+  describe('Priority 4: Hardening Regression Tests (XSS, IDOR, Brute-Force, URL Safety, Bootstrap)', () => {
+    it('escapes HTML injection payloads in private SSR canonical URLs', () => {
+      const template = '<!doctype html><html><head><title>T</title></head><body><div id="root"></div></body></html>';
+      const result = renderSeoPage('/admin/"><script>alert(1)</script>', template);
+      expect(result.isPrivate).toBe(true);
+      expect(result.html).not.toContain('<script>alert(1)</script>');
+      expect(result.html).toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
+    });
+
+    it('rejects javascript: URLs in profile photo updates', async () => {
+      const res = await fetch(`${baseUrl}/api/auth/update-profile`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${testUserToken}`,
+        },
+        body: JSON.stringify({ photoURL: 'javascript:alert(1)' }),
+      });
+      expect(res.status).toBe(400);
+    });
+
+    it('rejects bootstrap-owner without valid ADMIN_BOOTSTRAP_TOKEN', async () => {
+      const res = await fetch(`${baseUrl}/api/auth/bootstrap-owner`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: 'attacker_owner@example.com',
+          password: 'AttackerPassword123!',
+          bootstrapToken: 'wrong-token',
+        }),
+      });
+      expect(res.status).toBe(403);
+    });
+
+    it('locks out reset-password after repeated invalid reset code guesses', async () => {
+      const email = `reset_brute_${Date.now()}@example.com`;
+      await fetch(`${baseUrl}/api/auth/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: 'Reset Test User',
+          email,
+          phone: '01712345679',
+          country: 'Bangladesh',
+          password: 'InitialPassword123!',
+          confirmPassword: 'InitialPassword123!',
+          agreeTerms: true,
+        }),
+      });
+      const userRecord = usersStore.get(email)!;
+      userRecord.resetToken = '654321';
+      userRecord.resetTokenExpiry = Date.now() + 10 * 60 * 1000;
+
+      for (let i = 0; i < 5; i++) {
+        const res = await fetch(`${baseUrl}/api/auth/reset-password`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, resetCode: '000000', newPassword: 'NewPassword123!' }),
+        });
+        expect(res.status).toBe(400);
+      }
+
+      // 6th attempt must be rate-limited even with the previously valid code
+      const blocked = await fetch(`${baseUrl}/api/auth/reset-password`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, resetCode: '654321', newPassword: 'NewPassword123!' }),
+      });
+      expect(blocked.status).toBe(429);
+    });
+
+    it('prevents non-recipient from responding to or cancelling another user buddy request', async () => {
+      const createRes = await fetch(`${baseUrl}/api/travel-buddies/requests`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${ownerToken}`,
+        },
+        body: JSON.stringify({
+          receiverId: 'target_receiver_999',
+          message: 'Want to travel together?',
+        }),
+      });
+      expect(createRes.status).toBe(200);
+      const { request } = await createRes.json();
+
+      // Ordinary third-party user attempts to accept the request
+      const respondRes = await fetch(`${baseUrl}/api/travel-buddies/requests/${request.id}/respond`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${testUserToken}`,
+        },
+        body: JSON.stringify({ status: 'accepted' }),
+      });
+      expect(respondRes.status).toBe(403);
+
+      // Ordinary third-party user attempts to cancel the request
+      const cancelRes = await fetch(`${baseUrl}/api/travel-buddies/requests/${request.id}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${testUserToken}` },
+      });
+      expect(cancelRes.status).toBe(403);
     });
   });
 });
