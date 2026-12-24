@@ -54,6 +54,7 @@ import {
   apiGetSavedPosts,
   apiGetConversations,
   apiGetNotifications,
+  hasActiveCommunitySession,
   ApiTrip,
   ApiPost,
 } from "../../lib/communityApi";
@@ -143,29 +144,33 @@ export const TravelBuddiesHub: React.FC<TravelBuddiesHubProps> = ({
   const isAdmin =
     user?.role === "admin" || user?.role === "owner" || user?.isAdmin === true;
 
-  // Poll private counters
+  // Poll private counters only when an active server session exists and tab is visible
   const loadSidebarAndStats = useCallback(async () => {
-    if (user && !isGuest) {
-      try {
-        const [convs, notifs] = await Promise.all([
-          apiGetConversations(),
-          apiGetNotifications(),
-        ]);
-        const totalUnreadMsgs = convs.reduce(
-          (sum, c) => sum + (c.unreadCount || 0),
-          0,
-        );
-        setUnreadMessagesCount(totalUnreadMsgs);
-        setUnreadNotifsCount(notifs.unreadCount || 0);
-      } catch {}
-    }
+    if (!user || isGuest || !hasActiveCommunitySession()) return;
+    if (typeof document !== "undefined" && document.visibilityState === "hidden") return;
+    try {
+      const [convs, notifs] = await Promise.all([
+        apiGetConversations(),
+        apiGetNotifications(),
+      ]);
+      const totalUnreadMsgs = convs.reduce(
+        (sum, c) => sum + (c.unreadCount || 0),
+        0,
+      );
+      setUnreadMessagesCount(totalUnreadMsgs);
+      setUnreadNotifsCount(notifs.unreadCount || 0);
+    } catch {}
   }, [user, isGuest]);
 
   useEffect(() => {
+    if (!user || isGuest || !hasActiveCommunitySession()) return;
     loadSidebarAndStats();
-    const interval = setInterval(loadSidebarAndStats, 15000);
+    const interval = setInterval(() => {
+      if (!hasActiveCommunitySession()) return;
+      loadSidebarAndStats();
+    }, 15000);
     return () => clearInterval(interval);
-  }, [loadSidebarAndStats]);
+  }, [user, isGuest, loadSidebarAndStats]);
 
   const handleStartChatWithUser = (convId: string) => {
     setActiveChatId(convId);

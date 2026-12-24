@@ -2,6 +2,7 @@
 // All requests talk directly to /api/travel-buddies/* with real persistent data and zero mocks.
 
 const TOKEN_STORAGE_KEY = 'azraq_tours_session_token';
+let rejectedAuthToken: string | null = null;
 
 function getAuthToken(): string | null {
   try {
@@ -15,14 +16,24 @@ function getAuthToken(): string | null {
   }
 }
 
+export function hasActiveCommunitySession(): boolean {
+  const token = getAuthToken();
+  return Boolean(token && token !== rejectedAuthToken);
+}
+
 async function request<T = any>(
   path: string,
-  options: RequestInit = {}
-): Promise<{ success: boolean; data?: T; error?: string }> {
+  options: RequestInit & { requireAuth?: boolean } = {}
+): Promise<{ success: boolean; data?: T; error?: string; status?: number }> {
+  const { requireAuth = false, ...fetchOptions } = options;
   const token = getAuthToken();
+  if (requireAuth && (!token || token === rejectedAuthToken)) {
+    return { success: false, status: 401, error: 'Authentication required' };
+  }
+
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
-    ...(options.headers as Record<string, string> || {}),
+    ...(fetchOptions.headers as Record<string, string> || {}),
   };
 
   if (token) {
@@ -31,24 +42,30 @@ async function request<T = any>(
 
   try {
     const res = await fetch(path, {
-      ...options,
+      ...fetchOptions,
       headers,
     });
+
+    if (res.status === 401 && token) {
+      rejectedAuthToken = token;
+    } else if (res.ok && token && rejectedAuthToken === token) {
+      rejectedAuthToken = null;
+    }
 
     const contentType = res.headers.get('content-type') || '';
     if (contentType.includes('application/json')) {
       const json = await res.json();
       if (!res.ok || json.success === false) {
-        return { success: false, error: json.error || `Server error (${res.status})` };
+        return { success: false, status: res.status, error: json.error || `Server error (${res.status})` };
       }
-      return { success: true, data: json };
+      return { success: true, status: res.status, data: json };
     }
 
     if (!res.ok) {
-      return { success: false, error: `Request failed with status ${res.status}` };
+      return { success: false, status: res.status, error: `Request failed with status ${res.status}` };
     }
 
-    return { success: true };
+    return { success: true, status: res.status };
   } catch (err: any) {
     return { success: false, error: err?.message || 'Network request failed' };
   }
@@ -87,7 +104,7 @@ export interface ApiProfile {
 }
 
 export async function apiGetMyProfile(): Promise<{ success: boolean; profile?: ApiProfile; error?: string }> {
-  const res = await request<{ profile: ApiProfile }>('/api/travel-buddies/profiles/me');
+  const res = await request<{ profile: ApiProfile }>('/api/travel-buddies/profiles/me', { requireAuth: true });
   if (!res.success) return { success: false, error: res.error };
   return { success: true, profile: res.data?.profile };
 }
@@ -427,7 +444,7 @@ export interface ApiMessage {
 }
 
 export async function apiGetConversations(): Promise<ApiConversation[]> {
-  const res = await request<{ conversations: ApiConversation[] }>('/api/travel-buddies/conversations');
+  const res = await request<{ conversations: ApiConversation[] }>('/api/travel-buddies/conversations', { requireAuth: true });
   return res.data?.conversations || [];
 }
 
@@ -446,7 +463,7 @@ export async function apiAcceptConversation(convId: string): Promise<{ success: 
 }
 
 export async function apiGetMessages(convId: string): Promise<ApiMessage[]> {
-  const res = await request<{ messages: ApiMessage[] }>(`/api/travel-buddies/conversations/${convId}/messages`);
+  const res = await request<{ messages: ApiMessage[] }>(`/api/travel-buddies/conversations/${convId}/messages`, { requireAuth: true });
   return res.data?.messages || [];
 }
 
@@ -471,7 +488,7 @@ export async function apiUnblockUser(userId: string): Promise<{ success: boolean
 }
 
 export async function apiGetBlockedIds(): Promise<string[]> {
-  const res = await request<{ blockedIds: string[] }>('/api/travel-buddies/blocks');
+  const res = await request<{ blockedIds: string[] }>('/api/travel-buddies/blocks', { requireAuth: true });
   return res.data?.blockedIds || [];
 }
 
@@ -489,7 +506,7 @@ export interface ApiNotification {
 }
 
 export async function apiGetNotifications(): Promise<{ notifications: ApiNotification[]; unreadCount: number }> {
-  const res = await request<{ notifications: ApiNotification[]; unreadCount: number }>('/api/travel-buddies/notifications');
+  const res = await request<{ notifications: ApiNotification[]; unreadCount: number }>('/api/travel-buddies/notifications', { requireAuth: true });
   return {
     notifications: res.data?.notifications || [],
     unreadCount: res.data?.unreadCount || 0,

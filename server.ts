@@ -3,7 +3,7 @@ import firebaseProject from "./firebase-applet-config.json";
 import { localVoice, voiceFailure, voiceWav } from './server/voiceAudio';
 import { HOTEL_SITE, hotelBookingUrl, readHotelQuery } from './src/utils/hotelSearch';
 import "dotenv/config";
-import { accountFile, avatarDir, communityDir, prepareAccountStorage } from "./server/communityStorage";
+import { accountFile, avatarDir, communityDir, prepareAccountStorage, resolveExistingAvatarUrl } from "./server/communityStorage";
 import { partnerReport } from "./server/travelpayouts";
 import { tripDate } from "./src/utils/tripDates";
 import express from "express";
@@ -427,6 +427,9 @@ function sanitizeUserPayload(user: ServerUser) {
     lockoutUntil,
     ...userPayload
   } = user;
+  if (typeof userPayload.photoURL === "string") {
+    userPayload.photoURL = resolveExistingAvatarUrl(userPayload.photoURL);
+  }
   return userPayload;
 }
 

@@ -47,6 +47,26 @@ export function migrateCommunity() {
 // Only avatarDir is mounted as public static content.
 export const accountFile = '.users_db.json';
 export const avatarDir = path.join(communityDir, 'uploads', 'avatars');
+const legacyUploadsDir = path.join(process.cwd(), 'public', 'uploads');
+
+/**
+ * Prevents broken 404 avatar requests after release swaps by verifying local
+ * /uploads/avatar_*.jpg references actually exist in storage before returning them.
+ */
+export function resolveExistingAvatarUrl(url?: string): string {
+  if (!url || typeof url !== 'string') return '';
+  const trimmed = url.trim();
+  if (!trimmed) return '';
+  const match = trimmed.match(/^\/uploads\/(?:posts\/)?(avatar_[\w-]+\.jpg)(?:\?.*)?$/);
+  if (!match) return trimmed;
+  const filename = match[1];
+  for (const dir of [postUploadsDir, avatarDir, legacyUploadsDir]) {
+    if (fs.existsSync(path.join(dir, filename))) {
+      return trimmed;
+    }
+  }
+  return '';
+}
 
 export function prepareAccountStorage() {
   fs.mkdirSync(avatarDir, {recursive:true, mode:0o700});

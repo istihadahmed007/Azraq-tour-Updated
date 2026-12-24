@@ -1,5 +1,6 @@
 import { reportEnquiry } from '../services/nexus';
 import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
+import { useAuth } from './AuthContext';
 import { TourPackage, DestinationRecord, PackageQuoteRequest } from '../types';
 import { INITIAL_TOUR_PACKAGES, INITIAL_DESTINATIONS } from '../data/initialPackagesData';
 import { geminiPdfService, GeminiPdfParseResult } from '../services/geminiPdfService';
@@ -96,6 +97,8 @@ const PackageContext = createContext<PackageContextType | undefined>(undefined);
 const LOCAL_STORAGE_KEY = 'globetrotter_tour_packages_v38';
 
 export const PackageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { user } = useAuth();
+  const isAdmin = Boolean(user && (user.role === 'admin' || user.role === 'owner' || user.isAdmin === true));
   const [packages, setPackages] = useState<TourPackage[]>(() => {
     try {
       // Clean up old keys to prevent stale cached data
@@ -186,8 +189,13 @@ export const PackageProvider: React.FC<{ children: React.ReactNode }> = ({ child
   };
 
   const fetchPackageQuotes = async () => {
+    if (!isAdmin) return;
+    const token = typeof window !== 'undefined' ? localStorage.getItem('azraq_tours_session_token') : null;
+    if (!token) return;
     try {
-      const res = await fetch('/api/quotes/admin');
+      const res = await fetch('/api/quotes/admin', {
+        headers: { Authorization: `Bearer ${token}` },
+      });
       if (res.ok) {
         const data = await res.json();
         if (data.quotes && Array.isArray(data.quotes)) {
@@ -200,11 +208,19 @@ export const PackageProvider: React.FC<{ children: React.ReactNode }> = ({ child
     }
   };
 
-  // Fetch published packages and quotes from server on mount
+  // Fetch published packages from server on mount
   useEffect(() => {
     fetchServerPackages();
-    fetchPackageQuotes();
   }, []);
+
+  // Only fetch admin package quotes when an authenticated administrator is signed in
+  useEffect(() => {
+    if (isAdmin) {
+      fetchPackageQuotes();
+    } else {
+      setPackageQuotes([]);
+    }
+  }, [isAdmin]);
 
   const refreshPackages = async () => {
     await fetchServerPackages();

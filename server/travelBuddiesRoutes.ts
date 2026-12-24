@@ -5,6 +5,7 @@ import crypto from 'crypto';
 import path from 'path';
 import fs from 'fs';
 import sharp from 'sharp';
+import { resolveExistingAvatarUrl } from './communityStorage';
 import {
   travelBuddiesStore, postUploadsDir, CommunityStorageError,
   CommunityProfile,
@@ -198,7 +199,7 @@ export function createTravelBuddiesRouter(options: TravelBuddiesRouteOptions): e
       userId: profile.userId,
       username: profile.username,
       displayName: profile.displayName,
-      avatarUrl: profile.avatarUrl,
+      avatarUrl: resolveExistingAvatarUrl(profile.avatarUrl),
       coverUrl: profile.coverUrl || '',
       bio: profile.bio || '',
       homeCity: profile.homeCity || '',

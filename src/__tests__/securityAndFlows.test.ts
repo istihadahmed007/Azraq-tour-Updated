@@ -871,5 +871,24 @@ describe('Security & Business Flow Regression Suite', () => {
       });
       expect(cancelRes.status).toBe(403);
     });
+
+    it('omits missing local avatar files from profile responses to prevent 404 loops', async () => {
+      const session = sessionStore.getSession(testUserToken);
+      expect(session).not.toBeNull();
+      const targetUser = usersStore.get(session!.email);
+      expect(targetUser).toBeDefined();
+      const prevPhoto = targetUser!.photoURL;
+      targetUser!.photoURL = '/uploads/avatar_nonexistent_test_9999999.jpg';
+      try {
+        const meRes = await fetch(`${baseUrl}/api/auth/me`, {
+          headers: { Authorization: `Bearer ${testUserToken}` },
+        });
+        expect(meRes.status).toBe(200);
+        const data = await meRes.json();
+        expect(data.user.photoURL).toBe('');
+      } finally {
+        targetUser!.photoURL = prevPhoto;
+      }
+    });
   });
 });

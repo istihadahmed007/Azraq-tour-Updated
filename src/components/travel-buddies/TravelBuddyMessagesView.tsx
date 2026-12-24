@@ -19,6 +19,7 @@ import {
   apiAcceptConversation,
   apiBlockUser,
   apiSubmitReport,
+  hasActiveCommunitySession,
   ApiConversation,
   ApiMessage,
   ApiProfile,
@@ -103,10 +104,12 @@ export const TravelBuddyMessagesView: React.FC<TravelBuddyMessagesViewProps> = (
   }, [loadConversations]);
 
   useEffect(() => {
-    if (activeConvId) {
+    if (activeConvId && hasActiveCommunitySession()) {
       loadMessages(activeConvId);
-      // Honest live refresh polling every 6 seconds while in active conversation
+      // Honest live refresh polling every 6 seconds while in active conversation and tab is visible
       const interval = setInterval(() => {
+        if (!hasActiveCommunitySession()) return;
+        if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
         apiGetMessages(activeConvId).then((freshMsgs) => {
           setMessages(freshMsgs);
         });
