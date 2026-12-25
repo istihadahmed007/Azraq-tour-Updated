@@ -61,9 +61,9 @@ describe('sitemap.xml SEO integrity', () => {
     expect(robotsTxt).toContain('ClaudeBot');
   });
 
-  it('includes Travelpayouts Drive 565709, placeholders, GA4, and Meta Pixel in white-label.html', () => {
+  it('includes Travelpayouts WL placeholders (without duplicate Drive script), GA4, and Meta Pixel in white-label.html', () => {
     const wl = readFileSync('public/white-label.html', 'utf8');
-    expect(wl).toContain('https://tpembars.com/NTY1NzA5.js?t=565709');
+    expect(wl).not.toContain('tpembars.com');
     expect(wl).toContain('[:embed_script:]');
     expect(wl).toContain('[:cookie_policy_script:]');
     expect(wl).toContain('marker=765415');
