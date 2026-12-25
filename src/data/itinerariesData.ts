@@ -531,5 +531,333 @@ export const CURATED_ITINERARIES: CuratedItinerary[] = [
     visaRequirementSummary: 'Singapore Tourist eVisa via authorized agency in Dhaka (3–5 working days).',
     relatedGuideSlug: 'singapore-travel-guide',
     relatedDestinationId: 'singapore',
+  },
+  {
+    slug: 'maldives-4-day',
+    title: '4-Day Maldives Visa-Free Honeymoon: Maafushi & Luxury Resort Escape',
+    seoTitle: '4-Day Maldives Itinerary from Dhaka – Visa-Free Honeymoon, Maafushi & Water Villa Plan',
+    metaDescription: 'Perfect 4-day Maldives itinerary for Bangladeshi couples and families. Direct Dhaka–Male flights, free Visa on Arrival, sandbank picnic, nurse shark snorkeling, and 5-star resort day tour with BDT budget.',
+    destination: 'Male, Maafushi & Kaafu Atoll Resort',
+    country: 'Maldives',
+    durationDays: 4,
+    estimatedBudgetBDT: '৳68,000 – ৳155,000 per person (flights, speedboats & island stays)',
+    idealFor: ['Honeymooners', 'Couples', 'Families', 'Beach Lovers'],
+    bestSeason: 'Nov - Apr (Dry Sunny Season)',
+    heroImage: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1200&q=80',
+    overview: 'Combine the affordability and adventure of Maafushi Island with 5-star Maldivian resort luxury in one seamless 4-day visa-free itinerary departing from Dhaka.',
+    days: [
+      {
+        dayNumber: 1,
+        title: 'Direct Flight from Dhaka to Male & Speedboat to Maafushi',
+        summary: 'Land at Velana International Airport (MLE), receive free 30-day Visa on Arrival, and glide across turquoise waters to Maafushi.',
+        spots: [
+          { time: '11:00 - 12:30', name: 'MLE Arrival & Free Visa on Arrival', description: 'Clear immigration smoothly with your IMUGA QR code and meet your speedboat transfer at the airport jetty.', category: 'Sightseeing' },
+          { time: '14:30 - 18:00', name: 'Maafushi Beachfront Check-in & Sunset Stroll', description: 'Relax at Bikini Beach, try jet-skiing or parasailing, and enjoy golden sunset photos over the Indian Ocean.', category: 'Nature' }
+        ],
+        mealsRecommendation: 'Dinner: Candlelit beachfront halal grilled reef fish and seafood platter on Maafushi.'
+      },
+      {
+        dayNumber: 2,
+        title: 'Full-Day Sandbank Picnic, Dolphin Cruise & Snorkeling Safari',
+        summary: 'Embark on the Maldives\' signature marine adventure across coral gardens, playful spinner dolphins, and a private white sandbank.',
+        spots: [
+          { time: '09:30 - 12:30', name: 'Coral Reef & Sea Turtle Snorkeling', description: 'Swim with vibrant reef fish and gentle sea turtles with complimentary underwater GoPro photography.', category: 'Adventure', aiTip: 'Apply reef-safe sunscreen and wear a rash guard — the equatorial sun reflects intensely off the turquoise water.' },
+          { time: '13:00 - 15:00', name: 'Secluded White Sandbank Lunch', description: 'Step onto a pure white ribbon of sand surrounded 360 degrees by crystal-clear lagoon waters.', category: 'Nature' },
+          { time: '16:00 - 17:30', name: 'Sunset Spinner Dolphin Watching Cruise', description: 'Watch pods of wild dolphins leap alongside your speedboat on the return journey.', category: 'Sightseeing' }
+        ],
+        mealsRecommendation: 'Lunch: Fresh island lunch box and tropical fruit on the sandbank.'
+      },
+      {
+        dayNumber: 3,
+        title: '5-Star Overwater Resort Day Excursion (or Water Villa Upgrade)',
+        summary: 'Spend a dreamy full day at a luxury private island resort (Adaaran / Olhuveli / Centara) with infinity pools and overwater walkways.',
+        spots: [
+          { time: '09:00 - 17:00', name: 'Private Resort Island & Overwater Villas', description: 'Lounge in infinity pools overlooking emerald lagoons, walk iconic wooden water-villa piers, and enjoy international buffet dining.', category: 'Sightseeing' },
+          { time: '19:30 - 21:00', name: 'Stargazing & Evening Walk', description: 'Unwind by the sea breeze with fresh Maldivian coconut and live acoustic music.', category: 'Food' }
+        ],
+        mealsRecommendation: 'Lunch: All-inclusive halal international resort buffet with ocean views.'
+      },
+      {
+        dayNumber: 4,
+        title: 'Male City Souvenirs & Flight Back to Dhaka',
+        summary: 'Take a morning speedboat back to Male for souvenir shopping and your direct return flight to Dhaka.',
+        spots: [
+          { time: '09:30 - 11:30', name: 'Male Local Market & Friday Mosque', description: 'Pick up Maldivian coconut treats, shell crafts, and visit the historic coral-stone mosque.', category: 'Shopping' },
+          { time: '13:00', name: 'Departure from Velana Airport (MLE)', description: 'Check in at MLE for your direct return flight to Dhaka (DAC).', category: 'Sightseeing' }
+        ],
+        mealsRecommendation: 'Breakfast: Traditional Maldivian Mas Huni (spiced tuna & coconut) with warm Roshi flatbread.'
+      }
+    ],
+    includedHighlights: [
+      'Free 30-day Maldives Visa on Arrival & IMUGA checklist',
+      'Shared or private speedboat transfers from Male Airport',
+      'Full-day sandbank, dolphin cruise, and snorkeling excursion',
+      '5-star private resort day-pass or water-villa stay option',
+      '100% certified halal Maldivian and seafood dining'
+    ],
+    transportationAdvice: 'Pre-arrange shared speedboats (approx. USD 25–35 per way) through your hotel to avoid airport waiting times.',
+    visaRequirementSummary: 'FREE 30-day Visa on Arrival for Bangladeshi passports (IMUGA online form required within 96 hrs).',
+    relatedGuideSlug: 'maldives-travel-guide',
+    relatedDestinationId: 'maldives',
+  },
+  {
+    slug: 'turkey-7-day',
+    title: '7-Day Turkey Imperial Heritage & Cappadocia Balloons Tour',
+    seoTitle: '7-Day Turkey Itinerary from Bangladesh – Istanbul, Cappadocia & Bosphorus Plan',
+    metaDescription: 'Complete 7-day Turkey itinerary for Bangladeshi tourists. Explore Istanbul Sultanahmet, Bosphorus cruise, Cappadocia sunrise hot air balloons, cave hotels, halal Ottoman cuisine, and BDT budget.',
+    destination: 'Istanbul & Cappadocia',
+    country: 'Turkey',
+    durationDays: 7,
+    estimatedBudgetBDT: '৳165,000 – ৳240,000 per person (flights, cave hotel & tours)',
+    idealFor: ['Couples', 'Families', 'History Lovers', 'Photography Enthusiasts'],
+    bestSeason: 'Apr - Jun & Sep - Nov',
+    heroImage: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1200&q=80',
+    overview: 'Experience the majesty of Ottoman Istanbul and the surreal fairy-chimney valleys of Cappadocia in one expertly paced 7-day itinerary from Dhaka.',
+    days: [
+      {
+        dayNumber: 1,
+        title: 'Arrive in Istanbul & Evening at Taksim / Istiklal Street',
+        summary: 'Arrive at Istanbul Airport (IST) from Dhaka, transfer to Sultanahmet or Taksim, and enjoy your first authentic Turkish kebab dinner.',
+        spots: [
+          { time: '14:00', name: 'IST Airport Arrival & Hotel Check-in', description: 'Transfer via Havaist shuttle or private van to central Istanbul.', category: 'Sightseeing' },
+          { time: '18:00 - 21:00', name: 'Istiklal Street & Galata Tower Views', description: 'Stroll the lively pedestrian boulevard, watch the historic red tram, and sample warm kunefe and Turkish tea.', category: 'Culture' }
+        ],
+        mealsRecommendation: 'Dinner: Sizzling Adana Kebab, warm lavash bread, and pistachio baklava.'
+      },
+      {
+        dayNumber: 2,
+        title: 'Old City Icons: Hagia Sophia, Blue Mosque & Topkapi Palace',
+        summary: 'Walk through the heart of Ottoman and Byzantine empires in historic Sultanahmet.',
+        spots: [
+          { time: '09:00 - 12:30', name: 'Blue Mosque & Hagia Sophia Grand Mosque', description: 'Admire hand-painted Iznik blue tiles and the soaring 1,500-year-old dome of Hagia Sophia.', category: 'Culture' },
+          { time: '14:00 - 16:30', name: 'Topkapi Palace & Sacred Relics', description: 'Tour the imperial residence of Ottoman Sultans overlooking the Bosphorus and Golden Horn.', category: 'Culture' },
+          { time: '17:00 - 19:00', name: 'Grand Bazaar Shopping', description: 'Browse Turkish lanterns, pashmina scarves, ceramics, and Turkish delight across 4,000 covered shops.', category: 'Shopping' }
+        ],
+        mealsRecommendation: 'Lunch: Sultanahmet Kofte and lentil soup near the Hippodrome.'
+      },
+      {
+        dayNumber: 3,
+        title: 'Bosphorus Strait Cruise, Dolmabahçe & Flight to Cappadocia',
+        summary: 'Sail between Europe and Asia before taking an evening domestic flight to Cappadocia.',
+        spots: [
+          { time: '10:00 - 12:30', name: 'Bosphorus Sightseeing Cruise & Ortaköy', description: 'Glide past waterfront Ottoman palaces, Rumeli Fortress, and Bosphorus bridges.', category: 'Sightseeing' },
+          { time: '14:00 - 16:00', name: 'Spice Bazaar (Egyptian Bazaar)', description: 'Pick up saffron, apple tea, dried figs, and authentic lokum.', category: 'Shopping' },
+          { time: '19:30', name: 'Flight to Kayseri/Nevşehir & Cave Hotel Check-in', description: 'Fly 80 minutes to Cappadocia and check into a stone cave hotel in Göreme.', category: 'Sightseeing' }
+        ],
+        mealsRecommendation: 'Lunch: Stuffed Kumpir baked potato at Ortaköy waterfront.'
+      },
+      {
+        dayNumber: 4,
+        title: 'Cappadocia Sunrise Hot Air Balloons & Red Tour',
+        summary: 'Rise before dawn for the bucket-list balloon flight, then tour fairy chimneys and rock-cut valleys.',
+        spots: [
+          { time: '05:00 - 07:30', name: 'Sunrise Hot Air Balloon Flight', description: 'Drift peacefully above Göreme valleys surrounded by 100+ colorful balloons at sunrise.', category: 'Adventure', aiTip: 'Dress in warm layers even in spring/autumn — dawn temperatures in Cappadocia are crisp.' },
+          { time: '10:30 - 16:30', name: 'Göreme Open Air Museum, Paşabağ & Uçhisar Castle', description: 'Explore iconic mushroom-shaped fairy chimneys, ancient rock dwellings, and Avanos pottery workshops.', category: 'Nature' }
+        ],
+        mealsRecommendation: 'Dinner: Famous Cappadocian Testi Kebab (slow-cooked lamb sealed inside a clay pot).'
+      },
+      {
+        dayNumber: 5,
+        title: 'Cappadocia Underground City & Ihlara Valley (Green Tour)',
+        summary: 'Descend into multi-level ancient underground cities and walk through green canyon streams.',
+        spots: [
+          { time: '09:30 - 12:30', name: 'Derinkuyu / Kaymaklı Underground City', description: 'Walk through centuries-old subterranean tunnels, kitchens, and ventilation shafts.', category: 'Culture' },
+          { time: '14:00 - 17:00', name: 'Ihlara Valley Canyon & Pigeon Valley Sunset', description: 'Enjoy riverside tea inside a lush gorge followed by panoramic golden-hour views over Pigeon Valley.', category: 'Nature' }
+        ],
+        mealsRecommendation: 'Lunch: Fresh riverside grilled trout and gözleme in Belisırma village.'
+      },
+      {
+        dayNumber: 6,
+        title: 'Return to Istanbul, Asian Side (Üsküdar) & Camlica Mosque',
+        summary: 'Fly back to Istanbul and explore the tranquil Asian side including Türkiye\'s largest mosque.',
+        spots: [
+          { time: '11:00', name: 'Flight back to Istanbul', description: 'Morning flight from Cappadocia to Istanbul.', category: 'Sightseeing' },
+          { time: '15:00 - 18:30', name: 'Çamlıca Grand Mosque & Maiden\'s Tower Sunset', description: 'Take in sweeping panoramic views across both continents from Çamlıca Hill and Üsküdar waterfront.', category: 'Culture' }
+        ],
+        mealsRecommendation: 'Dinner: Traditional Iskender Kebab and freshly brewed Turkish coffee.'
+      },
+      {
+        dayNumber: 7,
+        title: 'Final Shopping in Istanbul & Flight Back to Dhaka',
+        summary: 'Enjoy a classic Turkish kahvaltı breakfast, pick up final gifts, and head to IST Airport.',
+        spots: [
+          { time: '10:00 - 13:00', name: 'IstinyePark / Mall of Istanbul Shopping', description: 'Shop Turkish cotton textiles, leather goods, and fashion brands with VAT tax-free refund.', category: 'Shopping' },
+          { time: '15:00', name: 'Transfer to Istanbul Airport (IST)', description: 'Board your direct Turkish Airlines flight back to Dhaka (DAC).', category: 'Sightseeing' }
+        ],
+        mealsRecommendation: 'Breakfast: Full Turkish Kahvaltı spread with olives, honey, kaymak, menemen, and simit.'
+      }
+    ],
+    includedHighlights: [
+      'Sultanahmet Old City historic landmarks walking guide',
+      'Bosphorus Europe-to-Asia cruise planning',
+      '2 nights in a Cappadocia cave hotel with sunrise balloon backup day',
+      'Red Tour and Green Tour valley & underground city schedule',
+      '100% halal Turkish cuisine recommendations'
+    ],
+    transportationAdvice: 'Use Istanbulkart for trams/ferries in Istanbul and book domestic flights early between Istanbul and Kayseri/Nevşehir.',
+    visaRequirementSummary: 'Turkey eVisa (if holding valid US/UK/Schengen visa) or Turkey Sticker Visa via Dhaka Visa Center.',
+    relatedGuideSlug: 'turkey-travel-guide',
+    relatedDestinationId: 'istanbul',
+  },
+  {
+    slug: 'india-kashmir-6-day',
+    title: '6-Day Kashmir Paradise: Srinagar, Gulmarg, Pahalgam & Sonamarg',
+    seoTitle: '6-Day Kashmir Itinerary from Bangladesh – Srinagar, Gulmarg Gondola & Pahalgam BDT Plan',
+    metaDescription: 'Step-by-step 6-day Kashmir tour plan for Bangladeshi travelers. Dal Lake houseboat, Shikara ride, Gulmarg snow gondola, Pahalgam valleys, Sonamarg glacier, and complete BDT budget from Dhaka.',
+    destination: 'Srinagar, Gulmarg, Pahalgam & Sonamarg',
+    country: 'India',
+    durationDays: 6,
+    estimatedBudgetBDT: '৳55,000 – ৳85,000 per person (flights from Dhaka, houseboat & private cab)',
+    idealFor: ['Families', 'Couples', 'Honeymooners', 'Mountain & Snow Lovers'],
+    bestSeason: 'Dec - Feb (Snow) & Apr - Oct (Meadows & Tulips)',
+    heroImage: 'https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1200&q=80',
+    overview: 'Discover "Heaven on Earth" with this balanced 6-day Kashmir itinerary covering Srinagar\'s Dal Lake houseboats, Gulmarg\'s snowy gondola peaks, Pahalgam\'s pine valleys, and Sonamarg\'s alpine glaciers.',
+    days: [
+      {
+        dayNumber: 1,
+        title: 'Arrival in Srinagar, Mughal Gardens & Dal Lake Houseboat',
+        summary: 'Fly from Dhaka via Delhi/Kolkata to Srinagar (SXR), explore Nishat & Shalimar Mughal Gardens, and glide by Shikara into your wooden houseboat.',
+        spots: [
+          { time: '14:30 - 17:00', name: 'Nishat Bagh & Shalimar Bagh Mughal Gardens', description: 'Terraced Chinar-tree gardens overlooking Dal Lake and Zabarwan mountains.', category: 'Nature' },
+          { time: '17:30 - 19:00', name: 'Sunset Shikara Ride & Houseboat Check-in', description: 'Float past floating lotus gardens and artisanal markets before settling into your cedar-carved houseboat.', category: 'Sightseeing' }
+        ],
+        mealsRecommendation: 'Dinner: Authentic Halal Kashmiri Rogan Josh, Yakhni Pulao, and warm Saffron Kahwa tea.'
+      },
+      {
+        dayNumber: 2,
+        title: 'Full-Day Excursion to Sonamarg (Meadow of Gold)',
+        summary: 'Drive through emerald pine valleys alongside the Sindh River to snow-dusted glaciers in Sonamarg.',
+        spots: [
+          { time: '10:30 - 15:30', name: 'Thajiwas Glacier & Zero Point', description: 'Take a pony ride or local union cab up to gleaming glacier snowfields and crystal mountain streams.', category: 'Adventure' }
+        ],
+        mealsRecommendation: 'Lunch: Hot Kashmiri mutton curry and paratha at a scenic valley dhaba.'
+      },
+      {
+        dayNumber: 3,
+        title: 'Gulmarg Meadows & Gondola Cable Car to Apharwat Peak',
+        summary: 'Ascend one of the world\'s highest cable cars to breathtaking panoramic Himalayan snow peaks.',
+        spots: [
+          { time: '10:00 - 15:30', name: 'Gulmarg Gondola Phase 1 (Kongdoori) & Phase 2 (Apharwat)', description: 'Enjoy snow sledging, skiing (winter), and alpine photography at 3,980 meters elevation.', category: 'Adventure', aiTip: 'Book official Gulmarg Gondola tickets online at least 2–3 weeks before travel.' }
+        ],
+        mealsRecommendation: 'Lunch: Warm Kashmiri Wazwan platter and Noon Chai (pink salted tea) in Gulmarg.'
+      },
+      {
+        dayNumber: 4,
+        title: 'Srinagar to Pahalgam via Pampore Saffron Fields',
+        summary: 'Drive to the peaceful Lidder River valley stopping at golden saffron fields and apple orchards.',
+        spots: [
+          { time: '10:00 - 11:30', name: 'Pampore Saffron Fields & Avantipura Ruins', description: 'Pick up genuine Kashmiri saffron, dry fruits, and walnuts straight from local growers.', category: 'Shopping' },
+          { time: '14:00 - 17:30', name: 'Lidder River Walk & Pahalgam Market', description: 'Relax beside roaring turquoise glacial water surrounded by tall deodar pines.', category: 'Nature' }
+        ],
+        mealsRecommendation: 'Dinner: Fresh Lidder trout fry and Kashmiri dum aloo at your Pahalgam hotel.'
+      },
+      {
+        dayNumber: 5,
+        title: 'Pahalgam ABC Valleys: Aru, Betaab & Chandanwari',
+        summary: 'Tour Kashmir\'s most photogenic alpine meadows before returning to Srinagar for final shopping.',
+        spots: [
+          { time: '09:00 - 13:30', name: 'Aru Valley, Betaab Valley & Baisaran (Mini Switzerland)', description: 'Lush green pine meadows, wooden footbridges, and crystal streams famed in cinema.', category: 'Nature' },
+          { time: '17:30 - 19:30', name: 'Lal Chowk & Polo View Pashmina Shopping', description: 'Browse hand-embroidered Kashmiri shawls, pherans, and papier-mâché crafts.', category: 'Shopping' }
+        ],
+        mealsRecommendation: 'Dinner: Royal Wazwan feast at Ahdoos or Mughal Darbar in Srinagar.'
+      },
+      {
+        dayNumber: 6,
+        title: 'Srinagar Departure to Delhi/Kolkata & Flight Home to Dhaka',
+        summary: 'Enjoy morning Kahwa overlooking the mountains and transfer to Srinagar Airport (SXR) for your return journey.',
+        spots: [
+          { time: '10:00', name: 'Srinagar Airport (SXR) Check-in', description: 'Arrive 3 hours before departure (extra security checks apply at SXR) for your connecting flight to Dhaka.', category: 'Sightseeing' }
+        ],
+        mealsRecommendation: 'Breakfast: Warm Kashmiri bakery girda bread with butter and saffron tea.'
+      }
+    ],
+    includedHighlights: [
+      'Dal Lake heritage cedar houseboat stay and sunset Shikara',
+      'Gulmarg Gondola Phase 1 & 2 planning tips',
+      'Pahalgam Aru, Betaab, and Chandanwari valley exploration',
+      'Sonamarg glacier day trip',
+      '100% halal Kashmiri Wazwan culinary guide'
+    ],
+    transportationAdvice: 'Hire a private Innova/Etios for the Srinagar–Gulmarg–Pahalgam circuit; local union cabs are mandatory inside Pahalgam ABC valleys and Sonamarg.',
+    visaRequirementSummary: 'Indian Tourist Visa via IVAC Bangladesh (Passport 6+ months validity required).',
+    relatedGuideSlug: 'india-travel-guide',
+    relatedDestinationId: 'kashmir',
+  },
+  {
+    slug: 'nepal-5-day',
+    title: '5-Day Nepal Visa-Free Mountain Escape: Kathmandu, Pokhara & Nagarkot',
+    seoTitle: '5-Day Nepal Itinerary from Bangladesh – Visa-Free Kathmandu, Pokhara & Nagarkot BDT Plan',
+    metaDescription: 'Easy 5-day Nepal itinerary for Bangladeshi travelers. Free Visa on Arrival, direct 1.5-hour flight from Dhaka to Kathmandu, Pokhara Phewa Lake, Sarangkot sunrise, Nagarkot Himalayas, and BDT budget.',
+    destination: 'Kathmandu, Pokhara & Nagarkot',
+    country: 'Nepal',
+    durationDays: 5,
+    estimatedBudgetBDT: '৳45,000 – ৳70,000 per person (direct flights, hotels & mountain views)',
+    idealFor: ['Students', 'Friends Group', 'Couples', 'Budget Travelers'],
+    bestSeason: 'Oct - Dec & Mar - May (Clear Himalayan Views)',
+    heroImage: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80',
+    overview: 'Nepal is Bangladesh\'s most affordable visa-free Himalayan getaway—just 1 hour 30 minutes by direct flight from Dhaka! Enjoy serene lakes in Pokhara, dramatic Annapurna sunrises, and heritage squares in Kathmandu.',
+    days: [
+      {
+        dayNumber: 1,
+        title: 'Direct Flight from Dhaka to Kathmandu & Thamel Evening',
+        summary: 'Land at Tribhuvan Airport (KTM), collect your FREE SAARC Visa on Arrival, and explore vibrant Thamel.',
+        spots: [
+          { time: '14:00', name: 'KTM Arrival & Free Visa on Arrival', description: 'Bangladeshi passport holders receive their first 30-day Nepal visa per calendar year completely FREE on arrival.', category: 'Sightseeing' },
+          { time: '17:00 - 20:00', name: 'Thamel Streets & Garden of Dreams', description: 'Browse trekking gear, pashmina shops, rooftop cafes, and vibrant live music venues.', category: 'Shopping' }
+        ],
+        mealsRecommendation: 'Dinner: Halal chicken/buff momos, thukpa, and biryani at Al-Madina Halal Food in Thamel.'
+      },
+      {
+        dayNumber: 2,
+        title: 'Scenic Flight/Drive to Pokhara & Phewa Lake Boating',
+        summary: 'Head to Nepal\'s lakeside capital framed by snow-capped Machhapuchhre (Fishtail) mountain.',
+        spots: [
+          { time: '10:00', name: 'Kathmandu to Pokhara Transfer', description: 'Take a 25-minute mountain flight (Buddha Air/Yeti) or scenic highway drive along the Trishuli River.', category: 'Sightseeing' },
+          { time: '16:00 - 18:30', name: 'Phewa Lake Wooden Boat Ride & Lakeside Walk', description: 'Row across calm alpine waters to Tal Barahi Temple with glowing Himalayan reflections.', category: 'Nature' }
+        ],
+        mealsRecommendation: 'Dinner: Halal grilled chicken and Nepali dal bhat along Pokhara Lakeside.'
+      },
+      {
+        dayNumber: 3,
+        title: 'Sarangkot Himalayan Sunrise, Paragliding & Davis Falls',
+        summary: 'Witness golden light hitting the Annapurna range and explore Pokhara\'s dramatic waterfalls and caves.',
+        spots: [
+          { time: '05:15 - 07:30', name: 'Sarangkot Cable Car & Sunrise Viewpoint', description: 'Watch the 8,000-meter Annapurna and Dhaulagiri peaks ignite in gold and pink.', category: 'Nature', aiTip: 'Take the Annapurna Cable Car up to Sarangkot for a comfortable 10-minute ride with panoramic views.' },
+          { time: '10:30 - 15:30', name: 'Davis Falls, Gupteshwor Cave & World Peace Pagoda', description: 'Explore underground limestone waterfalls and hike/drive up to the white hilltop stupa overlooking Pokhara.', category: 'Sightseeing' }
+        ],
+        mealsRecommendation: 'Lunch: Lakeside cafe lunch overlooking Phewa Lake.'
+      },
+      {
+        dayNumber: 4,
+        title: 'Return to Kathmandu & Sunset at Nagarkot Mountain Ridge',
+        summary: 'Travel back to the Kathmandu Valley and ascend to misty Nagarkot for breathtaking Everest-range panoramas.',
+        spots: [
+          { time: '14:00 - 16:00', name: 'Bhaktapur Durbar Square Stopover', description: 'Walk through medieval terracotta brick courtyards and taste famous King Curd (Juju Dhau).', category: 'Culture' },
+          { time: '17:30', name: 'Nagarkot Hilltop Resort Sunset', description: 'Check into a mountain-facing balcony room with crisp alpine air and sunset valley views.', category: 'Nature' }
+        ],
+        mealsRecommendation: 'Dinner: Hot Himalayan soup and barbecue dinner at your Nagarkot hillside resort.'
+      },
+      {
+        dayNumber: 5,
+        title: 'Nagarkot Sunrise, Chandragiri / Swayambhunath & Flight to Dhaka',
+        summary: 'Catch early morning snow-peak views before your short direct flight back to Dhaka.',
+        spots: [
+          { time: '06:00 - 07:30', name: 'Nagarkot Himalayan Sunrise', description: 'On clear mornings, spot Mount Everest and Langtang peaks from your hotel terrace.', category: 'Nature' },
+          { time: '10:30 - 12:30', name: 'Swayambhunath & Last-Minute Souvenirs', description: 'Panoramic Kathmandu Valley overlook before heading to KTM Airport.', category: 'Sightseeing' },
+          { time: '14:30', name: 'Direct Return Flight to Dhaka (DAC)', description: 'Fly back to Dhaka in 1.5 hours via Biman Bangladesh or Himalaya Airlines.', category: 'Sightseeing' }
+        ],
+        mealsRecommendation: 'Breakfast: Hot Tibetan bread, eggs, and spiced masala tea overlooking the Himalayas.'
+      }
+    ],
+    includedHighlights: [
+      '100% FREE 30-day Visa on Arrival for Bangladeshi SAARC citizens',
+      'Direct 1.5-hour Dhaka–Kathmandu flight logistics',
+      'Pokhara lakeside stay, Phewa boat ride, and Sarangkot sunrise',
+      'Nagarkot mountain ridge overnight stay',
+      'Halal food directory in Thamel (Kathmandu) and Pokhara Lakeside'
+    ],
+    transportationAdvice: 'Use Pathao or InDrive apps inside Kathmandu and Pokhara for transparent local fares.',
+    visaRequirementSummary: 'FREE 30-day Tourist Visa on Arrival (once per calendar year) for Bangladeshi passport holders.',
+    relatedDestinationId: 'kathmandu',
   }
 ];

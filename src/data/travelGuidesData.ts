@@ -316,5 +316,241 @@ export const TRAVEL_GUIDES: TravelGuide[] = [
     relatedItinerarySlug: 'dubai-4-day',
     relatedDestinationId: 'dubai',
     relatedVisaId: 'dubai-tourist-visa',
+  },
+  {
+    slug: 'maldives-travel-guide',
+    title: 'Maldives Travel Guide for Bangladeshi Travelers: Visa-Free Honeymoon & Budget',
+    seoTitle: 'Maldives Travel Guide from Bangladesh – Visa-Free Entry, Maafushi, Resorts & BDT Cost',
+    metaDescription: 'Complete Maldives travel guide for Bangladeshi couples and families. Direct flights from Dhaka (DAC) to Male (MLE), 30-day free Visa on Arrival, Maafushi vs water villa BDT budgets, and 100% halal dining.',
+    country: 'Maldives',
+    destination: 'Male, Maafushi, Hulhumale & Resort Islands',
+    author: 'AzraqTrips Editorial Team',
+    publishedDate: '2026-12-25',
+    modifiedDate: '2026-12-25',
+    readingTimeMinutes: 7,
+    featuredImage: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1200&q=80',
+    imageAlt: 'Turquoise lagoon and overwater villas in the Maldives at sunset',
+    intro: 'The Maldives is the #1 visa-free honeymoon and luxury beach escape for Bangladeshi travelers. With a direct 4-hour flight from Dhaka (DAC) to Velana International Airport (MLE), 30-day free Visa on Arrival for Bangladeshi passports, and 100% halal food across local islands and resorts, planning a Maldives trip is effortless.',
+    dhakaFlightInfo: 'US-Bangla Airlines operates direct non-stop flights from Dhaka (DAC) to Male (MLE) multiple times per week (~4 hours 10 minutes). One-stop alternatives operate daily via Colombo (SriLankan Airlines), Kuala Lumpur (AirAsia / Batik Air), and Chennai/Bengaluru (IndiGo).',
+    bestTimeToVisit: 'November to April is the dry Northeast Monsoon season with glassy turquoise lagoons, calm seas for snorkeling, and sunny blue skies. May to October offers lower water-villa rates (30–40% cheaper) with short tropical showers.',
+    visaSummary: 'Bangladeshi passport holders enjoy a FREE 30-day Tourist Visa on Arrival. Simply complete the free IMUGA Traveler Declaration online within 96 hours before arrival and carry a confirmed hotel/resort booking, return air ticket, and passport valid for at least 6 months.',
+    budgetSummaryBDT: 'Budget Local Island (Maafushi / Gulhi) 4-day trip: ৳68,000 – ৳95,000 per person including flights, speedboat transfers, and excursions. Luxury Water Villa Honeymoon (4 days): ৳145,000 – ৳260,000 per person.',
+    halalFoodAndPrayerInfo: 'As a 100% Muslim nation, all local island restaurants in Male, Hulhumale, Maafushi, and Dhiffushi serve certified Halal Maldivian, South Asian, and grilled seafood dishes. Luxury resorts also provide dedicated halal menus on request.',
+    topAttractions: [
+      { name: 'Maafushi Island & Sandbank Excursions', description: 'Affordable vibrant local island offering full-day dolphin cruises, nurse shark snorkeling, and secluded white-sandbank lunches.' },
+      { name: 'Overwater Pool Villas (Adaaran / Sun Siyam / Centara)', description: 'Step directly from your private deck into coral reefs with sunrise breakfast floating trays and all-inclusive dining.' },
+      { name: 'Bioluminescent Beach (Vaadhoo & Local Lagoons)', description: 'Witness glowing blue sea plankton illuminating the shoreline under clear night skies.' },
+      { name: 'Hulhumale & Male City Mosque Tour', description: 'Explore the 17th-century Hukuru Miskiy coral stone mosque, Sultan Park, and waterfront cafes near the airport.' }
+    ],
+    localTransportation: 'Speedboats connect Male Airport (MLE) to Maafushi, Hulhumale, and nearby Kaafu Atoll resorts in 20–45 minutes. Distant atolls use scenic Maldivian seaplanes or domestic flights.',
+    bangladeshTravelTips: [
+      'Submit the official IMUGA Traveler Declaration form (imuga.immigration.gov.mv) within 96 hours of your Dhaka departure and return.',
+      'Carry crisp USD bills (printed 2013 or newer) endorsed on your passport — USD is widely accepted on both local islands and resorts.',
+      'Combine 2 nights in Maafushi (for affordable snorkeling & water sports) with 1–2 nights in a 5-star overwater villa for the best value honeymoon.',
+      'Book resort day-passes from Maafushi (approx. USD 100–140 per person) to experience 5-star resort beaches and pools on a modest budget.'
+    ],
+    faqs: [
+      {
+        question: 'Do Bangladeshi citizens need a pre-arranged visa for the Maldives?',
+        answer: 'No. Bangladeshi passport holders receive a free 30-day Tourist Visa on Arrival at Male International Airport (MLE) with a confirmed hotel voucher, return flight ticket, and IMUGA online declaration.'
+      },
+      {
+        question: 'How much does a Maldives couple honeymoon cost from Dhaka in BDT?',
+        answer: 'A 4-day couple trip staying on Maafushi with full excursions costs around BDT 140,000 – 190,000 total for two people. Including a 5-star water villa resort stay typically costs BDT 280,000 – 450,000 per couple.'
+      },
+      {
+        question: 'Which airline flies direct from Dhaka to Male, Maldives?',
+        answer: 'US-Bangla Airlines operates direct flights between Dhaka (DAC) and Male (MLE), taking roughly 4 hours.'
+      }
+    ],
+    relatedItinerarySlug: 'maldives-4-day',
+    relatedDestinationId: 'maldives',
+    relatedVisaId: 'maldives',
+  },
+  {
+    slug: 'india-travel-guide',
+    title: 'India Travel Guide for Bangladeshi Travelers: Kolkata, Kashmir, Darjeeling & Delhi',
+    seoTitle: 'India Travel Guide from Bangladesh – IVAC Visa, Kolkata, Kashmir, Darjeeling & BDT Budget',
+    metaDescription: 'Practical India travel guide for Bangladeshi tourists and families. Covers IVAC visa requirements, Dhaka to Kolkata/Delhi flights and trains, Kashmir & Darjeeling trips, medical travel, and BDT budgets.',
+    country: 'India',
+    destination: 'Kolkata, Darjeeling, Kashmir, Sikkim & New Delhi',
+    author: 'AzraqTrips Editorial Team',
+    publishedDate: '2026-12-25',
+    modifiedDate: '2026-12-25',
+    readingTimeMinutes: 8,
+    featuredImage: 'https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1200&q=80',
+    imageAlt: 'Scenic Dal Lake shikara boats and Himalayan peaks in Srinagar Kashmir India',
+    intro: 'India is the most visited international destination for Bangladeshi families, shoppers, mountain lovers, and medical travelers. From weekend shopping in Kolkata and misty tea gardens in Darjeeling to snow-capped valleys in Kashmir and royal monuments in Delhi-Agra-Jaipur, India delivers unmatched diversity close to home.',
+    dhakaFlightInfo: 'Frequent direct flights operate daily from Dhaka (DAC) and Chittagong (CGP) to Kolkata (CCU, 50 mins), New Delhi (DEL, 2.5 hrs), Mumbai (BOM), and Chennai (MAA) via Biman Bangladesh, US-Bangla, IndiGo, Air India, and Vistara. Land ports (Benapole–Petrapole, Changrabandha) and cross-border trains also connect seamlessly when open.',
+    bestTimeToVisit: 'October to March is ideal for Kolkata, Delhi, Agra, Rajasthan, and South India. For Kashmir and Himachal snow, visit December to February; for lush green valleys and tulip gardens in Srinagar, April to June is spectacular.',
+    visaSummary: 'Bangladeshi citizens require an Indian Tourist or Medical Visa applied via the official Indian Visa Application Centre (IVAC) in Dhaka, Chittagong, Sylhet, or Rajshahi. Prepare passport (6+ months validity), NID/birth certificate, utility bill, bank statement/dollar endorsement, and NOC/trade license.',
+    budgetSummaryBDT: '4-day Kolkata or Darjeeling trip: ৳22,000 – ৳38,000 per person. 6-day Kashmir (Srinagar–Gulmarg–Pahalgam) trip: ৳55,000 – ৳85,000 per person including connecting flights from Dhaka.',
+    halalFoodAndPrayerInfo: 'Halal dining is effortless across Kolkata (New Market, Park Circus, Marquis Street — famous for Arsalan & Aminia Biryani), Old Delhi (Jama Masjid), Kashmir (100% Muslim-majority Wazwan cuisine), Hyderabad, and Mumbai.',
+    topAttractions: [
+      { name: 'Srinagar Dal Lake & Gulmarg Gondola (Kashmir)', description: 'Stay in carved wooden houseboats, ride peaceful Shikaras, and ascend Asia\'s highest cable car to Apharwat Peak snowfields.' },
+      { name: 'Darjeeling Tiger Hill & Gangtok (Sikkim)', description: 'Watch golden sunrise over Kanchenjunga, ride the UNESCO Toy Train, and visit Tsomgo glacial lake.' },
+      { name: 'Kolkata New Market, Victoria Memorial & Park Street', description: 'Heritage colonial architecture, world-famous Bengali sweets, Mughlai biryani, and unbeatable festive shopping.' },
+      { name: 'Golden Triangle: Delhi, Taj Mahal (Agra) & Jaipur', description: 'Discover Mughal architectural masterpieces including the Taj Mahal, Red Fort, Qutub Minar, and Amer Fort.' }
+    ],
+    localTransportation: 'Use Uber and Ola across metro cities, the clean Metro rail in Kolkata and Delhi, and pre-booked private SUVs (Innova/Dzire) for mountain routes in Kashmir, Darjeeling, and Sikkim.',
+    bangladeshTravelTips: [
+      'Ensure your bank statement or dollar endorsement matches IVAC Dhaka guidelines and verify your exact port of entry (By Air / Haridaspur / Changrabandha) before submitting.',
+      'In Kashmir, remember that standard prepaid Indian SIM cards from other states do not work — carry a postpaid roaming SIM or buy a local J&K tourist SIM in Srinagar.',
+      'Book Gulmarg Gondola Phase 1 & Phase 2 tickets online weeks in advance via the official J&K Cable Car portal to avoid sell-outs.',
+      'Carry multi-currency travel cards plus endorsed USD/INR cash for smooth hotel check-ins and local markets.'
+    ],
+    faqs: [
+      {
+        question: 'How long is the direct flight from Dhaka to Kolkata and New Delhi?',
+        answer: 'Dhaka (DAC) to Kolkata (CCU) takes approximately 50 minutes, while Dhaka to New Delhi (DEL) takes about 2 hours 35 minutes.'
+      },
+      {
+        question: 'How much budget is needed for a Kashmir tour from Bangladesh?',
+        answer: 'A comfortable 6-day Kashmir tour (Dhaka–Delhi–Srinagar flights, houseboat + hotel stays, private car to Gulmarg, Sonamarg, and Pahalgam, plus meals) costs approximately BDT 55,000 to BDT 85,000 per person.'
+      },
+      {
+        question: 'Is Halal food easily available in Kolkata, Delhi, and Kashmir?',
+        answer: 'Yes. Kashmir is predominantly Muslim with 100% halal Wazwan and North Indian cuisine, while Kolkata (Marquis Street, New Market, Park Street) and Delhi have hundreds of renowned halal restaurants.'
+      }
+    ],
+    relatedItinerarySlug: 'india-kashmir-6-day',
+    relatedDestinationId: 'kashmir',
+    relatedVisaId: 'india',
+  },
+  {
+    slug: 'turkey-travel-guide',
+    title: 'Turkey Travel Guide for Bangladeshi Travelers: Istanbul, Cappadocia & Antalya',
+    seoTitle: 'Turkey Travel Guide for Bangladeshi Travelers – Visa, Turkish Airlines, Cappadocia & Budget',
+    metaDescription: 'Plan your dream Turkey trip from Dhaka, Bangladesh. Covers Turkey sticker visa & eVisa rules, direct Turkish Airlines flights, Istanbul mosques, Cappadocia hot air balloons, halal food, and BDT budgets.',
+    country: 'Turkey',
+    destination: 'Istanbul, Cappadocia, Pamukkale & Antalya',
+    author: 'AzraqTrips Editorial Team',
+    publishedDate: '2026-12-25',
+    modifiedDate: '2026-12-25',
+    readingTimeMinutes: 8,
+    featuredImage: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1200&q=80',
+    imageAlt: 'Historic mosques and Bosphorus skyline in Istanbul Turkey at golden hour',
+    intro: 'Bridging Europe and Asia, Türkiye captivates Bangladeshi travelers with grand Ottoman mosques, Bosphorus cruises, fairy-chimney hot air balloons in Cappadocia, turquoise Mediterranean beaches in Antalya, and rich 100% halal culinary traditions.',
+    dhakaFlightInfo: 'Turkish Airlines operates daily direct non-stop flights from Dhaka (DAC) to Istanbul Airport (IST), taking approximately 8 hours 15 minutes. Economical 1-stop options run on Qatar Airways, Emirates, Etihad, Saudia, and Gulf Air.',
+    bestTimeToVisit: 'April to May (spring tulips in Istanbul) and September to October offer crisp 18°C–25°C sightseeing weather and high Cappadocia balloon flight success rates. December to February offers magical snowy landscapes.',
+    visaSummary: 'Bangladeshi passport holders with a valid Schengen, US, UK, or Ireland visa/residence permit qualify for an instant online Turkey eVisa. All other Bangladeshi applicants apply for a Sticker Visa via the authorized Visa Application Center (Re-Vize / Gateway) in Dhaka (typical processing 10–15 working days).',
+    budgetSummaryBDT: '7-day Istanbul + Cappadocia trip: ৳165,000 – ৳240,000 per person including round-trip flights from Dhaka, domestic flights, 4-star boutique/cave hotels, and guided tours.',
+    halalFoodAndPrayerInfo: 'Türkiye is a Muslim-majority country where virtually all traditional restaurants serve halal lamb kebabs, Iskender, pide, baklava, and Turkish tea. Historic mosques and prayer spaces are on nearly every street.',
+    topAttractions: [
+      { name: 'Hagia Sophia, Blue Mosque & Topkapi Palace (Istanbul)', description: 'Walk through 1,500 years of Byzantine and Ottoman imperial history in Sultanahmet Square.' },
+      { name: 'Cappadocia Sunrise Hot Air Balloons & Cave Hotels', description: 'Float over Göreme fairy chimneys at dawn and sleep in authentic stone cave suites.' },
+      { name: 'Bosphorus Sunset Cruise & Grand Bazaar', description: 'Sail between Europe and Asia past Dolmabahçe Palace and shop 4,000 historic bazaar stalls.' },
+      { name: 'Pamukkale Thermal Travertines & Antalya Coast', description: 'Walk across dazzling white calcium pools and relax along Mediterranean cliffs.' }
+    ],
+    localTransportation: 'Buy an Istanbulkart for trams, metro, and Bosphorus ferries. Fly domestically (1 hr 20 mins) via Turkish Airlines or Pegasus between Istanbul (IST/SAW) and Cappadocia (ASR/NAV).',
+    bangladeshTravelTips: [
+      'Book your Cappadocia stay for at least 2 nights so you have a backup morning in case wind postpones hot air balloons.',
+      'If you hold a valid US, UK, or Schengen visa, apply directly on the official evisa.gov.tr portal to get approval in minutes.',
+      'Purchase a MuseumPass Türkiye if visiting Topkapi Palace, Ephesus, and Göreme Open Air Museum to skip long ticket queues.',
+      'Avoid unregulated street taxis in Istanbul; use the BiTaksi or Uber app and verify the meter is running.'
+    ],
+    faqs: [
+      {
+        question: 'Can Bangladeshi citizens get a Turkey eVisa?',
+        answer: 'Bangladeshi citizens who hold a valid supporting visa or residence permit from the USA, UK, Ireland, or Schengen countries can get an online Turkey eVisa. Otherwise, apply for a standard Turkey Sticker Visa in Dhaka.'
+      },
+      {
+        question: 'How much does a 7-day Turkey tour from Dhaka cost in BDT?',
+        answer: 'Plan around BDT 165,000 to BDT 240,000 per person covering Dhaka–Istanbul round-trip airfare, Istanbul–Cappadocia domestic flights, 4-star/cave hotels, transfers, and sightseeing.'
+      }
+    ],
+    relatedItinerarySlug: 'turkey-7-day',
+    relatedDestinationId: 'istanbul',
+    relatedVisaId: 'turkey',
+  },
+  {
+    slug: 'china-travel-guide',
+    title: 'China Travel Guide for Bangladeshi Travelers: Guangzhou, Beijing & Shanghai',
+    seoTitle: 'China Travel Guide from Bangladesh – Visa, Canton Fair, Flights from Dhaka & BDT Budget',
+    metaDescription: 'Essential China travel guide for Bangladeshi business travelers, tourists, and students. Direct flights from Dhaka to Guangzhou & Kunming, China Visa Center Dhaka rules, Alipay/WeChat Pay setup, and BDT costs.',
+    country: 'China',
+    destination: 'Guangzhou, Beijing, Shanghai & Kunming',
+    author: 'AzraqTrips Editorial Team',
+    publishedDate: '2026-12-25',
+    modifiedDate: '2026-12-25',
+    readingTimeMinutes: 7,
+    featuredImage: 'https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=1200&q=80',
+    imageAlt: 'Great Wall of China winding across misty mountain ridges near Beijing',
+    intro: 'China is a powerhouse destination for Bangladeshi entrepreneurs visiting Guangzhou and Yiwu wholesale markets, students pursuing top-ranked degrees, and families exploring the Great Wall, Shanghai skyline, and high-speed bullet trains.',
+    dhakaFlightInfo: 'Direct non-stop flights operate from Dhaka (DAC) to Guangzhou (CAN) on China Southern Airlines and US-Bangla Airlines (~3.5–4 hrs), Kunming (KMG) on China Eastern (~2.5 hrs), and Beijing (PKX/PEK) on Air China.',
+    bestTimeToVisit: 'April to May and September to November offer crisp skies and comfortable temperatures across Beijing, Shanghai, and Guangzhou (also aligning with Spring and Autumn Canton Fair seasons).',
+    visaSummary: 'Bangladeshi passport holders apply for Tourist (L), Business (M), or Student (X1/X2) visas through the Chinese Visa Application Service Center in Dhaka. Standard processing takes 4–5 working days after biometric submission.',
+    budgetSummaryBDT: '5-day Guangzhou business/shopping trip: ৳85,000 – ৳125,000 per person. 7-day Beijing + Shanghai holiday: ৳135,000 – ৳185,000 per person including flights and bullet train.',
+    halalFoodAndPrayerInfo: 'Look for green "清真" (Qingzhen / Halal) signs across every major Chinese city. Lanzhou Beef Noodle shops, Xinjiang Uyghur grilled lamb restaurants, and historic mosques (Huaisheng Mosque in Guangzhou, Niujie Mosque in Beijing) offer authentic halal meals.',
+    topAttractions: [
+      { name: 'The Great Wall (Mutianyu) & Forbidden City (Beijing)', description: 'Walk along scenic restored Great Wall watchtowers and explore imperial Ming & Qing dynasty palaces.' },
+      { name: 'The Bund, Yu Garden & Shanghai Disneyland', description: 'Compare futuristic Pudong skyscrapers against classic European waterfront heritage and Asia\'s biggest Disney park.' },
+      { name: 'Canton Tower, Pearl River Cruise & Wholesale Markets (Guangzhou)', description: 'Global trade capital for electronics, garments, and footwear paired with dazzling evening river views.' },
+      { name: 'Kunming Stone Forest & Yunnan Scenic Highlands', description: 'Just 2.5 hours from Dhaka, China\'s "City of Eternal Spring" offers mild weather, lakes, and halal Yunnan cuisine.' }
+    ],
+    localTransportation: 'China\'s High-Speed Rail (Fuxing bullet trains at 350 km/h) connects Beijing to Shanghai in 4.5 hours. Use Metro systems and DiDi ride-hailing inside Alipay.',
+    bangladeshTravelTips: [
+      'Before leaving Bangladesh, install Alipay and WeChat and link your international Visa/Mastercard — China is nearly 100% cashless.',
+      'Purchase a roaming travel eSIM (which routes outside the firewall) before flying so WhatsApp, Google Maps, and Gmail work automatically upon landing.',
+      'Download Amap (Gaode Maps) or Apple Maps for accurate subway exits and walking directions inside China.',
+      'Planning to study in China? Explore our Student Visa Center with 45+ documented Chinese universities for Bangladeshi students.'
+    ],
+    faqs: [
+      {
+        question: 'Which airlines fly directly from Dhaka to China?',
+        answer: 'China Southern Airlines and US-Bangla fly direct from Dhaka (DAC) to Guangzhou (CAN), China Eastern flies direct to Kunming (KMG), and Air China connects Dhaka to Beijing.'
+      },
+      {
+        question: 'Can Bangladeshi international debit/credit cards work on Alipay in China?',
+        answer: 'Yes. Endorse your passport for international usage and link your Bangladeshi dual-currency Visa or Mastercard directly inside the Alipay app before departure.'
+      }
+    ],
+    relatedDestinationId: 'beijing',
+    relatedVisaId: 'china',
+  },
+  {
+    slug: 'saudi-arabia-umrah-travel-guide',
+    title: 'Saudi Arabia & Umrah Travel Guide from Bangladesh: Makkah, Madinah & Riyadh',
+    seoTitle: 'Saudi Arabia & Umrah Guide from Bangladesh – Visa, Flights from Dhaka & BDT Package Cost',
+    metaDescription: 'Complete Saudi Arabia & Umrah travel guide for Bangladeshi pilgrims and travelers. Direct Dhaka to Jeddah/Madinah flights, Umrah & tourist visa guide, Haramain High Speed Train, and BDT package costs.',
+    country: 'Saudi Arabia',
+    destination: 'Makkah, Madinah, Jeddah & Riyadh',
+    author: 'AzraqTrips Editorial Team',
+    publishedDate: '2026-12-25',
+    modifiedDate: '2026-12-25',
+    readingTimeMinutes: 8,
+    featuredImage: 'https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1200&q=80',
+    imageAlt: 'Masjid al-Haram and the Holy Kaaba illuminated at night in Makkah Saudi Arabia',
+    intro: 'Every year, hundreds of thousands of Bangladeshi pilgrims and families journey to Saudi Arabia for Umrah in Makkah and Madinah, while also discovering historic Jeddah (Al-Balad), Taif mountain resorts, and modern Riyadh.',
+    dhakaFlightInfo: 'Daily direct flights operate from Dhaka (DAC), Chittagong (CGP), and Sylhet (ZYL) to Jeddah (JED), Madinah (MED), and Riyadh (RUH) on Saudia, Biman Bangladesh Airlines, US-Bangla, and flynas (~6.5 hours).',
+    bestTimeToVisit: 'November to February brings cool, comfortable 20°C–28°C weather ideal for Tawaf, Sa\'i, and Ziyarah tours. Ramadan and Shaban are spiritually treasured peak seasons — book hotels 60+ days early.',
+    visaSummary: 'Bangladeshi citizens perform Umrah using an official Umrah Visa arranged via authorized agencies (or a Saudi Tourist/Transit Visa if holding a valid used US, UK, or Schengen visa). Always install the official Nusuk app to reserve Rawdah (Riyaz-ul-Jannah) permits in Madinah.',
+    budgetSummaryBDT: '10–14 Day Economy Umrah Package from Dhaka: ৳135,000 – ৳165,000 per person. 5-Star Clock Tower / Haram-view Umrah Package: ৳220,000 – ৳340,000 per person.',
+    halalFoodAndPrayerInfo: '100% Halal everywhere. Enjoy AlBaik fried chicken, Mandi, Kabsa, and numerous Bangladeshi restaurants around Ibrahim Al Khalil Road (Makkah) and the Central Area (Madinah).',
+    topAttractions: [
+      { name: 'Masjid al-Haram (Makkah) & Ziyarah Sites', description: 'Perform Umrah at the Holy Kaaba and visit Jabal al-Nour (Cave of Hira), Mina, Arafat, and Muzdalifah.' },
+      { name: 'Al-Masjid an-Nabawi & Quba Mosque (Madinah)', description: 'Pray at the Prophet\'s Mosque, book your Rawdah slot via Nusuk, and visit Masjid Quba and Mount Uhud.' },
+      { name: 'Haramain High-Speed Railway (300 km/h)', description: 'Travel smoothly between Makkah, Jeddah Airport, and Madinah in just 2 hours 20 minutes.' },
+      { name: 'Jeddah Corniche, Al-Balad & Taif Cable Car', description: 'Explore UNESCO coral-stone Old Jeddah, Red Sea sunsets, and cool rose gardens in Taif.' }
+    ],
+    localTransportation: 'Use the Haramain High-Speed Train between Makkah, Jeddah Airport, and Madinah; book Uber or Careem for city transfers and Ziyarah trips.',
+    bangladeshTravelTips: [
+      'Register on the official Nusuk app as soon as your visa is issued to reserve your Rawdah (Riyaz-ul-Jannah) prayer permit in Madinah.',
+      'Check Zamzam water bottle baggage allowance rules with your airline (Saudia and Biman usually allow one 5-liter factory-sealed Zamzam container free alongside checked luggage).',
+      'Carry comfortable slip-on sandals, a lightweight shoe bag for inside the Haram, and unscented toiletries while in Ihram.',
+      'Buy an STC, Mobily, or Zain SIM card right inside Jeddah or Madinah Airport arrivals for instant data.'
+    ],
+    faqs: [
+      {
+        question: 'How much does a 14-day Umrah package from Bangladesh cost in 2026?',
+        answer: 'Economy 10–14 day Umrah packages from Dhaka typically range from BDT 135,000 to BDT 165,000 per person, while 5-star Haram-facing packages start around BDT 220,000+ depending on season.'
+      },
+      {
+        question: 'How do I book Rawdah (Riyaz-ul-Jannah) permission in Madinah?',
+        answer: 'Download the official Nusuk app, sign in with your passport and visa number, and reserve an available Rawdah time slot before arriving in Madinah.'
+      }
+    ],
+    relatedDestinationId: 'riyadh',
+    relatedVisaId: 'saudi-arabia',
   }
 ];
