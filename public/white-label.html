@@ -8,6 +8,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Travelpayouts Drive Script for flights.azraqtrips.com (Project ID: 565709) -->
+  <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
+    (function () {
+        var script = document.createElement("script");
+        script.async = 1;
+        script.setAttribute("data-cmp-ab","2");
+        script.src = 'https://tpembars.com/NTY1NzA5.js?t=565709';
+        document.head.appendChild(script);
+    })();
+  </script>
+
   <meta name="description" content="Compare flights from Bangladesh by fare, travel time and stopovers. Check baggage allowances and booking options before choosing a route with Azraq Trips." />
   <title>Compare Flights from Bangladesh | Azraq Trips Search[:route_info:]</title>
   <link rel="canonical" href="https://flights.azraqtrips.com/" />
@@ -16,6 +28,42 @@
       document.querySelector('link[rel="canonical"]').href = location.origin + location.pathname;
     }
   </script>
+
+  <!-- Open Graph / Facebook & Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Azraq Trips" />
+  <meta property="og:url" content="https://flights.azraqtrips.com/" />
+  <meta property="og:title" content="Compare Flights from Bangladesh (DAC) | Azraq Trips" />
+  <meta property="og:description" content="Compare live flight fares in BDT from Dhaka (DAC) to Bangkok, Kuala Lumpur, Dubai, Singapore, Maldives, and worldwide destinations." />
+  <meta property="og:image" content="https://www.azraqtrips.com/images/hero/coast.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Compare Flights from Bangladesh (DAC) | Azraq Trips" />
+  <meta name="twitter:description" content="Compare live flight fares in BDT from Dhaka (DAC) to Bangkok, Kuala Lumpur, Dubai, Singapore, Maldives, and worldwide destinations." />
+  <meta name="twitter:image" content="https://www.azraqtrips.com/images/hero/coast.webp" />
+
+  <!-- Google Analytics 4 (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2VCV15W8Q4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2VCV15W8Q4', { send_page_view: true });
+  </script>
+
+  <!-- Meta Pixel Code (Web Dataset ID: 1133278196204816) -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1133278196204816');
+    fbq('track', 'PageView');
+  </script>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -38,6 +86,9 @@
   <meta name="tp:marker" content="765415" />
   <meta name="travelpayouts-verification" content="765415" />
   <meta name="travelpayouts-verification" content="565349" />
+  <meta name="travelpayouts-verification" content="565709" />
+  <meta name="travelpayouts-verification" content="NTY1NzA5" />
+  <meta name="tp-verification" content="565709" />
 
   <!-- Preconnect & Fonts: Exact Main Domain Typography (Inter) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1305,6 +1356,9 @@
       }
       document.querySelector('.az-nav-links a[href="https://hotel.azraqtrips.com/"]')?.addEventListener('click', () => record('hotel'));
       function start() {
+        if (typeof window.fbq === 'function') {
+          try { window.fbq('track', 'Search', { content_category: 'flights_whitelabel' }); } catch {}
+        }
         clearTimeout(slowTimer);
         slowTimer = null;
         retry.hidden = true;
@@ -1354,5 +1408,6 @@
       update();
     })();
   </script>
+  <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1133278196204816&ev=PageView&noscript=1" /></noscript>
 </body>
 </html>

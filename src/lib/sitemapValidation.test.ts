@@ -60,4 +60,14 @@ describe('sitemap.xml SEO integrity', () => {
     expect(robotsTxt).toContain('PerplexityBot');
     expect(robotsTxt).toContain('ClaudeBot');
   });
+
+  it('includes Travelpayouts Drive 565709, placeholders, GA4, and Meta Pixel in white-label.html', () => {
+    const wl = readFileSync('public/white-label.html', 'utf8');
+    expect(wl).toContain('https://tpembars.com/NTY1NzA5.js?t=565709');
+    expect(wl).toContain('[:embed_script:]');
+    expect(wl).toContain('[:cookie_policy_script:]');
+    expect(wl).toContain('marker=765415');
+    expect(wl).toContain('G-2VCV15W8Q4');
+    expect(wl).toContain("fbq('init', '1133278196204816')");
+  });
 });
