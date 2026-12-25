@@ -7,7 +7,6 @@ import {
   Auth,
 } from 'firebase/auth';
 import { initializeFirestore, setLogLevel, doc, getDocFromServer, Firestore } from 'firebase/firestore';
-import { getAnalytics, isSupported, Analytics } from 'firebase/analytics';
 import rawFirebaseConfig from '../../firebase-applet-config.json';
 
 // Normalize standard options for FirebaseApp initialization with safe fallback
@@ -143,27 +142,9 @@ export function handleFirestoreError(error: unknown, operationType: OperationTyp
   return errInfo;
 }
 
-// Initialize Firebase Analytics safely (supported in browser environments)
-export let analytics: Analytics | null = null;
-if (typeof window !== 'undefined') {
-  try {
-    isSupported()
-      .then((supported) => {
-        if (supported && firebaseOptions.measurementId) {
-          try {
-            analytics = getAnalytics(app);
-          } catch (analyticsErr) {
-            console.warn('[Analytics initialization bypassed]:', analyticsErr);
-          }
-        }
-      })
-      .catch(() => {
-        // Analytics not supported in this environment
-      });
-  } catch {
-    // Safe fallback
-  }
-}
+// Analytics is handled directly via gtag.js (GA4 G-2VCV15W8Q4) in index.html
+// to avoid redundant Firebase Installations / webConfig 404 probes on load.
+export const analytics: null = null;
 
 export const isFirebaseConfigured = Boolean(
   rawFirebaseConfig &&

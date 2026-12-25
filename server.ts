@@ -9514,6 +9514,18 @@ app.post("/api/flights/revalidate-price", async (req, res) => {
 app.get('/travel-guides/bali-indonesia-travel-guide', (_req, res) => {
   res.redirect(301, '/travel-guides/bali-travel-guide');
 });
+app.get('/travel-guides/dubai-uae-travel-guide', (_req, res) => {
+  res.redirect(301, '/travel-guides/dubai-travel-guide');
+});
+app.get('/itineraries/dubai-5-day', (_req, res) => {
+  res.redirect(301, '/itineraries/dubai-4-day');
+});
+app.get('/destinations/sreemangal', (_req, res) => {
+  res.redirect(301, '/destinations/srimangal');
+});
+app.get('/destinations/turkey', (_req, res) => {
+  res.redirect(301, '/destinations/istanbul');
+});
 
 // 301 Permanent Redirect for /flights and /flight to https://flights.azraqtrips.com/
 app.get(["/flights", "/flight", "/flights/", "/flight/", "/flights/*", "/flight/*"], (req, res) => {

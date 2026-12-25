@@ -3,7 +3,7 @@ import type { StructuredVoiceTripData } from './components/VoiceTripModal';
 import { AdminAccess } from './components/AdminAccess';
 import { HOTEL_SITE, readHotelQuery, hotelQuery, type HotelSearch } from './utils/hotelSearch';
 import { tripDate } from './utils/tripDates';
-import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { BrandTheme, Destination, Itinerary, NavView, Spot } from './types';
 import { INITIAL_DESTINATIONS, INITIAL_KYOTO_ITINERARY } from './data/mockData';
@@ -20,7 +20,7 @@ import {
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { PackageProvider } from './context/PackageContext';
 import { FeedProvider } from './context/FeedContext';
-import { AuthModal } from './components/AuthModal';
+const AuthModal = lazy(() => import('./components/AuthModal').then(m => ({ default: m.AuthModal })));
 import { Toast } from './components/Toast';
 import { Navigation } from './components/Navigation';
 import { ClientLayout } from './components/ClientLayout';
@@ -352,9 +352,10 @@ function getViewUrl(view: NavView, slug?: string): string {
 }
 
 function AppContent() {
-  const { showToast } = useAuth();
+  const { showToast, authModalOpen } = useAuth();
   const shouldReduceMotion = useReducedMotion();
   const [routeState, setRouteState] = useState<RouteState>(() => parseUrlToRoute());
+  const hasTrackedInitialPageView = useRef(false);
 
   const notes = typeof window !== 'undefined' ? planningNotes[pageKey(window.location.pathname)] : undefined;
   const currentView = routeState.view;
@@ -396,6 +397,23 @@ function AppContent() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Track SPA route changes in GA4 (initial load is already sent by gtag config in index.html)
+  useEffect(() => {
+    if (!hasTrackedInitialPageView.current) {
+      hasTrackedInitialPageView.current = true;
+      return;
+    }
+    const gtagFn = (window as any)?.gtag;
+    if (typeof gtagFn === 'function') {
+      const pagePath = window.location.pathname + window.location.search;
+      gtagFn('event', 'page_view', {
+        page_path: pagePath,
+        page_location: window.location.href,
+        page_title: document.title,
+      });
+    }
+  }, [currentView, currentSlug]);
 
   // Application State
   const [destinations] = useState<Destination[]>(INITIAL_DESTINATIONS);
@@ -1002,7 +1020,11 @@ function AppContent() {
       </Suspense>}
 
       {/* Auth Modal & Toast Notifications */}
-      <AuthModal brandTitle="Azraq" onNavigate={handleNavigate} />
+      {authModalOpen && (
+        <Suspense fallback={null}>
+          <AuthModal brandTitle="Azraq" onNavigate={handleNavigate} />
+        </Suspense>
+      )}
       <Toast />
     </ClientLayout>
   );

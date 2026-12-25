@@ -82,7 +82,10 @@ export function renderSeoPage(pathname: string, htmlTemplate: string): SeoRender
           <a href="/destinations" class="px-6 py-3 rounded-xl bg-blue-600 text-white font-bold">Explore Destinations</a>
           <a href="/ai-travel-planner" class="px-6 py-3 rounded-xl bg-amber-400 text-slate-950 font-bold">Plan with AI</a>
           <a href="/travel-guides" class="px-6 py-3 rounded-xl bg-slate-800 text-white font-bold">Travel Guides</a>
+          <a href="/itineraries" class="px-6 py-3 rounded-xl bg-slate-800 text-white font-bold">Tour Itineraries</a>
           <a href="/visa" class="px-6 py-3 rounded-xl bg-slate-800 text-white font-bold">Visa Requirements</a>
+          <a href="/visa/student" class="px-6 py-3 rounded-xl bg-slate-800 text-white font-bold">Student Visa Center</a>
+          <a href="/feed" class="px-6 py-3 rounded-xl bg-slate-800 text-white font-bold">Travel Buddies</a>
         </div>
       </main>
     `;
@@ -185,7 +188,7 @@ export function renderSeoPage(pathname: string, htmlTemplate: string): SeoRender
       ]),
     ];
 
-    const destListHtml = ALL_DESTINATIONS.slice(0, 12)
+    const destListHtml = ALL_DESTINATIONS.slice(0, 48)
       .map(
         (d) => `
         <article class="p-4 rounded-xl bg-slate-800 border border-slate-700">
@@ -635,7 +638,7 @@ export function renderSeoPage(pathname: string, htmlTemplate: string): SeoRender
     const visaListHtml = OFFICIAL_VISA_REQUIREMENTS.map(
       (v) => `
       <article class="p-5 rounded-2xl bg-slate-800 border border-slate-700">
-        <h2 class="text-xl font-bold text-white"><a href="/visa/${v.country.toLowerCase().replace(/\s+/g, '-')}" class="hover:text-blue-400">${escapeHtml(v.country)} Tourist Visa</a></h2>
+        <h2 class="text-xl font-bold text-white"><a href="/visa/${escapeHtml(v.id)}" class="hover:text-blue-400">${escapeHtml(v.country)} Tourist Visa</a></h2>
         <p class="text-slate-300 text-sm mt-2">Processing Time: ${escapeHtml(v.processingTime || '3-5 Working Days')} • Estimated Fee: ${escapeHtml(v.totalEstimatedBDT || v.embassyFeeBDT || 'BDT 5,000')}</p>
       </article>
     `
@@ -825,18 +828,11 @@ export function renderSeoPage(pathname: string, htmlTemplate: string): SeoRender
       };
     }
 
-    if (
-      subPath === 'programs' ||
-      subPath === 'courses' ||
-      subPath === 'checklists' ||
-      subPath === 'documents' ||
-      subPath === 'assessment' ||
-      subPath === 'apply'
-    ) {
-      const title = 'Student Visa Guidance, Requirements & Apply Now | Azraq Trips';
+    if (subPath === 'programs' || subPath === 'courses') {
+      const title = 'Study Abroad Programs & Degrees (Malaysia, China, Türkiye) | Azraq Trips';
       const description =
-        `Review admission requirements, document checklists, and apply with Azraq Trips (${AZRAQ_STUDENT_SERVICE_CHARGE_LABEL}).`;
-      const canonical = `${SITE_URL}/visa/student`;
+        `Explore undergraduate, master's, MBBS, engineering, and business programs in Malaysia, China, and Türkiye for Bangladeshi students (${AZRAQ_STUDENT_SERVICE_CHARGE_LABEL}).`;
+      const canonical = `${SITE_URL}/visa/student/programs`;
       return {
         statusCode: 200,
         html: injectSeo(htmlTemplate, {
@@ -849,9 +845,60 @@ export function renderSeoPage(pathname: string, htmlTemplate: string): SeoRender
             getBreadcrumbSchema([
               { name: 'Home', url: '/' },
               { name: 'Student Visa Center', url: '/visa/student' },
+              { name: 'Programs', url: '/visa/student/programs' },
             ]),
           ],
-          bodySnippet: `<main class="p-8 max-w-5xl mx-auto text-white"><h1>Start Your Study Abroad Journey with Azraq Trips</h1><p>${escapeHtml(description)}</p></main>`,
+          bodySnippet: `<main class="p-8 max-w-5xl mx-auto text-white"><h1>Study Abroad Programs for Bangladeshi Students</h1><p>${escapeHtml(description)}</p></main>`,
+        }),
+      };
+    }
+
+    if (subPath === 'checklists' || subPath === 'documents') {
+      const title = 'Student Visa Document Checklists from Bangladesh | Azraq Trips';
+      const description =
+        `Complete student visa and university admission document checklists for Malaysia, China, and Türkiye including transcripts, passport, bank solvency, and medical checks.`;
+      const canonical = `${SITE_URL}/visa/student/checklists`;
+      return {
+        statusCode: 200,
+        html: injectSeo(htmlTemplate, {
+          title,
+          description,
+          canonical,
+          ogImage: `${SITE_URL}/images/student-visa/hero-campus.jpg`,
+          ogType: 'website',
+          schemas: [
+            getBreadcrumbSchema([
+              { name: 'Home', url: '/' },
+              { name: 'Student Visa Center', url: '/visa/student' },
+              { name: 'Document Checklists', url: '/visa/student/checklists' },
+            ]),
+          ],
+          bodySnippet: `<main class="p-8 max-w-5xl mx-auto text-white"><h1>Student Visa Document Checklists</h1><p>${escapeHtml(description)}</p></main>`,
+        }),
+      };
+    }
+
+    if (subPath === 'assessment' || subPath === 'apply') {
+      const title = 'Free Student Visa Eligibility Assessment & Apply | Azraq Trips';
+      const description =
+        `Check your eligibility for universities in Malaysia, China, and Türkiye and submit your guided study abroad application with Azraq Trips (${AZRAQ_STUDENT_SERVICE_CHARGE_LABEL}).`;
+      const canonical = `${SITE_URL}/visa/student/assessment`;
+      return {
+        statusCode: 200,
+        html: injectSeo(htmlTemplate, {
+          title,
+          description,
+          canonical,
+          ogImage: `${SITE_URL}/images/student-visa/hero-campus.jpg`,
+          ogType: 'website',
+          schemas: [
+            getBreadcrumbSchema([
+              { name: 'Home', url: '/' },
+              { name: 'Student Visa Center', url: '/visa/student' },
+              { name: 'Eligibility Assessment', url: '/visa/student/assessment' },
+            ]),
+          ],
+          bodySnippet: `<main class="p-8 max-w-5xl mx-auto text-white"><h1>Student Visa Eligibility Assessment</h1><p>${escapeHtml(description)}</p></main>`,
         }),
       };
     }
@@ -875,13 +922,13 @@ export function renderSeoPage(pathname: string, htmlTemplate: string): SeoRender
 
     const title = `${visa.country} Visa for Bangladeshi Citizens – Requirements, Fees & Processing (2026)`;
     const description = `Complete ${visa.country} tourist visa guide for Bangladeshis. Learn mandatory documents, minimum bank balance (${visa.minBankBalance || 'BDT 100,000+'}), processing time (${visa.processingTime || '3–5 Working Days'}), and Embassy in Dhaka guidelines.`;
-    const canonical = `${SITE_URL}/visa/${visa.country.toLowerCase().replace(/\s+/g, '-')}`;
+    const canonical = `${SITE_URL}/visa/${visa.id}`;
 
     const schemas = [
       getBreadcrumbSchema([
         { name: 'Home', url: '/' },
         { name: 'Visa', url: '/visa' },
-        { name: `${visa.country} Visa`, url: canonical },
+        { name: `${visa.country} Visa`, url: `/visa/${visa.id}` },
       ]),
       getFAQSchema([
         {
@@ -1326,12 +1373,14 @@ function injectSeo(template: string, params: InjectSeoParams): string {
     <meta property="og:url" content="${safeCanonical}" />
     <meta property="og:type" content="${safeOgType}" />
     <meta property="og:image" content="${safeOgImage}" />
+    <meta property="og:image:alt" content="${escapeHtml(params.title)}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="en_US" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@azraqtrips" />
     <meta name="twitter:title" content="${escapeHtml(params.title)}" />
     <meta name="twitter:description" content="${escapeHtml(params.description)}" />
     <meta name="twitter:image" content="${safeOgImage}" />

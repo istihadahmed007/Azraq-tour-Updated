@@ -1,342 +1,1738 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://www.azraqtrips.com/help</loc></url>
-  <!-- Core Static Landing Pages -->
   <url>
     <loc>https://www.azraqtrips.com/</loc>
-    <lastmod>2026-08-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.azraqtrips.com/ai-travel-planner</loc>
-    <lastmod>2026-08-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://www.azraqtrips.com/destinations</loc>
-    <lastmod>2026-08-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.azraqtrips.com/travel-guides</loc>
-    <lastmod>2026-08-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.azraqtrips.com/itineraries</loc>
-    <lastmod>2026-08-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.azraqtrips.com/visa</loc>
-    <lastmod>2026-08-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/packages</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.azraqtrips.com/flights</loc>
-    <lastmod>2026-08-22</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
+    <loc>https://www.azraqtrips.com/activities</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.azraqtrips.com/packages</loc>
-    <lastmod>2026-08-22</lastmod>
+    <loc>https://www.azraqtrips.com/feed</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/map</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/help</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.azraqtrips.com/about</loc>
-    <lastmod>2026-08-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azraqtrips.com/contact</loc>
-    <lastmod>2026-08-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-
-  <!-- Travel Guides -->
-  <url>
-    <loc>https://www.azraqtrips.com/travel-guides/malaysia-travel-guide</loc>
-    <lastmod>2026-08-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
-      <image:title>Malaysia Travel Guide for Bangladeshi Tourists</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.azraqtrips.com/travel-guides/thailand-travel-guide</loc>
-    <lastmod>2026-08-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
-      <image:title>Thailand Travel Guide from Dhaka</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.azraqtrips.com/travel-guides/bali-travel-guide</loc>
-    <lastmod>2026-08-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
-      <image:title>Bali Indonesia Travel Guide</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.azraqtrips.com/travel-guides/singapore-travel-guide</loc>
-    <lastmod>2026-08-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
-      <image:title>Singapore Travel Guide for Bangladeshis</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.azraqtrips.com/travel-guides/dubai-uae-travel-guide</loc>
-    <lastmod>2026-08-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
-      <image:title>Dubai &amp; UAE Travel Guide</image:title>
-    </image:image>
-  </url>
-
-  <!-- Curated Itineraries -->
-  <url>
-    <loc>https://www.azraqtrips.com/itineraries/malaysia-5-day</loc>
-    <lastmod>2026-08-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.azraqtrips.com/itineraries/thailand-7-day</loc>
-    <lastmod>2026-08-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.azraqtrips.com/itineraries/bali-5-day</loc>
-    <lastmod>2026-08-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.azraqtrips.com/itineraries/singapore-4-day</loc>
-    <lastmod>2026-08-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.azraqtrips.com/itineraries/dubai-5-day</loc>
-    <lastmod>2026-08-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-
-  <!-- Destination Detail Pages -->
-  <url>
-    <loc>https://www.azraqtrips.com/destinations/malaysia</loc>
-    <lastmod>2026-08-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.azraqtrips.com/destinations/thailand</loc>
-    <lastmod>2026-08-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.azraqtrips.com/destinations/bali</loc>
-    <lastmod>2026-08-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.azraqtrips.com/destinations/singapore</loc>
-    <lastmod>2026-08-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.azraqtrips.com/destinations/dubai</loc>
-    <lastmod>2026-08-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.azraqtrips.com/destinations/maldives</loc>
-    <lastmod>2026-08-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.azraqtrips.com/destinations/japan</loc>
-    <lastmod>2026-08-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.azraqtrips.com/destinations/south-korea</loc>
-    <lastmod>2026-08-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.azraqtrips.com/destinations/turkey</loc>
-    <lastmod>2026-08-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.azraqtrips.com/destinations/nepal</loc>
-    <lastmod>2026-08-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.azraqtrips.com/destinations/sri-lanka</loc>
-    <lastmod>2026-08-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.azraqtrips.com/destinations/coxs-bazar</loc>
-    <lastmod>2026-08-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.azraqtrips.com/destinations/sreemangal</loc>
-    <lastmod>2026-08-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.azraqtrips.com/destinations/sajek-valley</loc>
-    <lastmod>2026-08-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Visa Requirement Pages -->
-  <url>
-    <loc>https://www.azraqtrips.com/visa/malaysia</loc>
-    <lastmod>2026-08-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.azraqtrips.com/visa/thailand</loc>
-    <lastmod>2026-08-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.azraqtrips.com/visa/singapore</loc>
-    <lastmod>2026-08-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.azraqtrips.com/visa/indonesia</loc>
-    <lastmod>2026-08-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.azraqtrips.com/visa/uae-dubai</loc>
-    <lastmod>2026-08-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.azraqtrips.com/visa/japan</loc>
-    <lastmod>2026-08-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-
-  <!-- Student Visa Center Pages -->
   <url>
     <loc>https://www.azraqtrips.com/visa/student</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://www.azraqtrips.com/visa/student/destinations</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.azraqtrips.com/visa/student/destinations/malaysia</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.azraqtrips.com/visa/student/destinations/china</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.azraqtrips.com/visa/student/destinations/turkey</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.azraqtrips.com/visa/student/institutions</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.azraqtrips.com/visa/student/institutions/yes-international-college</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.azraqtrips.com/visa/student/institutions/istanbul-beykent-university</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://www.azraqtrips.com/visa/student/programs</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.azraqtrips.com/visa/student/checklists</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.azraqtrips.com/visa/student/assessment</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/travel-guides/malaysia-travel-guide</loc>
+    <lastmod>2026-08-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:title>Malaysia Travel Guide for Bangladeshi Travelers (2026 Edition)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/travel-guides/thailand-travel-guide</loc>
+    <lastmod>2026-08-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:title>Thailand Travel Guide for Bangladeshi Travelers: Bangkok, Phuket &amp; Pattaya</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/travel-guides/bali-travel-guide</loc>
+    <lastmod>2026-08-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:title>Bali Travel Guide for Bangladeshi Travelers: Beaches, Villas &amp; Culture</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/travel-guides/singapore-travel-guide</loc>
+    <lastmod>2026-08-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:title>Singapore Travel Guide for Bangladeshi Travelers (Marina Bay, Sentosa &amp; Universal Studios)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/travel-guides/japan-travel-guide</loc>
+    <lastmod>2026-08-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:title>Japan Travel Guide for Bangladeshi Travelers: Tokyo, Kyoto &amp; Mt. Fuji</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/travel-guides/dubai-travel-guide</loc>
+    <lastmod>2026-08-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:title>Dubai &amp; UAE Travel Guide for Bangladeshi Travelers: Luxury, Desert &amp; Shopping</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/itineraries/malaysia-5-day</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:title>5-Day Malaysia Explorer: Kuala Lumpur &amp; Genting Highlands</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/itineraries/thailand-7-day</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:title>7-Day Thailand Classic: Bangkok &amp; Phuket Paradise</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/itineraries/bali-5-day</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:title>5-Day Bali Tropical Retreat: Ubud Jungle &amp; Seminyak Coast</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/itineraries/japan-7-day</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:title>7-Day Japan Cultural Odyssey: Tokyo, Kyoto &amp; Mount Fuji</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/itineraries/dubai-4-day</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:title>4-Day Dubai Desert &amp; Futuristic Wonder</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/itineraries/singapore-4-day</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:title>4-Day Modern Singapore Highlights &amp; Marina Bay</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/malaysia</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/thailand</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/china</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/singapore</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/indonesia</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/india</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/srilanka</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/uae-dubai</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/vietnam</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/japan</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/maldives</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/nepal</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/saudi-arabia</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/turkey</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/destinations/malaysia</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.azraqtrips.com/images/student-visa/dest-malaysia.jpg</image:loc>
+      <image:title>Study in Malaysia from Bangladesh</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/destinations/china</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.azraqtrips.com/images/student-visa/dest-china.jpg</image:loc>
+      <image:title>Study in China from Bangladesh</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/destinations/turkey</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.azraqtrips.com/images/student-visa/dest-turkiye.jpg</image:loc>
+      <image:title>Study in Türkiye from Bangladesh</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/yes-international-college</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/istanbul-beykent-university</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/chongqing-university-of-technology</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/china-university-of-petroleum-east-china</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/china-three-gorges-university</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/nanjing-university-of-aeronautics-and-astronautics</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/harbin-institute-of-technology</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/china-pharmaceutical-university</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/beihang-university</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/south-china-university-of-technology</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/harbin-normal-university</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/wuhan-university</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/nantong-university</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/jiangsu-normal-university</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/china-university-of-mining-and-technology</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/wuxi-institute-of-technology</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/hainan-university</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/shanghai-university-of-political-science-and-law</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/tiangong-university</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/changzhou-university</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/northwestern-polytechnical-university</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/guangdong-university-of-finance-and-economics</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/harbin-institute-of-technology-shenzhen</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/zhengzhou-university</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/xian-shiyou-university</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/liaoning-technical-university</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/chongqing-university-of-science-and-technology</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/north-china-university-of-water-resources-and-electric-power</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/hebei-university-of-science-and-technology</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/hangzhou-dianzi-university</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/anhui-university-of-traditional-chinese-medicine</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/zaozhuang-university</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/jiangsu-university-of-science-and-technology</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/nanjing-university-of-posts-and-telecommunications</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/nanjing-university-of-information-science-and-technology</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/sichuan-university</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/nanjing-institute-of-technology</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/changsha-university-of-science-and-technology</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/anhui-university-of-technology</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/beijing-institute-of-graphic-communication</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/china-jiliang-university</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/china-west-normal-university</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/shanghai-university-of-engineering-science</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/civil-aviation-university-of-china</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/huzhou-university</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/nanjing-vocational-university-of-industry-technology</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/wenzhou-university</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/xuzhou-medical-university</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/guangxi-medical-university</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/ningbo-university</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/visa/student/institutions/shihezi-university</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/kuala-lumpur</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&amp;fit=crop&amp;w=800&amp;q=75</image:loc>
+      <image:title>Kuala Lumpur, Malaysia Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/bangkok</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&amp;fit=crop&amp;w=800&amp;q=75</image:loc>
+      <image:title>Bangkok, Thailand Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/maldives</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&amp;fit=crop&amp;w=800&amp;q=75</image:loc>
+      <image:title>Maldives, Maldives Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/dubai</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&amp;fit=crop&amp;w=800&amp;q=75</image:loc>
+      <image:title>Dubai, United Arab Emirates Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/singapore</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&amp;fit=crop&amp;w=800&amp;q=75</image:loc>
+      <image:title>Singapore, Singapore Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/kolkata</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1558431382-27e303142255?auto=format&amp;fit=crop&amp;w=800&amp;q=75</image:loc>
+      <image:title>Kolkata, India Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/darjeeling</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&amp;fit=crop&amp;w=800&amp;q=75</image:loc>
+      <image:title>Darjeeling, India Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/sikkim</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&amp;fit=crop&amp;w=800&amp;q=75</image:loc>
+      <image:title>Sikkim, India Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/new-delhi</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&amp;fit=crop&amp;w=800&amp;q=75</image:loc>
+      <image:title>New Delhi, India Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/kashmir</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1598091383021-15ddea10925d?auto=format&amp;fit=crop&amp;w=800&amp;q=75</image:loc>
+      <image:title>Kashmir, India Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/phuket</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&amp;fit=crop&amp;w=800&amp;q=75</image:loc>
+      <image:title>Phuket, Thailand Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/pattaya</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=800&amp;q=75</image:loc>
+      <image:title>Pattaya, Thailand Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/langkawi</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&amp;fit=crop&amp;w=800&amp;q=75</image:loc>
+      <image:title>Langkawi, Malaysia Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/penang</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&amp;fit=crop&amp;w=800&amp;q=75</image:loc>
+      <image:title>Penang, Malaysia Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/bali</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&amp;fit=crop&amp;w=800&amp;q=75</image:loc>
+      <image:title>Bali, Indonesia Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/colombo</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&amp;fit=crop&amp;w=800&amp;q=75</image:loc>
+      <image:title>Colombo, Sri Lanka Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/kathmandu</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1518002171953-a080ee817e1f?auto=format&amp;fit=crop&amp;w=800&amp;q=75</image:loc>
+      <image:title>Kathmandu, Nepal Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/pokhara</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1571238689581-209214713217?auto=format&amp;fit=crop&amp;w=800&amp;q=75</image:loc>
+      <image:title>Pokhara, Nepal Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/thimphu</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&amp;fit=crop&amp;w=800&amp;q=75</image:loc>
+      <image:title>Thimphu, Bhutan Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/paro</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&amp;fit=crop&amp;w=800&amp;q=75</image:loc>
+      <image:title>Paro, Bhutan Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/istanbul</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&amp;fit=crop&amp;w=800&amp;q=75</image:loc>
+      <image:title>Istanbul, Türkiye Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/cappadocia</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1609856878074-cf31e21ccb6b?auto=format&amp;fit=crop&amp;w=800&amp;q=75</image:loc>
+      <image:title>Cappadocia, Türkiye Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/tokyo</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&amp;fit=crop&amp;w=800&amp;q=75</image:loc>
+      <image:title>Tokyo, Japan Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/kyoto</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&amp;fit=crop&amp;w=800&amp;q=75</image:loc>
+      <image:title>Kyoto, Japan Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/ho-chi-minh</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&amp;fit=crop&amp;w=800&amp;q=75</image:loc>
+      <image:title>Ho Chi Minh City, Vietnam Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/hanoi</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1555921015-5532091f6026?auto=format&amp;fit=crop&amp;w=800&amp;q=75</image:loc>
+      <image:title>Hanoi, Vietnam Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/doha</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1512632578888-169bbbc64f33?auto=format&amp;fit=crop&amp;w=800&amp;q=75</image:loc>
+      <image:title>Doha, Qatar Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/riyadh</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1586724237569-f3d0c1dee8c6?auto=format&amp;fit=crop&amp;w=800&amp;q=75</image:loc>
+      <image:title>Riyadh, Saudi Arabia Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/jeddah</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1578898835028-98444a6f2c73?auto=format&amp;fit=crop&amp;w=800&amp;q=75</image:loc>
+      <image:title>Jeddah, Saudi Arabia Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/abu-dhabi</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1546412414-8035e1776c9a?auto=format&amp;fit=crop&amp;w=800&amp;q=75</image:loc>
+      <image:title>Abu Dhabi, United Arab Emirates Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/coxs-bazar</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1585123334904-845d60e97b29?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:title>Cox&apos;s Bazar, Bangladesh Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/saint-martins-island</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:title>Saint Martin&apos;s Island, Bangladesh Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/sajek-valley</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:title>Sajek Valley, Bangladesh Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/bandarban</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:title>Bandarban, Bangladesh Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/sundarbans</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:title>Sundarbans National Park, Bangladesh Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/sylhet</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:title>Sylhet Tea Gardens, Bangladesh Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/jaflong</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:title>Jaflong, Bangladesh Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/paris</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:title>Paris, France Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/sigiriya</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:title>Sigiriya Rock Fortress, Sri Lanka Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/rangamati</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Rangamati, Bangladesh Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/ratargul-swamp-forest</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Ratargul Swamp Forest, Bangladesh Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/srimangal</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Srimangal, Bangladesh Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/goa</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Goa, India Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/jaipur</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Jaipur, India Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/agra</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Agra, India Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/delhi</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Delhi, India Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/mumbai</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Mumbai, India Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/kerala</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Kerala, India Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/manali</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Manali, India Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/varanasi</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Varanasi, India Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/everest-base-camp</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Everest Base Camp, Nepal Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/chitwan</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Chitwan, Nepal Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/nagarkot</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1518002171953-a080ee817e1f?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Nagarkot, Nepal Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/punakha</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Punakha, Bhutan Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/phobjikha-valley</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Phobjikha Valley, Bhutan Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/kandy</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1546708973-b339540b5162?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Kandy, Sri Lanka Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/ella</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Ella, Sri Lanka Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/galle</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Galle, Sri Lanka Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/male</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Malé, Maldives Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/maafushi</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Maafushi, Maldives Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/hulhumale</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1540206395-68808572332f?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Hulhumalé, Maldives Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/ari-atoll</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Ari Atoll, Maldives Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/malacca</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Malacca, Malaysia Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/cameron-highlands</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Cameron Highlands, Malaysia Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/kota-kinabalu</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Kota Kinabalu, Malaysia Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/perhentian-islands</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Perhentian Islands, Malaysia Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/krabi</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Krabi, Thailand Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/chiang-mai</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1513415277900-a62401e19be4?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Chiang Mai, Thailand Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/koh-samui</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Koh Samui, Thailand Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/phi-phi-islands</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Phi Phi Islands, Thailand Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/sentosa-island</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Sentosa Island, Singapore Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/gardens-by-the-bay</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Gardens by the Bay, Singapore Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/jakarta</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1555899434-94d1368aa7af?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Jakarta, Indonesia Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/yogyakarta</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Yogyakarta, Indonesia Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/lombok</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Lombok, Indonesia Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/komodo-island</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Komodo Island, Indonesia Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/ubud</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Ubud, Indonesia Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/ho-chi-minh-city</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Ho Chi Minh City, Vietnam Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/ha-long-bay</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Ha Long Bay, Vietnam Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/da-nang</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Da Nang, Vietnam Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/hoi-an</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Hoi An, Vietnam Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/nha-trang</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Nha Trang, Vietnam Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/manila</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Manila, Philippines Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/boracay</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Boracay, Philippines Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/palawan</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Palawan, Philippines Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/cebu</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Cebu, Philippines Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/siargao</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Siargao, Philippines Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/osaka</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Osaka, Japan Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/mount-fuji</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Mount Fuji, Japan Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/nara</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Nara, Japan Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/hokkaido</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Hokkaido, Japan Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/okinawa</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Okinawa, Japan Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/seoul</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Seoul, South Korea Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/busan</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Busan, South Korea Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/jeju-island</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Jeju Island, South Korea Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/gyeongju</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Gyeongju, South Korea Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/beijing</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Beijing, China Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/shanghai</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1538428494232-9c0d8a3ab5f6?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Shanghai, China Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/zhangjiajie</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Zhangjiajie, China Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/xian</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Xi&apos;an, China Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/guilin</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Guilin, China Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/hong-kong</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1506970845246-18f21d533b20?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Hong Kong, Hong Kong Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/victoria-peak</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1506970845246-18f21d533b20?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Victoria Peak, Hong Kong Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/ras-al-khaimah</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Ras Al Khaimah, UAE Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/antalya</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Antalya, Türkiye Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/muscat</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1512632578888-169bbbc64f33?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Muscat, Oman Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/salalah</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>Salalah, Oman Travel Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.azraqtrips.com/destinations/alula</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1586724237569-f3d0c1dee8c6?auto=format&amp;fit=crop&amp;w=500&amp;q=75</image:loc>
+      <image:title>AlUla, Saudi Arabia Travel Guide</image:title>
+    </image:image>
   </url>
 </urlset>

@@ -9,12 +9,15 @@ Allow: /itineraries/*
 Allow: /visa
 Allow: /visa/*
 Allow: /ai-travel-planner
-Allow: /flights
 Allow: /packages
+Allow: /activities
+Allow: /feed
+Allow: /map
+Allow: /help
 Allow: /about
 Allow: /contact
 
-# Disallow private user-specific and backend routes
+# Disallow private user-specific, search, and backend routes
 Disallow: /dashboard/
 Disallow: /profile/
 Disallow: /profile
@@ -24,7 +27,6 @@ Disallow: /admin/
 Disallow: /admin
 Disallow: /api/
 Disallow: /auth/
+Disallow: /search
 
-Host: https://www.azraqtrips.com
 Sitemap: https://www.azraqtrips.com/sitemap.xml
-

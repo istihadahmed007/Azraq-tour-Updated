@@ -28,18 +28,22 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Azraq Trips" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://www.azraqtrips.com/" />
-    <meta property="og:title" content="Azraq Trips" />
+    <meta property="og:title" content="Flights from Dhaka, Hotels &amp; Visa Help | Azraq Trips" />
     <meta
       property="og:description"
       content="Compare flights from Dhaka, search live hotel rates and explore holiday packages. Get visa guidance and booking support from Azraq Trips in Bangladesh."
     />
     <meta property="og:image" content="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&h=630&q=85" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Flights from Dhaka, Hotels and Visa Help by Azraq Trips" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@azraqtrips" />
-    <meta name="twitter:title" content="Azraq Trips" />
+    <meta name="twitter:title" content="Flights from Dhaka, Hotels &amp; Visa Help | Azraq Trips" />
     <meta
       name="twitter:description"
       content="Compare flights from Dhaka, search live hotel rates and explore holiday packages. Get visa guidance and booking support from Azraq Trips in Bangladesh."
@@ -60,16 +64,46 @@
     <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;600&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;600&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
     <script src="https://accounts.google.com/gsi/client" async defer></script>
 
-    <!-- Leaflet Map Stylesheet -->
+    <!-- Google Analytics 4 (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2VCV15W8Q4"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-2VCV15W8Q4', { send_page_view: true });
+    </script>
+
+    <!-- Leaflet Map Stylesheet (non-render-blocking) -->
     <link
       rel="stylesheet"
       href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
       integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
       crossorigin=""
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin=""
+      />
+    </noscript>
 
     <!-- Schema.org Structured Data for AzraqTrips Bangladesh -->
     <script type="application/ld+json">

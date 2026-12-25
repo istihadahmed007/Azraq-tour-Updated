@@ -7,6 +7,26 @@
       "permanent": true
     },
     {
+      "source": "/travel-guides/dubai-uae-travel-guide",
+      "destination": "/travel-guides/dubai-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/itineraries/dubai-5-day",
+      "destination": "/itineraries/dubai-4-day",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/sreemangal",
+      "destination": "/destinations/srimangal",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/turkey",
+      "destination": "/destinations/istanbul",
+      "permanent": true
+    },
+    {
       "source": "/flights",
       "destination": "https://flights.azraqtrips.com/?marker=765415&trs=565363&currency=bdt",
       "permanent": true
@@ -51,6 +71,10 @@
     {
       "source": "/api/(.*)",
       "destination": "/api"
+    },
+    {
+      "source": "/help",
+      "destination": "/booking-help.html"
     },
     {
       "source": "/about",
