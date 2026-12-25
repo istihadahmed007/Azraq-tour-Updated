@@ -1,4 +1,4 @@
-export const META_PIXEL_ID = '1492253398904140';
+export const META_PIXEL_ID = '1133278196204816';
 
 type FbqFn = (
   command: 'init' | 'track' | 'trackCustom',
