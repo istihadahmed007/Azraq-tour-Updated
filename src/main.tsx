@@ -52,6 +52,7 @@ createRoot(document.getElementById('root')!).render(
     {new URLSearchParams(location.search).get("android-login")==="1" ? <BrowserGoogle/> : <App />}
   </StrictMode>,
 );
+document.documentElement.classList.remove('js-hydrating');
 
 if (!location.search.includes("android-login")) initNexus();
 
