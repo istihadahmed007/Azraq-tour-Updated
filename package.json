@@ -30,13 +30,13 @@
     "cloudinary": "^2.10.0",
     "dexie": "^4.4.5",
     "dotenv": "^17.2.3",
-    "esbuild": "^0.25.0",
+    "esbuild": "^0.28.2",
     "express": "^4.22.3",
     "firebase": "^13.5.1",
     "leaflet": "^1.9.4",
     "lucide-react": "^0.546.0",
     "motion": "^12.23.24",
-    "nodemailer": "^10.6.7",
+    "nodemailer": "^10.6.11",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
     "react-router-dom": "^7.18.2",
@@ -45,9 +45,16 @@
     "tesseract.js": "^7.0.0",
     "tsx": "^4.21.0",
     "typescript": "~5.8.2",
-    "vite": "^6.2.3"
+    "vite": "^7.3.8"
   },
   "devDependencies": {
     "vitest": "^4.1.10"
+  },
+  "overrides": {
+    "nodemailer": "^10.6.11",
+    "re2js": "^2.13.0",
+    "ws": "^8.23.4",
+    "@opentelemetry/core": "^3.2.0",
+    "esbuild": "^0.28.2"
   }
 }
