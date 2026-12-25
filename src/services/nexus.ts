@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import { trackLeadConversion } from '../lib/metaPixel';
 
 const sdkUrl = 'https://digi.vartualtutor.com/api/integrations/sdk/nexus.js';
 const site = 'https://www.azraqtrips.com';
@@ -56,6 +57,9 @@ export function initNexus() {
 // request body, customer message, passport, student records or auth data.
 export function reportEnquiry(service: Service, receipt: Receipt, contact: Contact) {
   const id = receipt?.requestId || receipt?.request?.request_id || receipt?.quote?.id || receipt?.id;
+  if (receipt?.success && id) {
+    trackLeadConversion(service, id);
+  }
   if (!ready || !receipt?.success || !id || sent.has(id)) return;
   const email = contact.email?.trim();
   const phone = contact.phone?.replace(/[\s()-]/g, '');

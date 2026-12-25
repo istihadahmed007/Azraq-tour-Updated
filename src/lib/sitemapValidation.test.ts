@@ -33,4 +33,10 @@ describe('sitemap.xml SEO integrity', () => {
       );
     }
   });
+
+  it('preserves Travelpayouts, GA4, and Meta Pixel tags in index.html', () => {
+    expect(template).toContain('https://tpembars.com/NTY2Mzc4.js?t=566378');
+    expect(template).toContain('G-2VCV15W8Q4');
+    expect(template).toContain("fbq('init', '1492253398904140')");
+  });
 });

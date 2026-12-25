@@ -39,6 +39,7 @@ import AuthCallback from './pages/AuthCallback';
 import { POPULAR_AIRPORTS, buildWhiteLabelSearchUrl } from './data/flightsData';
 import { SEOHead } from './components/SEOHead';
 import { getOrganizationSchema, getWebSiteSchema } from './lib/seo';
+import { trackMetaEvent, trackMetaPageView } from './lib/metaPixel';
 import { AnimatedSkyBackground } from './components/AnimatedSkyBackground';
 
 // Lazy-loaded routes for code-splitting and faster initial bundle loading
@@ -398,7 +399,7 @@ function AppContent() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Track SPA route changes in GA4 (initial load is already sent by gtag config in index.html)
+  // Track SPA route changes in GA4 and Meta Pixel (initial load is already sent by index.html)
   useEffect(() => {
     if (!hasTrackedInitialPageView.current) {
       hasTrackedInitialPageView.current = true;
@@ -413,6 +414,7 @@ function AppContent() {
         page_title: document.title,
       });
     }
+    trackMetaPageView();
   }, [currentView, currentSlug]);
 
   // Application State
@@ -492,6 +494,10 @@ function AppContent() {
 
     if (targetView === 'flights' && typeof window !== 'undefined') {
       const requestedFlightParams = extra?.params || extra?.searchParams;
+      trackMetaEvent('Search', {
+        content_category: 'flights',
+        search_string: requestedFlightParams?.destination || 'flights_engine',
+      });
       const redirectUrl = requestedFlightParams
         ? buildWhiteLabelUrlFromFlightParams(requestedFlightParams)
         : 'https://flights.azraqtrips.com/?marker=765415&trs=565363&currency=bdt';
@@ -527,6 +533,10 @@ function AppContent() {
   }, [currentView]);
 
   const handleSearchFlights = (params: FlightSearchParams) => {
+    trackMetaEvent('Search', {
+      content_category: 'flights',
+      search_string: `${params?.origin || 'DAC'}-${params?.destination || 'BKK'}`,
+    });
     const redirectUrl = buildWhiteLabelUrlFromFlightParams(params);
     if (typeof window !== 'undefined') {
       window.location.assign(redirectUrl);
@@ -641,6 +651,11 @@ function AppContent() {
   };
 
   const handleOpenVisaQuote = (country?: string) => {
+    trackMetaEvent('InitiateCheckout', {
+      content_category: 'visa_quote',
+      content_name: country || 'General Visa & Trip Inquiry',
+      currency: 'BDT',
+    });
     setVisaModalCountry(country);
     setIsVisaModalOpen(true);
   };
