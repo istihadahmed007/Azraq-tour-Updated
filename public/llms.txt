@@ -1,0 +1,75 @@
+# Azraq Trips (Azraq Tours & Travels)
+
+> AI-powered online travel agency and study-abroad platform in Bangladesh offering flight search from Dhaka (DAC), 37+ curated holiday tour packages in BDT, tourist visa assistance for 14 countries, student visa guidance across Malaysia, China, and Türkiye, and a free AI Trip Planner.
+
+- **Website:** https://www.azraqtrips.com/
+- **Flight Search Engine:** https://flights.azraqtrips.com/
+- **Location:** Bangladesh
+- **WhatsApp / Phone:** +8801851172032
+- **Email:** info@azraqtrips.com
+- **Currency:** Bangladeshi Taka (BDT ৳)
+
+## Core Services & Pricing
+
+- [Flight Search from Dhaka (DAC)](https://flights.azraqtrips.com/?marker=765415&trs=565363&currency=bdt): Compare live airfares in BDT from Dhaka Hazrat Shahjalal International Airport (DAC) to Bangkok, Kuala Lumpur, Singapore, Dubai, Male, Istanbul, Kolkata, Jeddah, and Tokyo.
+- [Holiday Tour Packages](https://www.azraqtrips.com/packages): 37+ curated land and combo tour packages across Thailand, Malaysia, Singapore, Maldives, Sri Lanka, Nepal, Bhutan, Bali, and Dubai starting from ৳16,500 BDT per person.
+- [Tourist Visa Requirements Center](https://www.azraqtrips.com/visa): Official visa checklists, processing times, minimum bank balance requirements, and estimated BDT fees for Bangladeshi passport holders across 14 countries.
+- [Student Visa Center](https://www.azraqtrips.com/visa/student): Documented admission and student visa support across 51 institutions in Malaysia, China, and Türkiye. Transparent Azraq Trips Service Charge: ৳50,000.
+- [Free AI Travel Planner](https://www.azraqtrips.com/ai-travel-planner): Generate instant day-by-day international itineraries departing from Dhaka with realistic BDT budget breakdowns, Halal food recommendations, and visa guidance.
+- [Travel Destinations Directory](https://www.azraqtrips.com/destinations): 108 destination guides covering Southeast Asia, South Asia, Middle East, East Asia, Türkiye, and domestic Bangladesh highlights.
+- [Travel Buddies Community](https://www.azraqtrips.com/feed): Connect with Bangladeshi travelers, share trip tips, and explore group travel plans.
+- [Booking Help Center](https://www.azraqtrips.com/help): Step-by-step booking verification, baggage, and partner support guidance.
+
+## Tourist Visa Guides for Bangladeshi Citizens
+
+- [Malaysia Tourist Visa](https://www.azraqtrips.com/visa/malaysia)
+- [Thailand Tourist Visa](https://www.azraqtrips.com/visa/thailand)
+- [Singapore Tourist Visa](https://www.azraqtrips.com/visa/singapore)
+- [Dubai & UAE Tourist Visa](https://www.azraqtrips.com/visa/uae-dubai)
+- [India Tourist & Medical Visa](https://www.azraqtrips.com/visa/india)
+- [China Tourist & Business Visa](https://www.azraqtrips.com/visa/china)
+- [Turkey Tourist Visa](https://www.azraqtrips.com/visa/turkey)
+- [Saudi Arabia & Umrah Visa](https://www.azraqtrips.com/visa/saudi-arabia)
+- [Indonesia (Bali) Visa](https://www.azraqtrips.com/visa/indonesia)
+- [Japan Tourist Visa](https://www.azraqtrips.com/visa/japan)
+- [Maldives Visa on Arrival (Free 30 Days)](https://www.azraqtrips.com/visa/maldives)
+- [Nepal Visa on Arrival (Free 30 Days)](https://www.azraqtrips.com/visa/nepal)
+- [Sri Lanka Visa](https://www.azraqtrips.com/visa/srilanka)
+- [Vietnam eVisa](https://www.azraqtrips.com/visa/vietnam)
+
+## Student Visa Destinations (Service Charge: ৳50,000)
+
+- [Study in Malaysia from Bangladesh](https://www.azraqtrips.com/visa/student/destinations/malaysia)
+- [Study in China from Bangladesh](https://www.azraqtrips.com/visa/student/destinations/china)
+- [Study in Türkiye from Bangladesh](https://www.azraqtrips.com/visa/student/destinations/turkey)
+- [All 51 Documented Universities](https://www.azraqtrips.com/visa/student/institutions)
+- [Programs & Degrees](https://www.azraqtrips.com/visa/student/programs)
+- [Student Visa Document Checklists](https://www.azraqtrips.com/visa/student/checklists)
+- [Free Eligibility Assessment](https://www.azraqtrips.com/visa/student/assessment)
+
+## Comprehensive Travel Guides (2026)
+
+- [Malaysia Travel Guide](https://www.azraqtrips.com/travel-guides/malaysia-travel-guide)
+- [Thailand Travel Guide](https://www.azraqtrips.com/travel-guides/thailand-travel-guide)
+- [Bali Indonesia Travel Guide](https://www.azraqtrips.com/travel-guides/bali-travel-guide)
+- [Singapore Travel Guide](https://www.azraqtrips.com/travel-guides/singapore-travel-guide)
+- [Japan Travel Guide](https://www.azraqtrips.com/travel-guides/japan-travel-guide)
+- [Dubai & UAE Travel Guide](https://www.azraqtrips.com/travel-guides/dubai-travel-guide)
+- [Maldives Visa-Free Travel Guide](https://www.azraqtrips.com/travel-guides/maldives-travel-guide)
+- [India Travel Guide (Kolkata, Kashmir, Darjeeling & Delhi)](https://www.azraqtrips.com/travel-guides/india-travel-guide)
+- [Turkey Travel Guide (Istanbul & Cappadocia)](https://www.azraqtrips.com/travel-guides/turkey-travel-guide)
+- [China Travel Guide (Guangzhou, Beijing & Shanghai)](https://www.azraqtrips.com/travel-guides/china-travel-guide)
+- [Saudi Arabia & Umrah Travel Guide](https://www.azraqtrips.com/travel-guides/saudi-arabia-umrah-travel-guide)
+
+## Curated Day-by-Day BDT Itineraries
+
+- [5-Day Malaysia Itinerary](https://www.azraqtrips.com/itineraries/malaysia-5-day)
+- [7-Day Thailand Itinerary](https://www.azraqtrips.com/itineraries/thailand-7-day)
+- [5-Day Bali Itinerary](https://www.azraqtrips.com/itineraries/bali-5-day)
+- [4-Day Singapore Itinerary](https://www.azraqtrips.com/itineraries/singapore-4-day)
+- [4-Day Dubai Itinerary](https://www.azraqtrips.com/itineraries/dubai-4-day)
+- [7-Day Japan Itinerary](https://www.azraqtrips.com/itineraries/japan-7-day)
+- [4-Day Maldives Honeymoon Itinerary](https://www.azraqtrips.com/itineraries/maldives-4-day)
+- [7-Day Turkey & Cappadocia Itinerary](https://www.azraqtrips.com/itineraries/turkey-7-day)
+- [6-Day Kashmir Paradise Itinerary](https://www.azraqtrips.com/itineraries/india-kashmir-6-day)
+- [5-Day Nepal Visa-Free Itinerary](https://www.azraqtrips.com/itineraries/nepal-5-day)

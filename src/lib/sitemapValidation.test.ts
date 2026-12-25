@@ -39,4 +39,25 @@ describe('sitemap.xml SEO integrity', () => {
     expect(template).toContain('G-2VCV15W8Q4');
     expect(template).toContain("fbq('init', '1133278196204816')");
   });
+
+  it('renders readable SSR HTML without noscript barrier and serves rich AI-crawler assets', () => {
+    for (const path of ['/', '/packages', '/visa', '/visa/student', '/travel-guides/maldives-travel-guide']) {
+      const { statusCode, html } = renderSeoPage(path, template);
+      expect(statusCode).toBe(200);
+      expect(html).toContain('class="azraq-ssr-shell"');
+      expect(html).not.toContain('<div id="root"><noscript>');
+    }
+    const packagesHtml = renderSeoPage('/packages', template).html;
+    expect(packagesHtml).toContain('"@type": "ItemList"');
+    expect(packagesHtml).toContain('16,500');
+
+    const llmsTxt = readFileSync('public/llms.txt', 'utf8');
+    expect(llmsTxt).toContain('Azraq Trips');
+    expect(llmsTxt).toContain('https://www.azraqtrips.com/visa/student');
+
+    const robotsTxt = readFileSync('public/robots.txt', 'utf8');
+    expect(robotsTxt).toContain('OAI-SearchBot');
+    expect(robotsTxt).toContain('PerplexityBot');
+    expect(robotsTxt).toContain('ClaudeBot');
+  });
 });

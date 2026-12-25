@@ -16,8 +16,56 @@ Allow: /map
 Allow: /help
 Allow: /about
 Allow: /contact
+Allow: /llms.txt
 
-# Disallow private user-specific, search, and backend routes
+# Explicitly welcome AI Search & Answer Engine crawlers for public travel guides
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /auth/
+Disallow: /dashboard/
+Disallow: /profile
+Disallow: /settings
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /auth/
+Disallow: /dashboard/
+Disallow: /profile
+Disallow: /settings
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /auth/
+Disallow: /dashboard/
+Disallow: /profile
+Disallow: /settings
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /auth/
+Disallow: /dashboard/
+Disallow: /profile
+Disallow: /settings
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /auth/
+Disallow: /dashboard/
+Disallow: /profile
+Disallow: /settings
+
+# Disallow private user-specific, search, and backend routes for all crawlers
+User-agent: *
 Disallow: /dashboard/
 Disallow: /profile/
 Disallow: /profile

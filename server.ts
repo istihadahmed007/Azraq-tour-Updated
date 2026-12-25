@@ -9590,6 +9590,15 @@ app.get("/robots.txt", (req, res) => {
   }
 });
 
+app.get("/llms.txt", (req, res) => {
+  const llmsPath = path.join(process.cwd(), "public", "llms.txt");
+  if (fs.existsSync(llmsPath)) {
+    res.type("text/plain; charset=utf-8").sendFile(llmsPath);
+  } else {
+    res.status(404).send("Not found");
+  }
+});
+
 app.get("/sitemap.xml", (req, res) => {
   const sitemapPath = path.join(process.cwd(), "public", "sitemap.xml");
   if (fs.existsSync(sitemapPath)) {

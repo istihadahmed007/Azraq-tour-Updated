@@ -3,6 +3,7 @@ import { ALL_DESTINATIONS, findDestinationBySlug } from '../data/destinationsDat
 import { TRAVEL_GUIDES } from '../data/travelGuidesData';
 import { CURATED_ITINERARIES } from '../data/itinerariesData';
 import { OFFICIAL_VISA_REQUIREMENTS } from '../data/visaRequirementsData';
+import { INITIAL_TOUR_PACKAGES } from '../data/initialPackagesData';
 import {
   AZRAQ_STUDENT_SERVICE_CHARGE_LABEL,
   STUDENT_COUNTRIES,
@@ -72,21 +73,57 @@ export function renderSeoPage(pathname: string, htmlTemplate: string): SeoRender
     const canonical = `${SITE_URL}/`;
     const schemas = [getOrganizationSchema(), getWebSiteSchema()];
 
+    const topGuidesLinks = TRAVEL_GUIDES.slice(0, 6)
+      .map((g) => `<li><a href="/travel-guides/${escapeHtml(g.slug)}">${escapeHtml(g.title)}</a> — ${escapeHtml(g.budgetSummaryBDT)}</li>`)
+      .join('');
+    const topVisasLinks = OFFICIAL_VISA_REQUIREMENTS.slice(0, 8)
+      .map((v) => `<li><a href="/visa/${escapeHtml(v.id)}">${escapeHtml(v.country)} Visa from Bangladesh</a> (${escapeHtml(v.processingTime || '3–5 Working Days')}, ${escapeHtml(v.totalEstimatedBDT || v.embassyFeeBDT || 'BDT 5,000+')})</li>`)
+      .join('');
+
     const bodySnippet = `
-      <main class="min-h-screen bg-slate-900 text-white flex flex-col items-center justify-center p-6 text-center">
-        <h1 class="text-3xl sm:text-5xl font-black text-white mb-4">Where will you go next?</h1>
-        <p class="max-w-2xl text-slate-200 mb-6 text-base sm:text-lg">${escapeHtml(description)}</p>
-        <div class="flex flex-wrap gap-4 justify-center">
-          <a href="/help">Booking Help Center</a>
-          <a href="/packages">Holiday packages</a>
-          <a href="/destinations" class="px-6 py-3 rounded-xl bg-blue-600 text-white font-bold">Explore Destinations</a>
-          <a href="/ai-travel-planner" class="px-6 py-3 rounded-xl bg-amber-400 text-slate-950 font-bold">Plan with AI</a>
-          <a href="/travel-guides" class="px-6 py-3 rounded-xl bg-slate-800 text-white font-bold">Travel Guides</a>
-          <a href="/itineraries" class="px-6 py-3 rounded-xl bg-slate-800 text-white font-bold">Tour Itineraries</a>
-          <a href="/visa" class="px-6 py-3 rounded-xl bg-slate-800 text-white font-bold">Visa Requirements</a>
-          <a href="/visa/student" class="px-6 py-3 rounded-xl bg-slate-800 text-white font-bold">Student Visa Center</a>
-          <a href="/feed" class="px-6 py-3 rounded-xl bg-slate-800 text-white font-bold">Travel Buddies</a>
-        </div>
+      <main class="max-w-5xl mx-auto p-6 md:p-10 text-[#071A33]">
+        <header class="text-center mb-10">
+          <h1 class="text-3xl sm:text-5xl font-bold mb-4">Where will you go next?</h1>
+          <p class="max-w-2xl mx-auto text-slate-700 mb-6 text-base sm:text-lg">${escapeHtml(description)}</p>
+          <nav class="flex flex-wrap gap-3 justify-center text-sm font-semibold">
+            <a href="https://flights.azraqtrips.com/?marker=765415&amp;trs=565363&amp;currency=bdt">Compare Flights from Dhaka (DAC)</a>
+            <a href="/packages">Holiday Packages (${INITIAL_TOUR_PACKAGES.length}+ Tours)</a>
+            <a href="/visa">Tourist Visa Requirements (14 Countries)</a>
+            <a href="/visa/student">Student Visa Center (Malaysia, China, Türkiye)</a>
+            <a href="/destinations">108+ Travel Destinations</a>
+            <a href="/travel-guides">Travel Guides</a>
+            <a href="/itineraries">Curated BDT Itineraries</a>
+            <a href="/ai-travel-planner">Free AI Travel Planner</a>
+            <a href="/feed">Travel Buddies</a>
+            <a href="/help">Booking Help Center</a>
+          </nav>
+        </header>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold mb-3">Azraq Trips Services &amp; Transparent BDT Pricing Overview</h2>
+          <table>
+            <thead>
+              <tr><th>Service</th><th>Coverage</th><th>Typical BDT Cost / Turnaround</th><th>Direct Link</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Flight Search from Dhaka (DAC)</td><td>Bangkok, Kuala Lumpur, Dubai, Singapore, Male, Istanbul, Kolkata, Jeddah</td><td>Live fares in BDT via partner airlines</td><td><a href="https://flights.azraqtrips.com/?marker=765415&amp;trs=565363&amp;currency=bdt">Search Flights</a></td></tr>
+              <tr><td>International Holiday Packages</td><td>${INITIAL_TOUR_PACKAGES.length}+ packages across Thailand, Malaysia, Singapore, Maldives, Nepal, Bhutan, Bali &amp; Dubai</td><td>Starting from ৳16,500 per person (land/combo)</td><td><a href="/packages">View Packages</a></td></tr>
+              <tr><td>Tourist Visa Assistance</td><td>14 countries including Thailand, Malaysia, Singapore, UAE Dubai, India, China, Turkey, Saudi Arabia</td><td>3–15 working days depending on embassy</td><td><a href="/visa">Check Visa Rules</a></td></tr>
+              <tr><td>Student Visa Center</td><td>${STUDENT_INSTITUTIONS.length} documented universities across Malaysia, China &amp; Türkiye</td><td>${escapeHtml(AZRAQ_STUDENT_SERVICE_CHARGE_LABEL)}</td><td><a href="/visa/student">Explore Study Abroad</a></td></tr>
+              <tr><td>AI Travel Planner</td><td>Instant day-by-day itineraries with Halal dining &amp; BDT budgets</td><td>100% Free to generate</td><td><a href="/ai-travel-planner">Plan with AI</a></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="mb-8">
+          <h2 class="text-xl font-bold mb-2">Popular Tourist Visa Guides for Bangladeshi Citizens</h2>
+          <ul>${topVisasLinks}</ul>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold mb-2">Latest Bangladesh Travel Guides (2026)</h2>
+          <ul>${topGuidesLinks}</ul>
+        </section>
       </main>
     `;
 
@@ -633,21 +670,52 @@ export function renderSeoPage(pathname: string, htmlTemplate: string): SeoRender
         { name: 'Home', url: '/' },
         { name: 'Visa Requirements', url: '/visa' },
       ]),
+      getFAQSchema([
+        {
+          question: 'Which countries offer Visa on Arrival or Visa-Free entry for Bangladeshi passport holders?',
+          answer: 'Bangladeshi citizens can enjoy free 30-day Visa on Arrival in the Maldives and Nepal (first visit per calendar year), and e-VOA options for Indonesia (Bali).',
+        },
+        {
+          question: 'What is the typical bank balance required for a tourist visa from Bangladesh?',
+          answer: 'Most Asian embassies in Dhaka (such as Malaysia, Thailand, and Singapore) require a 6-month bank statement and solvency certificate showing approximately BDT 60,000 to BDT 150,000+ per applicant.',
+        },
+      ]),
     ];
+
+    const visaTableRows = OFFICIAL_VISA_REQUIREMENTS.map(
+      (v) => `
+      <tr>
+        <td><a href="/visa/${escapeHtml(v.id)}">${escapeHtml(v.country)} Tourist Visa</a></td>
+        <td>${escapeHtml(v.visaType || 'Tourist Visa')}</td>
+        <td>${escapeHtml(v.processingTime || '3–5 Working Days')}</td>
+        <td>${escapeHtml(v.totalEstimatedBDT || v.embassyFeeBDT || 'Contact')}</td>
+        <td>${escapeHtml(v.minBankBalance || 'BDT 100,000+')}</td>
+      </tr>
+    `
+    ).join('');
 
     const visaListHtml = OFFICIAL_VISA_REQUIREMENTS.map(
       (v) => `
-      <article class="p-5 rounded-2xl bg-slate-800 border border-slate-700">
-        <h2 class="text-xl font-bold text-white"><a href="/visa/${escapeHtml(v.id)}" class="hover:text-blue-400">${escapeHtml(v.country)} Tourist Visa</a></h2>
-        <p class="text-slate-300 text-sm mt-2">Processing Time: ${escapeHtml(v.processingTime || '3-5 Working Days')} • Estimated Fee: ${escapeHtml(v.totalEstimatedBDT || v.embassyFeeBDT || 'BDT 5,000')}</p>
+      <article class="p-5 rounded-2xl border border-slate-200 bg-white">
+        <h2 class="text-xl font-bold"><a href="/visa/${escapeHtml(v.id)}">${escapeHtml(v.country)} Tourist Visa</a></h2>
+        <p class="text-sm mt-2">Processing Time: ${escapeHtml(v.processingTime || '3-5 Working Days')} • Estimated Fee: ${escapeHtml(v.totalEstimatedBDT || v.embassyFeeBDT || 'BDT 5,000')} • Min Bank Balance: ${escapeHtml(v.minBankBalance || 'BDT 100,000+')}</p>
       </article>
     `
     ).join('');
 
     const bodySnippet = `
-      <main class="min-h-screen bg-slate-900 text-white p-6 md:p-12 max-w-5xl mx-auto">
-        <h1 class="text-3xl sm:text-4xl font-black text-white mb-4">Tourist Visa Guidance for Bangladeshi Travelers</h1>
-        <p class="text-slate-200 text-base mb-8">${escapeHtml(description)}</p>
+      <main class="p-6 md:p-12 max-w-5xl mx-auto text-[#071A33]">
+        <h1 class="text-3xl sm:text-4xl font-bold mb-4">Tourist Visa Guidance for Bangladeshi Travelers (2026)</h1>
+        <p class="text-base mb-6">${escapeHtml(description)}</p>
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold mb-3">Quick Comparison: Visa Fees in BDT &amp; Processing Time from Dhaka</h2>
+          <table>
+            <thead>
+              <tr><th>Country</th><th>Visa Type</th><th>Processing Time</th><th>Estimated Cost (BDT)</th><th>Min. Bank Balance</th></tr>
+            </thead>
+            <tbody>${visaTableRows}</tbody>
+          </table>
+        </section>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">${visaListHtml}</div>
       </main>
     `;
@@ -688,21 +756,56 @@ export function renderSeoPage(pathname: string, htmlTemplate: string): SeoRender
           { name: 'Visa Center', url: '/visa' },
           { name: 'Student Visa Center', url: '/visa/student' },
         ]),
+        getFAQSchema([
+          {
+            question: 'How much is Azraq Trips service charge for student visa processing from Bangladesh?',
+            answer: `${AZRAQ_STUDENT_SERVICE_CHARGE_LABEL}. This covers university shortlisting, admission application support, document verification, and student visa filing guidance.`,
+          },
+          {
+            question: 'Which study abroad destinations does Azraq Trips support?',
+            answer: `Azraq Trips provides documented university admission and student visa support across Malaysia, China, and Türkiye covering ${STUDENT_INSTITUTIONS.length} institutions.`,
+          },
+        ]),
       ];
+      const countryComparisonRows = STUDENT_COUNTRIES.map((c) => {
+        const count = STUDENT_INSTITUTIONS.filter((i) => i.countrySlug === c.slug).length;
+        return `
+          <tr>
+            <td><a href="/visa/student/destinations/${escapeHtml(c.slug)}">Study in ${escapeHtml(c.name)}</a></td>
+            <td>${count} Documented Institutions</td>
+            <td>${escapeHtml(c.intakesSummary)}</td>
+            <td>${escapeHtml(c.availableLevels.join(', '))}</td>
+          </tr>
+        `;
+      }).join('');
       const countryLinksHtml = STUDENT_COUNTRIES.map(
         (c) => `
-          <article class="p-5 rounded-2xl bg-slate-800 border border-slate-700">
-            <h2 class="text-xl font-bold text-white"><a href="/visa/student/destinations/${escapeHtml(c.slug)}" class="hover:text-teal-300">Study in ${escapeHtml(c.name)}</a></h2>
-            <p class="text-slate-300 text-sm mt-2">${escapeHtml(c.overview)}</p>
+          <article class="p-5 rounded-2xl border border-slate-200 bg-white">
+            <h2 class="text-xl font-bold"><a href="/visa/student/destinations/${escapeHtml(c.slug)}">Study in ${escapeHtml(c.name)}</a></h2>
+            <p class="text-sm mt-2">${escapeHtml(c.overview)}</p>
+            <p class="text-xs mt-2"><strong>Intakes:</strong> ${escapeHtml(c.intakesSummary)}</p>
           </article>
         `
       ).join('');
       const bodySnippet = `
-        <main class="min-h-screen bg-slate-900 text-white p-6 md:p-12 max-w-5xl mx-auto">
-          <h1 class="text-3xl sm:text-4xl font-bold text-white mb-4">Start Your Study Abroad Journey with Azraq Trips</h1>
-          <p class="text-slate-200 text-base mb-4">${escapeHtml(description)}</p>
-          <p class="text-teal-300 font-semibold mb-8">${escapeHtml(AZRAQ_STUDENT_SERVICE_CHARGE_LABEL)}</p>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">${countryLinksHtml}</div>
+        <main class="p-6 md:p-12 max-w-5xl mx-auto text-[#071A33]">
+          <h1 class="text-3xl sm:text-4xl font-bold mb-4">Start Your Study Abroad Journey with Azraq Trips</h1>
+          <p class="text-base mb-4">${escapeHtml(description)}</p>
+          <p class="font-semibold mb-6">${escapeHtml(AZRAQ_STUDENT_SERVICE_CHARGE_LABEL)}</p>
+          <section class="mb-8">
+            <h2 class="text-2xl font-bold mb-3">Study Destination Comparison (Malaysia vs China vs Türkiye)</h2>
+            <table>
+              <thead><tr><th>Destination</th><th>Universities</th><th>Intakes</th><th>Study Levels</th></tr></thead>
+              <tbody>${countryComparisonRows}</tbody>
+            </table>
+          </section>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">${countryLinksHtml}</div>
+          <nav class="flex flex-wrap gap-4 text-sm font-semibold">
+            <a href="/visa/student/institutions">Browse All ${STUDENT_INSTITUTIONS.length} Universities</a>
+            <a href="/visa/student/programs">Explore Programs &amp; Degrees</a>
+            <a href="/visa/student/checklists">Document Checklists</a>
+            <a href="/visa/student/assessment">Free Eligibility Assessment</a>
+          </nav>
         </main>
       `;
       return {
@@ -753,6 +856,13 @@ export function renderSeoPage(pathname: string, htmlTemplate: string): SeoRender
       const title = `Study in ${country.name} from Bangladesh — Universities & Student Visa | Azraq Trips`;
       const description = country.overview.slice(0, 160);
       const canonical = `${SITE_URL}/visa/student/destinations/${country.slug}`;
+      const countryInstitutions = STUDENT_INSTITUTIONS.filter((i) => i.countrySlug === country.slug);
+      const instLinksHtml = countryInstitutions
+        .map((i) => `<li><a href="/visa/student/institutions/${escapeHtml(i.slug)}">${escapeHtml(i.name)}</a> (${escapeHtml(i.location)}) — ${escapeHtml(i.shortSummary)}</li>`)
+        .join('');
+      const academicHtml = country.academicRequirements.map((r) => `<li>${escapeHtml(r)}</li>`).join('');
+      const englishHtml = country.englishRequirements.map((r) => `<li>${escapeHtml(r)}</li>`).join('');
+      const docsHtml = country.requiredDocuments.map((r) => `<li>${escapeHtml(r)}</li>`).join('');
       return {
         statusCode: 200,
         html: injectSeo(htmlTemplate, {
@@ -767,8 +877,28 @@ export function renderSeoPage(pathname: string, htmlTemplate: string): SeoRender
               { name: 'Student Visa Center', url: '/visa/student' },
               { name: `Study in ${country.name}`, url: `/visa/student/destinations/${country.slug}` },
             ]),
+            getFAQSchema([
+              {
+                question: `What are the intakes to study in ${country.name} from Bangladesh?`,
+                answer: country.intakesSummary,
+              },
+              {
+                question: `How much does Azraq Trips charge for ${country.name} student visa processing?`,
+                answer: AZRAQ_STUDENT_SERVICE_CHARGE_LABEL,
+              },
+            ]),
           ],
-          bodySnippet: `<main class="p-8 max-w-5xl mx-auto text-white"><h1>Study in ${escapeHtml(country.name)}</h1><p>${escapeHtml(country.overview)}</p></main>`,
+          bodySnippet: `
+            <main class="p-8 max-w-5xl mx-auto text-[#071A33]">
+              <h1>Study in ${escapeHtml(country.name)} from Bangladesh</h1>
+              <p>${escapeHtml(country.overview)}</p>
+              <p><strong>Intakes:</strong> ${escapeHtml(country.intakesSummary)} • <strong>${escapeHtml(AZRAQ_STUDENT_SERVICE_CHARGE_LABEL)}</strong></p>
+              <section><h2>Academic Requirements</h2><ul>${academicHtml}</ul></section>
+              <section><h2>English Language Requirements</h2><ul>${englishHtml}</ul></section>
+              <section><h2>Required Admission &amp; Visa Documents</h2><ul>${docsHtml}</ul></section>
+              <section><h2>Documented Universities in ${escapeHtml(country.name)} (${countryInstitutions.length})</h2><ul>${instLinksHtml}</ul></section>
+            </main>
+          `,
         }),
       };
     }
@@ -777,6 +907,9 @@ export function renderSeoPage(pathname: string, htmlTemplate: string): SeoRender
       const title = 'Universities & Programs (Malaysia, China, Türkiye) | Azraq Trips';
       const description = `Browse ${STUDENT_INSTITUTIONS.length} documented institutions across Malaysia, China, and Türkiye with guided admission and student visa support.`;
       const canonical = `${SITE_URL}/visa/student/institutions`;
+      const allInstHtml = STUDENT_INSTITUTIONS.map(
+        (i) => `<li><a href="/visa/student/institutions/${escapeHtml(i.slug)}">${escapeHtml(i.name)}</a> — ${escapeHtml(i.countryName)} (${escapeHtml(i.location)})${i.worldRank ? ` • ${escapeHtml(i.worldRank)}` : ''}</li>`
+      ).join('');
       return {
         statusCode: 200,
         html: injectSeo(htmlTemplate, {
@@ -792,7 +925,13 @@ export function renderSeoPage(pathname: string, htmlTemplate: string): SeoRender
               { name: 'Universities & Programs', url: '/visa/student/institutions' },
             ]),
           ],
-          bodySnippet: `<main class="p-8 max-w-5xl mx-auto text-white"><h1>Universities &amp; Programs</h1><p>${escapeHtml(description)}</p></main>`,
+          bodySnippet: `
+            <main class="p-8 max-w-5xl mx-auto text-[#071A33]">
+              <h1>Universities &amp; Programs (${STUDENT_INSTITUTIONS.length} Institutions)</h1>
+              <p>${escapeHtml(description)}</p>
+              <ul>${allInstHtml}</ul>
+            </main>
+          `,
         }),
       };
     }
@@ -808,6 +947,24 @@ export function renderSeoPage(pathname: string, htmlTemplate: string): SeoRender
       const title = `${inst.name} (${inst.countryName}) — Programs & Admission Requirements | Azraq Trips`;
       const description = instSummary.slice(0, 160);
       const canonical = `${SITE_URL}/visa/student/institutions/${inst.slug}`;
+      const programsHtml = inst.programs
+        .slice(0, 20)
+        .map((p) => `<li><strong>${escapeHtml(p.name)}</strong> (${escapeHtml(p.studyLevelLabel)}${p.duration ? `, ${escapeHtml(p.duration)}` : ''}${p.teachingLanguage ? `, ${escapeHtml(p.teachingLanguage)}` : ''})</li>`)
+        .join('');
+      const reqsHtml = inst.admissionRequirements.map((r) => `<li>${escapeHtml(r)}</li>`).join('');
+      const docsHtml = inst.requiredDocuments.map((d) => `<li>${escapeHtml(d)}</li>`).join('');
+      const collegeSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'CollegeOrUniversity',
+        name: inst.name,
+        description: inst.shortSummary,
+        url: canonical,
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: inst.cityRegion,
+          addressCountry: inst.countryName,
+        },
+      };
       return {
         statusCode: 200,
         html: injectSeo(htmlTemplate, {
@@ -817,13 +974,23 @@ export function renderSeoPage(pathname: string, htmlTemplate: string): SeoRender
           ogImage: country ? `${SITE_URL}${country.heroImage}` : `${SITE_URL}/images/student-visa/hero-campus.jpg`,
           ogType: 'website',
           schemas: [
+            collegeSchema,
             getBreadcrumbSchema([
               { name: 'Home', url: '/' },
               { name: 'Student Visa Center', url: '/visa/student' },
               { name: inst.name, url: `/visa/student/institutions/${inst.slug}` },
             ]),
           ],
-          bodySnippet: `<main class="p-8 max-w-5xl mx-auto text-white"><h1>${escapeHtml(inst.name)}</h1><p>${escapeHtml(instSummary)}</p></main>`,
+          bodySnippet: `
+            <main class="p-8 max-w-5xl mx-auto text-[#071A33]">
+              <h1>${escapeHtml(inst.name)} (${escapeHtml(inst.countryName)})</h1>
+              <p>${escapeHtml(instSummary)}</p>
+              <p><strong>Location:</strong> ${escapeHtml(inst.location)}${inst.worldRank ? ` • <strong>Ranking:</strong> ${escapeHtml(inst.worldRank)}` : ''} • <strong>${escapeHtml(AZRAQ_STUDENT_SERVICE_CHARGE_LABEL)}</strong></p>
+              ${programsHtml ? `<section><h2>Available Programs</h2><ul>${programsHtml}</ul></section>` : ''}
+              <section><h2>Admission Requirements</h2><ul>${reqsHtml}</ul><p>${escapeHtml(inst.englishRequirementsNote)}</p></section>
+              <section><h2>Required Documents</h2><ul>${docsHtml}</ul></section>
+            </main>
+          `,
         }),
       };
     }
@@ -1017,12 +1184,59 @@ export function renderSeoPage(pathname: string, htmlTemplate: string): SeoRender
     };
   }
 
-  // 12. Tour Packages Landing Page
-  if (cleanPath === '/packages') {
+  // 12. Tour Packages Landing Page (unified for /packages, /package, /tours, /tour)
+  if (cleanPath === '/packages' || cleanPath === '/package' || cleanPath === '/tours' || cleanPath === '/tour') {
     const title = 'International Tour Packages from Bangladesh – AzraqTrips';
     const description =
       'Handcrafted holiday packages from Dhaka with direct airline flights, central accommodations, private transfers, and verified tourist visas for families, couples, and friends.';
     const canonical = `${SITE_URL}/packages`;
+
+    const packageListSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'Azraq Trips International Tour Packages from Bangladesh',
+      numberOfItems: INITIAL_TOUR_PACKAGES.length,
+      itemListElement: INITIAL_TOUR_PACKAGES.slice(0, 30).map((pkg, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        item: {
+          '@type': 'TouristTrip',
+          name: pkg.package_name,
+          description: pkg.description,
+          touristType: 'Bangladeshi Travelers',
+          offers: {
+            '@type': 'Offer',
+            priceCurrency: pkg.currency || 'BDT',
+            price: pkg.price,
+            availability: 'https://schema.org/InStock',
+            url: canonical,
+          },
+        },
+      })),
+    };
+
+    const packageRowsHtml = INITIAL_TOUR_PACKAGES.map(
+      (pkg) => `
+      <tr>
+        <td><strong>${escapeHtml(pkg.package_name)}</strong></td>
+        <td>${escapeHtml(pkg.country)} (${escapeHtml(pkg.destination_name)})</td>
+        <td>${escapeHtml(pkg.duration)}</td>
+        <td>৳${Number(pkg.price || 0).toLocaleString('en-US')} BDT</td>
+      </tr>
+    `
+    ).join('');
+
+    const packageCardsHtml = INITIAL_TOUR_PACKAGES.slice(0, 24)
+      .map(
+        (pkg) => `
+      <article class="p-4 rounded-xl border border-slate-200 bg-white">
+        <h3 class="font-bold">${escapeHtml(pkg.package_name)} — ${escapeHtml(pkg.country)}</h3>
+        <p class="text-sm">${escapeHtml(pkg.description)}</p>
+        <p class="text-xs font-semibold">Duration: ${escapeHtml(pkg.duration)} • Starting from ৳${Number(pkg.price || 0).toLocaleString('en-US')} BDT</p>
+      </article>
+    `
+      )
+      .join('');
 
     return {
       statusCode: 200,
@@ -1033,15 +1247,35 @@ export function renderSeoPage(pathname: string, htmlTemplate: string): SeoRender
         ogImage: DEFAULT_OG_IMAGE,
         ogType: 'website',
         schemas: [
+          getOrganizationSchema(),
+          packageListSchema,
           getBreadcrumbSchema([
             { name: 'Home', url: '/' },
             { name: 'Tour Packages', url: '/packages' },
           ]),
+          getFAQSchema([
+            {
+              question: 'What is the starting price of international tour packages from Bangladesh on Azraq Trips?',
+              answer: `Land and combo holiday packages on Azraq Trips start from ৳16,500 BDT per person across ${INITIAL_TOUR_PACKAGES.length}+ curated tours in Thailand, Malaysia, Singapore, Maldives, Nepal, Bhutan, Bali, and Dubai.`,
+            },
+            {
+              question: 'Can Azraq Trips customize flight + hotel + visa packages from Dhaka?',
+              answer: 'Yes. Every holiday package can be customized with round-trip flights from Dhaka (DAC), halal-friendly hotels, private airport transfers, and tourist visa processing.',
+            },
+          ]),
         ],
         bodySnippet: `
-          <main class="min-h-screen bg-slate-900 text-white p-6 md:p-12 max-w-5xl mx-auto">
-            <h1 class="text-3xl sm:text-5xl font-black text-white mb-4">Handcrafted Holiday Tour Packages</h1>
-            <p class="text-slate-200 text-lg mb-8">${escapeHtml(description)}</p>
+          <main class="p-6 md:p-12 max-w-6xl mx-auto text-[#071A33]">
+            <h1 class="text-3xl sm:text-5xl font-bold mb-4">Handcrafted Holiday Tour Packages from Bangladesh</h1>
+            <p class="text-lg mb-8">${escapeHtml(description)}</p>
+            <section class="mb-10">
+              <h2 class="text-2xl font-bold mb-3">Complete BDT Tour Package Price List (${INITIAL_TOUR_PACKAGES.length} Packages)</h2>
+              <table>
+                <thead><tr><th>Package Name</th><th>Destination</th><th>Duration</th><th>Starting Price</th></tr></thead>
+                <tbody>${packageRowsHtml}</tbody>
+              </table>
+            </section>
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${packageCardsHtml}</section>
           </main>
         `,
       }),
@@ -1149,39 +1383,7 @@ export function renderSeoPage(pathname: string, htmlTemplate: string): SeoRender
     };
   }
 
-  // 16. Holiday Packages Page
-  if (cleanPath === '/packages' || cleanPath === '/package' || cleanPath === '/tours' || cleanPath === '/tour') {
-    const title = 'Curated Holiday Packages from Bangladesh – AzraqTrips';
-    const description =
-      'Explore all-inclusive Asian holiday packages departing from Dhaka. Verified itineraries for Thailand, Malaysia, Singapore, Bali, Dubai, and Vietnam with flights, hotels, and tours.';
-    const canonical = `${SITE_URL}/packages`;
-
-    return {
-      statusCode: 200,
-      html: injectSeo(htmlTemplate, {
-        title,
-        description,
-        canonical,
-        ogImage: DEFAULT_OG_IMAGE,
-        ogType: 'website',
-        schemas: [
-          getOrganizationSchema(),
-          getBreadcrumbSchema([
-            { name: 'Home', url: '/' },
-            { name: 'Holiday Packages', url: '/packages' },
-          ]),
-        ],
-        bodySnippet: `
-          <main class="min-h-screen bg-slate-900 text-white p-6 md:p-12 max-w-6xl mx-auto">
-            <h1 class="text-3xl sm:text-5xl font-black text-white mb-4">Curated Holiday Packages</h1>
-            <p class="text-slate-200 text-lg leading-relaxed mb-6">${escapeHtml(description)}</p>
-          </main>
-        `,
-      }),
-    };
-  }
-
-  // 17. Activities Page
+  // 16. Activities Page
   if (cleanPath === '/activities' || cleanPath === '/activity' || cleanPath === '/tours-activities' || cleanPath === '/experiences') {
     const title = 'Tours & Activities for Bangladeshi Travelers – AzraqTrips';
     const description =
@@ -1402,12 +1604,13 @@ function injectSeo(template: string, params: InjectSeoParams): string {
 
   result = result.replace('</head>', `${metaHead}\n</head>`);
 
-  // Keep SEO/no-JS fallback markup inside <noscript> so JS-enabled browsers never flash
-  // an unhydrated placeholder screen before React mounts.
+  // Render semantic SSR HTML directly inside #root (not hidden in <noscript>) so Googlebot,
+  // ChatGPT Search, Perplexity, Claude, and HTML crawlers read all pricing, visa rules, and
+  // guides on the initial HTTP response. React replaces #root cleanly on client mount.
   if (params.bodySnippet) {
     result = result.replace(
       /<div id="root">\s*<\/div>/is,
-      `<div id="root"><noscript>${params.bodySnippet}</noscript></div>`
+      `<div id="root"><div class="azraq-ssr-shell" style="min-height:100vh;background:#E7F1F8;color:#071A33">${params.bodySnippet}</div></div>`
     );
   }
 
